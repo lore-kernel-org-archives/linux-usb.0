@@ -1,101 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797969688;
-	b=xwk27yrBflEBo8NZZFZNIKPK4jD5NO5/T2lB+1Kr9YmQjXwkPSwxvflqp3EP/dZpnTiQ
-	 +WutIPFMDD7J4WJc/MLTQ5LcIoyEMdV9zJvAQuia114qSzs0ajY6wSzBODLkzg9PjchK7
-	 Js/KeliXcd63sy18IpkhQU6dyOUYiEa/265Qosa8oHNtWQz1VPAm5WcdpMUAReXXFknoK
-	 ahtAehzQahqPAXebohiboA5uVpoBBHli6J9d0SX1JFTCtZVqFkzNV8HE/U9MdCDDgvDmW
-	 50utIADGvfRRO6WnDipGtYuJQpSMO3Gw0Xzv7t0R4dDbz7ImeRQMDP3SSuJ7PFzkiLQ==
+	t=1797970172;
+	b=HjYm9x+6TLJAuIY2UW7r7yyjuOP81v4vjWQrg8mOHjl5QZ8AlYRDeRFZVYXIVUtE1Fpi
+	 YyXMlai88BDQYTHFDT17gZfTZj1RRMc/Yx0kwpxf2t011yt+8Tgir0WZkDVZ2lUvEWHig
+	 rkd0uqaxX/eVOa65K791MOZPG1TcAudQru89wqDPKWF0BC7d+JWEvgzXGzp9MynDbO4Py
+	 oCmuyH9i6tt/0Y5fh1qLzDf+/UPe5Q++SFLoN/LLLmSjVcnO3iG7tIgc8FeIwspgTZQWj
+	 yyFRHX7eqcU+UI4i3V7ecmW1PJrGEN++CATUYMkI31YvGDXsFBl2n7PC0mJGvXaaNqQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970172;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=7gBiyvQB14lmvjJ4FvfTj+9ahZTNy+msf+22NmSZnLQ=;
-	b=kT/ziWggVf3PXxkkgzHRHp7H0Xa8UZKMpmc/oe/hQB6eH0CoSYeiRJYGCsrVKJ0zk8MG
-	 lL3rjsaVA+4G5MAXNEj/x8QPPBSfKKMEQs/XGGWr6w04qSLEffe0S6npwuwLIvw14X+jH
-	 MZfYseuVQGLbJiOirAFBSQZjor/m8jfNdJid9GrkGUhfTxXZrU3Q4JZaxdQQyaj/D8An4
-	 lDimYQIVYOZcEXvUObECstQG70Us0qMLUQia6R4eL0My/jlaxjjciKb8gTX310/s0n44+
-	 8QpSpx28ghj2gy+oqZh+NpERStjc3sEicRH60VovNs01Bwj/f3tPctweA4FdDHDF1Gg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
+	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Fe4MbNR3/4UuJQLtjQgcWhVIdxv4HyCPo1FtFN5N6H8=;
+	b=VselySkdwGyyJgG/+BrJUoHRw1DEd26YCihCahFHadMD3kKfIb1+46eGowApszvqKooY
+	 CSm7zyf3K9THjXOKvalIkIjXMJSuqg+fJrpZ0pmytTwQFd8iaPbL+lg4LKHPqdsEi+dOp
+	 vhMrlFh3B5iNwUCk++CIhl9e5midzLlecFbleYsOZSNcdM/CstuxKV35vn7rgoXw/V7gl
+	 0PiyoDvz1n1Ij/CcA3j4ccOULkgTj7OoPnrQl3myQuKDcENERKT+NqHSyJLSUr78GrQk/
+	 YpXFpdxbdwwTuLc8g9tqm6ZnMyj0o05d7bP7VKH4sd/AolJB3Z/msWZEIiLUWV5vOvQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LI5ivEMe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQx1YKM7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF54606A337
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 20:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF54606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 324E2606A333
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 20:09:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 324E2606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LI5ivEMe
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b91abf6b56so7322077b3.2
-        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 12:01:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797969687; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQx1YKM7
+Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-721a72788bcso420127eaf.1
+        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 12:09:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797970171; cv=none;
         d=google.com; s=arc-20260327;
-        b=RKX04uZJJrmzRm/mSnHUwBRDCJX6fbnzqpUPpx5FJ/BzM3FKP3oGsuA3MsuLBYz29F
-         D3YwR6MnQsbrjP/zt+ZHKmak2OVSaOPEXvXvmA9sVu2tqaQFpJrboyMso8BQjjzCq26M
-         Thf48kMfKBQkFQCKKOM1+tr8FWy9zq/HvqzIG2BqmeiVSujyGWTdlTGLyG5DpXihS46g
-         kUDecKlnekM46ggciNdvijNROneGREIEETcVzBsYxpO0oIg1nO1JOU3d/Sd6hxoBA8C+
-         S4SXcpH+ePiUMG0LxsmChAGH6NwgbPg4Xlij//BN53WlEHwCuzwnLVqshySr0yTTN7DS
-         sLNg==
+        b=NiTkIOWKTsFgCYI15V0YIRZX9t146kBzef8+x0J0GZbr15Vnw1v5VyyLvo84gj+Tyb
+         2HxE2t54lMeLxich7lUokG+t07zvmNmgulze8Pf2GG10AW1BebzoNat3ko4EOjQnk28Q
+         NmjY0QDXuXLFQFCXRkrk5LOtVgUHK7fWhlCz1R0CgNPx57VuZryPNcO4hXa7lCS88pkC
+         6/zHzTZX080Z/uXARXTLerM/wqhI2PAjzlAqWXInuaYvKlpe9qJMXo1sqpe5WJFp2tB7
+         eVed8m04b9M1hx/W/tcR6DnxLZts6HcwytIO0w4w2k7LiXurLBeqjUmHOS2DJJFTKhjg
+         OobQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=7gBiyvQB14lmvjJ4FvfTj+9ahZTNy+msf+22NmSZnLQ=;
-        fh=MdbSaWPIa03de+lEILBuxuhZas8kl4P8Ush8JJZ6fmE=;
-        b=AIwQwpzFG02ChYvZ9OLW4PUGv1OXQLg3Bxb+Xq1cyc+Fk0XJFxdG/O5bDzT1uXoa6i
-         HNwz4933QFA8dqNjpln80ch8f4ojgovCjq/nqmGAppRI88t8zLO7zuK9hhaPuwMkkttG
-         oQLdS7GYPh2QsXKSp738LxYWzQbs8TvK3SFDIjVJzjbhfuqAkLmgCOKFsDU1juWEEvf2
-         X9Lx/unPN2SNbZZv5bZ5R1stAkjF6mmgiiM433R+sn/Z4WHA7CWbzyyGa3mUjZjK/SIR
-         NjCAg8ry5eA31subf/EWXamLKtnuZstNrfo95jkS3Dk2oKT0frqzfOUY+diItUfVJB37
-         mZVw==;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=Fe4MbNR3/4UuJQLtjQgcWhVIdxv4HyCPo1FtFN5N6H8=;
+        fh=SDH5koaFlI07y4N3mVlkrKGphBoOoUYmLfsdHYuf72o=;
+        b=Pqo3OlaMMR1vNEPMbCS+fWG9/EB344RqN2YzzFcGB9+rZw/YtX4uozhErYTorbXdFq
+         klQFcLUlMPiSRm7FF2k8PCeeFAdYGcqzuQ5LJ/n4fjhXANBvYZIMmVe1D2CtCcWz97qo
+         F+on8bk6O/f4x1wPI+hwjiDfdtwE3D3H4LiI2efb0ocA+lQgIOeBeBByL3X2LnTSNBqs
+         8aj2Mb7pADpaRPX/WvGLfeVDBfPbH8Yfd3QBZPujtAGhuDo5XW6WU22BSO2gJhjdfErY
+         mVj5khvfCmKs7yW1WAnqg1IJnmNvoNm8VaqkCGvIlo0eNz1z6B1UEwsXrGOrmRdvGITN
+         Zivw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797969687; x=1798574487; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797970171; x=1798574971; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7gBiyvQB14lmvjJ4FvfTj+9ahZTNy+msf+22NmSZnLQ=;
-        b=LI5ivEMe4r+Lvu9am3L4LE+8hzrMlVunAHlG4ddyvZfIz5Ob8RHxsR/cPL0kAOWGCb
-         a8ANbzckvf27UonXbY1fVJb6Tmf6VSzomDEGONjRN6qBI8WweAWNaQsRIzZhKKOQg8a4
-         dEiUH9um6aVWwQ2AgKuKLovpGFCG+G02FpE/PvuMnUr2d21e519PH5iOytK2xWWW26NN
-         Ebrjx63wKqc8E8pnlaR/PTK5nEo2lCtOravZlLFqWaurQXcIgYAxaw1Vm8ejyWRN+RoB
-         FvyfgzqLCE6fuOeti2TanPS6z+y622gSEphZJlood6Ds5b+N3C3Y8eVJdEcxzqHZMC0e
-         9Agg==
+        bh=Fe4MbNR3/4UuJQLtjQgcWhVIdxv4HyCPo1FtFN5N6H8=;
+        b=PQx1YKM7GxqyXgrGN2y9Uk4Z7X3a0+0aYMGo+UwUq0tPS/CdqcBDX4GjarAgPQcWEO
+         9HR8iAHP2g2qDzqZiFOOi/F/FWKmIts0tkv/1biP3TyGflZHn+gS/7ArUKhtYhV1otD/
+         HfMp5rpubaAFcxLacQb2Ke1rY4wvcsppPTWxPnfvWsTHHFO9b1dUYLb3gvRx7WtWSEd8
+         VjcK9TjrhFMZGlAWb7IXSZMBLJ5BQnJQJSPkHVWlz+C114aoDcoqxxLgqdif1nMwKdOK
+         BtHdYoxl/FUHgNmhfIYp9KLhPB6x/3EvgB2OqW5kcxZG6T3ByXlRxL+fpI8Ndal18Ap6
+         zOWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797969687; x=1798574487;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7gBiyvQB14lmvjJ4FvfTj+9ahZTNy+msf+22NmSZnLQ=;
-        b=iCY141Yi5HW3jdS+95bMwBUdYTJve2iAvzMDWtpHRgWriRem98BnKO4ZNz0O7r/KMH
-         wKnaeKZcDKdK3lk/p3anCLFfBPqKr9Gko+UeBk08gscWdL+fLNKI3t6TzbmNhFGIq8oB
-         298JiyePYtBIgrJDz3tOLKD7JFlCPXi8/9yoPTldMcvmkcjffSoOtOqZfHFFVXTpVCot
-         kIsPLp+ETppMXWZrskqicgKoQD2+dzCt7DAzdDDyxgIBnx/U4fySOcEimJ0WDe2ky5We
-         oEU5pkR4CMSYtr1UIZWOOSidowDRwl/q3XGMwTHYr3RLQdCZ4RbcCeZvrL7o8hnJgOLn
-         wdKw==
-X-Forwarded-Encrypted: i=1; AL+hErG1YJt7t0BUqxg4bJ+hgoe4zPV9sHj4tNEz9aUnOnngl4ors287O9LbC8bJjRMR0AviA+5YA5NnDQE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFY97gUC7TpO+gIs5Dp0Efk/2b3Bql7bJzmVe+1etfh+xrttirQ
-	k01NA0A9eF3UIqLjqVjJaN+EjpPmzdkkWOt8CROjOE2j0gp5F8gu2ahsGvURn2bExBOV8gjw5C7
-	4/LPWvNu1PxySAE7TdvO2x7qn5VLIdog=
-X-Gm-Gg: AZFdTZf/z5MGhRVGD5w8YwiGW46bG2NPb8j5ABmzOHwpIaulGknntZkjH8oIzQXdb3f
-	C8UMXr4HdfnODibnM1+XJ13BhqSciKl0zhAiI1Q3w+amRA+9SwMi7xalzaIVCM2V4qeti8KlViW
-	V/EqhDyA9BGOaNaqZtumSC7hL9jDMIAtCD0o/nl9KZJR5qfLS/u755hrwfxh0qsWgyZNP3XvFc8
-	8vxD9oBX2wLv9Stz2EXbhdlWjKRNfHfJT3x63eJP9qFQcOzVHP5gi0+gz7Oosa+EvQug7DWFHCr
-	0wogxcpnWZgfb7v+jW/+kRSFAgTNyglOAlytuXqaBY6qOXu8GkDDg16n16NPIpmzxCFfpfOQ2jF
-	soZ/p4aaLn1PjSrfm715sTq76JJ9yxGyyQmDdVGEklXn6JxCO/DbchDzjlVvPjOvTnAtJB39dr5
-	Nmh6m0L2Rn6VKTo2n6dYOm47hdlL5h3OmMWNby3fhRPk5cRA6DdZSGm+iWJYFb1c/USHiilOIzP
-	1CMhXgShXxbuX4aH0auCe9JJwEY8882pV6Nr7nRh0ea0g==
-X-Received: by 2002:a05:690c:3181:b0:8b9:bdc:e81c with SMTP id
- 00721157ae682-8b9192f5639mr9938837b3.25.1797969686576; Tue, 22 Dec 2026
- 12:01:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797970171; x=1798574971;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Fe4MbNR3/4UuJQLtjQgcWhVIdxv4HyCPo1FtFN5N6H8=;
+        b=pAz1UfqWsmqzPKnomQBPosLDJVGJGlLvLDjeWxBXunRAjf7W6eeMVyOfDq5xpK78v/
+         8/dc7mHuPGPWvkHzak4hzY+ARjjgJUsRsFEl1zgc8SnF7b85WnNlSqQIj49Kp4zZw0NR
+         cA/LX5wm2J5oJH6CB2GxMZ8vHbJX2leYNmo1vHhKrTD01ogOlKoS9iLDuRtaKzUp1+fS
+         lKNSAjCOCuZ1pSEjKWT0ctn1MEqEquRLaIVp/SfSlx7fH+A3KoLrK2tBibJwSNdojr/m
+         6DhT72VN51REBBfrg+v5Lk+MioCy3ygouyBNXBnOy3DEcHqBDIwTzUaiUO+McYcJrdBs
+         fSyA==
+X-Gm-Message-State: AB4q+uEOCn2378C+ioDFIbjh4hIC8DhGhvbOrdyBs1XG0S5ErUfGEGHR
+	kONcDDKVzwAvCU1TF3tknBko1pPZ85qBkb6QelcRJ/3/936MHQutOvT/B+ojn9sUwjERvhpQhbU
+	WNPHQmHG3/j8rYYBzmPhz+PI+aV6CEYk=
+X-Gm-Gg: AZFdTZdrdz7V++X50hWoFhyIsy6ZEZSVrxYzuvukdsI2l5fDbxGz/2BMRlQbj08JFk9
+	jvTRIp5GJz1hvSZODxP59T+R6ozT1X84CpR+fg+rVSXESPsJKBB9BCAIGdDGwCt7vEKdE8JVMVK
+	IVXx9+2uyJflvOdumotUlLIBog3uK2rZ9CTJBPbc974oN0Afsm5ij/2UZDQ9edNoHbUv18v/TJP
+	bcVSLnxW+wbNXk68JRHWPckarUI/6DpJQGbgWqBF+EnEQP3QMJKOOfypnwMsw0Kc2+rM+aS7XPB
+	Ivoe8y+0LptWoxt2OvAha2UsWVXrNDPG5z8odlLhdfag3FQQm4XUr8YMJJkIsWbqAiT0oamLHpa
+	zS59/jxJaontBw46ZkQZutYWaR1RZBx5SLGEotw+9KqGQ9JKVdwIcph0+Lpo6HMWCaGt9M4IX5e
+	sAblWnHb15+yF2b8KCQQeGgy3MFYQBbsSex+dL0WGM5tgX9QywQfoxuFBXP+6VfkL2EZhz38Tl1
+	tArxCa5fhQQe8Keq3P0gtrucSVuwvgnVwBm93Q+mxzKRzVhEPLceMKFmgVR0dHlV9Oeu375Jep0
+	2/yd
+X-Received: by 2002:a05:6820:6ae5:b0:71e:17e:50e6 with SMTP id
+ 006d021491bc7-73ac7e8ffb2mr2183170eaf.74.1797970170913; Tue, 22 Dec 2026
+ 12:09:30 -0800 (PST)
+Received: from 587054872955 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 22 Dec 2026 14:09:30 -0600
+From: matti.paksula@gmail.com
+In-Reply-To: <aykyiKewe5EaTpsn@black.igk.intel.com>
+References: <20261206100349.15-1-matti.paksula@gmail.com> <ax_IN3a8rwffYnWP@black.igk.intel.com>
+ <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com> <aykyiKewe5EaTpsn@black.igk.intel.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -105,57 +111,92 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222162625.500011-1-mezigore@gmail.com>
-In-Reply-To: <20261222162625.500011-1-mezigore@gmail.com>
-From: Peter Walker <peter.walker78@gmail.com>
-Date: Tue, 22 Dec 2026 20:01:15 +0000
-X-Gm-Features: Aa3M54oEUWwEgQNPtBGy-vr11xtcBpOCJKkhrRe-KVkCKFwl8oIXi4mN2ddGcy8
-Message-ID: <CAPv=dGDTj893-cC=dVHcALiC18ZnC80hsHw-4pCDW_mdewqN8Q@mail.gmail.com>
-Subject: Re: [PATCH v3] usb: typec: ucsi_acpi: Correct the connector count on
- Acer Predator Atlas 8
-To: mezigore@gmail.com
-Cc: heikki.krogerus@linux.intel.com, gregkh@linuxfoundation.org, 
-	linux-usb@vger.kernel.org
+Date: Tue, 22 Dec 2026 14:09:30 -0600
+X-Gm-Features: Aa3M54qbhU0eccHrX3ntRkA-e-v13sUx-7BBW6xS5cNgcaR-9w7lDnj3US5zeZc
+Message-ID: <CABE=HBmqpxBD=RbM-HDot6AA7AFASOH_PMYb5vv0SUrDZEn7HQ@mail.gmail.com>
+Subject: [PATCH v3] usb: typec: ucsi: Limit ucsi_run_command() return value to
+ buffer size
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi David,
+From: Matti Paksula <matti.paksula@gmail.com>
 
-On Tue, Dec 22, 2026, David Melikidze wrote:
-> - Commit message shortened to the wording Heikki suggested. The code is
-> unchanged from v2.
+On a ThinkPad X1 Carbon Gen 14, the PPM reports 24 bytes in response to
+UCSI_GET_PDOS even though ucsi_get_pdos() asks for four PDOs into a
+16-byte buffer. Because ->read_message_in() only reads size bytes,
+ucsi_run_command() ends up returning a length larger than the data
+actually read into the caller's buffer.
 
-Sorry for the slow reply. To answer your question from v2: yes, connector 2
-answers GET_CONNECTOR_CAPABILITY on the A14-61M, with the same value as
-connector 1:
+ucsi_get_pdos() then counts six PDOs from the first request. If the
+second request returns two more, con->num_pdos becomes 8 on the 7-entry
+con->src_pdos array and the power supply driver reads past the end:
 
-0x10007 -> 0x3e7
-0x20007 -> 0x3e7
+  UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
+  index 7 is out of range for type 'u32 [7]'
 
-I then tested your v3 on it (BIOS V1.29, kernel 7.3.9-ogc1.1), with one more
-DMI entry using the same ops. Only ucsi_acpi was rebuilt, typec_ucsi is the
-stock one:
+ucsi_register_altmodes() trusts the return value the same way over its
+2-entry alt array.
 
-DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-DMI_MATCH(DMI_PRODUCT_NAME, "Aspire A14-61M"),
+Limit the length returned by ucsi_run_command() to size when a buffer
+was passed, and log a debug message when the CCI length is larger. Use
+dev_dbg() rather than a warning because a longer reply is not always a
+firmware bug: UCSI_GET_ERROR_STATUS returns 16 bytes while
+ucsi_read_error() intentionally reads only the first 2.
 
-Stock module: 616 "bogus connector number in CCI: 2" messages in the first
-6 minutes after boot. With the patch: none in 9 minutes awake, including
-after unplugging the charger, which could also start them, and after a
-2 minute s2idle suspend.
+Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead
+of just the first 4")
+Cc: stable@vger.kernel.org
+Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
+---
+Changes in v3:
+Rebase on top of Greg's usb-next and resend with 7bit transfer encoding
+(v2 was sent as quoted-printable, which soft-wrapped the hunk headers).
 
-Both ports register. A charger in the rear port shows up as a PD partner on
-port1, and in the front port on port0, at 20 V 3.27 A in each. On unplug the
-partner goes away and the supply reads online=0. I only tested charging, not
-data or display.
+Changes in v2:
+Use dev_dbg() in ucsi_run_command() when a reply is larger than the
+buffer (since UCSI_GET_ERROR_STATUS legitimately returns 16 bytes into a
+2-byte buffer), drop the unrelated psy.c check, name ucsi_run_command()
+in the subject, and rewrite the commit message more plainly without the
+incorrect EPR > 7 claim.
 
-"UCSI_GET_PDOS failed (-70)" is still logged, as it was before the patch:
-four times at load (two with the stock module) and once each time I plugged
-the charger in.
+ drivers/usb/typec/ucsi/ucsi.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-If you add the A14-61M entry, feel free to include:
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index ef9b1c9ce7..12c76b2d22 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -130,6 +130,7 @@ static int ucsi_run_command(struct ucsi *ucsi, u64
+command, u32 *cci,
+ 			    void *data, size_t size, void *msg_out,
+ 			    size_t msg_out_size, bool conn_ack)
+ {
++	size_t len;
+ 	int ret, err;
 
-Tested-by: Peter Walker <peter.walker78@gmail.com> # Aspire A14-61M
+ 	*cci = 0;
+@@ -163,7 +164,18 @@ static int ucsi_run_command(struct ucsi *ucsi,
+u64 command, u32 *cci,
+ 	if (ret)
+ 		return ret;
 
-Thanks for picking this up.
+-	return err ?: UCSI_CCI_LENGTH(*cci);
++	if (err)
++		return err;
++
++	len = UCSI_CCI_LENGTH(*cci);
++	if (data && len > size) {
++		dev_dbg(ucsi->dev,
++			"Command 0x%02x returned %zu bytes, using %zu\n",
++			(unsigned int)UCSI_COMMAND(command), len, size);
++		return size;
++	}
++
++	return len;
+ }
 
-Peter
+ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+-- 
+2.56.1
