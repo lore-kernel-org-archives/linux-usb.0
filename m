@@ -1,64 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976420;
-	b=xPvBxju3hMCSY4vo+0pv0VDaqkxP4ww6gni/Kagbs+u1tlGVQiSZcn0BN446aJ4UTCBm
-	 BkXNUok1K9YpK7KFBi65DixwCbjmuQCeIb1sUOorgtGdWyDnC8Qu9QqJiK6wRHBI80u08
-	 HHKs72uCAhogZQXp10UFNpcou6SnsTU2XyZR+oTMbQ2KJyeLN+v58nHrVUnDIaor4v7Dc
-	 mQfBZyZMI5ZTey07O+4BiEe9T87XBGf8CVFmvfeNVdr9IUeZ0tt3xcYEZPnSfe7V43W/6
-	 ZIOGgo5GiW0Fn6ZG3SW4kae/LdDVE4QJF1rnNzuCGZBIbxv5NI5iPHBVhOxS0PB9QfA==
+	t=1797976950;
+	b=Op/vfA4JoeQyMc6S0niUuk7R8lIufJ9NX6ssvPgrjpfQ7NPfdpDtBafZXZHzeLpO1YAK
+	 mDV3gXFCmeaVbd80JmkS1zl2TDb5JFhJjRtzL73kF417PyThR1H3mC2NuFC5OaJP+Vkdp
+	 CBU8C43BatSZ4hwtHXPkifbZ3gXPYtx5szLvCT+6RiSwtc6t2t24RPPPLu2nBBU5v2Aww
+	 phrx6SvwIvuBzL0kH+n3oJxFiVgT4TFwvg59WhpOyM4xQcZk1cSylPQQ4jrP83euPiLi6
+	 GN2jBEJuY8kwFbvnrTKV15wWcCUiL11SbZiI+ORQ1X5gmMlbztphrB16LV4Le980qYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976420;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=jlpY1yx9E/Kx496Rt7a8qQifbb95clUgtS34Txt6ZTI=;
-	b=JZG3zghqWx9TVw9jjLBuuoJ9/iNbqQ/Dbfw36mFCqVFoVYOrMqIX9srZiz+AWsKea2OA
-	 yUR9A6SPd/YoLor8SBC7Ci1AJPclljMS95Kuqrigl7nSlvX7TGXax/4SbSad48nniMg+5
-	 ZlxXIkByxWjWRIxwLZWiUrNiszmOyJsjojA4WI8LP8p2vf9/rX1cVuXQj6MuIZupbQPMA
-	 ezfx3QR/4kxW1EgZNt4cUOXUt5nKxbkaHMKEr1rUD6OKf1ynKdLeweugN1N3wwF2hworM
-	 S3a2pLUT6sy0umhNvKmGcQJ6nHm0kkpaXfCZz+6IFlQeq8DK86sw+Rm7neVSd6p1Pkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976950;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=NdzoPnn5eXZn6rr7TRYgat9WwhgLpZF9U9WH8xQA8wU=;
+	b=tJKxhggaIqi9qaYtI3rY47GVu6zb38vCll41yOGGhtfeHAnUKEN5l7YLlSEUVf87aWam
+	 2t8ZtB6Qb3a2EqWW+MS6NTChXBZO/XxBgbc1llgM2It6Zd18tvRT4JlDHXdjF/P5XKYLo
+	 YYVdQuuNn4xKZOiTOTLhcBgV4IoK8k81YFVdMS6KCmm7Er4R7IS5saDUNGOREecO10Tln
+	 4HL05PtiM8wg/intzuYvh9FCJG++Y/ynpRXy6RzCOJgIUdaXh0i5+iQrrTDNsVVCvG6Kx
+	 zzfQ6mVmc6264Q/AKkG+wkoWrwA20wFlwvP/oKE3rFGjwhjN8E0Zkqk4PzKKEdgzfnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1IGODViZ;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=DZ38qxc8;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A774F606A31A;
-	Tue, 22 Dec 2026 21:53:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A774F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3479606A31A
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 22:02:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3479606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1IGODViZ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=jlpY1yx9E/Kx496Rt7a8qQifbb95clUgtS34Txt6ZTI=; b=1IGODViZcx22ehOgnTwTPi2A+w
-	y2iq30WxskvRtsMRzVzJ91jj2T8zgbU2GHMvhdW4gYrepnsA04Egp+lUCssVE9g/JgzueMrFnUrxe
-	N0fRsewqxco/p/5Wm2maVpDJKVFsl5StZcYZdK/S28ZE88Cnjv70N8jXorblaKU2vq+s=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xg7nY-006di2-Nt; Tue, 22 Dec 2026 22:53:32 +0100
-Date: Tue, 22 Dec 2026 22:53:32 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Ingo Reitz <ir@9lo.re>
-Cc: "oliver@neukum.org" <oliver@neukum.org>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
-	"davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@kernel.org" <edumazet@kernel.org>,
-	"kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>
-Subject: Re: [PATCH] net: usb: cdc_ether: receive frames after a MAC address
- change
-Message-ID: <6232bbe4-2a9f-4aaf-90ef-a19f18e9c09b@lunn.ch>
-References: <9Vog-gFoiyCRb-6dbxUABthcv6ntBDtKDcSCOd2RQ0moU1pPysK6rgyTZKWrSIWD-i6VAhYGbJJeR6RsOrbhq7KTe3QJ2K-TCp9jF5wTXI4=@9lo.re>
+	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=DZ38qxc8
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5361e313e63so12747341cf.3
+        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 14:02:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1797976949; x=1798581749; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NdzoPnn5eXZn6rr7TRYgat9WwhgLpZF9U9WH8xQA8wU=;
+        b=DZ38qxc8Milh8A2r7uZqU5uIFa9BQvj1lUlbPcG7MdOgtqVgMiDnTsJkv6qwG5ABQD
+         iqLwlsxBpLZlnNgpdHqIRA4n7kVOL/u8HQ9Q787ojos6vmYTMoDCmlTSiBybow7+Wb8H
+         WXEQE3mhUyaE6d8VO7Ax4B4AWCLK4ZHLJ8bUhFfgg/9kqDQfaTG9kTRRR5L60KmGm31p
+         yjkA7ez8/4sLP85gQgIvfslj3OAHZ/vNHMI+z4IZ+aUYBFwDTkZinaU/jnPfBc/7/uvV
+         9aQOVQrXbRAxFgPSmg3kB1l4jsoF2pz3Gwm64u3MzkNBDlO8axzgZSj4+z6efHwHjulI
+         qYJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797976949; x=1798581749;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NdzoPnn5eXZn6rr7TRYgat9WwhgLpZF9U9WH8xQA8wU=;
+        b=OyDDS8yR/A7Uge7/6Y0Z7I8FsnF53anIpXoZnxPvx1vgkmdMPlqt09+tmC9Na6TRra
+         OV7sBOoCtMkDWEU29qHLbFmIN/sgwOJkgAWAocUf0hEaReWUI3nIHoinvCAmM/hLjLMG
+         ewmjQ74o2Z4tNOIl7tR+8j+KubUe0NDpO+egZtPndaxOMw6BrUYEadnzOv3Ow1pWNfzb
+         8uO9JcmHCrm5aCrk3QT0dADVhQwMiYNN0+dFbFX8kE58O8zjK9+iXZVBy1eObNo6QHxM
+         YbXVgRAT06a2E7RrMkWrySygR28y/4FbSfUetZ0ZHJwJEWpQ1gs3wDjaw+FKhyP4WI0E
+         ec0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGs2tf1uLOMRecEBochTMnYWlVC3Y27TgA3/iMG4L+fSjj52nMtBuQ1OKgZAjD36eBd2RxwJNkwr9g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHH3pzRRpax5Y6qMNt6KZADyc/3WlVckK9JdGTUDdclrxrPzWKi
+	JYr9rN2yw5CcPYD6Tn2f04geen9FdimtXofrYkjsOFG75Fl6JkUcrigbq8RSYiG2UQ==
+X-Gm-Gg: AZFdTZemaZM6kx1hJ72JNMMdUZ46YUtd0wOgzF4E/luWLU3WAaqeOeabeRTHjSQM+1J
+	LG21uWiJzB9UirvUtEAiDscTH8oIl8EYXYgcg3SdO46hargW0uchbEaxaQRLmbTFvy+3HPlqeg5
+	jj0VUqqkhrxngSEf4kswAydDrkRbREXQ4m1Dmm8Xt69qxetN+zDXm1YME4N88AkJROBShiRLkGx
+	b3daSDLspNmWOmimjnyly1rjjqu0ea/meJUr5GQBPctEC8DTzQwL0U1vt08UCSmg6NcoelKl5Bg
+	RHO7HvfYz3+Tcc3Sm31e5frRhEkM2Q0MYlsOH37CSIKjEcDRwxlF3UJ6oLWqoKMfbiNp9lhaH+M
+	e5PtnooeE13sGaHFAwNC0GPRzo8IZIjGq1L4c2Pq/5APjGtDcfSq6KjgyqdA8/IImIrmhk56bCc
+	lBNzNVUWzd20BNoIEEWLnMwNdJtyiWWMv8KDI1/KyV+Le44Scm38zmcv8K5zzRKJQ0wwUIeXd2Y
+	5QTza+VpRYTOG7CtqRASg2fBSgj6jHoTDEwj4SYyc4WaJRedfYkVaCNGGP960+RNrhBRffgfDVf
+	hlU50l1hx6IDGDhipxsilXCT38/MOWvhpKIXim4OfdPocvTFQIY=
+X-Received: by 2002:a05:622a:14ce:b0:560:7779:14c0 with SMTP id d75a77b69052e-5608f3bec59mr63336861cf.6.1797976948473;
+        Tue, 22 Dec 2026 14:02:28 -0800 (PST)
+Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a653c03sm102484931cf.12.2026.12.22.14.02.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 14:02:27 -0800 (PST)
+Date: Tue, 22 Dec 2026 17:02:25 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: stephanbotesIT <stephanbotesIT@proton.me>
+Cc: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>
+Subject: Re: [PATCH 0/3] usb: core: harden config, companion, and BOS
+ descriptor parsing
+Message-ID: <3805ea2b-a693-4e09-bcbc-c7d1b4351ac2@rowland.harvard.edu>
+References: <_tQCVIlaUKxO7vj87uyr9xSpUc1glwDccBxoAMfidnhCMCwAIPPLRLJlWF-uT0dy77z3CEpFVzQ7woBTwI60BInCX4KvdMmwYWZCntofo2s=@proton.me>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -70,24 +99,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <9Vog-gFoiyCRb-6dbxUABthcv6ntBDtKDcSCOd2RQ0moU1pPysK6rgyTZKWrSIWD-i6VAhYGbJJeR6RsOrbhq7KTe3QJ2K-TCp9jF5wTXI4=@9lo.re>
+In-Reply-To: <_tQCVIlaUKxO7vj87uyr9xSpUc1glwDccBxoAMfidnhCMCwAIPPLRLJlWF-uT0dy77z3CEpFVzQ7woBTwI60BInCX4KvdMmwYWZCntofo2s=@proton.me>
 
-On Tue, Dec 22, 2026 at 05:30:12PM +0000, Ingo Reitz wrote:
-> cdc_ether and cdc_ncm use eth_mac_addr() to change the MAC address, which
-> only updates the netdev. The device is not told, so its directed packet
-> filter keeps matching the permanent address and it drops unicast frames
-> sent to the new one. The link is up and transmit works, but DHCP fails
-> when the server replies with unicast.
+On Tue, Dec 22, 2026 at 08:16:56PM +0000, stephanbotesIT wrote:
+> Hi Greg,
 > 
-> This was seen with an ASIX AX88179B (0b95:1790) bound to cdc_ncm on an
-> arm64 system, using a MAC address different from the permanent one.
-> Setting the interface to promiscuous mode by hand made it work.
+> This series addresses three descriptor-parsing bugs found during review
+> of Linux 7.4 drivers/usb/core/config.c (3 patches, +31/-7 lines):
 > 
-> Request promiscuous mode from the device in usbnet_cdc_update_filter()
-> while a user-set address differs from the permanent one.
+> 1/3 usb: core: reject short configuration descriptors before memcpy
+>     usb_parse_configuration() copies USB_DT_CONFIG_SIZE bytes from
+>     buffer into config->desc without checking size >= USB_DT_CONFIG_SIZE.
+>     When the second fetch returns fewer than 9 bytes, memcpy() reads
+>     uninitialized kmalloc() bytes past result. Check size first and
+>     return -EINVAL.
 
-This feels like the wrong fix to me. If you cannot change the hardware
-filter, you probably should return EOPNOTSUPP to the request to change
-the MAC address.
+This fix is in the wrong place.
 
-    Andrew
+> --- a/drivers/usb/core/config.c
+> +++ b/drivers/usb/core/config.c
+> @@ -664,6 +664,13 @@
+>  	u8 inums[USB_MAXINTERFACES], nalts[USB_MAXINTERFACES];
+>  	unsigned iad_num = 0;
+>  
+> +	if (size < USB_DT_CONFIG_SIZE) {
+> +		dev_notice(ddev,
+> +			   "invalid descriptor for config index %d: short descriptor length = %d\n",
+> +			   cfgidx, size);
+> +		return -EINVAL;
+> +	}
+> +
+
+The check does not belong here.  If the check fails and 
+usb_parse_configuration() returns -EINVAL, the empty configuration 
+information would be retained, which is not what you want.
+
+Instead, the check should be placed in usb_get_configuration(), inside 
+the conditional block that immediately precedes the store_and_parse 
+label (i.e., the test for result < length).  And if the test fails, you 
+should kfree(bigbuffer) and goto err, just as in the result < 0 test.
+
+Alan Stern
+
+PS: Greg will probably tell you also, but a patch series should be 
+posted as a set of email messages, one patch per message, all in the 
+same email thread.  Not as multiple attachments in a single email 
+message.
