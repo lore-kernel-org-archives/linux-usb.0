@@ -1,56 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926090;
-	b=2NVx/Ux4BJ2P+l79h3k4B4VsJtWQtZ6sEghu0P+ICcZRF7YylFEUvxpu9g0K65hD8sxk
-	 Eg5GJbEO0FlDna89uoXopMeU6/XmND+Xxzo+MjTv5CmvZaXr1T5u2+CxA+o/30wNGXTT2
-	 ZBsg1YsXcF2pDxbsxCKafTsOPHvBl+aspIGG0Kq1wnQzAFRkgMgkwIJ/JR5JV3BxuGia+
-	 QLkOiM53ODVRaqE1miByDZ8tb6EUoXWosUmnxrrwIolTIj7yRXSH6nkSsgn6MC5DXWIur
-	 j/8IMrHVOFwP15iI3itLCtYtFK7CbMOnuzZiGP7cvCKfVWln0iZmz0yUKiwH7ndy6Ug==
+	t=1797926507;
+	b=CzdF/Ns71/aF2/mA351YB45F2jHQZ+MjSnJ/+EMQFgo6hISLCkXoKq59C8r2FEdJ6SDv
+	 zDC0LUSvOpomjzBxtnhpc15OOsekVbe/IasNqgeyCjQhEwN94Xa2oCjPjMB1SHPDTiDop
+	 7YSiB2M/+qlwUMxVHgbZufBFrPKD5eHWtlEUN7EqyY/tx3u8dEeSBjQ33Pu7UgLXq/TnQ
+	 OZl54Mn0NMEs7FR5/U2fogw1lBppm4B21zSZZ17a3bKHSy/+HgPigX1hs4RJObLyRjv1S
+	 E+wROEQLSgb0kAFe27//1/vvJScx++I+SKGFG+RsKWsnmugkv707533tdwHy2BfjxIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926090;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gfrwOcKawfYL1iwih9zU67ftFH+kn6O/8cEGQaAKzj4=;
-	b=iHrpen2beyC9qJE9vFKsXPoax71X+k+hUxNDtqI7FR1SPKo+XZc0uyZL5pA1qesOe/WU
-	 dniJPW30o9VFfIDY6QBgvF1lvxaZXvqKgcEW8cw98ksacp65SNR7tBalHRuVp9LdjcFU3
-	 rvM92N4NYNbiFZWF7F0+kdzgPbX1pigfLwccFboUaj6YCjohGvJeT4Yd3eVUSp1jWpFWC
-	 dKJQCJYaDj4G5M0zgRsqGblQ+w+DK6caWAlWWYdyJ7Qzgn4S22mFndmoVWVhHf5TK98+t
-	 h04ai/Utdrdk+feczmSZr1MKVWkMVqFK6tjar/3tVXYDv/QTGrBfwCM4wuL+Z2vs4UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926507;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UO1PZB5F7s4t/WBhnQhhpeIzHmq3jVhti9Uq6xHDOC4=;
+	b=O4QNN0mWNIpgSMSAP1I0yez+Ma9x6sWqoNvqlvMkGSFma5n5RgBfOvlkhWG6fb8v/AsA
+	 NMiJYsDGIDeCnlcyOCmou3utmJ8XD3OFTnMDZuIeMOhnTTGuPMjb8N1ojZJ9gAkj0TDNe
+	 vBWcs0QDfvAQCgZ6yq4GtPoVEXw7CpAOwP/OKHRgetcXx8YRlnInPk5BVNSINlOd9gHam
+	 f/DHqWHJ/3kueueqZRK8d6mK30O3X31vRkcT1eV2Ngd/D/yLrmHyeR1Qg1eem/ebVxuQy
+	 G2dlKn54LwFd852Jc2QbWRFF60v4m+hX4snHbN4xZIEzmuRpSyXQy+NGS7XEubviHHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0XdF7SM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gN/3jf8W";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3583606A333
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 07:54:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D089606A337;
+	Tue, 22 Dec 2026 08:01:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0XdF7SM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4540C1F000D9;
-	Tue, 22 Dec 2026 07:54:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797926090;
-	bh=gfrwOcKawfYL1iwih9zU67ftFH+kn6O/8cEGQaAKzj4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m0XdF7SMBSsgtN18oxHHERVThuEj8X582oqkFpeFdXDwr/74rAzDqsgwbQK1+zW30
-	 EJVJh87dzd5Vs3P1H/RRy1GDAwUCmRBYiGeFWqyHVMhgpOrKYrSk7PVou7xzxtU6BH
-	 DBZ83xGDZx34L9ONkNcQsZ/D5fYKvN+200UcGPg5AVQe4YIJkEt5AyKxAblSrlJUlo
-	 3N8CyolRwOEER+0QISPKs6jeZoVxoTZDwrX+HcAWv2klYRaL4YxIRbo5ZF+Adt/roz
-	 neJcr4D1d8UkeO6jf5QGKHMz056HTNKmljpBk7O0UXGxgOSlVmBRn2rkdNp0+wCD8M
-	 UQsAERbrLHLKg==
-Message-ID: <sashiko-outbox-283939@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_midi: always set the interface string
- before binding
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jizon S Arakka" <asjizon@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261222074619.175142-1-asjizon@gmail.com>
-References: <N> <20261222074619.175142-1-asjizon@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gN/3jf8W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC0F1F000DA;
+	Tue, 22 Dec 2026 08:01:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797926507;
+	bh=UO1PZB5F7s4t/WBhnQhhpeIzHmq3jVhti9Uq6xHDOC4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gN/3jf8W8GSAuD7QgaD0utM+yER4DtQGy3nUBrqWZwwLYQ4Sw1CIyNhdZvgNYkgah
+	 2ARZkO26hFOIiW8xOsCdhPI0R8W03B5/DyYwwjk+iQSPOs2vTmHsDl1RuqwrIBq//M
+	 cRNQOL4bkRvw4z7DRuH5/2j8P3WuxX7vTW9D2vgg=
+Date: Tue, 22 Dec 2026 08:52:30 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Keqin Zhang <2024302183046@whu.edu.cn>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: misc: uss720: release asynclock before unlinking
+ URBs
+Message-ID: <2026122208-handprint-awning-77f3@gregkh>
+References: <179789966362.243262.3902460585785971597@whu.edu.cn>
+ <179792231622.288180.12695664051143732518@whu.edu.cn>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,77 +54,17 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 07:54:49 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179792231622.288180.12695664051143732518@whu.edu.cn>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: gadget: f_midi: race on global midi_string_defs in
-  f_midi_bind()
---
+On Tue, Dec 22, 2026 at 02:51:56PM +0800, Keqin Zhang wrote:
+> Hi Greg,
+> 
+> Please ignore and drop this v1 patch; I am withdrawing it after catching
+> two lifetime/race issues in the proposed fix:
 
-commit c5b9b620b47f078062aec99aba82c3a869c80f77
-Author: Jizon S Arakka <asjizon@gmail.com>
+I'm just dropping all of your patches from the queue.  Please test on
+real hardware first for everything.
 
-usb: gadget: f_midi: always set the interface string before binding
-
-This commit unconditionally sets midi_string_defs[STRING_FUNC_IDX].s in
-f_midi_bind() to opts->interface_string or "MIDI function" before calling
-usb_gstrings_attach().
-
-> diff --git a/drivers/usb/gadget/function/f_midi.c b/drivers/usb/gadget/fu=
-nction/f_midi.c
-> index 28d2e9db2450d..a8810f43192ee 100644
-> --- a/drivers/usb/gadget/function/f_midi.c
-> +++ b/drivers/usb/gadget/function/f_midi.c
-> @@ -885,8 +885,8 @@ static int f_midi_bind(struct usb_configuration *c, s=
-truct usb_function *f)
->  		goto fail_register;
-> =20
->  	opts =3D container_of(f->fi, struct f_midi_opts, func_inst);
-> -	if (opts->interface_string)
-> -		midi_string_defs[STRING_FUNC_IDX].s =3D opts->interface_string;
-> +	midi_string_defs[STRING_FUNC_IDX].s =3D opts->interface_string ?:
-> +					      "MIDI function";
-> =20
->  	/* maybe allocate device-global string ID */
->  	us =3D usb_gstrings_attach(c->cdev, midi_strings,
-
-[Severity: Medium]
-Can concurrent f_midi_bind() calls still race on the static
-midi_string_defs table and cause a use-after-free?
-
-gadget_bind_driver() drops udc_lock before calling driver->bind(), so two
-gadgets binding on separate UDCs can run f_midi_bind() at the same time.
-usb_gstrings_attach() shallow-copies the string pointer from
-midi_string_defs into cdev->gstrings without pinning the owning opts:
-
-CPU0 (Gadget 2)                     CPU1 (Gadget 1)
-f_midi_bind()
-  midi_string_defs[0].s =3D
-    "MIDI function"
-                                    f_midi_bind()
-                                      midi_string_defs[0].s =3D
-                                        opts1->interface_string
-  usb_gstrings_attach()
-    copies opts1->interface_string
-                                    f_midi_free_inst()
-                                      kfree(opts1->interface_string)
-composite_setup()
-  usb_gadget_get_string()
-    strlen()  <-- use-after-free
-
-When the host later reads the string descriptor on Gadget 2,
-usb_gadget_get_string() reads freed slab memory and can expose heap
-contents over USB.
-
-In the reverse ordering, Gadget 2's unconditional write of
-"MIDI function" clobbers Gadget 1's custom interface_string before
-Gadget 1 calls usb_gstrings_attach().
-
-Building stack-local usb_string and usb_gadget_strings tables inside
-f_midi_bind(), as f_midi2_bind() does, would avoid mutating shared static
-state altogether.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222074619.1751=
-42-1-asjizon@gmail.com?part=3D1
+greg k-h
