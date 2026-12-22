@@ -1,74 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797983148;
-	b=J/LcInTY9HE10/yqP4isjqkfh/lxsJaXN/bz8PgLJ7XzYAJdmzjTgsYyYqmSOVEJqVLP
-	 b7OwZmNT8DCB0xSHwkBF4hR9lcefbuT/qE9jz+AVGSaapQsmSG2SwpQy3QRnFu1tj/07S
-	 /cKa1dnXmfsqaB3K5YMPBSwkAeOMZ+IfJ3hvUaZrwbO51ALwkRFyFHXqdATxaN71uYN/3
-	 +30Z7aEPBHFy+1wMK6YLUP74QV9oUFQlQzrsAOSlxX7d89wdcGeS9CHgIuiwzNIeIE98N
-	 QAgCyAyehanvJazLWkmQzm9USzCnEW3vDuQwtr7QWDBWX2uecA0uUrMdwpvc/xP4hvw==
+	t=1797983251;
+	b=2noZzGxU80h3F09tra9OB7BK9ey2FR0OpiK81CTqtFaCMIXLuY9nPrdaGXHG+JCJiI1q
+	 IhQePFXWx3MEC1zJfyEQg2uF5mMg3OGtk5rlJrapysQ6y2MKqZPOSSUNgTqL2I46HvFaW
+	 rn8omsySOcU755P7HPAoxEHD285jxj5Gn9Eo7XCgNMhYx7VnOKGtU27DJBYj1UrQZm3IO
+	 1h3KvvVOAn/SANvQdj84sLVgtW4OgVxYnW+sfPTKcFlKnNRsu04MbpB5+RuJRxKfX64T4
+	 xKAXfnUIcglkEFjPMiLPNQm+1yrNrIzxDR1esHiq0acfoNyphUl2iL+EzbRIpX2vF8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797983148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797983251;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=cLOuneANbho0DAJNm4WVggVR8SHs7y+g8OubISWXrA0=;
-	b=Gf6/hrb4tyIHmg3sfPm0+FFFc6c518yDqbq1pxhd3azgcPjMg6d8aBna5FJ+vAxZc1pA
-	 CphWVc4n5h1u8UT9dzFE53YqodLrEm9W6liadr4rMWu0IEmxmHrSe8zd6vNxLkxd+MA8G
-	 1W3gsZVcZN16BH6vXAfr7GZESlOkm+q+/ArGjWgC9ye14Bc+sWM7AOfAWIsEW2vh0ZNG9
-	 KZ9rb8Dcy8xCPYsyred+boMDmPy4MrTTYFfB5VPmKMbOmSEQ+EH1ng59MLpgKX9WcosR+
-	 Bo5fLs8pJyOG6lVjTl8u4FBc3mNlcEsSqOgL96E0Ij2xx8php1lvL0VTEyuVNrOcn+g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=h04dwl49W/raH+whBFjHNc5IZhu2Y56RcDelo++7lfI=;
+	b=yBPtUbpB1fZk8fTNbMN28FctVzAIY0AbeyXsyYjg8+HytZCcHZJ6aZYSWJ8HxLjtcV6r
+	 8w8djEZVX9mL0zojUNZ3YAKqA6N0aaJth6naExUU0hZ4IGx+he+dHnV7eFBgnN9C+g8wi
+	 nlVy0uYpF3C6Y3UKoTm+xvw2M/L4FtZbkbSARQizUUqtYs+NSa0+oNVJOe+AeOsP/w0QQ
+	 eyp2VNNsgf4B1xsxVnDCcXah+CXJq9hwk1+is3AUM1jnwQ/hv6OsFUu4BKsD85FHtBPB1
+	 THpZAO3cyLbv0ATYkBA05run+o9UoCwfXBtpSFPghK/qccDSK7NuFE03/G5jLOU4iLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FPWBnfdW;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZKl9Xu9i;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E26606A333
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 23:45:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E26606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1433D606A334
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 23:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1433D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FPWBnfdW
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5804db92640so1519504b6e.2
-        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 15:45:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZKl9Xu9i
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb8ecdcbb8so852925e9.2
+        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 15:47:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797983146; x=1798587946; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797983249; x=1798588049; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cLOuneANbho0DAJNm4WVggVR8SHs7y+g8OubISWXrA0=;
-        b=FPWBnfdWDXuwdYh6I9tLvf/tYZXNeCR2AgzjPv2+QjZ90GqfckxvxVHr2Gm2y3FdUh
-         xRNycMdjOJYH1J/wqix0eneQCZv1VTLQwG2SUX8it76sMuomc3w/PGyBZ1lmOnmEi0dW
-         l+v6SN6lt8yS8BWPoYfAqxg+lkL87NO1g+pPJJdyGE1J8v8BbvWlv1zKJX5XrIE5DsFx
-         pjJ27CW3ZyBp8Q1bk5f4gmctwRnE0VS1dQqOoL2e8HdNRnH3Ppl0N3yZoni+nflbgYrC
-         xYcSwc5NU47SCMR1Ht+pxQIXAFtsLO81x218rnRMkg5H+xsYiPW5RXnojZSaS/8GjZ3G
-         LlKA==
+        bh=h04dwl49W/raH+whBFjHNc5IZhu2Y56RcDelo++7lfI=;
+        b=ZKl9Xu9i0/HRCoAf3McJCowek0D7us4BYn0DI0kHUbEtnvur+RfdaClnA3KQX3FvsD
+         8aCFUDnWEPntfV5M3le7zVbj/TgZb2QYIgbvBfb7uhbdk1Nvq48wdpuX3IXyJSihKUiS
+         V5/SUj2o4SAN7iakH788575c1m1osIVq8wJ0MqHvkH9kVEgxyHurS/25nDJGpi3R/0j2
+         r2Fdyke9033NfQeyuHEQTzYq/BloNtsFkQnoyiJSTAn9Wsj5oElpnl+0caWYhh5v2v/I
+         bENRrdhzk1qlN6DPdXMWR8tjJOnb51y7W5oBIgb1SJFllgK5jeFoWOqlui4SwTGEuWAB
+         jwFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797983146; x=1798587946;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797983249; x=1798588049;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cLOuneANbho0DAJNm4WVggVR8SHs7y+g8OubISWXrA0=;
-        b=z+KyGqra0d71tSLi4Kl+6KYO5Gqe0whLSKdenXwXNEHH+dZ6l349w+C4q5rThW/LH9
-         tWTylk+/bABsh9Ox2bl0dzilZDkZx4MimWrkiywu+reJvHctgibn7JpLuY2V6mVSlsUL
-         KZSz41KRm1vAXpj/bwKT2ykDOKXvBqgeMARxBo2XiUFZVLy69tBZ4WQIkfxL7S2V2r2D
-         JF+we60Y/xB4kyS2UbMsYv0S4GoUcuyTbJGJc4NKJHHxU4FlwWF/twTjiKZ/nH1SB7z/
-         Yh4vRW9NiLiXxO8uBiIpvxqXRoGsYsnsE3IZf5MPb3l1vX/zysywlz9gXnFMiUrlW/Kl
-         K+3g==
-X-Gm-Message-State: AB4q+uHqWz+rtoqKZMWNDgKAE8m3r2plPhT/oi0FSvLsdqm+ImUd/DV+
-	5kVKfkmK2QEgG0Chw70nc68BrxbPNGH7DERmtKaqNfO26bTRROaAukXvdLOZ7IXBxVzeDkLg7iH
-	LueL34N/o8x4HcNoeDZYmJ3drJE9YlDd6/rVKVH2qu8tfYM8ANtPRRJzPG6N/4FjKPnVVo/eNjc
-	IqOXrhHBIjBW7n+ft9yx1HMmAwMfta2IUcd/YsPe7S+Awe/cXJale9dNaAN76IG/1OHuB1V3Rc
-X-Received: from iogp30-n2.prod.google.com ([2002:a05:6602:c3de:20b0:9c7:5697:9ad7])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6809:299:10b0:586:429a:9e5f with SMTP id 5614622812f47-5899d0adc7emr2349777b6e.46.1797983146336;
- Tue, 22 Dec 2026 15:45:46 -0800 (PST)
-Date: Tue, 22 Dec 2026 23:45:42 +0000
-In-Reply-To: <20261222234542.3626363-1-zhenwenliang@google.com>
+        bh=h04dwl49W/raH+whBFjHNc5IZhu2Y56RcDelo++7lfI=;
+        b=SV3qxR3VAoP2mUI7CLI+BfnnDrcDAr5ypn8EWABR50o7rL1sk8gS3tEDh+/AHi9X06
+         9eofpgGGfALTRNBZdtVPZxwCErOmi/HYETaUGqVQLtR/UDjC1Z07cqhOqi8tdoDZqiKl
+         QGCKZ3wqS8f0WacnMFTLFRPuy/1ypmlf2E0RufuuBmziCBMsSWkE1/g+vO5WEgEvKwCn
+         vx9gwkmnd/4GOHqFQ1rFUAS3YuIdeAJcEHVHye7Dbrdlp56gMYuqTXvlHJJ7i0jJJrTV
+         HTmpj5Hf5JzmoomCLgmgaQr8OEH++kCblCc1B6/jK5gm9EWZJZxyR24qWSSRtcoC7Y0Q
+         M44w==
+X-Forwarded-Encrypted: i=1; AL+hErGyBZd3brnNja5fZ9JgBA1zB/GcCQSZXlDajh9sbQo55OUpvcCKqsVBddJJqe3IlF1NmFeiP7pIbr0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH91tdlGfd72SFrgn2fTMnMTi0q1P1UPW8radUskvemAGdPezY5
+	yQHHy+F9PzwdPZ9XKrPyI0fwie5wcjtfvJpjjt7XsO/zkfFVrFwWWRNw
+X-Gm-Gg: AZFdTZedWVpCpn+VBo9zYD6b2N3Zff3c8e/ttimZgKkVP9Z5h8xRAsLI9cRPA84kIBp
+	62Js+SBfOR68gRWhdZsDSzX2h/kXQPrN1O/BLIwRol6+GydWNfUxBbbaEv8lrfD6dnM9sDEvIAf
+	Lhk7RvQAc16uSR++Ft6egc1Gio0HA45odfxqV4pKd7oOQHrT2nb8hLfyYyB1Q9HXbxWvL9urS4y
+	KzsPWzZCBmxl+A4+3o6SUgNmvdoIyvSWGCf/znvYN3clRZJtPT8qGeYU/tGgr/rhIIoek7q/143
+	O6s7HwtK0Ahtbc/xPKLlqdVbslxZFZyvibATvFKllyiigzSqemybg/G0KHlXQFo/8Cl9Mnr5oC1
+	X0dZmekpjVXWNMiF7NR0McKHyzPAZIou/k2O1x3nhkwvlEw/EU1rmAWdRn1mgcYY2NXRtGDlaWD
+	VLd4ZMGk1A5493j0qA24jl6N1SQZVdY2E/lwjMzdNNDcAWjp4UNHukKyjiRFtEk5Oy01DZX4yto
+	Ii3cZEnh/eGxF13nDV8usBV4qU9NYYRkV7vpSF2hOMxymE6HHOWoB+MXwUqqU+MycOISzZa7Cfw
+	3kL1QwnU1yBNjJc6W/MpxH1z+qRZtNAxQQSd8fOkRZ+0bRHh8VlLr/f9RwCCDNQdbfD4wL2hNhI
+	I9eUW9YHBdMzflKoyaLTpBucV5lVtlzlKKNQ=
+X-Received: by 2002:a05:600c:215a:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bdcf8934bfmr45476535e9.1.1797983249311;
+        Tue, 22 Dec 2026 15:47:29 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm327424765e9.6.2026.12.22.15.47.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 15:47:28 -0800 (PST)
+Message-ID: <ccbd5541-f262-4da5-8ff5-0907f39978f9@gmail.com>
+Date: Wed, 23 Dec 2026 01:47:24 +0200
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -77,116 +92,57 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261222234542.3626363-1-zhenwenliang@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222234542.3626363-3-zhenwenliang@google.com>
-Subject: [PATCH 2/2] USB: usbmon: don't let a blocked text reader hang bus removal
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: linux-usb@vger.kernel.org, driver-core@lists.linux.dev
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Johannes Berg <johannes@sipsolutions.net>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 20/21] arm64: dts: qcom: Add initial Camano dtsi
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
+ <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
+ Guru Das Srinagesh <linux@gurudas.dev>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Krzysztof Kozlowski
+ <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+ linux-mmc@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
+ <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-A read() of a usbmon text file sleeps in mon_text_read_wait() until an
-event arrives, inside the debugfs file operation. When the bus goes
-away, mon_text_del() calls debugfs_remove(), which waits for running
-file operations to finish, but nothing wakes the reader. So a read()
-blocked on an idle bus makes the removal of its host controller hang,
-with mon_lock held, until the reader is signalled.
+Retested on a Motorola Edge 50 Pro (SM7550) with this series and the
+clk v3 series on next-20261221, using a board file for this phone that
+is not posted yet.
 
-Register a debugfs cancellation while waiting, and have it wake the
-reader, which then returns -ENODEV.
+Boots to the root filesystem on UFS (HS gear 3, 2 lanes), USB2 gadget
+at high speed, cpufreq, 28 thermal zones, ADSP and CDSP start at boot,
+modem and WPSS start and stop, suspend to RAM with RTC wake. No
+deferred probes. Not tested: display, GPU, audio, camera, Wi-Fi, modem
+data, UFS inline crypto.
 
-Reproduced on next-20261210 with dummy_hcd: with a read() of
-/sys/kernel/debug/usb/usbmon/1u blocked, "rmmod dummy_hcd" hung in
-debugfs_remove() from mon_text_del() (hung task warning) in 6 of 6 runs
-until the reader was killed; with this patch, the read returns -ENODEV
-and rmmod completes (6 of 6).
+Tested-by: Andrei-Lucian Bogza <«redacted:secret-source»lucianbogza@gmail.com> # Motorola Edge 50 Pro
 
-This problem was found with AI-assisted search for siblings of recent fixes; I have reviewed the analysis and the patch.
-
-Fixes: 49d200deaa68 ("debugfs: prevent access to removed files' private data")
-Cc: stable@vger.kernel.org # 6.12.x
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
----
- drivers/usb/mon/mon_text.c | 32 +++++++++++++++++++++++++++-----
- 1 file changed, 27 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/usb/mon/mon_text.c b/drivers/usb/mon/mon_text.c
-index 4c8e2518e407..5a239cc00229 100644
---- a/drivers/usb/mon/mon_text.c
-+++ b/drivers/usb/mon/mon_text.c
-@@ -89,6 +89,7 @@ struct mon_reader_text {
- 	size_t printf_togo;
- 	char *printf_buf;
- 	struct mutex printf_lock;
-+	bool cancelled;		/* the debugfs file is being removed */
- 
- 	char slab_name[SLAB_NAME_SZ];
- };
-@@ -477,20 +478,40 @@ static ssize_t mon_text_read_u(struct file *file, char __user *buf,
- 	return ret;
- }
- 
-+/*
-+ * Called by debugfs_remove() when the bus goes away while a reader is
-+ * blocked; the removal waits for the reader to leave.
-+ */
-+static void mon_text_read_cancel(struct dentry *dentry, void *data)
-+{
-+	struct mon_reader_text *rp = data;
-+
-+	WRITE_ONCE(rp->cancelled, true);
-+	wake_up(&rp->wait);
-+}
-+
- static struct mon_event_text *mon_text_read_wait(struct mon_reader_text *rp,
-     struct file *file)
- {
- 	struct mon_bus *mbus = rp->r.m_bus;
- 	DECLARE_WAITQUEUE(waita, current);
-+	struct debugfs_cancellation cancellation = {
-+		.cancel = mon_text_read_cancel,
-+		.cancel_data = rp,
-+	};
- 	struct mon_event_text *ep;
- 
-+	debugfs_enter_cancellation(file, &cancellation);
- 	add_wait_queue(&rp->wait, &waita);
- 	set_current_state(TASK_INTERRUPTIBLE);
- 	while ((ep = mon_text_fetch(rp, mbus)) == NULL) {
-+		if (READ_ONCE(rp->cancelled)) {
-+			ep = ERR_PTR(-ENODEV);
-+			break;
-+		}
- 		if (file->f_flags & O_NONBLOCK) {
--			set_current_state(TASK_RUNNING);
--			remove_wait_queue(&rp->wait, &waita);
--			return ERR_PTR(-EWOULDBLOCK);
-+			ep = ERR_PTR(-EWOULDBLOCK);
-+			break;
- 		}
- 		/*
- 		 * We do not count nwaiters, because ->release is supposed
-@@ -498,13 +519,14 @@ static struct mon_event_text *mon_text_read_wait(struct mon_reader_text *rp,
- 		 */
- 		schedule();
- 		if (signal_pending(current)) {
--			remove_wait_queue(&rp->wait, &waita);
--			return ERR_PTR(-EINTR);
-+			ep = ERR_PTR(-EINTR);
-+			break;
- 		}
- 		set_current_state(TASK_INTERRUPTIBLE);
- 	}
- 	set_current_state(TASK_RUNNING);
- 	remove_wait_queue(&rp->wait, &waita);
-+	debugfs_leave_cancellation(file, &cancellation);
- 	return ep;
- }
- 
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+My earlier tag was meant for the dtsi and the driver patches. I did not
+test the OnePlus Nord CE 4 board file (21/21)
