@@ -1,107 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797970172;
-	b=HjYm9x+6TLJAuIY2UW7r7yyjuOP81v4vjWQrg8mOHjl5QZ8AlYRDeRFZVYXIVUtE1Fpi
-	 YyXMlai88BDQYTHFDT17gZfTZj1RRMc/Yx0kwpxf2t011yt+8Tgir0WZkDVZ2lUvEWHig
-	 rkd0uqaxX/eVOa65K791MOZPG1TcAudQru89wqDPKWF0BC7d+JWEvgzXGzp9MynDbO4Py
-	 oCmuyH9i6tt/0Y5fh1qLzDf+/UPe5Q++SFLoN/LLLmSjVcnO3iG7tIgc8FeIwspgTZQWj
-	 yyFRHX7eqcU+UI4i3V7ecmW1PJrGEN++CATUYMkI31YvGDXsFBl2n7PC0mJGvXaaNqQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
-	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Fe4MbNR3/4UuJQLtjQgcWhVIdxv4HyCPo1FtFN5N6H8=;
-	b=VselySkdwGyyJgG/+BrJUoHRw1DEd26YCihCahFHadMD3kKfIb1+46eGowApszvqKooY
-	 CSm7zyf3K9THjXOKvalIkIjXMJSuqg+fJrpZ0pmytTwQFd8iaPbL+lg4LKHPqdsEi+dOp
-	 vhMrlFh3B5iNwUCk++CIhl9e5midzLlecFbleYsOZSNcdM/CstuxKV35vn7rgoXw/V7gl
-	 0PiyoDvz1n1Ij/CcA3j4ccOULkgTj7OoPnrQl3myQuKDcENERKT+NqHSyJLSUr78GrQk/
-	 YpXFpdxbdwwTuLc8g9tqm6ZnMyj0o05d7bP7VKH4sd/AolJB3Z/msWZEIiLUWV5vOvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQx1YKM7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797970625;
+	b=qnCaFY+76DIMX/07Bxj+VamXtx88dF9cwSv7JgLm98RHYq2NjzV1UkSCRnb+jroXhJjZ
+	 hatrruLck2E/FlbbbyTs4Q3Ji+4pRxLsbLBV/M4ZHBSVVHyX4H9FKSiG2HynWBIVIHw7M
+	 uljcf6zolNv5EVnw+OjUhddkd1l9EkcGjypn/iF9vIR5jkHHlseDEHz05K6Dqmx90L/vX
+	 3Rp22HUAIoauARxqIPO7tW7JRESZOKd3Qopm2Z140aIUHCofG7voDIJPSwAYfeurBi4yH
+	 q41JD27eKSpXHhSiyWFdegt9+pf/zCpvBHbJGFPeG9ka2d/g+7zoCCP/7cnoMw/Z2cA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970625;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=YdmQ73GLL5gp1wVBlfa3vUuMquEXZUZNnlyUlOhgD+w=;
+	b=5IAJ00al+su2rWSZ1DXojXAzojlu+qs7SKRoJ6fDqykgHjls4GbJlhMoRQCqRL2KN7TH
+	 ssSExH0Ioy5u6YVIN66YnZJuNcCuHG6KSkkXMi1kj2heP4RexRzj03uQOOzW0o5HpMEYs
+	 GRNJhs4JPKkWom2SyeJtf96TNnxl5TIK90TZLqjWhReBxdIhUd3CWwVWwn337YB5Ff1Jl
+	 UsP7lqakl+jEOMCFGqe4myc/c/HKB7hjG3m6+Z3rsNspHn25qkQBARjyOYhXuEUjRNRlG
+	 /hnfRJhTPZ04Z2IZqUzzGZTyctey27b0/Ng4fPexhfAPco3ZzGfhIkLFh0w6ZpfMfLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=dbhdnzszlnakda762oud2yj7pm.protonmail2 header.b=k7Mr21Zr;
+	arc=none smtp.remote-ip=79.135.106.96
+Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 324E2606A333
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 20:09:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 324E2606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B171F606A337
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 20:17:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B171F606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQx1YKM7
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-721a72788bcso420127eaf.1
-        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 12:09:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797970171; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NiTkIOWKTsFgCYI15V0YIRZX9t146kBzef8+x0J0GZbr15Vnw1v5VyyLvo84gj+Tyb
-         2HxE2t54lMeLxich7lUokG+t07zvmNmgulze8Pf2GG10AW1BebzoNat3ko4EOjQnk28Q
-         NmjY0QDXuXLFQFCXRkrk5LOtVgUHK7fWhlCz1R0CgNPx57VuZryPNcO4hXa7lCS88pkC
-         6/zHzTZX080Z/uXARXTLerM/wqhI2PAjzlAqWXInuaYvKlpe9qJMXo1sqpe5WJFp2tB7
-         eVed8m04b9M1hx/W/tcR6DnxLZts6HcwytIO0w4w2k7LiXurLBeqjUmHOS2DJJFTKhjg
-         OobQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=Fe4MbNR3/4UuJQLtjQgcWhVIdxv4HyCPo1FtFN5N6H8=;
-        fh=SDH5koaFlI07y4N3mVlkrKGphBoOoUYmLfsdHYuf72o=;
-        b=Pqo3OlaMMR1vNEPMbCS+fWG9/EB344RqN2YzzFcGB9+rZw/YtX4uozhErYTorbXdFq
-         klQFcLUlMPiSRm7FF2k8PCeeFAdYGcqzuQ5LJ/n4fjhXANBvYZIMmVe1D2CtCcWz97qo
-         F+on8bk6O/f4x1wPI+hwjiDfdtwE3D3H4LiI2efb0ocA+lQgIOeBeBByL3X2LnTSNBqs
-         8aj2Mb7pADpaRPX/WvGLfeVDBfPbH8Yfd3QBZPujtAGhuDo5XW6WU22BSO2gJhjdfErY
-         mVj5khvfCmKs7yW1WAnqg1IJnmNvoNm8VaqkCGvIlo0eNz1z6B1UEwsXrGOrmRdvGITN
-         Zivw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797970171; x=1798574971; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Fe4MbNR3/4UuJQLtjQgcWhVIdxv4HyCPo1FtFN5N6H8=;
-        b=PQx1YKM7GxqyXgrGN2y9Uk4Z7X3a0+0aYMGo+UwUq0tPS/CdqcBDX4GjarAgPQcWEO
-         9HR8iAHP2g2qDzqZiFOOi/F/FWKmIts0tkv/1biP3TyGflZHn+gS/7ArUKhtYhV1otD/
-         HfMp5rpubaAFcxLacQb2Ke1rY4wvcsppPTWxPnfvWsTHHFO9b1dUYLb3gvRx7WtWSEd8
-         VjcK9TjrhFMZGlAWb7IXSZMBLJ5BQnJQJSPkHVWlz+C114aoDcoqxxLgqdif1nMwKdOK
-         BtHdYoxl/FUHgNmhfIYp9KLhPB6x/3EvgB2OqW5kcxZG6T3ByXlRxL+fpI8Ndal18Ap6
-         zOWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970171; x=1798574971;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Fe4MbNR3/4UuJQLtjQgcWhVIdxv4HyCPo1FtFN5N6H8=;
-        b=pAz1UfqWsmqzPKnomQBPosLDJVGJGlLvLDjeWxBXunRAjf7W6eeMVyOfDq5xpK78v/
-         8/dc7mHuPGPWvkHzak4hzY+ARjjgJUsRsFEl1zgc8SnF7b85WnNlSqQIj49Kp4zZw0NR
-         cA/LX5wm2J5oJH6CB2GxMZ8vHbJX2leYNmo1vHhKrTD01ogOlKoS9iLDuRtaKzUp1+fS
-         lKNSAjCOCuZ1pSEjKWT0ctn1MEqEquRLaIVp/SfSlx7fH+A3KoLrK2tBibJwSNdojr/m
-         6DhT72VN51REBBfrg+v5Lk+MioCy3ygouyBNXBnOy3DEcHqBDIwTzUaiUO+McYcJrdBs
-         fSyA==
-X-Gm-Message-State: AB4q+uEOCn2378C+ioDFIbjh4hIC8DhGhvbOrdyBs1XG0S5ErUfGEGHR
-	kONcDDKVzwAvCU1TF3tknBko1pPZ85qBkb6QelcRJ/3/936MHQutOvT/B+ojn9sUwjERvhpQhbU
-	WNPHQmHG3/j8rYYBzmPhz+PI+aV6CEYk=
-X-Gm-Gg: AZFdTZdrdz7V++X50hWoFhyIsy6ZEZSVrxYzuvukdsI2l5fDbxGz/2BMRlQbj08JFk9
-	jvTRIp5GJz1hvSZODxP59T+R6ozT1X84CpR+fg+rVSXESPsJKBB9BCAIGdDGwCt7vEKdE8JVMVK
-	IVXx9+2uyJflvOdumotUlLIBog3uK2rZ9CTJBPbc974oN0Afsm5ij/2UZDQ9edNoHbUv18v/TJP
-	bcVSLnxW+wbNXk68JRHWPckarUI/6DpJQGbgWqBF+EnEQP3QMJKOOfypnwMsw0Kc2+rM+aS7XPB
-	Ivoe8y+0LptWoxt2OvAha2UsWVXrNDPG5z8odlLhdfag3FQQm4XUr8YMJJkIsWbqAiT0oamLHpa
-	zS59/jxJaontBw46ZkQZutYWaR1RZBx5SLGEotw+9KqGQ9JKVdwIcph0+Lpo6HMWCaGt9M4IX5e
-	sAblWnHb15+yF2b8KCQQeGgy3MFYQBbsSex+dL0WGM5tgX9QywQfoxuFBXP+6VfkL2EZhz38Tl1
-	tArxCa5fhQQe8Keq3P0gtrucSVuwvgnVwBm93Q+mxzKRzVhEPLceMKFmgVR0dHlV9Oeu375Jep0
-	2/yd
-X-Received: by 2002:a05:6820:6ae5:b0:71e:17e:50e6 with SMTP id
- 006d021491bc7-73ac7e8ffb2mr2183170eaf.74.1797970170913; Tue, 22 Dec 2026
- 12:09:30 -0800 (PST)
-Received: from 587054872955 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 14:09:30 -0600
-From: matti.paksula@gmail.com
-In-Reply-To: <aykyiKewe5EaTpsn@black.igk.intel.com>
-References: <20261206100349.15-1-matti.paksula@gmail.com> <ax_IN3a8rwffYnWP@black.igk.intel.com>
- <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com> <aykyiKewe5EaTpsn@black.igk.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=dbhdnzszlnakda762oud2yj7pm.protonmail2 header.b=k7Mr21Zr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=dbhdnzszlnakda762oud2yj7pm.protonmail2; t=1797970620;
+	x=1798229820; bh=YdmQ73GLL5gp1wVBlfa3vUuMquEXZUZNnlyUlOhgD+w=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=k7Mr21ZrU0yECllxnhGJcHeDncuErHt2yqhBvZkoLlCy45ftRSUNo3tUMWkhPSnD+
+	 3KCww5l0gnYqjwqg8IwrFISA+LXLKhVNxVuu3P/2ag0UzGLDXPjocimgJkCWqPSilm
+	 bkIDggL4sMnRGrNW4zl+7jLjrmRZ/2tsgUiBUdfoCZIVhMWrQRpqfm2cL5hVqnWH5U
+	 KmL21aoknDhSYix3iiuUAn5tPq1UPf9QEuxML+FEyDF2xaKZ+WhuWWN/vgF3M8QERk
+	 ILYR80K5yAbyyYWyhlL2OIfgGgx1QW4kkG46gu68TsUkz3nIrjx/Luu65icvOtcZFN
+	 oREhaS68Rn1vw==
+Date: Tue, 22 Dec 2026 20:16:56 +0000
+To: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>
+From: stephanbotesIT <stephanbotesIT@proton.me>
+Cc: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>
+Subject: [PATCH 0/3] usb: core: harden config, companion, and BOS descriptor parsing
+Message-ID: <_tQCVIlaUKxO7vj87uyr9xSpUc1glwDccBxoAMfidnhCMCwAIPPLRLJlWF-uT0dy77z3CEpFVzQ7woBTwI60BInCX4KvdMmwYWZCntofo2s=@proton.me>
+Feedback-ID: 69923590:user:proton
+X-Pm-Message-ID: 5878200dbc22c02670c304b9b2640a8dc5814637
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -111,92 +60,216 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 14:09:30 -0600
-X-Gm-Features: Aa3M54qbhU0eccHrX3ntRkA-e-v13sUx-7BBW6xS5cNgcaR-9w7lDnj3US5zeZc
-Message-ID: <CABE=HBmqpxBD=RbM-HDot6AA7AFASOH_PMYb5vv0SUrDZEn7HQ@mail.gmail.com>
-Subject: [PATCH v3] usb: typec: ucsi: Limit ucsi_run_command() return value to
- buffer size
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/mixed;
+ boundary="b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU"
 
-From: Matti Paksula <matti.paksula@gmail.com>
+--b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On a ThinkPad X1 Carbon Gen 14, the PPM reports 24 bytes in response to
-UCSI_GET_PDOS even though ucsi_get_pdos() asks for four PDOs into a
-16-byte buffer. Because ->read_message_in() only reads size bytes,
-ucsi_run_command() ends up returning a length larger than the data
-actually read into the caller's buffer.
+Hi Greg,
 
-ucsi_get_pdos() then counts six PDOs from the first request. If the
-second request returns two more, con->num_pdos becomes 8 on the 7-entry
-con->src_pdos array and the power supply driver reads past the end:
+This series addresses three descriptor-parsing bugs found during review
+of Linux 7.4 drivers/usb/core/config.c (3 patches, +31/-7 lines):
 
-  UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
-  index 7 is out of range for type 'u32 [7]'
+1/3 usb: core: reject short configuration descriptors before memcpy
+    usb_parse_configuration() copies USB_DT_CONFIG_SIZE bytes from
+    buffer into config->desc without checking size >=3D USB_DT_CONFIG_SIZE.
+    When the second fetch returns fewer than 9 bytes, memcpy() reads
+    uninitialized kmalloc() bytes past result. Check size first and
+    return -EINVAL.
 
-ucsi_register_altmodes() trusts the return value the same way over its
-2-entry alt array.
+2/3 usb: core: validate companion and BOS descriptor bLength fields
+    The SSP isoc, eUSB2 isoc, and SuperSpeed endpoint companion parsers
+    check remaining buffer size without validating bLength, and the BOS
+    capability loop does not reject cap->bLength < sizeof(*cap).
+    Validate bLength against sizeof(*h) / USB_DT_*_SIZE and remaining
+    size in all four paths.
 
-Limit the length returned by ucsi_run_command() to size when a buffer
-was passed, and log a debug message when the CCI length is larger. Use
-dev_dbg() rather than a warning because a longer reply is not always a
-firmware bug: UCSI_GET_ERROR_STATUS returns 16 bytes while
-ucsi_read_error() intentionally reads only the first 2.
+3/3 usb: core: compute SS endpoint max_tx from clamped fields
+    usb_parse_ss_endpoint_companion() clamps bMaxBurst and bmAttributes
+    into ep->ss_ep_comp.*, but computes max_tx from raw desc->*,
+    allowing cpu_to_le16(max_tx) to wrap to 0. Use ep->ss_ep_comp.* and
+    clamp isoc/int max_tx to U16_MAX.
 
-Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead
-of just the first 4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
+Testing:
+- Compiled drivers/usb/core/config.o on Linux 7.4 x86_64 (make W=3D1):
+  0 errors, 0 warnings.
+- Verified boundary logic in a userspace C11 ASan/UBSan harness.
+- scripts/checkpatch.pl --strict: 0 errors (split-string warnings in
+  1/3 and 2/3 cleaned up; sequential patch -p1 apply verified).
+- Not yet tested on physical devices with malformed descriptors.
+
+Notes:
+- Drafted with AI assistance and reviewed before sending.
+- Attach 0001..0003.patch from outgoing-first-series/ (or send inline
+  via git send-email) so diff tabs and line endings stay intact.
+- Real Fixes: tags should be verified via `git blame` on a full Linux
+  git checkout before sending.
+
+Assisted-by: Antigravity
+Signed-off-by: Stephan Botes <stephanbotesIT@proton.me>
 ---
-Changes in v3:
-Rebase on top of Greg's usb-next and resend with 7bit transfer encoding
-(v2 was sent as quoted-printable, which soft-wrapped the hunk headers).
+ drivers/usb/core/config.c | 38 ++++++++++++++++++++++++++++++-------
+ 1 file changed, 31 insertions(+), 7 deletions(-)
+--b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU
+Content-Type: text/x-patch; name=0003-usb-core-fix-ss-ep-comp-max-tx-overflow.patch
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=0003-usb-core-fix-ss-ep-comp-max-tx-overflow.patch
 
-Changes in v2:
-Use dev_dbg() in ucsi_run_command() when a reply is larger than the
-buffer (since UCSI_GET_ERROR_STATUS legitimately returns 16 bytes into a
-2-byte buffer), drop the unrelated psy.c check, name ucsi_run_command()
-in the subject, and rewrite the commit message more plainly without the
-incorrect EPR > 7 claim.
+RnJvbTogU3RlcGhhbiBCb3RlcyA8c3RlcGhhbmJvdGVzSVRAcHJvdG9uLm1lPgpUbzogR3JlZyBL
+cm9haC1IYXJ0bWFuIDxncmVna2hAbGludXhmb3VuZGF0aW9uLm9yZz4KQ2M6IGxpbnV4LXVzYkB2
+Z2VyLmtlcm5lbC5vcmcKU3ViamVjdDogW1BBVENIIDMvM10gdXNiOiBjb3JlOiBjb21wdXRlIFNT
+IGVuZHBvaW50IG1heF90eCBmcm9tIGNsYW1wZWQgZmllbGRzCgp1c2JfcGFyc2Vfc3NfZW5kcG9p
+bnRfY29tcGFuaW9uKCkgY2xhbXBzIGJNYXhCdXJzdCBhbmQgYm1BdHRyaWJ1dGVzCmludG8gZXAt
+PnNzX2VwX2NvbXAuKiwgYnV0IHRoZW4gY29tcHV0ZXMgbWF4X3R4IGZyb20gdGhlIHVuY2xhbXBl
+ZAp3aXJlIGRlc2NyaXB0b3IgZGVzYy0+Ki4gV2l0aCBiTWF4QnVyc3Q9MjU1LCBNdWx0PTQsIGFu
+ZCBtYXhwPTEwMjQsCm1heF90eCByZWFjaGVzIDEwNDg1NzYgKDB4MTAwMDAwKSwgd3JhcHBpbmcg
+Y3B1X3RvX2xlMTYobWF4X3R4KSB0byAwLgpFdmVuIHdpdGggY2xhbXBlZCBiTWF4QnVyc3Q9MTUs
+IGFuIFNTUCBpc29jIGRlc2NyaXB0b3Igd2l0aCBNdWx0PTQKYW5kIG1heHA9MTAyNCB5aWVsZHMg
+NjU1MzYgKDB4MTAwMDApLCBhbHNvIHdyYXBwaW5nIHRvIDAuCgpDb21wdXRlIG1heF90eCBmcm9t
+IGVwLT5zc19lcF9jb21wLiogYW5kIGNsYW1wIGlzb2MvaW50IG1heF90eCB0bwpVMTZfTUFYLgoK
+QXNzaXN0ZWQtYnk6IEFudGlncmF2aXR5ClNpZ25lZC1vZmYtYnk6IFN0ZXBoYW4gQm90ZXMgPHN0
+ZXBoYW5ib3Rlc0lUQHByb3Rvbi5tZT4KLS0tCiBkcml2ZXJzL3VzYi9jb3JlL2NvbmZpZy5jIHwg
+MTcgKysrKysrKysrKystLS0tLS0KIDEgZmlsZSBjaGFuZ2VkLCAxMSBpbnNlcnRpb25zKCspLCA2
+IGRlbGV0aW9ucygtKQoKLS0tIGEvZHJpdmVycy91c2IvY29yZS9jb25maWcuYworKysgYi9kcml2
+ZXJzL3VzYi9jb3JlL2NvbmZpZy5jCkBAIC0xODEsMTUgKzE4MSwyMCBAQAogCQllcC0+c3NfZXBf
+Y29tcC5ibUF0dHJpYnV0ZXMgPSAyOwogCX0KIAotCWlmICh1c2JfZW5kcG9pbnRfeGZlcl9pc29j
+KCZlcC0+ZGVzYykpCi0JCW1heF90eCA9IChkZXNjLT5iTWF4QnVyc3QgKyAxKSAqCi0JCQkoVVNC
+X1NTX01VTFQoZGVzYy0+Ym1BdHRyaWJ1dGVzKSkgKgorCWlmICh1c2JfZW5kcG9pbnRfeGZlcl9p
+c29jKCZlcC0+ZGVzYykpIHsKKwkJbWF4X3R4ID0gKGVwLT5zc19lcF9jb21wLmJNYXhCdXJzdCAr
+IDEpICoKKwkJCShVU0JfU1NfTVVMVChlcC0+c3NfZXBfY29tcC5ibUF0dHJpYnV0ZXMpKSAqCiAJ
+CQl1c2JfZW5kcG9pbnRfbWF4cCgmZXAtPmRlc2MpOwotCWVsc2UgaWYgKHVzYl9lbmRwb2ludF94
+ZmVyX2ludCgmZXAtPmRlc2MpKQorCQlpZiAobWF4X3R4ID4gVTE2X01BWCkKKwkJCW1heF90eCA9
+IFUxNl9NQVg7CisJfSBlbHNlIGlmICh1c2JfZW5kcG9pbnRfeGZlcl9pbnQoJmVwLT5kZXNjKSkg
+ewogCQltYXhfdHggPSB1c2JfZW5kcG9pbnRfbWF4cCgmZXAtPmRlc2MpICoKLQkJCShkZXNjLT5i
+TWF4QnVyc3QgKyAxKTsKLQllbHNlCisJCQkoZXAtPnNzX2VwX2NvbXAuYk1heEJ1cnN0ICsgMSk7
+CisJCWlmIChtYXhfdHggPiBVMTZfTUFYKQorCQkJbWF4X3R4ID0gVTE2X01BWDsKKwl9IGVsc2Ug
+ewogCQltYXhfdHggPSA5OTk5OTk7CisJfQogCS8qCiAJICogd0J5dGVzUGVySW50ZXJ2YWwgPiBt
+YXhfdHggaXMgYm9ndXMsIGJ1dCBVU0IzIHNwZWMgZG9lc24ndCBmb3JiaWQgdGhlIG9wcG9zaXRl
+LgogCSAqIEV4cGVyaWVuY2Ugc2hvd3MgdGhhdCB3Qnl0ZXNQZXJJbnRlcnZhbCA8IHdNYXhQYWNr
+ZXRTaXplIG9uIGNvbW1vbiBpbnRlcnJ1cHQgSU4K
 
- drivers/usb/typec/ucsi/ucsi.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+--b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU
+Content-Type: text/x-patch; name=0001-usb-core-validate-short-config-descriptor-length.patch
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=0001-usb-core-validate-short-config-descriptor-length.patch
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index ef9b1c9ce7..12c76b2d22 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -130,6 +130,7 @@ static int ucsi_run_command(struct ucsi *ucsi, u64
-command, u32 *cci,
- 			    void *data, size_t size, void *msg_out,
- 			    size_t msg_out_size, bool conn_ack)
- {
-+	size_t len;
- 	int ret, err;
+RnJvbTogU3RlcGhhbiBCb3RlcyA8c3RlcGhhbmJvdGVzSVRAcHJvdG9uLm1lPgpUbzogR3JlZyBL
+cm9haC1IYXJ0bWFuIDxncmVna2hAbGludXhmb3VuZGF0aW9uLm9yZz4KQ2M6IGxpbnV4LXVzYkB2
+Z2VyLmtlcm5lbC5vcmcKU3ViamVjdDogW1BBVENIIDEvM10gdXNiOiBjb3JlOiByZWplY3Qgc2hv
+cnQgY29uZmlndXJhdGlvbiBkZXNjcmlwdG9ycyBiZWZvcmUgbWVtY3B5Cgp1c2JfcGFyc2VfY29u
+ZmlndXJhdGlvbigpIGNvcGllcyBVU0JfRFRfQ09ORklHX1NJWkUgYnl0ZXMgZnJvbSBidWZmZXIK
+aW50byBjb25maWctPmRlc2Mgd2l0aG91dCB2ZXJpZnlpbmcgc2l6ZSA+PSBVU0JfRFRfQ09ORklH
+X1NJWkUuIFdoZW4KdXNiX2dldF9jb25maWd1cmF0aW9uKCkgcmVjZWl2ZXMgZmV3ZXIgdGhhbiA5
+IGJ5dGVzIG9uIHRoZSBzZWNvbmQKZGVzY3JpcHRvciBmZXRjaCwgYmlnYnVmZmVyIGNvbnRhaW5z
+IHVuaW5pdGlhbGl6ZWQga21hbGxvYygpIGJ5dGVzIHBhc3QKcmVzdWx0LCBzbyBtZW1jcHkoKSBy
+ZWFkcyB1bmluaXRpYWxpemVkIGhlYXAgbWVtb3J5LgoKQ2hlY2sgc2l6ZSA8IFVTQl9EVF9DT05G
+SUdfU0laRSBiZWZvcmUgY29weWluZyBhbmQgcmV0dXJuIC1FSU5WQUwuCgpOb3RlOiBEcmFmdGVk
+IHdpdGggQUkgYXNzaXN0YW5jZTsgdmVyaWZ5IEZpeGVzOiBjb21taXQgdmlhIGBnaXQgYmxhbWVg
+CmFuZCByZXZpZXcgZXZlcnkgbGluZSBiZWZvcmUgc2VuZGluZyB1bmRlciBTaWduZWQtb2ZmLWJ5
+LgoKQXNzaXN0ZWQtYnk6IEFudGlncmF2aXR5ClNpZ25lZC1vZmYtYnk6IFN0ZXBoYW4gQm90ZXMg
+PHN0ZXBoYW5ib3Rlc0lUQHByb3Rvbi5tZT4KLS0tCiBkcml2ZXJzL3VzYi9jb3JlL2NvbmZpZy5j
+IHwgNyArKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgNyBpbnNlcnRpb25zKCspCgotLS0gYS9kcml2
+ZXJzL3VzYi9jb3JlL2NvbmZpZy5jCisrKyBiL2RyaXZlcnMvdXNiL2NvcmUvY29uZmlnLmMKQEAg
+LTY2NCw2ICs2NjQsMTMgQEAKIAl1OCBpbnVtc1tVU0JfTUFYSU5URVJGQUNFU10sIG5hbHRzW1VT
+Ql9NQVhJTlRFUkZBQ0VTXTsKIAl1bnNpZ25lZCBpYWRfbnVtID0gMDsKIAorCWlmIChzaXplIDwg
+VVNCX0RUX0NPTkZJR19TSVpFKSB7CisJCWRldl9ub3RpY2UoZGRldiwKKwkJCSAgICJpbnZhbGlk
+IGRlc2NyaXB0b3IgZm9yIGNvbmZpZyBpbmRleCAlZDogc2hvcnQgZGVzY3JpcHRvciBsZW5ndGgg
+PSAlZFxuIiwKKwkJCSAgIGNmZ2lkeCwgc2l6ZSk7CisJCXJldHVybiAtRUlOVkFMOworCX0KKwog
+CW1lbWNweSgmY29uZmlnLT5kZXNjLCBidWZmZXIsIFVTQl9EVF9DT05GSUdfU0laRSk7CiAJbmlu
+dGYgPSBuaW50Zl9vcmlnID0gY29uZmlnLT5kZXNjLmJOdW1JbnRlcmZhY2VzOwogCWNvbmZpZy0+
+ZGVzYy5iTnVtSW50ZXJmYWNlcyA9IDA7CS8vIEFkanVzdGVkIGxhdGVyCg==
 
- 	*cci = 0;
-@@ -163,7 +164,18 @@ static int ucsi_run_command(struct ucsi *ucsi,
-u64 command, u32 *cci,
- 	if (ret)
- 		return ret;
+--b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU
+Content-Type: text/x-patch; name=0002-usb-core-validate-companion-and-bos-blength.patch
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=0002-usb-core-validate-companion-and-bos-blength.patch
 
--	return err ?: UCSI_CCI_LENGTH(*cci);
-+	if (err)
-+		return err;
-+
-+	len = UCSI_CCI_LENGTH(*cci);
-+	if (data && len > size) {
-+		dev_dbg(ucsi->dev,
-+			"Command 0x%02x returned %zu bytes, using %zu\n",
-+			(unsigned int)UCSI_COMMAND(command), len, size);
-+		return size;
-+	}
-+
-+	return len;
- }
+RnJvbTogU3RlcGhhbiBCb3RlcyA8c3RlcGhhbmJvdGVzSVRAcHJvdG9uLm1lPgpUbzogR3JlZyBL
+cm9haC1IYXJ0bWFuIDxncmVna2hAbGludXhmb3VuZGF0aW9uLm9yZz4KQ2M6IGxpbnV4LXVzYkB2
+Z2VyLmtlcm5lbC5vcmcKU3ViamVjdDogW1BBVENIIDIvM10gdXNiOiBjb3JlOiB2YWxpZGF0ZSBj
+b21wYW5pb24gYW5kIEJPUyBkZXNjcmlwdG9yIGJMZW5ndGggZmllbGRzCgpUaGUgU1NQIGlzb2Ms
+IGVVU0IyIGlzb2MsIGFuZCBTdXBlclNwZWVkIGVuZHBvaW50IGNvbXBhbmlvbiBwYXJzZXJzCmNo
+ZWNrIHJlbWFpbmluZyBidWZmZXIgc2l6ZSBidXQgZG8gbm90IHZhbGlkYXRlIGRlc2MtPmJMZW5n
+dGggKG9yCmgtPmJMZW5ndGgpIGJlZm9yZSByZWFkaW5nIGZpZWxkcyBvciBhZHZhbmNpbmcgdGhl
+IGJ1ZmZlciBwb2ludGVyLiBJbgpwYXJ0aWN1bGFyLCBoLT5iTGVuZ3RoID09IDAgaW4gdGhlIGVV
+U0IyIGxvb3AgZG9lcyBub3QgYWR2YW5jZSBidWZmZXIsCmFuZCBjYXAtPmJMZW5ndGggPCBzaXpl
+b2YoKmNhcCkgaW4gdXNiX2dldF9ib3NfZGVzY3JpcHRvcigpIGFsbG93cwp6ZXJvLWxlbmd0aCB1
+bmtub3duIGNhcGFiaWxpdHkgZGVzY3JpcHRvcnMgdG8gc3BpbiB1cCB0byAyNTUgdGltZXMgb3IK
+cGFyc2Ugb3ZlcmxhcHBpbmcgaGVhZGVycy4KClZhbGlkYXRlIGJMZW5ndGggYWdhaW5zdCBzaXpl
+b2YoKmgpIC8gVVNCX0RUXypfU0laRSBhbmQgcmVtYWluaW5nIHNpemUKaW4gYWxsIGZvdXIgcGF0
+aHMuCgpBc3Npc3RlZC1ieTogQW50aWdyYXZpdHkKU2lnbmVkLW9mZi1ieTogU3RlcGhhbiBCb3Rl
+cyA8c3RlcGhhbmJvdGVzSVRAcHJvdG9uLm1lPgotLS0KIGRyaXZlcnMvdXNiL2NvcmUvY29uZmln
+LmMgfCAxNCArKysrKysrKysrKysrLQogMSBmaWxlIGNoYW5nZWQsIDEzIGluc2VydGlvbnMoKyks
+IDEgZGVsZXRpb24oLSkKCi0tLSBhL2RyaXZlcnMvdXNiL2NvcmUvY29uZmlnLmMKKysrIGIvZHJp
+dmVycy91c2IvY29yZS9jb25maWcuYwpAQCAtNTUsNiArNTUsNyBAQAogCSAqLwogCWRlc2MgPSAo
+c3RydWN0IHVzYl9zc3BfaXNvY19lcF9jb21wX2Rlc2NyaXB0b3IgKikgYnVmZmVyOwogCWlmIChz
+aXplIDwgVVNCX0RUX1NTUF9JU09DX0VQX0NPTVBfU0laRSB8fAorCSAgICBkZXNjLT5iTGVuZ3Ro
+IDwgVVNCX0RUX1NTUF9JU09DX0VQX0NPTVBfU0laRSB8fAogCSAgICBkZXNjLT5iRGVzY3JpcHRv
+clR5cGUgIT0gVVNCX0RUX1NTUF9JU09DX0VORFBPSU5UX0NPTVApIHsKIAkJZGV2X25vdGljZShk
+ZGV2LCAiSW52YWxpZCBTdXBlclNwZWVkUGx1cyBpc29jIGVuZHBvaW50IGNvbXBhbmlvbiBmb3Ig
+Y29uZmlnICVkIGludGVyZmFjZSAlZCBhbHRzZXR0aW5nICVkIGVwIDB4JVguXG4iLAogCQkJIGNm
+Z25vLCBpbnVtLCBhc251bSwgZXAtPmRlc2MuYkVuZHBvaW50QWRkcmVzcyk7CkBAIC03Nyw3ICs3
+OCwxMSBAQAogCXdoaWxlIChzaXplID49IFVTQl9EVF9FVVNCMl9JU09DX0VQX0NPTVBfU0laRSkg
+ewogCQloID0gKHN0cnVjdCB1c2JfZGVzY3JpcHRvcl9oZWFkZXIgKilidWZmZXI7CiAKKwkJaWYg
+KGgtPmJMZW5ndGggPCBzaXplb2YoKmgpIHx8IGgtPmJMZW5ndGggPiBzaXplKQorCQkJYnJlYWs7
+CiAJCWlmIChoLT5iRGVzY3JpcHRvclR5cGUgPT0gVVNCX0RUX0VVU0IyX0lTT0NfRU5EUE9JTlRf
+Q09NUCkgeworCQkJaWYgKGgtPmJMZW5ndGggPCBVU0JfRFRfRVVTQjJfSVNPQ19FUF9DT01QX1NJ
+WkUpCisJCQkJYnJlYWs7CiAJCQlkZXNjID0gKHN0cnVjdCB1c2JfZXVzYjJfaXNvY19lcF9jb21w
+X2Rlc2NyaXB0b3IgKilidWZmZXI7CiAJCQllcC0+ZXVzYjJfaXNvY19lcF9jb21wID0gKmRlc2M7
+CiAJCQlyZXR1cm47CkBAIC0xMzIsNiArMTM3LDEyIEBACiAJCQkJCWVwLT5kZXNjLndNYXhQYWNr
+ZXRTaXplOwogCQlyZXR1cm47CiAJfQorCWlmIChkZXNjLT5iTGVuZ3RoIDwgVVNCX0RUX1NTX0VQ
+X0NPTVBfU0laRSB8fCBkZXNjLT5iTGVuZ3RoID4gc2l6ZSkgeworCQlkZXZfbm90aWNlKGRkZXYs
+CisJCQkgICAiaW52YWxpZCBTdXBlclNwZWVkIGVuZHBvaW50IGNvbXBhbmlvbiBkZXNjcmlwdG9y
+IGJMZW5ndGggJXUgKHJlbWFpbmluZyAlZCksIHNraXBwaW5nXG4iLAorCQkJICAgZGVzYy0+Ykxl
+bmd0aCwgc2l6ZSk7CisJCXJldHVybjsKKwl9CiAJYnVmZmVyICs9IGRlc2MtPmJMZW5ndGg7CiAJ
+c2l6ZSAtPSBkZXNjLT5iTGVuZ3RoOwogCW1lbWNweSgmZXAtPnNzX2VwX2NvbXAsIGRlc2MsIFVT
+Ql9EVF9TU19FUF9DT01QX1NJWkUpOwpAQCAtMTExMSw3ICsxMTIzLDggQEAKIAlmb3IgKGkgPSAw
+OyBpIDwgbnVtOyBpKyspIHsKIAkJY2FwID0gKHN0cnVjdCB1c2JfZGV2X2NhcF9oZWFkZXIgKili
+dWZmZXI7CiAKLQkJaWYgKHRvdGFsX2xlbiA8IHNpemVvZigqY2FwKSB8fCB0b3RhbF9sZW4gPCBj
+YXAtPmJMZW5ndGgpIHsKKwkJaWYgKHRvdGFsX2xlbiA8IHNpemVvZigqY2FwKSB8fCBjYXAtPmJM
+ZW5ndGggPCBzaXplb2YoKmNhcCkgfHwKKwkJICAgIHRvdGFsX2xlbiA8IGNhcC0+Ykxlbmd0aCkg
+ewogCQkJZGV2LT5ib3MtPmRlc2MtPmJOdW1EZXZpY2VDYXBzID0gaTsKIAkJCWJyZWFrOwogCQl9
+Cg==
 
- static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
--- 
-2.56.1
+--b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU
+Content-Type: text/x-patch; name=0000-cover-letter.patch
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=0000-cover-letter.patch
+
+RnJvbTogU3RlcGhhbiBCb3RlcyA8c3RlcGhhbmJvdGVzSVRAcHJvdG9uLm1lPgpUbzogR3JlZyBL
+cm9haC1IYXJ0bWFuIDxncmVna2hAbGludXhmb3VuZGF0aW9uLm9yZz4KQ2M6IGxpbnV4LXVzYkB2
+Z2VyLmtlcm5lbC5vcmcKU3ViamVjdDogW1BBVENIIDAvM10gdXNiOiBjb3JlOiBoYXJkZW4gY29u
+ZmlnLCBjb21wYW5pb24sIGFuZCBCT1MgZGVzY3JpcHRvciBwYXJzaW5nCgpIaSBHcmVnLAoKVGhp
+cyBzbWFsbCBzZXJpZXMgYWRkcmVzc2VzIHRocmVlIGRlc2NyaXB0b3ItcGFyc2luZyBidWdzIGZv
+dW5kIGR1cmluZwpzdGF0aWMgcmV2aWV3IG9mIExpbnV4IDcuNCBkcml2ZXJzL3VzYi9jb3JlL2Nv
+bmZpZy5jOgoKICAxLzMgUmVqZWN0IHRydW5jYXRlZCBjb25maWcgZGVzY3JpcHRvcnMgc21hbGxl
+ciB0aGFuIFVTQl9EVF9DT05GSUdfU0laRQogICAgICBiZWZvcmUgY29weWluZyBpbnRvIGNvbmZp
+Zy0+ZGVzYyAocHJldmVudHMgcmVhZGluZyB1bmluaXRpYWxpemVkCiAgICAgIGttYWxsb2MgbWVt
+b3J5IGFuZCB2YWxpZGF0aW5nIGFnYWluc3QgYm9ndXMgZmllbGRzKS4KICAyLzMgVmFsaWRhdGUg
+Ykxlbmd0aCBhZ2FpbnN0IGRlc2NyaXB0b3Igc2l6ZXMgaW4gdGhlIFNTUCBpc29jLCBlVVNCMgog
+ICAgICBpc29jLCBhbmQgU1MgZW5kcG9pbnQgY29tcGFuaW9uIHBhcnNlcnMsIGFuZCBicmVhayBv
+dXQgb2YgdGhlIEJPUwogICAgICBjYXBhYmlsaXR5IGxvb3Agd2hlbiBjYXAtPmJMZW5ndGggPCBz
+aXplb2YoKmNhcCkgdG8gYXZvaWQgc3RhbGxpbmcKICAgICAgb3Igb3ZlcmxhcHBpbmcgcGFyc2Vz
+IG9uIG1hbGZvcm1lZCBkZXNjcmlwdG9ycy4KICAzLzMgQ29tcHV0ZSB3Qnl0ZXNQZXJJbnRlcnZh
+bCBmcm9tIHRoZSBjbGFtcGVkIGVwLT5zc19lcF9jb21wIGZpZWxkcwogICAgICBpbnN0ZWFkIG9m
+IHJhdyBkZXNjLT4qLCBhbmQgY2xhbXAgaXNvYy9pbnQgbWF4X3R4IHRvIFUxNl9NQVggdG8KICAg
+ICAgcHJldmVudCB1MTYgdHJ1bmNhdGlvbiB0byAwLgoKVGVzdGluZzoKLSBDb21waWxlZCBkcml2
+ZXJzL3VzYi9jb3JlL2NvbmZpZy5vIG9uIExpbnV4IDcuNCB4ODZfNjQgd2l0aCBgbWFrZSBXPTFg
+CiAgKDAgZXJyb3JzLCAwIHdhcm5pbmdzKS4KLSBWZXJpZmllZCBib3VuZGFyeSBsb2dpYyBpbiBh
+IHVzZXJzcGFjZSBDMTEgQVNhbi9VQlNhbiBoYXJuZXNzLgotIFJhbiBzY3JpcHRzL2NoZWNrcGF0
+Y2gucGwgLS1zdHJpY3Q6IDAgZXJyb3JzIGFjcm9zcyBhbGwgMyBwYXRjaGVzCiAgKDIgcHJlLWV4
+aXN0aW5nLXN0eWxlIHNwbGl0IHF1b3RlZC1zdHJpbmcgd2FybmluZ3MgaW4gMS8zIGFuZCAyLzM7
+CiAgMy8zIGlzIHNwb3RsZXNzKS4KLSBOb3QgeWV0IHRlc3RlZCBvbiBwaHlzaWNhbCBkZXZpY2Vz
+IHdpdGggbWFsZm9ybWVkIGRlc2NyaXB0b3JzLgoKTm90ZTogUGF0Y2hlcyB3ZXJlIGRyYWZ0ZWQg
+d2l0aCBBSSBhc3Npc3RhbmNlIGFuZCBzaG91bGQgYmUgcmV2aWV3ZWQgYnkKdGhlIHNlbmRlciBi
+ZWZvcmUgc2VuZGluZyB1bmRlciBTaWduZWQtb2ZmLWJ5LiBQbGVhc2UgYWxzbyBsb29rIHVwIHJl
+YWwKRml4ZXM6IHRhZ3Mgd2l0aCBgZ2l0IGJsYW1lYCBvbiBhIGZ1bGwgTGludXggZ2l0IGNoZWNr
+b3V0IGJlZm9yZSBzZW5kaW5nLgoKU2lnbmVkLW9mZi1ieTogU3RlcGhhbiBCb3RlcyA8c3RlcGhh
+bmJvdGVzSVRAcHJvdG9uLm1lPgotLS0KIGRyaXZlcnMvdXNiL2NvcmUvY29uZmlnLmMgfCAzOCAr
+KysrKysrKysrKysrKysrKysrKysrKysrKysrKystLS0tLS0tCiAxIGZpbGUgY2hhbmdlZCwgMzEg
+aW5zZXJ0aW9ucygrKSwgNyBkZWxldGlvbnMoLSkK
+
+--b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU--
+
