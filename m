@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966945;
-	b=PKYVpuoJor04yt4pZjQpa+iaCQQtnSHnog3Sdyq03FmuK1TMk/CnvyD3sfk29kVX1mWe
-	 q2B3jvs6A+c0M3TsVo0DwStkIWBS8QRNp/epOj5Y5hHxuX22o01nUEJLsbsgnvmoTdYO0
-	 v+4NrR+km00WIjnknmmbQUsGQ/eKKs/vyvf4XblMY4PQYTCtS2id6DCVzLFXPKOHULg9h
-	 sSoA6tDjzy/KoiWY9u9Xy5EHpb3F6xZSZOx0qfebeEZzqo2qGvhd8h1Ytom7G9FPiogrj
-	 AXJT4mylEM49yA0y27KxQnmM2uAX13UfG3c81YCl4I2/lID2yMPvyvFmGl3rrs89gqg==
+	t=1797967143;
+	b=g0oj/WdIg67vmBIcHpeF1dXH9DCq8+p/5n2DEtEnFSbFDEaMPQRpEQe/MqXX3lH3DTjR
+	 i4TCRyYDl0EzM6hjHy7QE20uN2i2oQQu0Fe9LDkIgEVYQHANcwjcVKIde/R3qD1njYhxo
+	 mNe6/BAlfbp1iz24b/qk9ag1OjiHytUyDqdQ8EP+mkiHPvTpdLK4/gA9g9TCGmbdHExA/
+	 dw9Ag3MAub55ibwBTBIDAahZzx4zBkp4ayhOicKoRw4qtTRYQoCaQrstHvouAeOANQI4j
+	 KC6YcN5kdYheNQrnSBt74gm+g8/8XGLmItHi3yU1PxdEBPf1ZwSD0TJMAjeh5ObZCEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966945;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797967143;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=K7NMqvKMzqQR2iv4FuW9yyYd65tZrBGnH3ZQBDW8mLM=;
-	b=LWBbt8z9/dqbg/MN8Zffdkn4iy1g+Xeyn4mEXnso+GGakVx6SajE8j/z3wUzvPE45KwH
-	 6L8+ToOZS7op0BXsYC2tvnB8bVpP0sZDyPy5JKjrSFtn0C3lYd42PF9Fns6Vs47AhpYgo
-	 ojBjpCA7cfjCf84n6PhCAzDWylJWeYFtH5dmqBy4YgO2goGMiJ9L2PqeqwficbR+4EyXI
-	 F//VafJmXTGM/gWJxEqbuCRfczkkqjPupdgyFqxnaO5LIt1ds13W9eD4mB6B5vOCHxN3M
-	 oUpydTovLZPsPIqODpzICU6NTw7o6xoglZfl+uz0vEM1ME/6akDt5924uArCQc9k1kg==
+	bh=+kV0dHdR7WUFVxYy9TZ5vN7+M7Vk5I7A1Qlv7WzBw/o=;
+	b=ayhpSIZHHn2uqb6bEvQTpsLRGyNArvdwkeWRjS+9yRd21/acgrVGQdnwEuw8lKOxU7fS
+	 Wz2MVhVL9VRq6kxr0RauPR+D+OQxA74vsUXvdRWHoFGUSi6BVrVXnG5QIeDpS9TuTLItp
+	 +jRiAPgRtTMhcUfYirNYEk979ratf897iG8Mo/2Mz+bMeMy0MQAFZV9hqgqSwNVbOMCCb
+	 C4xiR65DYhEiCwnL/waekNPoF9/TwsUn9kbpudQ50+mTfdjamCsTrtPj52Yoe7m/xMZO6
+	 pKEAOZeCssiYVJO6PlDeDDzDbV+iq/51dhh5qfeWNW8e3QKccGQhDFmAhyhmvA1VWkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XrrG/vvW";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRjkwCHp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB037606A31A
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 19:15:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1189D606A31A
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 19:19:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrrG/vvW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3DBA1F000DA;
-	Tue, 22 Dec 2026 19:15:44 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRjkwCHp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDB1B1F000DA;
+	Tue, 22 Dec 2026 19:19:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797966944;
-	bh=K7NMqvKMzqQR2iv4FuW9yyYd65tZrBGnH3ZQBDW8mLM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XrrG/vvWMi1lbOIOjKYQh8X6t5BnR91Nt79+X3fuaS6dX/2CaA7SGHerWs9cpSPni
-	 ExoTOrWC2wRIXZa1991Jl7LrzSc5U7lJ/RSkuzVDE/qAPfE7hluA/mLRFd9sHCNkmc
-	 9LD5YUesVWKDH7pko18GMVyyrHX/N/QaTEGLqvwp8nXoQEJtI1CC761EdXCySuq8B/
-	 9YdKJdMI9riLemcBxlX8Hrl6WYEIWZpoGnote4xb5EKitjqT0ViZ9EXcw25XDTMfNd
-	 NU13PXEsUplSI5X6mnikNpkIHnQ+2Qf6G+DxmgI7n7zYDINXPwj2o+JasbiP83Iq7h
-	 5HvE6wt2bt/Fw==
-Message-ID: <sashiko-outbox-284867@kernel.org>
+	s=k20260515; t=1797967142;
+	bh=+kV0dHdR7WUFVxYy9TZ5vN7+M7Vk5I7A1Qlv7WzBw/o=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=dRjkwCHp3SOmJ2X0bEAHkY7valtWhslPaYKk4p7jfTc1K/2f0pKpLANBAtypmLT/W
+	 Dycfbehek5tpMbpSGH9zbYh3MMoVy5BNkXdVOLBj3ewTFB8cIxkm4YA+LzhXlgbcSJ
+	 XC51Rxt0jZmoLCfSTFrUhKuSrptt/qgedJdeSiIY+zLoiB7cSp0bUpj9X0M97qxM6m
+	 p11wzUzS7IuPfq+LcyfpcHaljFFn7K99lqY2S4/sJDPfnhIElkNctl0Rsj9mh6h3vh
+	 Gm9o3Is2Drazfqv7VeytItCkJ605G6Tkp1SWvmMWQ9sSBytfqt6S/Ubxef4+s2pMaV
+	 pn+NyKgoXpUdQ==
+Message-ID: <sashiko-outbox-284868@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] usb: typec: mux: ps883x: Don't reset a retimer
- configured by firmware
+Subject: Re: [PATCH v2] usb: fsl-mph-dr-of: don't fail probe without a
+ vbus-supply
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Glathe" <jens.glathe@oldschoolsolutions.biz>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261222-ps883x_probe_cleanup-v2-1-170db63202e2@oldschoolsolutions.biz>
-References: <20261222-ps883x_probe_cleanup-v2-0-170db63202e2@oldschoolsolutions.biz>
- <20261222-ps883x_probe_cleanup-v2-1-170db63202e2@oldschoolsolutions.biz>
+To: "Lefteris Koutrakis" <lefteris.koutrakis@gmail.com>, linux-usb@vger.kernel.org
+In-Reply-To: <20261222191322.89219-1-lefteris.koutrakis@gmail.com>
+References: <20261222191322.89219-1-lefteris.koutrakis@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,56 +59,29 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 19:15:44 +0000
+Date: Tue, 22 Dec 2026 19:19:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: typec: ps883x: unchecked regmap_test_bits() in
-  ps883x_retimer_probe()
---
+> Since commit babf965320a6 ("usb: fsl-mph-dr-of: add regulator support")
+> the probe calls devm_regulator_get_enable_optional() and gives up on any
+> error. That function returns -ENODEV when the device tree has no
+> vbus-supply, and none of the PowerPC device trees in the kernel have
+> one. So with CONFIG_REGULATOR=3Dy, USB stops working on these boards:
+>=20
+>   fsl-usb2-mph-dr ffe22000.usb: error -ENODEV: failed to get vbus regulat=
+or
+>=20
+> The supply is optional, so just ignore -ENODEV and carry on, the same
+> way dwc3-generic-plat handles its vbus.
+>=20
+> I ran into this on a WatchGuard Firebox T30 running OpenWrt, which
+> carries the same regulator patch on 6.18.
+>=20
+> Fixes: babf965320a6 ("usb: fsl-mph-dr-of: add regulator support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
 
-commit f86dd8388c37f4de7d156b42dbc31184d43c2a4e
-Author: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-
-usb: typec: mux: ps883x: Don't reset a retimer configured by firmware
-
-This commit skips resetting a firmware-configured ps883x retimer at the end
-of probe, initializes its orientation from REG_USB_PORT_CONN_STATUS_0, and
-resets it when orientation changes to TYPEC_ORIENTATION_NONE.
-
-> diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883=
-x.c
-> index 988c7a6b259ef..7557905de7fa6 100644
-> --- a/drivers/usb/typec/mux/ps883x.c
-> +++ b/drivers/usb/typec/mux/ps883x.c
-
-[ ... ]
-
-> @@ -503,6 +513,13 @@ static int ps883x_retimer_probe(struct i2c_client *c=
-lient)
->  	if (regmap_test_bits(retimer->regmap, REG_USB_PORT_CONN_STATUS_0,
->  			     CONN_STATUS_0_CONNECTION_PRESENT) =3D=3D 1) {
->  		gpiod_direction_output(retimer->reset_gpio, 0);
-> +
-> +		/* Track the orientation the firmware configured */
-> +		if (regmap_test_bits(retimer->regmap, REG_USB_PORT_CONN_STATUS_0,
-> +				     CONN_STATUS_0_ORIENTATION_REVERSED) =3D=3D 1)
-> +			retimer->orientation =3D TYPEC_ORIENTATION_REVERSE;
-> +		else
-> +			retimer->orientation =3D TYPEC_ORIENTATION_NORMAL;
-
-[Severity: Low]
-Can this regmap_test_bits() call silently swallow an I2C read error?
-
-ps883x_retimer_regmap is uncached, so this issues a second I2C read of
-REG_USB_PORT_CONN_STATUS_0.  A negative error falls into the else branch and
-caches TYPEC_ORIENTATION_NORMAL, so a later ps883x_sw_set() for normal
-orientation skips writing the register if firmware configured it reversed.
-
-Reading REG_USB_PORT_CONN_STATUS_0 once with regmap_read() into val and
-testing both bits against val avoids both the unchecked error and the extra
-I2C transaction.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-ps883x_pro=
-be_cleanup-v2-0-170db63202e2@oldschoolsolutions.biz?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222191322.8921=
+9-1-lefteris.koutrakis@gmail.com?part=3D1
