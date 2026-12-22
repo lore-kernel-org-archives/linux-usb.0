@@ -1,86 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797928819;
-	b=husBp2dhRR02Q8sozBRlKIotiSVXOp2rjtXVEESgDwWW4WS64IwMqdEY0d57tQ+GwWqu
-	 zDalNSivbvTg5nLb2uEY3d1PXZ6yL4AXlK9rPJAJP612qYOmKVmJLuxlqqFCVop55/BKK
-	 INMSUHgiyzUTkWgmYV2H4+g/IUt35qQiU9q4sO55vpsmTih17sWT9eBuRJtaX6c0gkKGU
-	 wtV6O8BDm+ehE938vOgSAlbiHb/ziL4r8IlLqZa5tdRdOjz1vFUsGL40INg8kYBtSHMRI
-	 LabzrOutmS/0vYodQW3sso6fKeB7qer5Vi3ye8nc2MdWEeZf4n+B5et5/N3MST7XjKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928819;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=JJnAkJLoNO3YYF97l1G3zR42qPuvy4ntHTuSb61kOjM=;
-	b=YYe5eczjz+FNrjZXqHjqS3SWqc9u79p7cmyckVZ7p2e7yO9AGczgcAorSVvtzrS9DqBQ
-	 eHzk1+cmT5UZmbob1d4csu0tdGsI6f4S/dAqGQ81s0Hit/NFHV20D/fSFYYdAw/NNnuPU
-	 QgWU0kNosqLKlOeARyVT8MGNiRBmkANXeucKdqvfXDQ/vNHaC9C0DpMM63+r8C9yOnlGd
-	 bsi6cFiCzQZKZtMk9jI1wUXcRQFAI7LbeLgB1zj5tlHlPnDrRh3beXLYDQJxXuB3CcVau
-	 IfhuQZLvsYTbMmFnZshCkCmQ1+VaQiiitFTYR6sliIZ5ZozG8vWNQQNV+vv+StrN21g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWlunCga;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D1F1606A333;
-	Tue, 22 Dec 2026 08:40:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWlunCga
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797928818;
-	b=og2W5lUiiNYtwAhUBv85tuDoNHAi+C8uJJ1KMv2vRg4t27n/JqYGRwTLqlArOXii9b7Z
-	 73T1UG8RlecA4mtUCR60jA9XT/3HEegIj3TNfbn7j/NlvXtb6IN/ubBCZDdliAqnIbTU3
-	 aIOL8Dwl26MjPZXbJoCX9cEsP5CsIWv067AZv5+dNowp2u/q4/Ax6KyalXaqe32YdWp6A
-	 MQOrYjPMm4wacRuMJFGgykUKKTv84UohDAB+luFYmDnucT9AjYgupuRp0QgrI+iFdaR1u
-	 r7eSSUJ6isWmc1fAKYa0ff0W7VYZTxAbDUJPlKw24rZYZpZN2/wBcAgo5ieZmPioS0w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797928818;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=JJnAkJLoNO3YYF97l1G3zR42qPuvy4ntHTuSb61kOjM=;
-	b=cxaG0OTi6+Bgx8dtrNt+qPxQqk4YbA2sOY+q+RxeTJNT3KoBuv2mTmW90py6frmVCcd2
-	 AtcI1ex7VaSKWzmiV3fbZQ8tPPQpEsWazz5+otI/+yze/NTP/5CU7g/Ldy7LTZUaBd+1G
-	 O+0tImrtNxqJF58CoRweAv7wv8dOxvlAZtUlJNMyZQNRzCkyyxk8cPNPCXvUbiZ1sNdY8
-	 wTXUKrYTNF4rI+urBccX96bYVUT4R/N/LtpuVnDOg2C7i8vCj6/7OLxwj4rOPIhu2Kt4m
-	 UFSzdCsrVYoKu4fefKf2GIJhCQ+LHL9FO/PEpHPWwC6+oZnt0ge1+uDwUG4xansUQ7w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797929294;
+	b=q6fMea8y8X9uEGzQDxBiY1b3U4P6WZTU8AkxMOcat49k4fmvKHzT7t37mblhNebjNRaV
+	 shvopLLPUpha+qKW/O15rylPGoj2MVryzNcGCPj0G7hgO/vt0KwNh9QuPEs53ISKZ1zt6
+	 OCwkryFpmcfHcEdiGokATlpOwNd0+lqDdIrRiBebRvrYLQSae8daKmBS5JXxxOQLngILO
+	 8N1VWZecgJNsYzk+ku3y2hGv9YFJ1cUFP43LY0Lz3BukLd9U8tqt5YJKfYrlHeH3ICzW4
+	 HnTQhDBF1+X1zr7DJkrsEj4FjhDfjPX4ejFKprj5w1+JBYgFxsqgWeUtvMDuJG1vhwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929294;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=/CMA2auWBXhZLATBexJxctRLh/re6V0vr9Lv+zz7lTg=;
+	b=wIlqLbn0XioTXXKq6ENdoDwIHOYPoaDHzpC9mJh9UY7BykbyE/d1mqZtH2zXUJRHVne4
+	 VRrhuVBuvx4B4a62SmxiwykKe0Qu8Mi7iU/aoJMEGW0V//xmbxVcERRyilSyai4lLN21g
+	 o++zBEZcLdVnxsvGVQf5EJaky5ZmmWc9AQJQLOvx/ER7DAjUoj82d5MMudg9NtiWB4sPt
+	 ZCGzDdIQANh5bXT56QkYKxW9rpJBuImMXKI7QEKX2Z5xD7ARXANgfWPtlxGc2XhBfdetw
+	 760kOCKh9Oa5HXQ4nNyeNmHrgfIKl/S2USfq2/rJWfrLTFBGVc/lwlHveFNQZwSf56w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wvRaZ2m8;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F7021F000D9;
-	Tue, 22 Dec 2026 08:40:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928818;
-	bh=JJnAkJLoNO3YYF97l1G3zR42qPuvy4ntHTuSb61kOjM=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=AWlunCgappUh86GdkEMtpfisnIGRuBoiX/dw+KOEbZ7692Ylp9KvhXlhSJ89ABQaY
-	 xhkidbnx7yj+wP2okXGB+84vFBCj5/9CTPCTkq782OosPE6qhClooYHNfMQwSzUZm+
-	 cHhLWkIoKeCgy/FdYE2XSaG0ce/ahEMx7oUA49cHvrgtojjVyR5P/4GjvazzfEGMID
-	 J2+97z7fKKS4p7USuX6B5JKQruEPY6fM5D2icLdVr4EeoUxoo4HFKfzPknPcAPuZw8
-	 me5+kqXHVuPd5plIWqtHdzD6ZeF67MxyEdn0CA4mFf7Csvb3sSu2FTx/8D0qelAUTG
-	 VOg3Sn5H4ZiBQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B0C42566C3;
-	Tue, 22 Dec 2026 08:40:17 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: f_hid: use hidg->dev instead of
- func.config->cdev in file operations
-Date: Tue, 22 Dec 2026 16:40:16 +0800
-Message-ID: <20261222084016.399-1-luob87709@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5990606A333
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 08:48:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5990606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wvRaZ2m8
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so482518a12.0
+        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 00:48:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797929293; x=1798534093; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/CMA2auWBXhZLATBexJxctRLh/re6V0vr9Lv+zz7lTg=;
+        b=wvRaZ2m8CeRTeXF3zs5YW5OoQQLrnwqDlzNGmOtjKT12y77NdvKyATbqvUmQ3F4tem
+         IqbMfiFjwGAKIURq7pzQXt8ahYWM/SpYTz3Cdbln6YJeVOtlCYxcAAvAlAErszfV0773
+         dXyN+peKf5UmOVQ6GlECxuPhZ46FhvKkh4D0Gq5TTtGI44SacqTuKueUCrY9ldeCSMPo
+         J6yc9kOHnpuUARkkqaqVEy1+cyJ2W+NkPZTXHFBVXs6zipCVN8W0FEM3yBAFhfbRm+SM
+         xRJbZ6WcIA9Avxefw9iwwen+JEDBfLj51qZasvxqyV6wAXIVIuJkcBlsoSeTHYERvCuY
+         JLPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797929293; x=1798534093;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/CMA2auWBXhZLATBexJxctRLh/re6V0vr9Lv+zz7lTg=;
+        b=omYMMQ6Lb4VkrGN9+SRZE6wFGlww3lF3F2vbD8wc7MhUww5muz+Ke0T4yV8gMG6rbc
+         mA06JeJemevOt+d0DFyXkIy6Ai5kigCY/Sebzm0ZQMcbUSuhWpMvgpM0O+PNQ8joceoO
+         pBUQZWKGuMvnQ0ifmubdqcYmdCFtF5Eu7r/WtiS2UES6lzbq/JKxZE1xSCBBQCUH6lZ2
+         yl/9KgVuya62XhdH8a6qvjbuMibioRVVqo+FAZa3Ha8+GKCjyuFOg5Jk1w0ejS39Yex2
+         9U6OC3zwzHqc5QcqCmEBbirj/3Qk0ODpxN+JZPYI88qS1LhGH1ERTrJk+KYXfvB8/5Rs
+         MlIg==
+X-Forwarded-Encrypted: i=1; AL+hErHHxz90jVPIf6U4k5YPeN2XlmAHPQDy0oPUlUw7gzIk1tCojLs3nvehAmDjCcWiKW5UklSDzKejDFU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9TtPuofCXQviLDeaUuS5HHTPCIc3f9b+8h8MQ+pSwaFWJ57Cb
+	myc2Y+KWv162nXFdzEkFdk4oj3hchxWJ6e55wwqy8gknsbN/jBwi97GC
+X-Gm-Gg: AZFdTZfgiRdcq9tp8M3z2vkpmNN+zDGLwIe7Ui5VGy855/W5VEGpcp3lg7GjCsc89cD
+	DwR2A6tK9b+Hix9lyzfKEjiyLqG2XtVkBSu/Wvv7xeurWobIYXnj1rfrfzf6H1ZK1/j4ejcIfTC
+	zMGWZ/1JfXAv0j8grUcYB9HLLTZxbyGu/MvdWC61ekRa5taIfyLc0LXM6502XHOTreScCUGSYZy
+	AAaoERi8M5GcnHMYx370Amd6/T+MsWvKCmMQsgnssmbxdFENb/ehXFRCiodeQCTCuXL+6IXePdp
+	dPde7O6TDUtUsrlAR/r5L1ZErei2F5/RcXwtvIHSk1iLm81FMLlJTG+7dzrwZnSn2AtWDf7mW4B
+	0zxij+3oVJRLozgv46kUmZ51YN0i9sBizQusVXOEdTwxkQVuD7eNy0CNpjQnU7+XVsHTxOgJ0lz
+	StVX4T20rmZXw/H0COTkjy+SDD+VhFnigNIAKfkpoXRQG8L4UEtjxVeRlIvxjGFdF8qZN0W6Tlr
+	i/TEJNhbg8TXrZ7WI6iK9iRqvDZTCm8SdUpBPI9Fqnuqn2rQx16xwjdZrUxFvgP6HfRkD3pTUL6
+	90nT9LUKOu/KguEAEV+9XhY6zrEOnFz+SFVNuSGGh4CYv0eWz7vnjO7OQjrYQp5JOWJf4hIbFNl
+	2SXFaUTv51MT9b0aDPHsNrgEI4lwKVSiG7siU/2Jtimuk
+X-Received: by 2002:a05:6a20:7f92:b0:423:eb8c:fd37 with SMTP id adf61e73a8af0-430e04d5b36mr1388592637.59.1797929292806;
+        Tue, 22 Dec 2026 00:48:12 -0800 (PST)
+Received: from [127.0.1.1] ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm7915804a12.11.2026.12.22.00.48.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 00:48:12 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: sashiko-bot@kernel.org
+Cc: Oliver Neukum <oneukum@suse.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Simon Schippers <simon.schippers@tu-dortmund.de>, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] net: usb: usbnet: preserve EVENT_UNPLUG and close
+ disconnect teardown races
+In-Reply-To: <sashiko-outbox-283691@kernel.org>
+References: <20261221032225.43089-1-shunsheng1218@gmail.com>
+ <sashiko-outbox-283691@kernel.org>
+Date: Tue, 22 Dec 2026 16:48:07 +0800
+Message-ID: <179792928728.1993600.7698799992105152156@gmail.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -90,119 +106,49 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797928816; l=3893;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=mqOOmQre6PBe8wwkt4EU/I/gITE6nwPsO6Lod+Ly6nY=;
- b=fKjCgYKtqOqUEtAi8zKU0p2D/dBGNVFbVJFxHv7+Ivso+BFQi9l/qqVpJPOZW0X063LrkFgTj
- ci68Km95B+UCY3AsPAoL/Us2+UBlNFub3eDDYcpunCVfk1tyyASq3yK
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
 
-From: Bin Luo <luob87709@gmail.com>
+Hi,
 
-Since commit 89ff3dfac604 ("usb: gadget: f_hid: fix f_hidg lifetime vs
-cdev"), struct f_hidg is reference-counted via hidg->dev and intentionally
-outlives hidg_unbind() and hidg_free() while userspace holds /dev/hidgN
-open.
+On Tue, Dec 22, 2026 at 03:22:37AM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can this trigger a BUG_ON() in dql_completed() when a FLAG_AVOID_UNLINK_URBS
+> device (such as aqc111) is brought down and later disconnected?
+>
+> When a FLAG_AVOID_UNLINK_URBS interface is closed without unplugging,
+> usbnet_stop() skips usbnet_terminate_urbs() and cancels dev->bh_work,
+> leaving in-flight TX URBs on dev->txq or completed tx_done skbs on dev->done
+> while unconditionally calling netdev_reset_queue() to zero BQL counters.
+>
+> On a later disconnect of that down interface, usbnet_terminate_urbs()
+> unlinks any remaining TX URBs onto dev->done and kicks dev->bh_work.
+> usbnet_bh() then passes the accumulated tx_done byte count to
+> netdev_completed_queue() -> dql_completed(), hitting
+> BUG_ON(count > num_queued - dql->num_completed) and panicking the kernel.
 
-However, the character device file operations still dereference
-hidg->func.config->cdev (and through ERROR(), cdev->gadget->dev):
+Yes, this is a real bug.  I reproduced the exact
+BUG_ON(count > num_queued - dql->num_completed) panic in dql_completed()
+on v2 in QEMU over dummy_hcd with CONFIG_BQL=y (holding bulk-OUT so real
+TX URBs remain on dev->txq across usbnet_stop(), followed by a down-state
+disconnect).
 
-1. f_hidg_get_report() unconditionally loads
-   cdev = hidg->func.config->cdev on entry, and passes it to ERROR() when
-   copy_from_user() fails.
-2. f_hidg_write() passes hidg->func.config->cdev to ERROR() on its error
-   paths (NULL req, copy_from_user() failure, disabled in_ep).
+Follow-up inspection also showed the matching unconditional
+netdev_reset_queue() call in usbnet_open() hits the same dql_completed()
+BUG_ON() on an ifdown -> ifup reopen while FLAG_AVOID_UNLINK_URBS TX URBs
+remain in flight.
 
-Once the gadget is unbound from the UDC, configfs_composite_unbind() clears
-cdev->gadget to NULL, so ERROR(cdev, ...) triggers a NULL pointer
-dereference in __dev_printk(). Once the configfs function symlink,
-configuration, and gadget are removed while /dev/hidgN remains open,
-hidg->func.config points to freed memory, so every
-GADGET_HID_WRITE_GET_REPORT ioctl triggers a slab-use-after-free even with
-a valid userspace buffer:
+I am respinning as a bisectable 3-patch v3 series (also incorporating the
+Low feedback from the delayed v1 review):
+1. Avoid resetting the BQL queue in usbnet_stop() (when URBs were not
+   terminated) and usbnet_open() for FLAG_AVOID_UNLINK_URBS drivers.
+2. Preserve EVENT_UNPLUG across usbnet_stop() and gate open/xmit/status/
+   throttle paths when going away.
+3. Terminate URBs and drain work/timers before ->unbind() on disconnect,
+   and update the FLAG_AVOID_UNLINK_URBS comment in usbnet.h.
 
-  BUG: KASAN: slab-use-after-free in f_hidg_get_report.isra.0+0x3f1/0x460
-  Read of size 8 at addr ffff88800d0ce950 by task fhid_qa_test/98
-  Call Trace:
-   f_hidg_get_report.isra.0+0x3f1/0x460
-   f_hidg_ioctl+0xc8/0xf0
-   __x64_sys_ioctl+0x134/0x1c0
-  Allocated by task 98:
-   config_desc_make+0x1c1/0x5c0
-   configfs_mkdir+0x485/0xf20
-  Freed by task 98:
-   kfree+0x303/0x530
-   config_item_cleanup+0x115/0x190
-   configfs_rmdir+0x7e5/0xa10
+(Adding netdev and the original v2 recipients so patchwork tracks the
+respin.)
 
-Log errors in f_hidg_write() and f_hidg_get_report() with dev_err() using
-&hidg->dev, whose lifetime is guaranteed for the duration of open character
-device file descriptors, and remove the stale cdev pointer lookup from
-f_hidg_get_report().
+Best regards,
+Yaohan Li
 
-Fixes: 89ff3dfac604 ("usb: gadget: f_hid: fix f_hidg lifetime vs cdev")
-Fixes: a139c98f760e ("USB: gadget: f_hid: Add GET_REPORT via userspace IOCTL")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/usb/gadget/function/f_hid.c | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index 428635e..48ca9ea 100644
---- a/drivers/usb/gadget/function/f_hid.c
-+++ b/drivers/usb/gadget/function/f_hid.c
-@@ -495,15 +495,14 @@ try_again:
- 	spin_unlock_irqrestore(&hidg->write_spinlock, flags);
- 
- 	if (!req) {
--		ERROR(hidg->func.config->cdev, "hidg->req is NULL\n");
-+		dev_err(&hidg->dev, "hidg->req is NULL\n");
- 		status = -ESHUTDOWN;
- 		goto release_write_pending;
- 	}
- 
- 	status = copy_from_user(req->buf, buffer, count);
- 	if (status != 0) {
--		ERROR(hidg->func.config->cdev,
--			"copy_from_user error\n");
-+		dev_err(&hidg->dev, "copy_from_user error\n");
- 		status = -EINVAL;
- 		goto release_write_pending;
- 	}
-@@ -529,7 +528,7 @@ try_again:
- 	spin_unlock_irqrestore(&hidg->write_spinlock, flags);
- 
- 	if (!hidg->in_ep->enabled) {
--		ERROR(hidg->func.config->cdev, "in_ep is disabled\n");
-+		dev_err(&hidg->dev, "in_ep is disabled\n");
- 		status = -ESHUTDOWN;
- 		goto release_write_pending;
- 	}
-@@ -664,7 +663,6 @@ static int f_hidg_get_report_id(struct file *file, __u8 __user *buffer)
- static int f_hidg_get_report(struct file *file, struct usb_hidg_report __user *buffer)
- {
- 	struct f_hidg			*hidg = file->private_data;
--	struct usb_composite_dev	*cdev = hidg->func.config->cdev;
- 	unsigned long	flags;
- 	struct report_entry *entry;
- 	struct report_entry *ptr;
-@@ -676,7 +674,7 @@ static int f_hidg_get_report(struct file *file, struct usb_hidg_report __user *b
- 
- 	if (copy_from_user(&entry->report_data, buffer,
- 				sizeof(struct usb_hidg_report))) {
--		ERROR(cdev, "copy_from_user error\n");
-+		dev_err(&hidg->dev, "copy_from_user error\n");
- 		kfree(entry);
- 		return -EINVAL;
- 	}
--- 
-2.43.0
-
-
+pw-bot: cr
