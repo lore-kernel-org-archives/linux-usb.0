@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797975169;
-	b=3iNpg0xiFH35e0buSr0NlbYaUFMIRRnWWZa1hSF8BqERgP73i5quyvRenN86QRZbWjO2
-	 +19z06j4Elxqiize9c+fZEbwVs4y8FzBYB1XTlCSOBq1IUzzmNn6fChMnLo+h6lhP8EWl
-	 pn+5qXGF+R7nVyifFWUYQ9sxN2MGHW02+1ewRlgfrfYk3dD6Ttpz65wmjzv23ZUIMuaa/
-	 TgyH/cffdraDQuWik421/JdL2k84C+kU+kYYHuZrbj/EO7HuBPfwoIBCwASbrGURDdv+S
-	 gsY9UQMybjiSCVvheBGK+tU30KvPNFNNrKhmF1wbCRaI23H8Q1K59CcWPT/LAnPtZoA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975169;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=3JPhWoaH7Z7PhfCWNPuwNymRkwKrTIEGQi2csAJv7rw=;
-	b=qCE3EcxYO26wghD7DBLz5uDEFtwHxCF+3nBR4CN4Y9XUeVzVgKaVSr4UYIHP9X1+yFVu
-	 zHQUPh7XI2Wl1K7TDoFKy+dcrTGwT4/vXbxU56qztZrK4kWPrD+5lAkvHpdatCbuhigHo
-	 gice65qH9TXtSvT9Eu3Zm1WKFTFcSYlDr0YU+jcXYl5HVSvinmQ/OJr5pctOoHQWtLqJV
-	 xusuEkSxXptGAp36Xwjs2ChKcnu7tvBCA4AQt4jsYOJmS0NKr6Ep1hamDrv3L4qXjBzwY
-	 D5EzXyVRpE2pDlzcgMOwBjwlv1ErFijs33h83Gx9JOPvxoyloGESGZycL6y+QUfhliw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Utb7JOlv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797976420;
+	b=xPvBxju3hMCSY4vo+0pv0VDaqkxP4ww6gni/Kagbs+u1tlGVQiSZcn0BN446aJ4UTCBm
+	 BkXNUok1K9YpK7KFBi65DixwCbjmuQCeIb1sUOorgtGdWyDnC8Qu9QqJiK6wRHBI80u08
+	 HHKs72uCAhogZQXp10UFNpcou6SnsTU2XyZR+oTMbQ2KJyeLN+v58nHrVUnDIaor4v7Dc
+	 mQfBZyZMI5ZTey07O+4BiEe9T87XBGf8CVFmvfeNVdr9IUeZ0tt3xcYEZPnSfe7V43W/6
+	 ZIOGgo5GiW0Fn6ZG3SW4kae/LdDVE4QJF1rnNzuCGZBIbxv5NI5iPHBVhOxS0PB9QfA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976420;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=jlpY1yx9E/Kx496Rt7a8qQifbb95clUgtS34Txt6ZTI=;
+	b=JZG3zghqWx9TVw9jjLBuuoJ9/iNbqQ/Dbfw36mFCqVFoVYOrMqIX9srZiz+AWsKea2OA
+	 yUR9A6SPd/YoLor8SBC7Ci1AJPclljMS95Kuqrigl7nSlvX7TGXax/4SbSad48nniMg+5
+	 ZlxXIkByxWjWRIxwLZWiUrNiszmOyJsjojA4WI8LP8p2vf9/rX1cVuXQj6MuIZupbQPMA
+	 ezfx3QR/4kxW1EgZNt4cUOXUt5nKxbkaHMKEr1rUD6OKf1ynKdLeweugN1N3wwF2hworM
+	 S3a2pLUT6sy0umhNvKmGcQJ6nHm0kkpaXfCZz+6IFlQeq8DK86sw+Rm7neVSd6p1Pkw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1IGODViZ;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300C9606A334
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 21:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300C9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A774F606A31A;
+	Tue, 22 Dec 2026 21:53:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A774F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Utb7JOlv
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-5848dfa446cso635886b6e.0
-        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 13:32:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797975168; cv=none;
-        d=google.com; s=arc-20260327;
-        b=L6iXZ+m0ad26pJ/G3VUUjkefRvWEsYzp1+8orapTc8lFhcdUWIcDARYbpmDqOg6l5J
-         ItVcFszqVBsayePN8nYR6X1LmDzXrZmcleO3mAsnankj7OVoFtHMHkMxiy8UtEjpLvtK
-         OQ2ou1ooXKFkHE/vECpgOnaBPCqeyCSqfblQxwzDhjPORBaQAvPxdBasox+/2ON4zG1G
-         ga89+JuwcxecS+Eng8TU4FppYhFYOihZGm/AEf3rYnLILuGnAS6RsS/nLxUORMfO8Kpr
-         7BdV2BP13do1qMPI90DCYM28vK7GqXQuik2Ru3zYI7aqvQjgOB9shHqma0324IW7+fqQ
-         Hc3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=3JPhWoaH7Z7PhfCWNPuwNymRkwKrTIEGQi2csAJv7rw=;
-        fh=878QjloIJ6ax25SfY+P97eQiv6GHFLqoOGx8fyRWj4o=;
-        b=fopszDfPjq0orCvGr8/CABSOP80Vt47XrL4v+X/ig6nUVcBuoBA2kTTLgg3S/iBt02
-         ZPLz5sMumrqq8hUa4N25kEQ32WuyyP7oBdOlmC0nOE8vg0FzDUJIixC8H4bG4L+pvitl
-         +QmbqkEYRkdHRsXfIqLyS7k7YLrau9PsWkOJE3HDdJHHSRZcL3jc6tESFut7ijsxuUC/
-         l+PeROc8/4HjMj0+apCfW6AWSp4JUiA3VoTgRAzBWGqI8DbU5x3At3uVPSScYhoQdBVO
-         9qnv7eQXW5asEXPj90rZh5PCTOGyFCsmFwE84XssGMawyYt5SVNmmyMLZUrGCNahsm7B
-         vexw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797975168; x=1798579968; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3JPhWoaH7Z7PhfCWNPuwNymRkwKrTIEGQi2csAJv7rw=;
-        b=Utb7JOlvsvZnPBP/nhgmsdXRSwdpwJh8E17PShcefHDFCHa2nbtadQqVmcOa3DlB9X
-         eAiuhJRUNO/r8fc+wD0KvSDwYRzwYNBJ5vyhTVw8qFsrCE6L0kZkqNW8bc2KttKIJTn1
-         P/YygW/HLhGbgjp+xM9i+9Hkv6FJNEmuwvf0om91veIeyMYz1Rj2BC9FPSqyMEBxKCT0
-         +hC8WQvro9icoDlMNuaRPzLt4BJEELdD8mtiRRJPG6KY6TU06Wia2Qn1PRM49lpu047o
-         WuvJFlkM0K0JNQGypyc5knszDs2vJChaQVn6balp/ZUWYB0xObc/0/Joqb7yur3GYexZ
-         Djuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797975168; x=1798579968;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3JPhWoaH7Z7PhfCWNPuwNymRkwKrTIEGQi2csAJv7rw=;
-        b=xisLs/o63lPSuWFS1btyFo9G2QpZokObD9lu8rmLonYar8ACJI82TfRsv6a5a47ldd
-         qNnvIHrveybQDQHUQIZNMWiau0nPcTunSHUAH3AgDjizVEXkZD+wH8RIa/vTrmfWzos/
-         WA4ieAMVMkh3u6j+BLsectOpzE1/466fsp98Z+2wda+mMhVFv9VY1YYdD2a+vSBV0s0X
-         /xI/G2q3nGkrTMhSRoJcDpY77Q6Z6d6Ey/CwlzQw8BFPWJn9TQewVD10vqVv0rLN26fi
-         LDszs+86ZqFrRcBR2WKTnh5YbCR1DRuKUZHMqUCcMdJTUYJm9CuOib3Eybmoppnkth67
-         X7Rw==
-X-Forwarded-Encrypted: i=1; AL+hErFJ7+jAWLIf/1/8pH0ltnd0vXMdoNnJaKCrjke4r45OzueIv+fXyFP8VwlA7EMIGSddgILuYPh3P/I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEa5qOIGy2GXxe8GElwZ7Iw8gDCy9lnVBTmqsYIRSmewJtffkLg
-	pX6IdVasXIihzNwPQwmUmbBQcMzflQpYZVXmEi5ua8S9P5c6FTyrR61rP6nvu94CeNlqzczHMAG
-	vHQxd9nL192G89Og8iWMfWB+UwBuyy3NNSZ7PT/YO
-X-Gm-Gg: AZFdTZeh3YmxCmTcnMTHEyY3cJa35+c3+u2CtGwjbRZIGQBo5hrwI3fHVqVax5fwZUu
-	f4dO1iFIixk15x0cQVuFsirdVl7pwm24xl+T1J2v2J2DayVQ8/WgMXJfWCt4X67/FGMpz7+RsK4
-	X+eOmOuqDPWg0/3OjmshleUzDqelLR5NHmctsmJ3IQWuxbQMgZ+ntVS75LRcFeUujenaeQ6yPVJ
-	kdyG0EfT1WFMfWIa5EP+j0S3rGn+8w55lQ+mkPwpyoOlP6AeLUna6XCOIe8Ogkb3qN6RO8BqMsa
-	5QkxvlG8JYohsKlOS9Gs7ddOiA8nsZ949DDPLH5jUNKorEIFejVmTQNjtJlTzjS0GJwzPlTFeap
-	GEUl2SeINUob8h+qtS9nQzmN4+UH+l85lV/3gshscaZQmZTUL3wHCLz8q0zu5Em5tqIiSIQVMou
-	ZRMUg8mcwpb1AtQ6OQ88I2ytdyW7fFKFSh
-X-Received: by 2002:a05:6808:6603:b0:587:a8d9:c7c9 with SMTP id
- 5614622812f47-5899dfc122amr3123496b6e.67.1797975167625; Tue, 22 Dec 2026
- 13:32:47 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1IGODViZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=jlpY1yx9E/Kx496Rt7a8qQifbb95clUgtS34Txt6ZTI=; b=1IGODViZcx22ehOgnTwTPi2A+w
+	y2iq30WxskvRtsMRzVzJ91jj2T8zgbU2GHMvhdW4gYrepnsA04Egp+lUCssVE9g/JgzueMrFnUrxe
+	N0fRsewqxco/p/5Wm2maVpDJKVFsl5StZcYZdK/S28ZE88Cnjv70N8jXorblaKU2vq+s=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xg7nY-006di2-Nt; Tue, 22 Dec 2026 22:53:32 +0100
+Date: Tue, 22 Dec 2026 22:53:32 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Ingo Reitz <ir@9lo.re>
+Cc: "oliver@neukum.org" <oliver@neukum.org>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>
+Subject: Re: [PATCH] net: usb: cdc_ether: receive frames after a MAC address
+ change
+Message-ID: <6232bbe4-2a9f-4aaf-90ef-a19f18e9c09b@lunn.ch>
+References: <9Vog-gFoiyCRb-6dbxUABthcv6ntBDtKDcSCOd2RQ0moU1pPysK6rgyTZKWrSIWD-i6VAhYGbJJeR6RsOrbhq7KTe3QJ2K-TCp9jF5wTXI4=@9lo.re>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -105,67 +68,26 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <tencent_758FD31C4A57EBA75B14CB050CA514794008@qq.com>
-In-Reply-To: <tencent_758FD31C4A57EBA75B14CB050CA514794008@qq.com>
-From: RD Babiera <rdbabiera@google.com>
-Date: Tue, 22 Dec 2026 13:32:36 -0800
-X-Gm-Features: Aa3M54ptHSyLdDFGBG3v7tiycd_miZtho4KunAv6iYmdCjvsNZM6wK-_sA0dzxY
-Message-ID: <CALzBnUGvtb=xTSPQAvQzaNgct0YnTxuU60w2ETpgVq_TbrSY1w@mail.gmail.com>
-Subject: Re: [PATCH] usb: typec: tcpm: fix the SVID used to resume Discover Modes
-To: Zhang Hewei <memoriaru@foxmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, linux-usb@vger.kernel.org, 
-	badhri@google.com, gregkh@linuxfoundation.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9Vog-gFoiyCRb-6dbxUABthcv6ntBDtKDcSCOd2RQ0moU1pPysK6rgyTZKWrSIWD-i6VAhYGbJJeR6RsOrbhq7KTe3QJ2K-TCp9jF5wTXI4=@9lo.re>
 
-Hi Zhang,
+On Tue, Dec 22, 2026 at 05:30:12PM +0000, Ingo Reitz wrote:
+> cdc_ether and cdc_ncm use eth_mac_addr() to change the MAC address, which
+> only updates the netdev. The device is not told, so its directed packet
+> filter keeps matching the permanent address and it drops unicast frames
+> sent to the new one. The link is up and transmit works, but DHCP fails
+> when the server replies with unicast.
+> 
+> This was seen with an ASIX AX88179B (0b95:1790) bound to cdc_ncm on an
+> arm64 system, using a MAC address different from the permanent one.
+> Setting the interface to promiscuous mode by hand made it work.
+> 
+> Request promiscuous mode from the device in usbnet_cdc_update_filter()
+> while a user-set address differs from the permanent one.
 
-Thanks for submitting the patch. I have one style nit here:
+This feels like the wrong fix to me. If you cannot change the hardware
+filter, you probably should return EOPNOTSUPP to the request to change
+the MAC address.
 
-On Mon, Dec 21, 2026 at 6:38=E2=80=AFAM Zhang Hewei <memoriaru@foxmail.com>=
- wrote:
-> @@ -7401,7 +7401,9 @@ static void tcpm_vdm_discovery_work(struct kthread_=
-work *work)
->         case VDM_DISCOVERY_PARTNER_MODES:
->                 /* Not all modes have been discovered yet */
->                 if (modep->svid_index < modep->nsvids) {
-> -                       msg[0] =3D VDO(modep_prime->svids[modep->svid_ind=
-ex], 1, svdm_version,
-> +                       u16 svid =3D modep->svids[modep->svid_index];
-> +
-> +                       msg[0] =3D VDO(svid, 1, svdm_version,
->                                      CMD_DISCOVER_MODES);
-
-The entire statement now fits on one line:
-
-msg[0] =3D VDO(svid, 1, svdm_version, CMD_DISCOVER_MODES);
-
->                 } else if (tcpm_can_communicate_sop_prime(port) && tcpm_c=
-able_vdm_supported(port)) {
->                         tx_sop_type =3D TCPC_TX_SOP_PRIME;
-> @@ -7434,9 +7436,11 @@ static void tcpm_vdm_discovery_work(struct kthread=
-_work *work)
->          */
->         case VDM_DISCOVERY_CABLE_MODES:
->                 if (modep_prime->svid_index < modep_prime->nsvids) {
-> +                       u16 svid =3D modep_prime->svids[modep_prime->svid=
-_index];
-> +
->                         tx_sop_type =3D TCPC_TX_SOP_PRIME;
->                         svdm_version =3D typec_get_cable_svdm_version(typ=
-ec);
-> -                       msg[0] =3D VDO(modep_prime->svids[modep->svid_ind=
-ex], 1, svdm_version,
-> +                       msg[0] =3D VDO(svid, 1, svdm_version,
->                                      CMD_DISCOVER_MODES);
-
-Here as well.
-
->                 } else {
->                         goto unlock;
-> --
-> 2.39.5 (Apple Git-154)
->
-
-Best,
-RD
+    Andrew
