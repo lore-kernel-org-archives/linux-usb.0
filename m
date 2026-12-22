@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962258;
-	b=sNqQAx8IXOQZDO33fePaKiwE/tzSReqmyOw7M0LvWRpkH+II1rBtjjPs5mbv3UOdfRuE
-	 +yUVcrBwRpYGTH8LJBTw7D3TlrdutRi8x0mKEtdvPGi9ausOx8Pnqk0fzJYduBTkzL7Dj
-	 OgCsYxwIeTN1Y8QWpeV0NuGomCKKALBH/q5LQIdokvTGctcFfxUYo9579+0otRDqduAtr
-	 3Bm7bSKTy/g9P/MenHGEiEGqhB8UZ7BSMIbTK+1gG2jymdSjyLPbjdLx6yHLRj7afGlES
-	 U8FdM6kZC5xPnpw6qu9s2g5URW9MXeyb2sWiY8hnW3TQDeMzP0ub2W8//ok2DF+azFQ==
+	t=1797962259;
+	b=0DkKiyMpE9JrFUsWfo9ys5ohxjn7SXW5fqGBy06CGmO08FQcnNgUwZcW7Xh9kMZR8Hsa
+	 G50yDsNvHi+7UyjLBHl5vafHlNQPUQBKJhjjkmiyxflvQlEcKcqDWRl5/N5+vV4BBwJ5i
+	 YlcK2En8AkyIA7wEdpVYdC/A22GaTs5tbmQfnPSBOQUNIBrwBWzZRYVXmd4XGhM/4tR4M
+	 bcGGU7uu/UYGqYiAbfA/pQ9UO3cYLZri2pBprX0deQmy0bsW2g8dxSd/ph5gl7wwkZfjy
+	 G0jDhVfCbfi07sNCWzcKbSZ0k7rSNzPrjr5irLZBljCaGLDa9Ew5l0GHaBMQ4Qu7NjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962259;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HvBH2yEP0zpwRBzLkCb1qFqFswAPmUXUR7V8FSl41f0=;
-	b=EUMCQhu1IAWnhD0SCpVnT+lKrDISumYNqaSVkEStK755pbJH4E4oAf4IkAHuTvTx30fR
-	 YORVa1fpBKu0wSABZrWxrYav7K1/JyKz+6hUTDJNBEdx25IzPRJtMKZ9ajKf4BBFcjFt3
-	 bjUPAs5kdaiC3ic6wHc1TZVPo2uqSC7vTrITW/re+Tm/tEFe57shlUsFTgFXhN0ln3Qoi
-	 JOyH4tRQSCA00SEMHW6DVXXmKgC4jolR1hs8ZOv4yebyr8M62mNmw32cr606KaQziGBi/
-	 ohdZ/+FjR/vHHaQ+KpSJByQGgcP1oTX9cN6xAMhdF2yUw9vHuLvxBzUkKKj/Tme/3Vg==
+	bh=9mAlH3xK+km8TJZCDDRKaDSLH58S7ZQm0g5vaHADpb8=;
+	b=tp5EghFjtowLTCtphAd+ipk2K//3tdR2uCRmD81INtJ2CtVCstp+OrhbgW2iNhAArFwu
+	 1hghfyGfNAOFYvx9ZAKqcX3sMsbc4ZqyHbwHlqT7k/HRGSjGXWnCX/OtwtIF256WC8nk9
+	 J4hujwOKYzX4xq5BFENU01cIRHAzVG0hMzjKABpL5sd03qigu1sS1vWZkKuxNo+0WhJ8r
+	 PvDrKV67DpWKfVuVjSKYqDOrqBwGb/N/BIl5/P+Qw11DDsY+mfzYFqq5D3nuJxwpmXD6S
+	 Vyum/PRaC9tswXG5nQGmdjwzXud+4l+O9YNqOv/SvioAK3nilS7QQm2Kn2qGKswLgSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=evWNwwVZ;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kes6FiCs;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C1D606A336
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 17:57:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3C1D606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE42A606A683
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 17:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE42A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=evWNwwVZ
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ec860521d9so849558f8f.3
-        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 09:57:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kes6FiCs
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so8315095e9.0
+        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 09:57:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962255; x=1798567055; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797962257; x=1798567057; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HvBH2yEP0zpwRBzLkCb1qFqFswAPmUXUR7V8FSl41f0=;
-        b=evWNwwVZIVJeb+1KBY47/wZKB2ce+YDXsheWCBTAJPBCXNSMpZP/XBUtGHMem+1b6W
-         MqmXNjb4eGex1/cgkpTZxIb2aVkojM6UHkpUL1czRl0by7z8wyKm5cBpg7A5gyrsqxLp
-         DN7XoRpEZL/koOuinfT2fK6Omv+oI9N/XlXH4ZzaBYoueJqA2mhy7MpQKmTY868xv38+
-         /m6WFFOxFwXfiygDWxoQF+B7X1lCxxiuiG8VpVbJE3KUCQ5V8mGFy1E+sx/HI/3lNtk+
-         KzSGT0EtcczQhqZUdCqtYzohK1WkDFq6DLRI3TwNNEyDAYrRhjePF7mwBqHBrMfRzfPF
-         6b6A==
+        bh=9mAlH3xK+km8TJZCDDRKaDSLH58S7ZQm0g5vaHADpb8=;
+        b=kes6FiCsG77/uDE0epJlASpKmktj4Mosokf7mrFMMVGIyx6z3/b43kvxpjNetG5urp
+         PkgHTi1BiINUXGZUODs/KzEI9Afwo8ROWtzMlzUZBGWD6flelb6dvnpGkJxyjCXGKH2Y
+         SHDwK1qLHfKB+vI7P0uO/2bRaL7CaTxY1moKZ1EjcM1DrArUzoG/rfX1l/FVmVteTKiS
+         8AYuYa5psdfGreEs0DRL+qpJPrHGKzy2HlLjIBmkQAC6VNn51LN4y4VyuNUcrdlpvFTg
+         +4LhgD09rPhzho4hRwmgd5xOcz7RviHibCeW15biUfBhZKD2zumxKQa1bidhLJICZtiT
+         FYew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962255; x=1798567055;
+        d=1e100.net; s=20260707; t=1797962257; x=1798567057;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HvBH2yEP0zpwRBzLkCb1qFqFswAPmUXUR7V8FSl41f0=;
-        b=qjIcibZpoC6ItV/6KKP+CWGVGtXyfGtirGwswGdvtVofLKxAg/p/TBTV/xqDxXRQrk
-         LtVbbKw8fT/+/oXyCxpbSYmuLcwhGXRDkwvilxrBD1NfAQpYCr2Tti7lXJ4tpWj08fb9
-         j6uryKCQYW0PLcPnrFBf4tPmlKDGnxW1PHVB3ZKN7bzN615gZcpA0bpaFDKMqtm/FBs/
-         ReTcQFo3EMTt2ljRrmBciKOCjV6ulvkSpTB0SWZgyZDZ0yNrBv1amv8H57kxPw527xyI
-         Fi0NkjoP5gmC5Uvyy0qJDFJmVz6xF853tBAX6PXiRkgPuBfrwEYydNIMlL3QT6TFiLJr
-         5ezw==
-X-Forwarded-Encrypted: i=1; AL+hErEMvJNjBJH5jrxvbD4LQL9dYxiC4JBQPeDStf+ZYg+bI/PgWh30gRJcn9luPIRyv2Juv2OGcsbxYvA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUisV8SjNo45dbsitC4q985GEKDpae/IPwq0O+PyO4ljEV1Vyv
-	xkY1tDYNJQLdfTasqBZ12PgJURMJ1GyQT6fQFIbJxhXTuJnia8Yd/rxe
-X-Gm-Gg: AZFdTZe0nEkC9C2Lc1Ziy2t6FsepoqyDCMKTm6QRDenn22RgTUk7KanS1MfJuQqRgkI
-	br92JEg6SXjf0H6fEwxg1l+8x7X83U9W8tiBemdWtlZyUT/esvett8mMLx3G2bygj8PWa+irO3f
-	VbthUNqEHz5jIOCSvdfygEUJ/5UJIkKnVvthbEqwysq/HGkm014doX7saTUnuFEbm6DzlISeLjn
-	ftp2Mw8e9u3ZN3Pb06iffgAq76I/z1xN/DuS/rAkeywG7jL75GWEImlIaPYp6XVGfj08FISCbye
-	OBnDu8YPcUF97V3gJiRZxot218iMsLG3Xag2IYOI39baGqhqTgIi+EMPXSvE7IamT39bR/bh2bO
-	BKbON5My9DPxGicDnX0Z229ae+6NyteFa75efOSQ0o6kjvSgjdsz9Tacps50DBH8g29U+6GIlxG
-	vMz/ZpR3LXKVJYXF8l8tGb7I/pW4xT3k05zQlPU78suHNl1NXrRVyfIpqd0J4QVkFek5PFd+wYY
-	TsTTQmRZv0dY660k7SHhQNMKFuUABBFeKLoNWbNsnQMb6aB/ccYw+204AR0yRQ3qE252sNWOq16
-	m/BgqrmynrOy7dEz3DsSKeBWbT5FCKvw9ipnVVsZWGapxbUzCqhqRioSkrGWDx2LmoveugXP2Uw
-	tFqmQP1xw6Ohg+WyilDJvA/TbQtzigUmUMfbhxtjGQrQwfdYw0OsOqGr3FkPnbfN6PZTfxyaJyG
-	PGImm3LkW4yq9EYem2JWJGATDKK1rBbMA/1G95Yz1hOXWu5kgZBrflHVD2PqUE
-X-Received: by 2002:a05:6000:430e:b0:4e4:eff0:3df2 with SMTP id ffacd0b85a97d-4effb74d577mr5839388f8f.0.1797962255368;
-        Tue, 22 Dec 2026 09:57:35 -0800 (PST)
+        bh=9mAlH3xK+km8TJZCDDRKaDSLH58S7ZQm0g5vaHADpb8=;
+        b=GaK3tC/9xCv+pkUQyGCTyCA/C1I2sF+yCbVZ3vsoQt246lSnqfwzTZzCOkGzFIm529
+         29+BO35QrIKJsXUIqGioVeoz8BC7Z1PFXzWTn6n6RxSzn/xoKiVRF5UwSFNPa9x3k/k1
+         hvOCOLczfiH1xKI2RXanPpL/XurnyyxKRwNf85CYLru/XtDF3YdSUDl3TpKVKYxR6r1X
+         2QniRAYUeeSYyU6p03/SiiZZmdjhwqTEOZxit80ix7wUh3HxbAZFkLm+x5lY+duklLpH
+         SDirrZzCLjl2MQtvq0B3LlS+wwK3wf3EokrXPsEuuwDY0Pt+W4TGZLudWnXalv2CY32G
+         jt3g==
+X-Forwarded-Encrypted: i=1; AL+hErF4r8c92LxluGk7ojcItf3UDF6bIxi79zmpYYtVxJ0qNv1IAMQfIB7w6UOwc5/7A5LYKJb5id9JGp8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfoJunLWp4aBXDl/GnEod9+kvWoGcxbwfHeDLih/bj5SW+Tuqi
+	U7dSxzhjHUcpEC5aexiTu+4x6bDYASH236GuybRAs6cswaBFlo5XCawr
+X-Gm-Gg: AZFdTZce6vroS+q4CDHCBgw7Z3RhLxdhB0k9UEeSAh9WnHc/cbuVYjKMWNL7fYvUO1k
+	VP/8zL/Mjb6dQWUX2UibTN8Gb6Ajkoi+VcwvGeQK+NxXo0OUaIWfqxKmCxbq2xPnkbtwXsfScP7
+	yMnll97VQ6uXtJTUhMp8BiA54drBJGsGGCb0s5+ixmO0K9ZEiECGk1eZRFZslN9B6wB7S9pyi6t
+	NR1raHNSTtS6fmoTTTL2zYPeEROvfX3dEDUNzCE+V107ZFYvk5QzKH0t3qZs/EHf5Uq0OdkLZPm
+	oxbY+PPxp6QNHHaajz9zSAaXdhubRUgkFLWxsguOQOgn6AMsfRywQf2uimjuHTM9EcOWkE0ADgt
+	i3hxEuVNV2k9aP+gSa/kQaytqAGvFhHVKUq1CPYMDM0/z8EuLLmeOMCy0qCI4Cc57YNASUtuKGp
+	U/gXW5VXTkjMDTMZPip77etWDqh678yEfo0EDvzCA35RucVpT/v3n+ek+EiiR8NnplATumIka48
+	3fQ9zMf3hE3DHGsCbbiM1qafn/dMrfRxZsbqcaTv7XnXQW1U1E/OQzodZycoQCelsfFo/Sb62Al
+	pEPTgvlW85YAR4PH4YQBq1bOWs4EivN7InnS44rzT0PeHIAOI7JyVWx8lYQzAKALgW6jM4QKLaA
+	OFj4XbxZ9PxFAFNhmzyc+uEVQ/YCquoCi/ynC9IPdPtHLiTOcMc6F7LnTRpw9I6cq9uQQnm/3tf
+	KJCm+rOBrkbMNI3PPkHheYuYk3F2PXEm0ilB5NFad6NOYlVOssLwox0505lsAf
+X-Received: by 2002:a05:600c:3150:b0:4bd:bc0a:46a7 with SMTP id 5b1f17b1804b1-4bdcf8cffebmr56759235e9.20.1797962257367;
+        Tue, 22 Dec 2026 09:57:37 -0800 (PST)
 Received: from Mac.localdomain ([188.121.20.5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm8663347f8f.26.2026.12.22.09.57.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm8663347f8f.26.2026.12.22.09.57.36
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 09:57:35 -0800 (PST)
+        Tue, 22 Dec 2026 09:57:37 -0800 (PST)
 From: Mateusz Sikora <ms1qaz@gmail.com>
 To: Johan Hovold <johan@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -89,9 +89,9 @@ Cc: Oliver Neukum <oneukum@suse.com>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Mateusz Sikora <ms1qaz@gmail.com>
-Subject: [PATCH v5 1/7] USB: core: factor out waiting for an urb to become idle
-Date: Tue, 22 Dec 2026 18:57:26 +0100
-Message-ID: <20261222175732.58496-2-ms1qaz@gmail.com>
+Subject: [PATCH v5 3/7] USB: cdc-acm: poison the read urbs together
+Date: Tue, 22 Dec 2026 18:57:28 +0100
+Message-ID: <20261222175732.58496-4-ms1qaz@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261222175732.58496-1-ms1qaz@gmail.com>
 References: <20261222175732.58496-1-ms1qaz@gmail.com>
@@ -106,61 +106,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-usb_kill_urb() and usb_poison_urb() both wait on usb_kill_urb_queue
-until the urb's use_count drops to zero, that is until the urb has been
-given back and its completion handler has returned. Move that wait into
-a helper, so that the next patch can wait for several urbs without
-open-coding it.
+The read urbs are poisoned one at a time when the port is closed and
+when the device is suspended or disconnected, and each usb_poison_urb()
+waits for the host controller driver to give the urb back.
 
-No functional change.
+Use usb_poison_urbs() so that all unlinks can be handled together.
+acm_submit_read_urb() does not log the -EPERM returned for a blocked
+urb.
+
+Time in ms spent in acm_poison_urbs() when closing the port of an
+ESP32-C3's USB-Serial/JTAG (60 closes), and in usb_dev_suspend() for
+the device during s2idle with the port open (10 suspends before, 20
+after), median and maximum:
+
+                         before        after
+  close, xHCI (Intel)    1.5   2.5     0.37  0.45
+  close, OHCI (A20)      17.0  17.9    2.0   2.1
+  suspend, xHCI          1.5   3.1     0.25  0.42
+
+On OHCI each urb waits for a 1 ms frame; what is left after the change
+is one frame for the control urb and one for all the read urbs together.
+
+The "after" column was measured with an earlier version of these
+helpers, which unlinked the urbs in array order with usb_unlink_urb().
+As usbcore is built in on these machines, the helpers were copied into
+the cdc-acm module.
 
 This patch and its description were drafted with an AI assistant
 (Claude) and reviewed and tested by me.
 
-Suggested-by: Oliver Neukum <oneukum@suse.com>
 Signed-off-by: Mateusz Sikora <ms1qaz@gmail.com>
 ---
- drivers/usb/core/urb.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ drivers/usb/class/cdc-acm.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/usb/core/urb.c b/drivers/usb/core/urb.c
-index ae0d61b50..ec302a61c 100644
---- a/drivers/usb/core/urb.c
-+++ b/drivers/usb/core/urb.c
-@@ -681,6 +681,15 @@ int usb_unlink_urb(struct urb *urb)
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 666969ffd..f076de825 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -155,8 +155,7 @@ static void acm_poison_urbs(struct acm *acm)
+ 	usb_poison_urb(acm->ctrlurb);
+ 	for (i = 0; i < ACM_NW; i++)
+ 		usb_poison_urb(acm->wb[i].urb);
+-	for (i = 0; i < acm->rx_buflimit; i++)
+-		usb_poison_urb(acm->read_urbs[i]);
++	usb_poison_urbs(acm->read_urbs, acm->rx_buflimit);
  }
- EXPORT_SYMBOL_GPL(usb_unlink_urb);
  
-+/*
-+ * Wait until an URB that has been blocked and unlinked is idle, that is
-+ * until it has been given back and its completion handler has returned.
-+ */
-+static void usb_wait_urb_idle(struct urb *urb)
-+{
-+	wait_event(usb_kill_urb_queue, atomic_read(&urb->use_count) == 0);
-+}
-+
- /**
-  * usb_kill_urb - cancel a transfer request and wait for it to finish
-  * @urb: pointer to URB describing a previously submitted request,
-@@ -722,7 +731,7 @@ void usb_kill_urb(struct urb *urb)
- 	smp_mb__after_atomic();
- 
- 	usb_hcd_unlink_urb(urb, -ENOENT);
--	wait_event(usb_kill_urb_queue, atomic_read(&urb->use_count) == 0);
-+	usb_wait_urb_idle(urb);
- 
- 	atomic_dec(&urb->reject);
- }
-@@ -772,7 +781,7 @@ void usb_poison_urb(struct urb *urb)
- 		return;
- 
- 	usb_hcd_unlink_urb(urb, -ENOENT);
--	wait_event(usb_kill_urb_queue, atomic_read(&urb->use_count) == 0);
-+	usb_wait_urb_idle(urb);
- }
- EXPORT_SYMBOL_GPL(usb_poison_urb);
- 
+ static void acm_unpoison_urbs(struct acm *acm)
 -- 
 2.54.0 (Apple Git-157)
 
