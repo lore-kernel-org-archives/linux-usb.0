@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970625;
-	b=qnCaFY+76DIMX/07Bxj+VamXtx88dF9cwSv7JgLm98RHYq2NjzV1UkSCRnb+jroXhJjZ
-	 hatrruLck2E/FlbbbyTs4Q3Ji+4pRxLsbLBV/M4ZHBSVVHyX4H9FKSiG2HynWBIVIHw7M
-	 uljcf6zolNv5EVnw+OjUhddkd1l9EkcGjypn/iF9vIR5jkHHlseDEHz05K6Dqmx90L/vX
-	 3Rp22HUAIoauARxqIPO7tW7JRESZOKd3Qopm2Z140aIUHCofG7voDIJPSwAYfeurBi4yH
-	 q41JD27eKSpXHhSiyWFdegt9+pf/zCpvBHbJGFPeG9ka2d/g+7zoCCP/7cnoMw/Z2cA==
+	t=1797970752;
+	b=PmjIbwRAujSF46evscjV5xbTX3gBZ3C/jhs5l1aAV0TNATVzo0+vcMzo1kMxBI0Gl5rL
+	 n7lhljSYFi+1J/Q5LH3Cv03Jxj3haW4bblEdbmSyQWJpxkHUXaVShK/9Iu3sCTHstYWkB
+	 eOEk6qB8RBCbCJFb1U6SvIajKMw2IVdbxUuQO6DV77awGSPEFtrkJRzxaasCf4oVIgNLC
+	 Qz/1ln2P/XHd6+UDFAVWdfdLecYPewEfnf2sXGEaVXVpLEhLB0Qd3o/fV+s+m7ZLI2/CT
+	 /ToW2+8kMF/b0ZXZUegNIx4RWuJhr5i1C2X8HQE4EaKD8QVLecnDsxFXuFoKmXbfnDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970625;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
-	bh=YdmQ73GLL5gp1wVBlfa3vUuMquEXZUZNnlyUlOhgD+w=;
-	b=5IAJ00al+su2rWSZ1DXojXAzojlu+qs7SKRoJ6fDqykgHjls4GbJlhMoRQCqRL2KN7TH
-	 ssSExH0Ioy5u6YVIN66YnZJuNcCuHG6KSkkXMi1kj2heP4RexRzj03uQOOzW0o5HpMEYs
-	 GRNJhs4JPKkWom2SyeJtf96TNnxl5TIK90TZLqjWhReBxdIhUd3CWwVWwn337YB5Ff1Jl
-	 UsP7lqakl+jEOMCFGqe4myc/c/HKB7hjG3m6+Z3rsNspHn25qkQBARjyOYhXuEUjRNRlG
-	 /hnfRJhTPZ04Z2IZqUzzGZTyctey27b0/Ng4fPexhfAPco3ZzGfhIkLFh0w6ZpfMfLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970752;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=6GqkhRTMgKpXqoFhGBKT4XNCcsrCATGL6/Ik28Nb+zw=;
+	b=OjsdKLZbUTkxlhEteA9LKOo0Q2frW97FFl+zdgR6ef12OtS3b+0tsct0akCzrbsP2ySa
+	 QondykZbfnICJKhiW7KlOru/Z+qOhxPZTts3ZlUdjbcXGoPBHy2hMA6eyFVcRutEvjg8Z
+	 1IZ0yRoj3W7pSodrT5vFTSf3n+d5+BBA8XTdlR/0Aqw3msiNVx5OkDN08nb2cV0FufOf3
+	 IapenS6IutA8HYyyQxfE5a3efVLUKZ0ranjckyHqmSn3a8pzn82z2ltj3CskcJc6Vq8Pj
+	 /rmAUv6voJsnwAuIhGyzZg63omqJwTUP/FZxqVJHulRRUMp0DpwkaEI8g2gouUQWarA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=dbhdnzszlnakda762oud2yj7pm.protonmail2 header.b=k7Mr21Zr;
-	arc=none smtp.remote-ip=79.135.106.96
-Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hzUN3J4A;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B171F606A337
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 20:17:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B171F606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B9A606A336
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 20:19:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B9A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=dbhdnzszlnakda762oud2yj7pm.protonmail2 header.b=k7Mr21Zr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=dbhdnzszlnakda762oud2yj7pm.protonmail2; t=1797970620;
-	x=1798229820; bh=YdmQ73GLL5gp1wVBlfa3vUuMquEXZUZNnlyUlOhgD+w=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=k7Mr21ZrU0yECllxnhGJcHeDncuErHt2yqhBvZkoLlCy45ftRSUNo3tUMWkhPSnD+
-	 3KCww5l0gnYqjwqg8IwrFISA+LXLKhVNxVuu3P/2ag0UzGLDXPjocimgJkCWqPSilm
-	 bkIDggL4sMnRGrNW4zl+7jLjrmRZ/2tsgUiBUdfoCZIVhMWrQRpqfm2cL5hVqnWH5U
-	 KmL21aoknDhSYix3iiuUAn5tPq1UPf9QEuxML+FEyDF2xaKZ+WhuWWN/vgF3M8QERk
-	 ILYR80K5yAbyyYWyhlL2OIfgGgx1QW4kkG46gu68TsUkz3nIrjx/Luu65icvOtcZFN
-	 oREhaS68Rn1vw==
-Date: Tue, 22 Dec 2026 20:16:56 +0000
-To: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>
-From: stephanbotesIT <stephanbotesIT@proton.me>
-Cc: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>
-Subject: [PATCH 0/3] usb: core: harden config, companion, and BOS descriptor parsing
-Message-ID: <_tQCVIlaUKxO7vj87uyr9xSpUc1glwDccBxoAMfidnhCMCwAIPPLRLJlWF-uT0dy77z3CEpFVzQ7woBTwI60BInCX4KvdMmwYWZCntofo2s=@proton.me>
-Feedback-ID: 69923590:user:proton
-X-Pm-Message-ID: 5878200dbc22c02670c304b9b2640a8dc5814637
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hzUN3J4A
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f533b196e9so15384745ad.1
+        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 12:19:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797970751; x=1798575551; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6GqkhRTMgKpXqoFhGBKT4XNCcsrCATGL6/Ik28Nb+zw=;
+        b=hzUN3J4ABjGuAknQtQoCWLR1KV/3gARg7HpZyss0j89aClRdWvAtHKGJRkL9l1led8
+         rzrbvmoL5Fb8VJwSxOoJBZxDBnUwqss/ViAHXIWVsDgCHznKplt9gx9yck5X/+jDQEzT
+         ls6qGksqbwjJnZR3UkaMKqK0MF3G7oZ/9Oow07OZM2BxWVvFprhaqC8n+OjGwCIRIUl/
+         ng5hPnxRGaRQafy4CYMrploPWX2kRY3ilR/J6UjJxS5qPPjzm20Krn+NZOuJonex4q04
+         3IenmExbtYvNwyoweCFRg4IT0ArVpZP4nTVCcUB9mVdxKamwTySixDatiuyhjAoIBzIc
+         ASNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797970751; x=1798575551;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6GqkhRTMgKpXqoFhGBKT4XNCcsrCATGL6/Ik28Nb+zw=;
+        b=J16sdV+mpFrYthOtKceDrdqy5LCqbXh9JqZFtqykSd2wDHq6FYbaibwpYfDZ0OiSHU
+         8YxG9zrroIW248iNjMvZYveYIa3GqNffYQBj6wQa1NGUyLvY9cCfM3IwwRqG5pGEwbU4
+         wFI8AJCQmiPDLB5bk7TI5qx47hlQgemCfUxR/HZQjSt/ppIA3CNSx2zAPa/08PXoigyZ
+         doAQsm6b6DCiC6OpODHORW6L6lZIQfyofOgHV0JaU44wjIEf5HvBh6eqOzrLj0GhVqB4
+         PnIPhzuZICVZGf/VVmNnm5TRSyKoohq3JBVd/g3FUdnO2IK0MsHDex7LP1VTmMhOAapw
+         GI0Q==
+X-Forwarded-Encrypted: i=1; AL+hErEnFAXlyMz6yRUsopFuvADZC3MLFqfRw+MY3PiVzAX7kA9Y0DXjczjQEM5pryWWLUA3yx57D6n1S2Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8wFJC2xi4yomaMhaPzuXZz9byJG1sROcXVBEpQoAfUMS2fgIV
+	YT3xmUSkovwAWwWzBKUctSbDR5jakgqXFCYWuCd+NSSVF9h1PLeGNMYUKSpJ95JemWBUo2SS+X+
+	bQgN09RWBOvLuvS1WyJy4vJ/B5o2y2w60aA==
+X-Received: from plcr3.prod.google.com ([2002:a17:903:143:b0:2f5:671e:7903])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:e5c3:b0:2ea:192a:13b8 with SMTP id d9443c01a7336-2f7722f96ecmr26302535ad.20.1797970750987;
+ Tue, 22 Dec 2026 12:19:10 -0800 (PST)
+Date: Tue, 22 Dec 2026 20:19:10 +0000
+In-Reply-To: <20261222-amd-usb4-rp-no-msi-v1-2-2edac94e0a1d@amd.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,217 +78,32 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/mixed;
- boundary="b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU"
+Mime-Version: 1.0
+References: <20261222-amd-usb4-rp-no-msi-v1-0-2edac94e0a1d@amd.com> <20261222-amd-usb4-rp-no-msi-v1-2-2edac94e0a1d@amd.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222201910.464524-1-rathodpriyank@google.com>
+Subject: Re: [PATCH 2/3] PCI/portdrv: Allow quirks to disable native PME per device
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Mika Westerberg <westeri@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Andreas Noever <andreas.noever@gmail.com>, Yehezkel Bernat <YehezkelShB@gmail.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, linux-usb@vger.kernel.org, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, "S, Sanath" <Sanath.S@amd.com>, 
+	"Natikar, Basavaraj" <Basavaraj.Natikar@amd.com>, "Mario Limonciello (AMD)" <superm1@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
---b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Hey Mario,
 
-Hi Greg,
+Since the UR/DPC issue happens while the Root Port is in D3hot,
+disabling native PME permanently also drops in-band PM_PME from
+downstream tunneled devices whenever the Root Port stays in D0.
 
-This series addresses three descriptor-parsing bugs found during review
-of Linux 7.4 drivers/usb/core/config.c (3 patches, +31/-7 lines):
+Also, get_port_device_capability() clears PMEIE without clearing
+PCI_EXP_RTSTA_PME, and neither runtime resume nor pci_acpi_wake_dev()
+clears it either, which can break ACPI runtime wakeup. Clearing pme_poll
+would also avoid 1s polling in D3hot before the first ACPI wake.
 
-1/3 usb: core: reject short configuration descriptors before memcpy
-    usb_parse_configuration() copies USB_DT_CONFIG_SIZE bytes from
-    buffer into config->desc without checking size >=3D USB_DT_CONFIG_SIZE.
-    When the second fetch returns fewer than 9 bytes, memcpy() reads
-    uninitialized kmalloc() bytes past result. Check size first and
-    return -EINVAL.
-
-2/3 usb: core: validate companion and BOS descriptor bLength fields
-    The SSP isoc, eUSB2 isoc, and SuperSpeed endpoint companion parsers
-    check remaining buffer size without validating bLength, and the BOS
-    capability loop does not reject cap->bLength < sizeof(*cap).
-    Validate bLength against sizeof(*h) / USB_DT_*_SIZE and remaining
-    size in all four paths.
-
-3/3 usb: core: compute SS endpoint max_tx from clamped fields
-    usb_parse_ss_endpoint_companion() clamps bMaxBurst and bmAttributes
-    into ep->ss_ep_comp.*, but computes max_tx from raw desc->*,
-    allowing cpu_to_le16(max_tx) to wrap to 0. Use ep->ss_ep_comp.* and
-    clamp isoc/int max_tx to U16_MAX.
-
-Testing:
-- Compiled drivers/usb/core/config.o on Linux 7.4 x86_64 (make W=3D1):
-  0 errors, 0 warnings.
-- Verified boundary logic in a userspace C11 ASan/UBSan harness.
-- scripts/checkpatch.pl --strict: 0 errors (split-string warnings in
-  1/3 and 2/3 cleaned up; sequential patch -p1 apply verified).
-- Not yet tested on physical devices with malformed descriptors.
-
-Notes:
-- Drafted with AI assistance and reviewed before sending.
-- Attach 0001..0003.patch from outgoing-first-series/ (or send inline
-  via git send-email) so diff tabs and line endings stay intact.
-- Real Fixes: tags should be verified via `git blame` on a full Linux
-  git checkout before sending.
-
-Assisted-by: Antigravity
-Signed-off-by: Stephan Botes <stephanbotesIT@proton.me>
----
- drivers/usb/core/config.c | 38 ++++++++++++++++++++++++++++++-------
- 1 file changed, 31 insertions(+), 7 deletions(-)
---b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU
-Content-Type: text/x-patch; name=0003-usb-core-fix-ss-ep-comp-max-tx-overflow.patch
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename=0003-usb-core-fix-ss-ep-comp-max-tx-overflow.patch
-
-RnJvbTogU3RlcGhhbiBCb3RlcyA8c3RlcGhhbmJvdGVzSVRAcHJvdG9uLm1lPgpUbzogR3JlZyBL
-cm9haC1IYXJ0bWFuIDxncmVna2hAbGludXhmb3VuZGF0aW9uLm9yZz4KQ2M6IGxpbnV4LXVzYkB2
-Z2VyLmtlcm5lbC5vcmcKU3ViamVjdDogW1BBVENIIDMvM10gdXNiOiBjb3JlOiBjb21wdXRlIFNT
-IGVuZHBvaW50IG1heF90eCBmcm9tIGNsYW1wZWQgZmllbGRzCgp1c2JfcGFyc2Vfc3NfZW5kcG9p
-bnRfY29tcGFuaW9uKCkgY2xhbXBzIGJNYXhCdXJzdCBhbmQgYm1BdHRyaWJ1dGVzCmludG8gZXAt
-PnNzX2VwX2NvbXAuKiwgYnV0IHRoZW4gY29tcHV0ZXMgbWF4X3R4IGZyb20gdGhlIHVuY2xhbXBl
-ZAp3aXJlIGRlc2NyaXB0b3IgZGVzYy0+Ki4gV2l0aCBiTWF4QnVyc3Q9MjU1LCBNdWx0PTQsIGFu
-ZCBtYXhwPTEwMjQsCm1heF90eCByZWFjaGVzIDEwNDg1NzYgKDB4MTAwMDAwKSwgd3JhcHBpbmcg
-Y3B1X3RvX2xlMTYobWF4X3R4KSB0byAwLgpFdmVuIHdpdGggY2xhbXBlZCBiTWF4QnVyc3Q9MTUs
-IGFuIFNTUCBpc29jIGRlc2NyaXB0b3Igd2l0aCBNdWx0PTQKYW5kIG1heHA9MTAyNCB5aWVsZHMg
-NjU1MzYgKDB4MTAwMDApLCBhbHNvIHdyYXBwaW5nIHRvIDAuCgpDb21wdXRlIG1heF90eCBmcm9t
-IGVwLT5zc19lcF9jb21wLiogYW5kIGNsYW1wIGlzb2MvaW50IG1heF90eCB0bwpVMTZfTUFYLgoK
-QXNzaXN0ZWQtYnk6IEFudGlncmF2aXR5ClNpZ25lZC1vZmYtYnk6IFN0ZXBoYW4gQm90ZXMgPHN0
-ZXBoYW5ib3Rlc0lUQHByb3Rvbi5tZT4KLS0tCiBkcml2ZXJzL3VzYi9jb3JlL2NvbmZpZy5jIHwg
-MTcgKysrKysrKysrKystLS0tLS0KIDEgZmlsZSBjaGFuZ2VkLCAxMSBpbnNlcnRpb25zKCspLCA2
-IGRlbGV0aW9ucygtKQoKLS0tIGEvZHJpdmVycy91c2IvY29yZS9jb25maWcuYworKysgYi9kcml2
-ZXJzL3VzYi9jb3JlL2NvbmZpZy5jCkBAIC0xODEsMTUgKzE4MSwyMCBAQAogCQllcC0+c3NfZXBf
-Y29tcC5ibUF0dHJpYnV0ZXMgPSAyOwogCX0KIAotCWlmICh1c2JfZW5kcG9pbnRfeGZlcl9pc29j
-KCZlcC0+ZGVzYykpCi0JCW1heF90eCA9IChkZXNjLT5iTWF4QnVyc3QgKyAxKSAqCi0JCQkoVVNC
-X1NTX01VTFQoZGVzYy0+Ym1BdHRyaWJ1dGVzKSkgKgorCWlmICh1c2JfZW5kcG9pbnRfeGZlcl9p
-c29jKCZlcC0+ZGVzYykpIHsKKwkJbWF4X3R4ID0gKGVwLT5zc19lcF9jb21wLmJNYXhCdXJzdCAr
-IDEpICoKKwkJCShVU0JfU1NfTVVMVChlcC0+c3NfZXBfY29tcC5ibUF0dHJpYnV0ZXMpKSAqCiAJ
-CQl1c2JfZW5kcG9pbnRfbWF4cCgmZXAtPmRlc2MpOwotCWVsc2UgaWYgKHVzYl9lbmRwb2ludF94
-ZmVyX2ludCgmZXAtPmRlc2MpKQorCQlpZiAobWF4X3R4ID4gVTE2X01BWCkKKwkJCW1heF90eCA9
-IFUxNl9NQVg7CisJfSBlbHNlIGlmICh1c2JfZW5kcG9pbnRfeGZlcl9pbnQoJmVwLT5kZXNjKSkg
-ewogCQltYXhfdHggPSB1c2JfZW5kcG9pbnRfbWF4cCgmZXAtPmRlc2MpICoKLQkJCShkZXNjLT5i
-TWF4QnVyc3QgKyAxKTsKLQllbHNlCisJCQkoZXAtPnNzX2VwX2NvbXAuYk1heEJ1cnN0ICsgMSk7
-CisJCWlmIChtYXhfdHggPiBVMTZfTUFYKQorCQkJbWF4X3R4ID0gVTE2X01BWDsKKwl9IGVsc2Ug
-ewogCQltYXhfdHggPSA5OTk5OTk7CisJfQogCS8qCiAJICogd0J5dGVzUGVySW50ZXJ2YWwgPiBt
-YXhfdHggaXMgYm9ndXMsIGJ1dCBVU0IzIHNwZWMgZG9lc24ndCBmb3JiaWQgdGhlIG9wcG9zaXRl
-LgogCSAqIEV4cGVyaWVuY2Ugc2hvd3MgdGhhdCB3Qnl0ZXNQZXJJbnRlcnZhbCA8IHdNYXhQYWNr
-ZXRTaXplIG9uIGNvbW1vbiBpbnRlcnJ1cHQgSU4K
-
---b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU
-Content-Type: text/x-patch; name=0001-usb-core-validate-short-config-descriptor-length.patch
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename=0001-usb-core-validate-short-config-descriptor-length.patch
-
-RnJvbTogU3RlcGhhbiBCb3RlcyA8c3RlcGhhbmJvdGVzSVRAcHJvdG9uLm1lPgpUbzogR3JlZyBL
-cm9haC1IYXJ0bWFuIDxncmVna2hAbGludXhmb3VuZGF0aW9uLm9yZz4KQ2M6IGxpbnV4LXVzYkB2
-Z2VyLmtlcm5lbC5vcmcKU3ViamVjdDogW1BBVENIIDEvM10gdXNiOiBjb3JlOiByZWplY3Qgc2hv
-cnQgY29uZmlndXJhdGlvbiBkZXNjcmlwdG9ycyBiZWZvcmUgbWVtY3B5Cgp1c2JfcGFyc2VfY29u
-ZmlndXJhdGlvbigpIGNvcGllcyBVU0JfRFRfQ09ORklHX1NJWkUgYnl0ZXMgZnJvbSBidWZmZXIK
-aW50byBjb25maWctPmRlc2Mgd2l0aG91dCB2ZXJpZnlpbmcgc2l6ZSA+PSBVU0JfRFRfQ09ORklH
-X1NJWkUuIFdoZW4KdXNiX2dldF9jb25maWd1cmF0aW9uKCkgcmVjZWl2ZXMgZmV3ZXIgdGhhbiA5
-IGJ5dGVzIG9uIHRoZSBzZWNvbmQKZGVzY3JpcHRvciBmZXRjaCwgYmlnYnVmZmVyIGNvbnRhaW5z
-IHVuaW5pdGlhbGl6ZWQga21hbGxvYygpIGJ5dGVzIHBhc3QKcmVzdWx0LCBzbyBtZW1jcHkoKSBy
-ZWFkcyB1bmluaXRpYWxpemVkIGhlYXAgbWVtb3J5LgoKQ2hlY2sgc2l6ZSA8IFVTQl9EVF9DT05G
-SUdfU0laRSBiZWZvcmUgY29weWluZyBhbmQgcmV0dXJuIC1FSU5WQUwuCgpOb3RlOiBEcmFmdGVk
-IHdpdGggQUkgYXNzaXN0YW5jZTsgdmVyaWZ5IEZpeGVzOiBjb21taXQgdmlhIGBnaXQgYmxhbWVg
-CmFuZCByZXZpZXcgZXZlcnkgbGluZSBiZWZvcmUgc2VuZGluZyB1bmRlciBTaWduZWQtb2ZmLWJ5
-LgoKQXNzaXN0ZWQtYnk6IEFudGlncmF2aXR5ClNpZ25lZC1vZmYtYnk6IFN0ZXBoYW4gQm90ZXMg
-PHN0ZXBoYW5ib3Rlc0lUQHByb3Rvbi5tZT4KLS0tCiBkcml2ZXJzL3VzYi9jb3JlL2NvbmZpZy5j
-IHwgNyArKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgNyBpbnNlcnRpb25zKCspCgotLS0gYS9kcml2
-ZXJzL3VzYi9jb3JlL2NvbmZpZy5jCisrKyBiL2RyaXZlcnMvdXNiL2NvcmUvY29uZmlnLmMKQEAg
-LTY2NCw2ICs2NjQsMTMgQEAKIAl1OCBpbnVtc1tVU0JfTUFYSU5URVJGQUNFU10sIG5hbHRzW1VT
-Ql9NQVhJTlRFUkZBQ0VTXTsKIAl1bnNpZ25lZCBpYWRfbnVtID0gMDsKIAorCWlmIChzaXplIDwg
-VVNCX0RUX0NPTkZJR19TSVpFKSB7CisJCWRldl9ub3RpY2UoZGRldiwKKwkJCSAgICJpbnZhbGlk
-IGRlc2NyaXB0b3IgZm9yIGNvbmZpZyBpbmRleCAlZDogc2hvcnQgZGVzY3JpcHRvciBsZW5ndGgg
-PSAlZFxuIiwKKwkJCSAgIGNmZ2lkeCwgc2l6ZSk7CisJCXJldHVybiAtRUlOVkFMOworCX0KKwog
-CW1lbWNweSgmY29uZmlnLT5kZXNjLCBidWZmZXIsIFVTQl9EVF9DT05GSUdfU0laRSk7CiAJbmlu
-dGYgPSBuaW50Zl9vcmlnID0gY29uZmlnLT5kZXNjLmJOdW1JbnRlcmZhY2VzOwogCWNvbmZpZy0+
-ZGVzYy5iTnVtSW50ZXJmYWNlcyA9IDA7CS8vIEFkanVzdGVkIGxhdGVyCg==
-
---b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU
-Content-Type: text/x-patch; name=0002-usb-core-validate-companion-and-bos-blength.patch
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename=0002-usb-core-validate-companion-and-bos-blength.patch
-
-RnJvbTogU3RlcGhhbiBCb3RlcyA8c3RlcGhhbmJvdGVzSVRAcHJvdG9uLm1lPgpUbzogR3JlZyBL
-cm9haC1IYXJ0bWFuIDxncmVna2hAbGludXhmb3VuZGF0aW9uLm9yZz4KQ2M6IGxpbnV4LXVzYkB2
-Z2VyLmtlcm5lbC5vcmcKU3ViamVjdDogW1BBVENIIDIvM10gdXNiOiBjb3JlOiB2YWxpZGF0ZSBj
-b21wYW5pb24gYW5kIEJPUyBkZXNjcmlwdG9yIGJMZW5ndGggZmllbGRzCgpUaGUgU1NQIGlzb2Ms
-IGVVU0IyIGlzb2MsIGFuZCBTdXBlclNwZWVkIGVuZHBvaW50IGNvbXBhbmlvbiBwYXJzZXJzCmNo
-ZWNrIHJlbWFpbmluZyBidWZmZXIgc2l6ZSBidXQgZG8gbm90IHZhbGlkYXRlIGRlc2MtPmJMZW5n
-dGggKG9yCmgtPmJMZW5ndGgpIGJlZm9yZSByZWFkaW5nIGZpZWxkcyBvciBhZHZhbmNpbmcgdGhl
-IGJ1ZmZlciBwb2ludGVyLiBJbgpwYXJ0aWN1bGFyLCBoLT5iTGVuZ3RoID09IDAgaW4gdGhlIGVV
-U0IyIGxvb3AgZG9lcyBub3QgYWR2YW5jZSBidWZmZXIsCmFuZCBjYXAtPmJMZW5ndGggPCBzaXpl
-b2YoKmNhcCkgaW4gdXNiX2dldF9ib3NfZGVzY3JpcHRvcigpIGFsbG93cwp6ZXJvLWxlbmd0aCB1
-bmtub3duIGNhcGFiaWxpdHkgZGVzY3JpcHRvcnMgdG8gc3BpbiB1cCB0byAyNTUgdGltZXMgb3IK
-cGFyc2Ugb3ZlcmxhcHBpbmcgaGVhZGVycy4KClZhbGlkYXRlIGJMZW5ndGggYWdhaW5zdCBzaXpl
-b2YoKmgpIC8gVVNCX0RUXypfU0laRSBhbmQgcmVtYWluaW5nIHNpemUKaW4gYWxsIGZvdXIgcGF0
-aHMuCgpBc3Npc3RlZC1ieTogQW50aWdyYXZpdHkKU2lnbmVkLW9mZi1ieTogU3RlcGhhbiBCb3Rl
-cyA8c3RlcGhhbmJvdGVzSVRAcHJvdG9uLm1lPgotLS0KIGRyaXZlcnMvdXNiL2NvcmUvY29uZmln
-LmMgfCAxNCArKysrKysrKysrKysrLQogMSBmaWxlIGNoYW5nZWQsIDEzIGluc2VydGlvbnMoKyks
-IDEgZGVsZXRpb24oLSkKCi0tLSBhL2RyaXZlcnMvdXNiL2NvcmUvY29uZmlnLmMKKysrIGIvZHJp
-dmVycy91c2IvY29yZS9jb25maWcuYwpAQCAtNTUsNiArNTUsNyBAQAogCSAqLwogCWRlc2MgPSAo
-c3RydWN0IHVzYl9zc3BfaXNvY19lcF9jb21wX2Rlc2NyaXB0b3IgKikgYnVmZmVyOwogCWlmIChz
-aXplIDwgVVNCX0RUX1NTUF9JU09DX0VQX0NPTVBfU0laRSB8fAorCSAgICBkZXNjLT5iTGVuZ3Ro
-IDwgVVNCX0RUX1NTUF9JU09DX0VQX0NPTVBfU0laRSB8fAogCSAgICBkZXNjLT5iRGVzY3JpcHRv
-clR5cGUgIT0gVVNCX0RUX1NTUF9JU09DX0VORFBPSU5UX0NPTVApIHsKIAkJZGV2X25vdGljZShk
-ZGV2LCAiSW52YWxpZCBTdXBlclNwZWVkUGx1cyBpc29jIGVuZHBvaW50IGNvbXBhbmlvbiBmb3Ig
-Y29uZmlnICVkIGludGVyZmFjZSAlZCBhbHRzZXR0aW5nICVkIGVwIDB4JVguXG4iLAogCQkJIGNm
-Z25vLCBpbnVtLCBhc251bSwgZXAtPmRlc2MuYkVuZHBvaW50QWRkcmVzcyk7CkBAIC03Nyw3ICs3
-OCwxMSBAQAogCXdoaWxlIChzaXplID49IFVTQl9EVF9FVVNCMl9JU09DX0VQX0NPTVBfU0laRSkg
-ewogCQloID0gKHN0cnVjdCB1c2JfZGVzY3JpcHRvcl9oZWFkZXIgKilidWZmZXI7CiAKKwkJaWYg
-KGgtPmJMZW5ndGggPCBzaXplb2YoKmgpIHx8IGgtPmJMZW5ndGggPiBzaXplKQorCQkJYnJlYWs7
-CiAJCWlmIChoLT5iRGVzY3JpcHRvclR5cGUgPT0gVVNCX0RUX0VVU0IyX0lTT0NfRU5EUE9JTlRf
-Q09NUCkgeworCQkJaWYgKGgtPmJMZW5ndGggPCBVU0JfRFRfRVVTQjJfSVNPQ19FUF9DT01QX1NJ
-WkUpCisJCQkJYnJlYWs7CiAJCQlkZXNjID0gKHN0cnVjdCB1c2JfZXVzYjJfaXNvY19lcF9jb21w
-X2Rlc2NyaXB0b3IgKilidWZmZXI7CiAJCQllcC0+ZXVzYjJfaXNvY19lcF9jb21wID0gKmRlc2M7
-CiAJCQlyZXR1cm47CkBAIC0xMzIsNiArMTM3LDEyIEBACiAJCQkJCWVwLT5kZXNjLndNYXhQYWNr
-ZXRTaXplOwogCQlyZXR1cm47CiAJfQorCWlmIChkZXNjLT5iTGVuZ3RoIDwgVVNCX0RUX1NTX0VQ
-X0NPTVBfU0laRSB8fCBkZXNjLT5iTGVuZ3RoID4gc2l6ZSkgeworCQlkZXZfbm90aWNlKGRkZXYs
-CisJCQkgICAiaW52YWxpZCBTdXBlclNwZWVkIGVuZHBvaW50IGNvbXBhbmlvbiBkZXNjcmlwdG9y
-IGJMZW5ndGggJXUgKHJlbWFpbmluZyAlZCksIHNraXBwaW5nXG4iLAorCQkJICAgZGVzYy0+Ykxl
-bmd0aCwgc2l6ZSk7CisJCXJldHVybjsKKwl9CiAJYnVmZmVyICs9IGRlc2MtPmJMZW5ndGg7CiAJ
-c2l6ZSAtPSBkZXNjLT5iTGVuZ3RoOwogCW1lbWNweSgmZXAtPnNzX2VwX2NvbXAsIGRlc2MsIFVT
-Ql9EVF9TU19FUF9DT01QX1NJWkUpOwpAQCAtMTExMSw3ICsxMTIzLDggQEAKIAlmb3IgKGkgPSAw
-OyBpIDwgbnVtOyBpKyspIHsKIAkJY2FwID0gKHN0cnVjdCB1c2JfZGV2X2NhcF9oZWFkZXIgKili
-dWZmZXI7CiAKLQkJaWYgKHRvdGFsX2xlbiA8IHNpemVvZigqY2FwKSB8fCB0b3RhbF9sZW4gPCBj
-YXAtPmJMZW5ndGgpIHsKKwkJaWYgKHRvdGFsX2xlbiA8IHNpemVvZigqY2FwKSB8fCBjYXAtPmJM
-ZW5ndGggPCBzaXplb2YoKmNhcCkgfHwKKwkJICAgIHRvdGFsX2xlbiA8IGNhcC0+Ykxlbmd0aCkg
-ewogCQkJZGV2LT5ib3MtPmRlc2MtPmJOdW1EZXZpY2VDYXBzID0gaTsKIAkJCWJyZWFrOwogCQl9
-Cg==
-
---b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU
-Content-Type: text/x-patch; name=0000-cover-letter.patch
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename=0000-cover-letter.patch
-
-RnJvbTogU3RlcGhhbiBCb3RlcyA8c3RlcGhhbmJvdGVzSVRAcHJvdG9uLm1lPgpUbzogR3JlZyBL
-cm9haC1IYXJ0bWFuIDxncmVna2hAbGludXhmb3VuZGF0aW9uLm9yZz4KQ2M6IGxpbnV4LXVzYkB2
-Z2VyLmtlcm5lbC5vcmcKU3ViamVjdDogW1BBVENIIDAvM10gdXNiOiBjb3JlOiBoYXJkZW4gY29u
-ZmlnLCBjb21wYW5pb24sIGFuZCBCT1MgZGVzY3JpcHRvciBwYXJzaW5nCgpIaSBHcmVnLAoKVGhp
-cyBzbWFsbCBzZXJpZXMgYWRkcmVzc2VzIHRocmVlIGRlc2NyaXB0b3ItcGFyc2luZyBidWdzIGZv
-dW5kIGR1cmluZwpzdGF0aWMgcmV2aWV3IG9mIExpbnV4IDcuNCBkcml2ZXJzL3VzYi9jb3JlL2Nv
-bmZpZy5jOgoKICAxLzMgUmVqZWN0IHRydW5jYXRlZCBjb25maWcgZGVzY3JpcHRvcnMgc21hbGxl
-ciB0aGFuIFVTQl9EVF9DT05GSUdfU0laRQogICAgICBiZWZvcmUgY29weWluZyBpbnRvIGNvbmZp
-Zy0+ZGVzYyAocHJldmVudHMgcmVhZGluZyB1bmluaXRpYWxpemVkCiAgICAgIGttYWxsb2MgbWVt
-b3J5IGFuZCB2YWxpZGF0aW5nIGFnYWluc3QgYm9ndXMgZmllbGRzKS4KICAyLzMgVmFsaWRhdGUg
-Ykxlbmd0aCBhZ2FpbnN0IGRlc2NyaXB0b3Igc2l6ZXMgaW4gdGhlIFNTUCBpc29jLCBlVVNCMgog
-ICAgICBpc29jLCBhbmQgU1MgZW5kcG9pbnQgY29tcGFuaW9uIHBhcnNlcnMsIGFuZCBicmVhayBv
-dXQgb2YgdGhlIEJPUwogICAgICBjYXBhYmlsaXR5IGxvb3Agd2hlbiBjYXAtPmJMZW5ndGggPCBz
-aXplb2YoKmNhcCkgdG8gYXZvaWQgc3RhbGxpbmcKICAgICAgb3Igb3ZlcmxhcHBpbmcgcGFyc2Vz
-IG9uIG1hbGZvcm1lZCBkZXNjcmlwdG9ycy4KICAzLzMgQ29tcHV0ZSB3Qnl0ZXNQZXJJbnRlcnZh
-bCBmcm9tIHRoZSBjbGFtcGVkIGVwLT5zc19lcF9jb21wIGZpZWxkcwogICAgICBpbnN0ZWFkIG9m
-IHJhdyBkZXNjLT4qLCBhbmQgY2xhbXAgaXNvYy9pbnQgbWF4X3R4IHRvIFUxNl9NQVggdG8KICAg
-ICAgcHJldmVudCB1MTYgdHJ1bmNhdGlvbiB0byAwLgoKVGVzdGluZzoKLSBDb21waWxlZCBkcml2
-ZXJzL3VzYi9jb3JlL2NvbmZpZy5vIG9uIExpbnV4IDcuNCB4ODZfNjQgd2l0aCBgbWFrZSBXPTFg
-CiAgKDAgZXJyb3JzLCAwIHdhcm5pbmdzKS4KLSBWZXJpZmllZCBib3VuZGFyeSBsb2dpYyBpbiBh
-IHVzZXJzcGFjZSBDMTEgQVNhbi9VQlNhbiBoYXJuZXNzLgotIFJhbiBzY3JpcHRzL2NoZWNrcGF0
-Y2gucGwgLS1zdHJpY3Q6IDAgZXJyb3JzIGFjcm9zcyBhbGwgMyBwYXRjaGVzCiAgKDIgcHJlLWV4
-aXN0aW5nLXN0eWxlIHNwbGl0IHF1b3RlZC1zdHJpbmcgd2FybmluZ3MgaW4gMS8zIGFuZCAyLzM7
-CiAgMy8zIGlzIHNwb3RsZXNzKS4KLSBOb3QgeWV0IHRlc3RlZCBvbiBwaHlzaWNhbCBkZXZpY2Vz
-IHdpdGggbWFsZm9ybWVkIGRlc2NyaXB0b3JzLgoKTm90ZTogUGF0Y2hlcyB3ZXJlIGRyYWZ0ZWQg
-d2l0aCBBSSBhc3Npc3RhbmNlIGFuZCBzaG91bGQgYmUgcmV2aWV3ZWQgYnkKdGhlIHNlbmRlciBi
-ZWZvcmUgc2VuZGluZyB1bmRlciBTaWduZWQtb2ZmLWJ5LiBQbGVhc2UgYWxzbyBsb29rIHVwIHJl
-YWwKRml4ZXM6IHRhZ3Mgd2l0aCBgZ2l0IGJsYW1lYCBvbiBhIGZ1bGwgTGludXggZ2l0IGNoZWNr
-b3V0IGJlZm9yZSBzZW5kaW5nLgoKU2lnbmVkLW9mZi1ieTogU3RlcGhhbiBCb3RlcyA8c3RlcGhh
-bmJvdGVzSVRAcHJvdG9uLm1lPgotLS0KIGRyaXZlcnMvdXNiL2NvcmUvY29uZmlnLmMgfCAzOCAr
-KysrKysrKysrKysrKysrKysrKysrKysrKysrKystLS0tLS0tCiAxIGZpbGUgY2hhbmdlZCwgMzEg
-aW5zZXJ0aW9ucygrKSwgNyBkZWxldGlvbnMoLSkK
-
---b1=_5axUTLmlhIMkx13Lr8kwXtRtHaYYUtKQE50PXMoT5JU--
-
+Thanks,
+Priyank
