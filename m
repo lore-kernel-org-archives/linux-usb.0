@@ -1,61 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922418;
-	b=4rOoy1DV8RRuFj6e+hl3JSQbS6NaAjHR6nJmDdy1GsDoifYp4Nh98xRhGm5j1ebHMERq
-	 z/wBTHO80/5Jo0OeMB8fOfNQMNOR4z1C0fEIP73C2g7DOFGp7XkrCEuEmd53k34UKr0bW
-	 YkEmKfVTJac6qF5FZGBaTvo2GApUl83YACH03GWcDs2gGabyghTFobVi/cPQbxWEiB2OZ
-	 ciqDlQtqyEX3VHtc4B3mMQNNzJQE9l86G97UUq/VFZoWz4DrBCn9J1a0b+2iFItvSRMkX
-	 obukJ2vutf98xTd331DqaFY/LT2ONubQZPEaSQqqAl4oqwDkGXtoVZIPEaXvCirdZ0g==
+	t=1797922748;
+	b=ffWvAUzBTrHsDuNKcDjtGqfHPYxo/TsC8alNpHsXo3/Gl4B4XV9ULfVrQ0XVxDoF+tqX
+	 FVAAGcYgp0jEhXUWzeYURK5yROtqjBAiEjvmjGksBqxtHoEPt5xLZS+6laLSUbNF/7E7g
+	 mxx92EndJuMr2fmvo7oGC9obgF0WtsanvB9iezkGBgEfMx7/45fV956Tb3iZ+3r0wnt/w
+	 2Hni6cAz65JLPSngnFjeoQ/Yp1oRCJgCYgy9jmFHRb+4HqVwZtvUsQce4qfNFjvqfeYe6
+	 3wSPvf3CfetNsZMyS/pMnoR8GY6ZOVla0DUb2K7Dl62EnVu6Dv1ZX64jP1+NdKMSGCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922418;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=BO+BoIFfJz+oYFSKJh+AT31h3hgM32VTiCFMRicNR/0=;
-	b=oikdP5GdmxnOBjEs3Jedvm9sXz+TFNT5ux7ZDK/pJgspqYQf0J34pPslbigEj3REAUQC
-	 VsrADCAPtTATwBsjg125pbJHe9oMgGyUthn2vtBi3Ko2zYL4WHuDsCOh7O+dV2RHYBTHz
-	 N4noSWDtC+sr6nf9JgYZDKlqfWfsxdw0ttFDBDHeVxmrUiys70eSR9YDwdZBxhsdbDtZP
-	 QcAxvQIzWj4n3lcU6Vb/L/eb5MkEOLOBEPTgCVN8fB0pMYWYc5ZRdq/dva/SVdcVXNOpZ
-	 YqNym2zdX7D7xk4iYGzyBfLy1axIgVtOc0/FHSqXUZRgt2l7J+hucLPVEKieWn3MW5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922748;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:Subject:
+	 From:To:Cc:Content-Type;
+	bh=VSTyUcHQxu3SMYnrKWNaWlcUbRbTz3o0mK49X7JUC48=;
+	b=mIP969/JgIjZBQSQIccelyJ+pG785f7KqlkEFK9h3IykMUZwpZLX/ZlOUrln32lLAZdT
+	 ycXkoOXWTBVT5yMpqggVWSup7Zar12j7SzspZ3TexqPtUTjNvlh/MN9QkofTLCNlxP3nu
+	 fIrqGoqxgr6/+KbHOyAYX/mfXr1bZYNv/eEWHEUN8W/ykWiyKn8rgBd82s+d6fX01g/LO
+	 /4bWOQs8owbR9fldJMs2XXnfYTN8vhxRiLMKnSry1COk+622kIOLBczhj1H+PHITQKbGg
+	 ihbYNJNXvkxZ1eZG+hBO61GEVYlka5nhzWmaM73nkMmrVlOCdp35caau1/sTc0elWDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mRsRU4PL;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4379606A31A;
-	Tue, 22 Dec 2026 06:53:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4379606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmv1Xf0l;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63151606A688
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 06:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63151606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mRsRU4PL
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmv1Xf0l
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f7316bfdd6so5855725ad.3
+        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 22:59:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=BO+BoIFfJz+oYFSKJh+AT
-	31h3hgM32VTiCFMRicNR/0=; b=mRsRU4PLvqwvpZprC+RGo7QpQp8kleQxy6wxR
-	0Qf7OZ5mlQPfv9/qbiPnmML7qAjp32dcmQ1nDBFF/Wps/6z4XC1jvSy4eMjqBvG/
-	CPPqdL8yNO+vFpblMN9JmBLTYybFxkYRQbKPrHrxIaqFxGby5IVjqPzZGL+M9Ndt
-	zn5ugs=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgD36xZpHiprIGqMAA--.54539S2;
-	Tue, 22 Dec 2026 14:53:29 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S12;
-	Tue, 22 Dec 2026 14:53:29 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH] usb: misc: uss720: release asynclock before unlinking URBs
-Date: Tue, 22 Dec 2026 14:51:56 +0800
-Message-ID: <179792231622.288180.12695664051143732518@whu.edu.cn>
-In-Reply-To: <179789966362.243262.3902460585785971597@whu.edu.cn>
-References: <179789966362.243262.3902460585785971597@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=google.com; s=20260707; t=1797922748; x=1798527548; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VSTyUcHQxu3SMYnrKWNaWlcUbRbTz3o0mK49X7JUC48=;
+        b=dmv1Xf0lXhDDVxz0evS5XvsTgyFzX3lYNUP8Lys9KGUnN/XJNFraqCFN/aLSyYTjYX
+         oRagPB3RG3cU7PGxOIEnvjeA9OYD0j7PZZmtp2dgBqJXq8Ny8XL/WqY8OWlcUfbwf4nb
+         hiAzcuruGH158utYmwHNmc5UaDDgkx5syysG528SQFYeRy5NvlxbghcaRv2HuLeykDw0
+         nO6svYZowgXbT4pOt3TNRz++M/GMxFuCaPTz+gRstPJSiFLvo0tP6dybzPTIsU2jpbRN
+         OtM0GEy+gt91R2wtuJLgMg5PSW/K9XBJK6EG6bAigm14X2fLpMPjK3qrANROILPOYGBV
+         SDLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797922748; x=1798527548;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VSTyUcHQxu3SMYnrKWNaWlcUbRbTz3o0mK49X7JUC48=;
+        b=hZBYB4twOzRardKyKn7XSLnW7Ho2GPUN2F7IPrOLCPfNJasi3i9ljUu1N/Iwx5/cjZ
+         Ktn2C4xb53EC2gMdiQo4n6n3DMu8cEXK+DohUz1TXo3RBzhqKohXeVBQx3BGsx8mGTHk
+         VrAzyhrVOnqDZDJbqfiki9yOMozs4C+eKXqPVhS8lYtb88Cjdz09m7if/fX5Vfg0xH3K
+         WDJdKbGbMiYtSKXu01ZZPguZgeB0BEgknbPlCPc3X76GGMKuf5j08YqYrD/frGTAjDPk
+         OJ8zOqMVngkViq8Vm0YAUv94DoO1CnenDmmPUAkD6w6E2VDX+Dhp4RopKkm9kq6ReYSA
+         gFxQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCIhF1u+/b2RGhC4LFVbZEY5xfOV/kkvfSJ97/Y0zvvzJzVJJy3fgjYc+8nD0gNZPJGQc1Dk8kOrg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBbZpxMHQuf8q+88OfLOz2vpEvPRtaYuH9STIzS3TpGJHTV1kz
+	iK1V7Sm6z8rUf3zxq39NwP+ZHa4kNMKcIgIO4h4QzbDSpuKLZCK4fe3J6AO0QFNhHldY3bF4Nor
+	C2szsbpF+MQq7rctlxQ==
+X-Received: from plei20.prod.google.com ([2002:a17:902:e494:b0:2f7:4961:94c8])
+ (user=rdbabiera job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:fc85:b0:2f7:13f8:9017 with SMTP id d9443c01a7336-2f772373accmr11354505ad.56.1797922747664;
+ Mon, 21 Dec 2026 22:59:07 -0800 (PST)
+Date: Tue, 22 Dec 2026 06:59:05 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,57 +76,169 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgD36xZpHiprIGqMAA--.54539S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7uFyrGr15uw4kAw1kuw45Jrb_yoW8WF43pr
-	W3W34jyF1UAF4IgFs7Ar4DCr18ZayfGrs8JF1rW3y3Ar90q3WDtF1Fqr1UZa98CFn7Cr9r
-	J34vqFs5Ja1DCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkSb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
-	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
-	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41l
-	IxAIcVC0I7IYx2IY67AKxVW7JVWDJwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMI
-	IF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUjnYwUUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUJCGspRmUg6wAAsv
+Mime-Version: 1.0
+X-Developer-Key: i=rdbabiera@google.com; a=openpgp; fpr=0B74D21BCA57BD40083A73A0DB00FC8CD80B20A1
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5433; i=rdbabiera@google.com;
+ h=from:subject; bh=9rmHfgakuwI+pJXF8732O6b6IkCZMu11mvC7ei4N/Ck=;
+ b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLK15HfI6swQs/mv3P4nen3EjoM213Xzji7/luOw/uK0G
+ jmetRXiHaUsDGJcDLJiiizcJZekT4XvdeCwKl4AM4eVCWQIAxenAExk0wVGhtcXF1ctOqeg/HPy
+ 1z9RF5V2/Dm8d2e9duvUpHleHac7pKMY/mn2fOdge952UWrD8xlJfP+r1Aqy1DTjPfgev+c57vg gkAUA
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222065904.3533035-2-rdbabiera@google.com>
+Subject: [PATCH v2] usb: typec: tcpm: stop VDM state machine and skip CC
+ updates on detach
+From: RD Babiera <rdbabiera@google.com>
+To: badhri@google.com, heikki.krogerus@linux.intel.com, 
+	gregkh@linuxfoundation.org
+Cc: kyletso@google.com, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, RD Babiera <rdbabiera@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Greg,
+tcpm_reset_port() does not cancel vdm_state_machine_timer, clear VDM
+state, or reset port->pwr_role. If a Source port detaches with the timer
+armed, it can fire after DRP toggling restarts and reach
+tcpm_ams_finish(). With a stale TYPEC_SOURCE role, that sets static Rp
+and disables DRP while TCPM stays in TOGGLING, blocking detection of
+source-only chargers until a sink attaches or the system reboots.
+Incoming and local Hard Resets likewise leave the VDM timer and state
+active, allowing stale VDM work to clobber port->ams or CC during
+recovery.
 
-Please ignore and drop this v1 patch; I am withdrawing it after catching
-two lifetime/race issues in the proposed fix:
+Add tcpm_reset_vdm_state_machine() to cancel the timer and clear VDM
+state in tcpm_reset_port(), _tcpm_pd_hard_reset(), and HARD_RESET_START.
+Gate vdm_run_state_machine() on port->attached and
+tcpm_can_send_vdm(port->state) on entry and after tcpm_pd_transmit()
+drops and reacquires port->lock, and skip source CC updates in
+tcpm_ams_finish() when detached.
 
-1. In submit_async_request(), rq is added to priv->asynclist before
-   usb_submit_urb(), and if usb_submit_urb() fails it calls
-   destroy_async(&rq->ref_count) directly instead of releasing its
-   references via kref_put().  Taking a reference with
-   kref_get_unless_zero() in kill_all_async_requests_priv() therefore
-   does not prevent destroy_async() from freeing rq/rq->urb and
-   unlinking rq->asynclist concurrently, leading to use-after-free and
-   corruption of the local killed list.
-2. Detaching rq from priv->asynclist before usb_submit_urb() completes
-   can cause usb_unlink_urb() to return -EIDRM and orphan an active URB
-   from later timeouts or uss720_disconnect(), and draining
-   priv->asynclist into a local list also allows a concurrent
-   uss720_disconnect() to return while URBs are still being unlinked.
+Fixes: 0908c5aca31e ("usb: typec: tcpm: AMS and Collision Avoidance")
+Fixes: f1fbd950b59b ("usb: typec: tcpm: Fix wrong handling for Not_Supported in VDM AMS")
+Cc: stable@vger.kernel.org
+Signed-off-by: RD Babiera <rdbabiera@google.com>
+Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
+---
+Changes since v1:
+* Shortened commit message
+---
+ drivers/usb/typec/tcpm/tcpm.c | 59 +++++++++++++++++++++--------------
+ 1 file changed, 36 insertions(+), 23 deletions(-)
 
-The underlying self-deadlock on priv->asynclock (calling
-usb_unlink_urb() under spin_lock_irqsave(&priv->asynclock) when
-completion runs synchronously into async_complete() -> destroy_async()
--> spin_lock_irqsave(&priv->asynclock)) still exists in v7.4-rc4, as
-does the direct destroy_async() call in submit_async_request().
-However, fixing both cleanly likely warrants converting the driver's
-in-flight URB tracking to struct usb_anchor (or refactoring the kref
-lifecycle), which I cannot safely validate without USS720 hardware.
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+index d839695f6f34..9bac681eb34a 100644
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -1122,13 +1122,15 @@ static void tcpm_ams_finish(struct tcpm_port *port)
+ {
+ 	tcpm_log(port, "AMS %s finished", tcpm_ams_str[port->ams]);
+ 
+-	if (port->pd_capable && port->pwr_role == TYPEC_SOURCE) {
+-		if (port->negotiated_rev >= PD_REV30)
+-			tcpm_set_cc(port, SINK_TX_OK);
+-		else
+-			tcpm_set_cc(port, SINK_TX_NG);
+-	} else if (port->pwr_role == TYPEC_SOURCE) {
+-		tcpm_set_cc(port, tcpm_rp_cc(port));
++	if (port->attached && port->pwr_role == TYPEC_SOURCE) {
++		if (port->pd_capable) {
++			if (port->negotiated_rev >= PD_REV30)
++				tcpm_set_cc(port, SINK_TX_OK);
++			else
++				tcpm_set_cc(port, SINK_TX_NG);
++		} else {
++			tcpm_set_cc(port, tcpm_rp_cc(port));
++		}
+ 	}
+ 
+ 	port->in_ams = false;
+@@ -1763,6 +1765,17 @@ static void mod_vdm_delayed_work(struct tcpm_port *port, unsigned int delay_ms)
+ 	}
+ }
+ 
++static void tcpm_reset_vdm_state_machine(struct tcpm_port *port)
++{
++	hrtimer_cancel(&port->vdm_state_machine_timer);
++	port->vdm_state = VDM_STATE_DONE;
++	port->vdm_retries = 0;
++	port->vdo_data[0] = 0;
++	port->vdo_count = 0;
++	port->vdo_retry = 0;
++	port->vdm_sm_running = false;
++}
++
+ static void mod_enable_frs_delayed_work(struct tcpm_port *port, unsigned int delay_ms)
+ {
+ 	if (delay_ms) {
+@@ -2981,23 +2994,15 @@ static void vdm_run_state_machine(struct tcpm_port *port)
+ 	u32 vdo_hdr = port->vdo_data[0];
+ 	u32 response[8] = { };
+ 
++	/* Only run VDM state machine if attached and in a VDM-eligible state */
++	if (!port->attached || !tcpm_can_send_vdm(port->state)) {
++		if (port->vdm_state > VDM_STATE_DONE)
++			port->vdm_state = VDM_STATE_ERR_BUSY;
++		return;
++	}
++
+ 	switch (port->vdm_state) {
+ 	case VDM_STATE_READY:
+-		/* Only transmit VDM if attached */
+-		if (!port->attached) {
+-			port->vdm_state = VDM_STATE_ERR_BUSY;
+-			break;
+-		}
+-
+-		/*
+-		 * if there's traffic or we're not in PDO ready state don't send
+-		 * a VDM.
+-		 */
+-		if (!tcpm_can_send_vdm(port->state)) {
+-			port->vdm_sm_running = false;
+-			break;
+-		}
+-
+ 		/* TODO: AMS operation for Unstructured VDM */
+ 		if (PD_VDO_SVDM(vdo_hdr) && PD_VDO_CMDT(vdo_hdr) == CMDT_INIT) {
+ 			switch (PD_VDO_CMD(vdo_hdr)) {
+@@ -3137,6 +3142,12 @@ static void vdm_run_state_machine(struct tcpm_port *port)
+ 		for (i = 0; i < port->vdo_count; i++)
+ 			msg.payload[i] = cpu_to_le32(port->vdo_data[i]);
+ 		res = tcpm_pd_transmit(port, port->tx_sop_type, &msg);
++		if (!port->attached || !tcpm_can_send_vdm(port->state) ||
++		    port->vdm_state != VDM_STATE_SEND_MESSAGE) {
++			if (port->vdm_state == VDM_STATE_SEND_MESSAGE)
++				port->vdm_state = VDM_STATE_ERR_BUSY;
++			break;
++		}
+ 		if (res < 0) {
+ 			port->vdm_state = VDM_STATE_ERR_SEND;
+ 		} else {
+@@ -5190,7 +5201,7 @@ static void tcpm_reset_port(struct tcpm_port *port)
+ 	tcpm_enable_auto_vbus_discharge(port, false);
+ 	port->in_ams = false;
+ 	port->ams = NONE_AMS;
+-	port->vdm_sm_running = false;
++	tcpm_reset_vdm_state_machine(port);
+ 	tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
+ 	mod_vdm_discovery_cancel_delayed_work(port);
+ 	tcpm_unregister_altmodes(port);
+@@ -6118,6 +6129,7 @@ static void run_state_machine(struct tcpm_port *port)
+ 			port->tcpc->enable_frs(port->tcpc, false);
+ 		port->hard_reset_count++;
+ 		port->tcpc->set_pd_rx(port->tcpc, false);
++		tcpm_reset_vdm_state_machine(port);
+ 		tcpm_unregister_altmodes(port);
+ 		port->nr_sink_caps = 0;
+ 		tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
+@@ -7115,6 +7127,7 @@ static void _tcpm_pd_hard_reset(struct tcpm_port *port)
+ 		break;
+ 	}
+ 
++	tcpm_reset_vdm_state_machine(port);
+ 	if (port->ams != NONE_AMS)
+ 		port->ams = NONE_AMS;
+ 	if (port->hard_reset_count < PD_N_HARD_RESET_COUNT)
 
-Leaving this as a bug report for now; apologies for the noisy v1 patch.
-
-Best regards,
-Keqin Zhang
+base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
