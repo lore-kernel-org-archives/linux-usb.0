@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922846;
-	b=Knz9vfHgwZd17Nojqen8nXHSCgCjzUH4HDHLnYIinerxjZ50BLK+WqTXk7hOGUenmBQw
-	 HWu2SHlDJtuASDN00xUOgTph4vxE/RGGvJ4CgZPViTzoY1J43aL9A6V1217Cy3TPKs17c
-	 B4ERdTgyGLGHWDimxtXLfa0b1/Y1NXRjEqevpr4858DD0wnKIFXg2IupjqeZYh0scJibv
-	 PLGhf3/mTfHm4MvHdiQmGMyLolnG+4Vf64vio+ARmSdjErhji3LU4gHf5Xfnu7laYMlUt
-	 uzARAZdrZtSXI9ArneR9gqmjRJjihFDpuE6vsaIZ+6M+Q8VivsDOAyY1/xsn7wD6pOw==
+	t=1797923722;
+	b=Aau/KmqwuUEsNrZTcMelj+aUs5C1XlUGUTTmFANiVOaiei6+JRmiJJ/NLWI6XiIP6WsY
+	 rWY8jSIPJ/Fs8SylZWOVEI0+plI7vXw58Ffb0pODweulPbBtCEtTz5be3/k2DHOYf9fOx
+	 KcxsB3ryliOgu0pSE7QvDOGFwUsZD51swMjobwTKxzGbYHdilQBM1saZqGWvgTecHucSl
+	 suFvG3bA4c50uHHLKm/1RGaLLHa0E5IGybrcrz1wZGibJv3CW2/k7JiSlE+/C/0gCvdzg
+	 6JI24oJd6JWBJFSnscaiW8Yp08jOGBr7wIxgpTAouA0z8u5tPOCz7f3zPSUihTZ+Mwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923722;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Y6oZD9WSRWWNc8wEg0ALh/bj1J8Rl28jjxi8CGfXcHQ=;
-	b=cakjlU5LlieVMmzFGWYQl2mrKXTC34G3a1oHZPsSdmuET/YVMbLDAlkoOv9F1zA4mtN4
-	 JJBKRt8tOPrQeCHoODeURJTNLWp9YV+O/8KuwmasuXgRUxC2MnmOY2PxqwldNbes81Vv+
-	 NzULqJk8HWiAX9b+ep7Y2ABkMDAwg9xzbyeHRgeTDoTO5q2cNC8xk5bN1CftsoYUulevo
-	 p2gvXcB11/mAjpKO0+uJ5bTvfrCqvMKSe1txMVMWKqLQDHc66Iq8fGzw1GFbX8F3SP4hV
-	 HfJyDA8ZwNxjxVAlGQ79TvkkruUG3y02/TQkRNupENoYi4hLvDaBzfCCZmo2TFYopog==
+	bh=dTMK5qhOq8ANAymrEZBM7/V+ii0e+vgyJczs1y/FRHI=;
+	b=Du+uy7aIPmSkPb3Bc+WVfoMuzBBnzFpD9ntlkmYPpKgZdUnVw+lsWsgpWCJHyGHFhWHE
+	 SHiZy+uu594DVA2eMIKg7bBp71xtBjsK6vjSLlrsYvOhZ2M/c4tb06gS8r2mgp7P2BC3P
+	 DSVpsj0JPc3MBsNgIPQeOhmPyZdOp1oy0BAXS8Wg0rrkBb023JbPAq87xfySjGzhL9Bsk
+	 O/k/ZrAwHgLFpz4sDw2S1I5Uupof3IL3HrKqzP1hWiJPPrXSxy4rmGIL6QXqm/bFryvFp
+	 0p16PZqJPeXHslYIY4Q4k0QIJy6YuXxnHffkDj6vjCJ1NKCyjCqgWv08OhrYKj1WT/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/dTio0x";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSd7T5Da;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20EF606A31A
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 07:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05550606A68C
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 07:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/dTio0x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A061F000D9;
-	Tue, 22 Dec 2026 07:00:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSd7T5Da
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802701F000D9;
+	Tue, 22 Dec 2026 07:15:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797922845;
-	bh=Y6oZD9WSRWWNc8wEg0ALh/bj1J8Rl28jjxi8CGfXcHQ=;
+	s=k20260515; t=1797923721;
+	bh=dTMK5qhOq8ANAymrEZBM7/V+ii0e+vgyJczs1y/FRHI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S/dTio0xGbfdg10bO7FXvkzZTQvBtjg7K0ltjjGH8niVvfJ3+6SubQQkQgY90/Tfr
-	 X6BpO2wwOpc4XO5uG1lmjfe3xrQY1NX+8b87fx7lx8UtX2bGwAjeenzAwK064yfggl
-	 AZi5qzwnUMM25L1c0DxLikJWsHy2R4NWsdH8pyCSWImwiUG83hpgO4s6sKxhsS+hqh
-	 YCo6iHmkI9zL60tSRGuQeM3kVV0MddemdWZEmww/8dMZncCfY/ov2vRBJOz1Sx3sbn
-	 mXjNZq9PcIxfAW/zrCDJFySlbxJVLkePnB3u58fGfAK7mJCt/5B1u9s9yQ5qWaRL7A
-	 qtMygSZW4XgVQ==
-Message-ID: <sashiko-outbox-283905@kernel.org>
+	b=jSd7T5DanUaykcoGtbKLU8h7bmq/xBDayDwN21eHCka5cpSakuzkTC9EiZtyK3AyL
+	 V6FwOnnbm67c6mTXTY8SEmnlSkbW0pO+KDN/5Btnag1uMb+Uhub3hAkYDtc9nf5qqz
+	 0XjCPcoN5PNVUU1RX9VyuizXl9reNc3eisrB5kZdVsZmCq9d/t6I/r/UB5ZG0+Gj5g
+	 a8hY6YH1zJCMe0cxXBYME4QpxcPJ1KftRyNJK1oO8tG1AneEFs8FUqpQfepQxNCFNI
+	 3YkHt69mnJxQCpFqidBqdaYJQ8ESn+IKoYULJjSxuQemNPHJ5cZYjNq1ORDBuldiq2
+	 EcEBzjjRiZCZw==
+Message-ID: <sashiko-outbox-283919@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: dwc2: take hsotg->lock around
- dwc2_gadget_exit_clock_gating()
+Subject: Re: [PATCH v2] usb: typec: tcpm: stop VDM state machine and skip CC
+ updates on detach
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Keqin Zhang" <2024302183046@whu.edu.cn>
+To: "RD Babiera" <rdbabiera@google.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179792201517.243262.12138865342699440840@whu.edu.cn>
-References: <179792201517.243262.12138865342699440840@whu.edu.cn>
+In-Reply-To: <20261222065904.3533035-2-rdbabiera@google.com>
+References: <20261222065904.3533035-2-rdbabiera@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,37 +60,33 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 07:00:45 +0000
+Date: Tue, 22 Dec 2026 07:15:21 +0000
 
-> dwc2_gadget_exit_clock_gating() invokes call_gadget(hsotg, resume),
-> which expects hsotg->lock to be held and performs spin_unlock(&hsotg->loc=
-k)
-> followed by spin_lock(&hsotg->lock).  Unlike dwc2_hsotg_udc_stop() and
-> the interrupt/DRD callers, dwc2_driver_remove() and
-> _dwc2_hcd_urb_enqueue() call dwc2_gadget_exit_clock_gating() without
-> holding hsotg->lock.
+> tcpm_reset_port() does not cancel vdm_state_machine_timer, clear VDM
+> state, or reset port->pwr_role. If a Source port detaches with the timer
+> armed, it can fire after DRP toggling restarts and reach
+> tcpm_ams_finish(). With a stale TYPEC_SOURCE role, that sets static Rp
+> and disables DRP while TCPM stays in TOGGLING, blocking detection of
+> source-only chargers until a sink attaches or the system reboots.
+> Incoming and local Hard Resets likewise leave the VDM timer and state
+> active, allowing stale VDM work to clobber port->ams or CC during
+> recovery.
 >=20
-> When a gadget driver with a ->resume callback is bound, calling
-> dwc2_gadget_exit_clock_gating() unlocked corrupts the spinlock state and
-> returns with hsotg->lock held.  In dwc2_driver_remove(), the subsequent
-> call to dwc2_hcd_remove() -> dwc2_hcd_release() -> dwc2_hcd_free() ->
-> cancel_work_sync(&hsotg->wf_otg) then deadlocks against
-> dwc2_conn_id_status_change(), which acquires hsotg->lock.  In
-> _dwc2_hcd_urb_enqueue(), subsequent acquisition of hsotg->lock
-> self-deadlocks.
+> Add tcpm_reset_vdm_state_machine() to cancel the timer and clear VDM
+> state in tcpm_reset_port(), _tcpm_pd_hard_reset(), and HARD_RESET_START.
+> Gate vdm_run_state_machine() on port->attached and
+> tcpm_can_send_vdm(port->state) on entry and after tcpm_pd_transmit()
+> drops and reacquires port->lock, and skip source CC updates in
+> tcpm_ams_finish() when detached.
 >=20
-> Acquire and release hsotg->lock with spin_lock_irqsave/restore() around
-> dwc2_gadget_exit_clock_gating() in both dwc2_driver_remove() and
-> _dwc2_hcd_urb_enqueue(), matching dwc2_hsotg_udc_stop().
->=20
-> Fixes: 16c729f90bdf ("usb: dwc2: Allow exit clock gating in urb enqueue")
-> Fixes: 401411bbc4e6 ("usb: dwc2: Add exit clock gating before removing dr=
-iver")
+> Fixes: 0908c5aca31e ("usb: typec: tcpm: AMS and Collision Avoidance")
+> Fixes: f1fbd950b59b ("usb: typec: tcpm: Fix wrong handling for Not_Suppor=
+ted in VDM AMS")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+> Signed-off-by: RD Babiera <rdbabiera@google.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179792201517.243262=
-.12138865342699440840@whu.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222065904.3533=
+035-2-rdbabiera@google.com?part=3D1
