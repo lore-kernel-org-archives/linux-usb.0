@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798065655;
-	b=ed5BHyECNeePXXTcPAUKxYjRgxd0lrmePV3XfovAJxQLdfgbxeOaFxReaF6TfwykoGe6
-	 pxedyckvSyVCDjoEFtk1XCS7v1mL2of2O/yXy8u62ntQyb+0ZvkURuNtmNoVM4GMenN3P
-	 qwgSYiMJmH+ZQnyVLTpNG64Rd3pzz/jp//YA2Ezwmci2/vvhiHZ/35wN8y9Czt3Blmwo6
-	 XDIISrmTg8jfU8yXqugacBTi/d0TZ8vgRvO06coEwha6tRfPRJDz8LT8RqKnb75Ay47QO
-	 jiGzwIg6Z8XY2fdEaHRmEgzcipyHab0q0U98BRjnWHURoTJQhKA4oi3UtsiHJBy3/gw==
+	t=1798066187;
+	b=IujjKZKBbMtjahOADBYiELbbFilKucNDkvGglUim6nwnCDDXqQJfkkSLigupnKp+rLeD
+	 4lH4WlDrKmSRKdrMlIq482wVKIHtWABy97aaAiqstkPY+ZEV+azu9Q9NIWy+rjGCnZYvQ
+	 JSBslAGXrkZrMolYTQ1Rn7MNXYfN2CFNd0bDtTpVxQA161AxLrITGLHi7MNEyWznza7Sx
+	 nLg9k2h5NyVHUfWyoLP/v3XXLEzHU0CjQuxylYJipU1f/XheenhRt34pNfpD/VYBhQBpT
+	 cbpTLlRxMdOwiKz7q4yeMlMdJyoyYjlcHy0HXzyvcmFXt+7pxc0g0RZ6XoTcRs9ioSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798065655;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NU5RTTugdGZFABxlmE7/f+wsmWbafUjniZMuMiP0pFA=;
-	b=IwEPDtM0ttjE3G0DM3+DSjhfPPchy2sq+42+y+isjuwk40WwHfil3P5+idlXaVGrWSXj
-	 ik2GGGlilwpspa6JpZ+fJeuxP3R9C+9J0CqcdKIlc3fLK1LiPQYaD1xPqcL6HgySIUgBf
-	 DsMqcFduTFO0BOma9cWBPsOcfSPa8mPJBVFOQriIQPFPSB71HOGEETH4wYGP73L50+ElB
-	 ckZys1WB5LFEQdCG+9gIBJX7cnoc3ARd1lJYm1BgxHGsCOl3A+cWdm8CF+vKuGGBgDoTh
-	 8nIzJatSxlh5BFsoXWpWXJbfR3hN/UOaY0GNb6O63KDU+NSIGfgAPksGRNXYkWjboQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066187;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KvB0+UvqfFouQ4I0KvANLJNZFA9dqNL2apbCvGaK3LE=;
+	b=vUseoRF1XpMTuYCvXmXBBO8h1nk370+z+SA+KLWZInpZ7gnC/1C/dba03BVuqP6QRkPy
+	 Osf5S8gZrO5G5sPrl4hWYem3w/1ot38tw47BJg38M0m3BeWs+7CjbKe7Upr8lSp4nAl7N
+	 O9hOMBDp2oCWJ0IbuvOvPIDvdS8KvAEG2L45voSN1Nv8QJGYCiMM8YOB4232nxyLoeQBI
+	 bUa7cPGvOFVJVfpCIjNQZ+so6eSGc3E1DlLR8lucCc/A1xSKCLPPDVi2SBvpYTY+BwpLS
+	 D7Xh5TNHpO78sa0S6heSzUpsOqKWUI0fp4Le6ToMXDgYxHN78Xo9OPytI7bNbrp9Hnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxVU24R+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dixg0yRq;
+	arc=none smtp.remote-ip=91.218.175.252
+Received: from out-252.mta0.migadu.com (out-252.mta0.migadu.com [91.218.175.252])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10249606A31A
-	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 22:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 566B9606A31F
+	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 22:49:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 566B9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxVU24R+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C976C1F000D9;
-	Wed, 23 Dec 2026 22:40:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798065654;
-	bh=NU5RTTugdGZFABxlmE7/f+wsmWbafUjniZMuMiP0pFA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cxVU24R+/SKa/wrM5T/rRDWM1WRZxwXSjX/89gTjBZCbIo7RAB4lVttdPgcc0IIhd
-	 Z/1HcmK9rzhYnIwe21UlAnIoEKr3pAiq3tx1p96UZAwG59ema/JePKW0e/PJ6jxeR0
-	 tYt7o1K1jR/hPyVwgi5uWFoJYCv/9bvZNTpeipefo6A8nwTZQTsFgkc9b3dfqb4Jsq
-	 JC7ookFkLYM/cwQGMIVmJdAg+HPX5py7Sg9+wKYVhKbEB4R2riysJXfIoSKPWx3s4W
-	 gg0qwsP/hGQTw/YFXxMTtCTZ0/G2Km7/ZeHjvU6E+QBUlqIvVqcTdfoO8sZ24yvPcX
-	 hdTx0i2e7UsCQ==
-Message-ID: <sashiko-outbox-286629@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: core: config: use corrected values for
- wBytesPerInterval limit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stephan Botes" <stephanbotesIT@proton.me>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261224-b4-usb-config-wbytes-v2-1-511149e025f7@proton.me>
-References: <20261224-b4-usb-config-wbytes-v2-1-511149e025f7@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dixg0yRq
+X-Envelope-To: linux-usb@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=n4DkwGMnfhj+5bybVV3hhpeoJuBQgOjyf5np/y+5KpA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798066184; v=1; x=1798670984;
+ b=dixg0yRq6jQfzwZCjFcVBsBTE72UIj8FGjxZVLtT9A3zDqXeQMlXwOuzI9WP/DpJ4bgkSJB2
+ RqSjgUG/sBVHrZyFsmlY43niVyUwfiFhp610EddYIh+tbGldeAStUBOnUBPw04j2eGPfiosKOne
+ 23LihOTLEbG0TEf+c0khcBmw=
+X-Envelope-To: linux-usb@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ca151415a7248a03;
+	Wed, 23 Dec 2026 22:49:44 +0000
+X-Mizu-Trace-ID: ca151415a7248a03
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <384ea350-7428-4bac-ae0f-471fb9cb7252@linux.dev>
+Date: Wed, 23 Dec 2026 22:49:43 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,37 +58,34 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 22:40:54 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] r8152: Initialize the read buffer in
+ generic_ocp_read()
+To: Weidong Wang <weidongw@illinois.edu>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ hayeswang <hayeswang@realtek.com>, linux-usb@vger.kernel.org,
+ netdev@vger.kernel.org
+References: <30ba10f4-a732-44e2-adc1-7e4ab97a3c15@linux.dev>
+ <20261223222448.2860298-1-weidongw@illinois.edu>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261223222448.2860298-1-weidongw@illinois.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> From: Stephan Botes <stephanbotesIT@proton.me>
->=20
-> usb_parse_ss_endpoint_companion() stores corrected bMaxBurst and
-> bmAttributes values in ep->ss_ep_comp when a device reports values that
-> are out of range, but then calculates the wBytesPerInterval limit from
-> the raw descriptor. The limit can therefore be larger than what the
-> endpoint is able to transfer, and an excessive wBytesPerInterval is
-> accepted.
->=20
-> On interrupt IN endpoints, where a wBytesPerInterval smaller than
-> wMaxPacketSize is replaced by the limit, the result can also be zero:
-> with wMaxPacketSize =3D 1024 and bMaxBurst =3D 63 the limit is 65536, whi=
-ch
-> is truncated to 0 by cpu_to_le16().
->=20
-> desc used to point to the stored copy of the descriptor, so the
-> corrected values were used. This was lost when the
-> usb_host_ss_ep_comp structure was removed. Calculate the limit from
-> ep->ss_ep_comp again. Nothing changes for descriptors whose values are
-> in range.
->=20
-> The problem was found by static review with Antigravity, an AI coding
-> assistant. The fix and this changelog were revised with Claude Opus 5.6.
->=20
-> Fixes: 842f16905dfc ("USB: remove the usb_host_ss_ep_comp structure")
-> Signed-off-by: Stephan Botes <stephanbotesIT@proton.me>
-
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-usb-con=
-fig-wbytes-v2-1-511149e025f7@proton.me?part=3D1
+On 23/12/2026 22:24, Weidong Wang wrote:
+> On Wed, Dec 23, 2026 at 09:21:28PM +0000, Vadim Fedorenko wrote:
+>> This change covers the case when the amount of transferred data is less
+>> than size of allocated buffer. Maybe better copy the real transferred
+>> amount of data (ret value of r8152_control_msg())?
+> 
+> That works too. get_registers() is only called from generic_ocp_read(),
+> which with this patch zeroes the caller's buffer first, so copying only
+> ret bytes leaves zeros in the tail, the same result as kzalloc().
+> 
+> I used kzalloc() so that get_registers() does not depend on its caller
+> for that. I can switch to memcpy(data, tmp, ret) in v3 if you prefer.
+kzalloc() is more expensive, plus no need to copy data, that was never
+written, so yes, switch to memcpy(data, tmp, ret)
