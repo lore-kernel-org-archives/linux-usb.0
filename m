@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798034542;
-	b=hCCkiLzoM9gU0GmqZTno5+ZcCVWCjn3c2LnNVmhznKKA2h2HTbUpisnpx0q13gnBYaxd
-	 s2qyTbr2LI4qbDyF8nHey0WhYCLwtuX4hFwN2ChiTY7SLsa3arCucGz7s9E4OE9U0sNCW
-	 IPtivKXqdA+W4cncrso8AlYwi1kMnY8WvbrcjL2Fv76047GeWW4hA+OXk4DYSjra3AsCo
-	 CfQCmcjyF+mFHBM4KWYEYFng+sbfoAcXPFVOwlHcBc1WrZdPP3OAPcPnsubqb6lh/1BhK
-	 Tzl/ajMpPwzJxT1TtXkx1OuHFF9BGAwGnEaHlahMye60z0hiYPFjYAYfuGMsv1KPKag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+ikUl/4vyTpUkxeMgHaZS1BpJoukei6bAaqD1gdEbAI=;
-	b=GAdUc3ZYzdbyTqQqyzW4k1QZIVNIYe+UuSIQLC/N9wOt7F6KA6VwC+ObdltZUp4ddZnu
-	 GJyIHON3t+q+LUKakrdXm5ZenZmnUzFAd/6ZjiGIfqqjFdjKPks8OyLEzeJKymyP3FIGg
-	 oBfRQWS1wgRbO7I0qXRCyXCRZrUBKqeoabo+tqU0jE8Jv85R318OGnW6rKOmlgsDLuCPd
-	 DqGs67D0TVr638rp0uAdKXTpnlGXB8SbMYmMwCf7PjCG6A3BFxbiFuqDxF6WXcY+gC9Ni
-	 aiw/f5zu1sVYQsLr+LXouVNqmhp6pI0AfDnpXa/G/QVkcCi2mDyDrGjebcIbpj/xf2Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=VRAlTM4h;
-	arc=fail smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798034821;
+	b=Iuh+emjXCzFMR5zQCxZvfaP3caH6ItEwOacyHS6s4mw7DdkJ5oY1eDKXJu/ZRbtvHDRu
+	 J58NGvlaH+eLsMEOMBrM3eEHkluyA52uq9kfAGDltX+Un6o4inG0RQ1pjzhCvixVToxON
+	 vB1xv8xRpPPbFbuSPNRsftm/EvitbjELUX2CB1k9nQ62p/zB+hVMS9QRwuwHyh7KeBnm1
+	 v/EaMsXzdZJIZV6YnOXrrayxjgacWzo0xVPiXaVtPiqfo6u4JivGfHkpw/GDqe92CrNWX
+	 3IhbqLhcNKN+WV8aXqvwJoaYOWCVIOIB6hbCuryOA5smywk4qR2VhleBGp45akjjBOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034821;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BsyQPGsNjmM/lyDW0qGE03+7R9ohUn7nulQR/MnFu30=;
+	b=N8OQO6XrDzVeqF/zavl5i7Q3+P1Z0FeTM8h3G3UaV8bUczPj4TK2MXBhhiAFZ+D/0lEl
+	 VeoMzFEo29pWLTbD4qrwSpWxuvByEcP3DyqzxWmWlD68xIEaxCY02dtfFwP7aFLzPb/rL
+	 cb5Y3TVn34X6VF6DLcoFUZATGqq51GTguJjGd9G7PduFifTls3SHKWwpwrnJxb5/sPN1J
+	 m7BuW2ryAFUsGQs61HveQ6llYL/yHA55VnUEf9GoBWfvu+9Ony5r9LODyupeyN12mt1n0
+	 FSjBO+JgmiZgIVKj1IDQHlvkqjNa0NsVWJvoxCTzkoQX68hVglexK0QdOf8ny/Xc3Zg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYyTT9lu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEDE606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 14:02:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBEDE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE10606A31F;
+	Wed, 23 Dec 2026 14:07:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=VRAlTM4h
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f721f49a7eso11690475ad.1
-        for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 06:02:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798034541; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KvnbwgJ4RCmtnnC4/08y0PMY8Yye7gZ7kERnV39U0ZboT12Z8kSxUJcp9jga+3zwpw
-         3bNQV5Y3OSTnFPL9QaKRbZnLSdkObSuTHcHPYR5iL0MXzQMXCahPcEjWtiKjSIC9VE/D
-         8MbSdWA7rgqkReCtbLTeS+GpsILMsY5dqG21vOTq9j0tckKJq/U+m3G1YrOm8kgR8E8n
-         WQTyZaPjmi08pJCqzNwzvYTxxfSGQMCvH0Lmn1JSCrclTVoyNjO35ABZWmsbdoLr3IiO
-         ziFRpxAJftYlNtjNkoCgnIqoxC1/apk4tfRPO2AVp+u8YuWzARnHxmDspkVEw6FzjdmZ
-         b20g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+ikUl/4vyTpUkxeMgHaZS1BpJoukei6bAaqD1gdEbAI=;
-        fh=uD2vE3W9ivwqqD3N0U2ntXZ9mdNaD+DNc+Rg+h9na0s=;
-        b=hllvzoMt+pBf2p95mfn2TqXGL3YstnhuSuG1sJ3ZguoQIgIYPKLjuANMBYbOi+eR9i
-         4X2QgbUIvvpt2auW9WA0bvARZ4y2qg4w3f850vlDqOJepjvXeCaqa4Drttj4fMYygl2J
-         WYEIYu5vJDGLxoT5/5fiRQMsJSdP6k+m2+umcqpYElhy/xJCYTKKzqX+D079JejDMNSO
-         5cZjRPh6GX2f7GtkRbGq14NXjLGqqQ3CJca33b+0edZ5ubKcgBDJiMtEcBDFDfjTcshv
-         2875NF4EEUMggMblm0YGvpAixrlo9H07U/B6K0QBKH/nJNnL4WOGFwRsiiZ3M7Qv4OAL
-         ojdw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798034541; x=1798639341; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+ikUl/4vyTpUkxeMgHaZS1BpJoukei6bAaqD1gdEbAI=;
-        b=VRAlTM4h704qtCVzPtYJkok87Smskmms5ts0h4fH2u1qlTTYrmGMmxRrU1xMUUCuq2
-         txpWDuaE8yzGt2OBs20atj1yTI4oCDnNKpI6RNYOEraQz8xROf4nsVBO8lkCTuQ9CZe1
-         6pyDQnoviY+UHVyI3TEGsCy8kpB4RRYM92YiY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798034541; x=1798639341;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+ikUl/4vyTpUkxeMgHaZS1BpJoukei6bAaqD1gdEbAI=;
-        b=m6ERzSW69gF2IulrkoMzAG4KV4ggwFtCgVgEWInq2JEYhBPSBVVPNxIUwO8OcMOp14
-         jhk9DD1UuZ5K5fYKug0SusLI3WU05ymzYQ9ko7ZxRvyN1elSWJWQI9sNMfuwuNijjFBR
-         CL1aaBu7RrQiGBDznkLj5aa4VZsTfFPSViISS+OezqpEk6ZohktBeDUijxGsiNWWsLj3
-         G75DmLvLgEiGijeVW7cwXua7JkTmuJaN6A8qiSHdBRsmMnNZJzGRCGQgSvGz+ooboHAA
-         phv47/ACt3QYy4ZVC1ara2kO5ouxrO+S3z+T1Z3VQd/TZKWNAdZX2xE8C+D9haDqYeQG
-         c5xA==
-X-Forwarded-Encrypted: i=1; AL+hErEhajgebPjMCJWcXii1Boumg+eVfBSCtuUBqOFmo4PMo2k3aD3dc7ouOmsr+sNebGknbkgXOxv4TZ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEY8k33y8heBtC/Lv6KREkgfUZv7CTjwbWTFJtgo00qw6xf+AnU
-	i06XGevPyA7OLIjF4wZXulf1IIyIsbrbs1/42pmL49khRO3GcAVovOvna+NCQhYmcnWz3fky8Lz
-	/5Zm90BcizSnxPIe71YjsIn2MwHLJPwMif2MUG/U3
-X-Gm-Gg: AZFdTZc8R1345Zd6hc1HwD9db4pqkXNhZMhKMwsLXR7b23GUxo1jG13w4NlvUlGo3kT
-	tI6UmOl3aMtbSFGAnWNcOFJWLcHbofH4rv4mIBirMXVn0asCoukCKqnlHcKGsSRJwZZtRMTqczw
-	68XWMfshsL86aEHIRbrndKaMPW0CcztCR765pJSE1fXce7sc8earKD/eSoN3Gl6nCH56OhTzwvd
-	v1T+TetszNGD4phsJ0w1f9rYa1747TdI6MEZg98/Ok7ttPrtuqdfUEQKEd6AVxVOvoma/lPgIm9
-	ptbHaGF+Xbp/qXmgB0iaVjxGgRh40/nSZdT/i5jWB4jVAYzR5UuwWV2DvB+uFSZBQDIGZijS64y
-	bCmAsqq74WuSamPTb0Y7o7eNZbm8kvCtmCeFxBJ6RFK3ZfepAMHkb9rLhZqwLgVQuYIIMJk/YTy
-	fFmpdy+TZx3W3Qzg==
-X-Received: by 2002:a17:903:2f8d:b0:2f7:349f:a766 with SMTP id
- d9443c01a7336-2f772395afemr45428975ad.33.1798034541248; Wed, 23 Dec 2026
- 06:02:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYyTT9lu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62C511F000DA;
+	Wed, 23 Dec 2026 14:07:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798034820;
+	bh=BsyQPGsNjmM/lyDW0qGE03+7R9ohUn7nulQR/MnFu30=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EYyTT9luEqB2ToXlB0d8xWlb5ih/KQz2VQ80K2vWx38tsi9JoJIBMqxL0cjLGHCWy
+	 hIPZQXnDhWpI8mTyD5XkdnuSjUrxgSxB8ZkKk/G8Jk27es9wZ0xD254F7d7MV3B7Wb
+	 YE5AglOf4s+RbsM6o0NJcV0HP/ujD8IJSZnO0LX28VIhQeh07iLvW3ED3E8aqw/7ts
+	 LTdo2chE+cOUixIyLVlM1vcjdw44JOEzeaeAm95fmxwpZgwXq8LbGCv7q3rMQKqPNX
+	 8sheZ05+g61GJnshiQmymL15m2t5DDg3zK+7q669qPgSBR7Kz/EOc9F0x9/UerBicp
+	 hZf3f/Pwna7+Q==
+Message-ID: <sashiko-outbox-286275@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] PCI/PME: Allow quirks to disable PME interrupts
+ while suspended
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWFyaW8gTGltb25jaWVsbG8gKEFNRCk=?= <superm1@kernel.org>
+Cc: linux-pci@vger.kernel.org, linux-usb@vger.kernel.org
+In-Reply-To: <20261223-amd-usb4-rp-no-msi-v1-1-edf94f443358@kernel.org>
+References: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
+ <20261223-amd-usb4-rp-no-msi-v1-1-edf94f443358@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,71 +61,247 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219062051.2858761-1-acelan@gmail.com>
-In-Reply-To: <20261219062051.2858761-1-acelan@gmail.com>
-From: Andrei Kuchynski <akuchynski@chromium.org>
-Date: Wed, 23 Dec 2026 15:02:08 +0100
-X-Gm-Features: Aa3M54ompxbjgxMrBBKt1sYCXnhzUkqaNWNfVnH8uYkGOowi7X4orYP7KfsfRWI
-Message-ID: <CAMMMRMc7Ozxnk9mm6vKae5xhHYZYK-t2Cvu1Q2F4PCF50rFmyQ@mail.gmail.com>
-Subject: Re: [PATCH v6 1/2] usb: typec: ucsi: stop connector change dispatch
- before unregistering ports
-To: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Amber Kao <amber.kao@ite.com.tw>, 
-	Jeson Yang <jeson.yang@ite.com.tw>, Yaode Fang <Yaode.Fang@ite.com.tw>, 
-	Benson Leung <bleung@chromium.org>, Hsin-Te Yuan <yuanhsinte@chromium.org>, 
-	Jacob Riff <jacob@riff.dk>, Johan Hovold <johan@kernel.org>, 
-	Pooja Katiyar <pooja.katiyar@intel.com>, Guenter Roeck <linux@roeck-us.net>, linux-usb@vger.kernel.org, 
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 23 Dec 2026 14:06:59 +0000
 
-On Sat, Dec 19, 2026 at 7:21=E2=80=AFAM Chia-Lin Kao (AceLan) <acelan@gmail=
-.com> wrote:
->
-> From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
->
-> ucsi_unregister() disables notifications with a fire-and-forget
-> async_control() and then, for each connector, cancels con->work,
-> unregisters the port (draining and destroying con->wq), and finally
-> frees ucsi->connector.  ucsi->ntfy keeps UCSI_ENABLE_NTFY_CONNECTOR_CHANG=
-E
-> set throughout, so a connector change notification delivered before
-> the disable takes effect still makes ucsi_connector_change() queue
-> con->work.  If that happens after cancel_work_sync() for the target
-> connector, ucsi_handle_connector_change() runs against a port being
-> torn down and, once ucsi->connector is freed, takes con->lock in freed
-> memory:
->
->   CPU0                              CPU1
->   ucsi_unregister()
->     async_control(disable ntfy)
->     cancel_work_sync(&con->work)    <backend notification handler>
->     ucsi_unregister_port(con)         ucsi_notify_common(cci)
->                                         ucsi_connector_change()
->                                           schedule_work(&con->work)
->     kfree(ucsi->connector)
->                                     ucsi_handle_connector_change()
->                                       mutex_lock(&con->lock)  <-- UAF
->
-> Clear ucsi->ntfy before cancelling the connector work, so that
-> ucsi_connector_change() ignores the event like it already does before
-> the Connector Change notification is enabled.
->
-> Do it under ppm_lock.  Every command the UCSI core sends runs under
-> that lock, and ucsi_notify_common() dispatches a connector change before
-> it completes the command, so a connector change reported with the
-> completion of a command in flight is queued before the work is
-> cancelled below.  This also stops the disable command from overwriting
-> CONTROL in the middle of a running command.
->
-> Backend notification handlers do not take ppm_lock, so a handler that
-> already passed the check can still queue the work.  This patch only
-> narrows that window; closing it needs the backend to quiesce its
-> notification source before ucsi_unregister().
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] PCI/PME: AB-BA deadlock in pcie_pme_runtime_suspend() via
+  synchronize_irq()
+- [Medium] PCI/PME: runtime resume clears noirq during suspend, breaking
+  irq_wake
+- [Medium] PCI/PME: pcie_pme_suspend() disables PMEIE even when Root
+  Port stays in D0
+- [Medium] PCI/PME: pcie_pme_runtime_suspend() races data->work with D3
+  and drops PMEs
+- [Medium] PCI/PME: pcie_pme_irq() lacks data->noirq check on shared
+  IRQs in D3
+- [Medium] PCI/PME: UAF of pcie_pme_service_data on sysfs unbind vs
+  runtime PM
+- [Low] PCI/PME: pcie_pme_runtime_suspend() persists PMEIE=3D0 in saved
+  PCIe state
+--
 
-This is why, this patch looks more promising
-https://lore.kernel.org/all/20261211161608.1773-2-tvlad744@gmail.com/
+commit 5330a4d28a8960c6308f1822fd7cba9e531780e3
+Author: Mario Limonciello (AMD) <superm1@kernel.org>
 
-Thanks,
-Andrei
+PCI/PME: Allow quirks to disable PME interrupts while suspended
+
+This commit adds a per-device no_d3_pme_irq flag to struct pci_dev and
+wires runtime_suspend and runtime_resume callbacks into pcie_pme_driver
+so quirked Root Ports disable PMEIE and clear PCI_EXP_RTSTA_PME across
+runtime and system suspend, then re-enable PMEIE on resume.
+
+> diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
+> index 4996cc4789f33..210824b387f57 100644
+> --- a/drivers/pci/pcie/pme.c
+> +++ b/drivers/pci/pcie/pme.c
+
+[ ... ]
+
+> @@ -396,6 +401,12 @@ static int pcie_pme_suspend(struct pcie_device *srv)
+>  	bool wakeup;
+>  	int ret;
+> =20
+> +	if (port->no_d3_pme_irq) {
+> +		if (pcie_pme_disable_interrupt(port, data))
+> +			synchronize_irq(srv->irq);
+> +		return 0;
+> +	}
+> +
+
+[Severity: Medium]
+Will pcie_pme_suspend() break in-band PM_PME wakeup from suspend-to-idle
+when the Root Port stays in D0?
+
+pcie_pme_suspend() runs in dpm_suspend before pci_pm_suspend_noirq_common()
+determines whether the Root Port actually leaves D0.  If a downstream
+device stays in D0 and sets skip_bus_pm on the bridge, or if bridge_d3 is
+cleared, the Root Port remains in D0 during s2idle, but PMEIE has already
+been disabled and enable_irq_wake() was skipped.
+
+A wakeup-enabled downstream device in D3hot under that port then loses
+in-band PM_PME wakeup.
+
+[ ... ]
+
+> @@ -439,6 +450,36 @@ static int pcie_pme_resume(struct pcie_device *srv)
+>  	return 0;
+>  }
+> =20
+> +static int pcie_pme_runtime_suspend(struct pcie_device *srv)
+> +{
+> +	struct pcie_pme_service_data *data =3D get_service_data(srv);
+> +	struct pci_dev *port =3D srv->port;
+> +
+> +	if (!port->no_d3_pme_irq)
+> +		return 0;
+> +
+> +	if (pcie_pme_disable_interrupt(port, data))
+> +		synchronize_irq(srv->irq);
+> +
+> +	return 0;
+> +}
+
+[Severity: High]
+Can synchronize_irq() here cause an ABBA deadlock with pciehp_ist() during
+runtime autosuspend?
+
+PME and hotplug share the same MSI/MSI-X vector in
+pcie_port_enable_irq_vec(), and PCIE_PORT_SERVICE_PME is registered before
+PCIE_PORT_SERVICE_HP, so pcie_pme_runtime_suspend() runs before
+pciehp_runtime_suspend() disables hotplug interrupts.  When a hotplug
+interrupt wakes pciehp_ist() just as runtime autosuspend begins:
+
+CPU0 (autosuspend worker)         CPU1 (pciehp_ist)
+----                              ----
+rpm_suspend(&port->dev)
+  /* status =3D RPM_SUSPENDING */
+                                  /* desc->threads_active > 0 */
+  pcie_pme_runtime_suspend()
+    synchronize_irq(srv->irq)
+      wait_event(threads_active)
+                                  pci_config_pm_runtime_get(port)
+                                    pm_runtime_barrier(&port->dev)
+                                      /* waits for RPM_SUSPENDING */
+
+ *** DEADLOCK ***
+
+The same deadlock applies to shared AER and DPC threaded handlers under
+INTx fallback.  Since pcie_pme_probe() only registers a hardirq handler,
+synchronize_hardirq() (or relying on data->lock and data->noirq) avoids
+waiting on sibling services' IRQ threads.
+
+[Severity: Medium]
+What happens if data->work is queued or running when
+pcie_pme_runtime_suspend() runs?
+
+pcie_pme_runtime_suspend() returns 0 without draining data->work or
+checking for a pending PME, and neither pcie_pme_irq() nor
+pcie_pme_work_fn() holds a runtime PM reference on the Root Port.  If
+pcie_pme_work_fn() has already dropped data->lock and is running
+pcie_pme_handle_request():
+
+CPU0 (autosuspend worker)         CPU1 (system_wq)
+pcie_pme_runtime_suspend()        pcie_pme_work_fn()
+                                    spin_unlock_irq(&data->lock)
+  pcie_pme_disable_interrupt()
+  synchronize_irq(srv->irq)
+  return 0
+pci_finish_runtime_suspend()      pcie_pme_handle_request()
+  pci_set_low_power_state()         pci_check_pme_status()  <-- race
+
+Both paths perform unlocked read-modify-writes on PCI_PM_CTRL, and
+pci_check_pme_status() has no PCI_POSSIBLE_ERROR() guard against 0xffff
+reads as the port enters D3.
+
+Conversely, if pcie_pme_irq() queued data->work before pcie_pme_work_fn()
+acquired data->lock, pcie_pme_disable_interrupt() clears PCI_EXP_RTSTA_PME
+and sets data->noirq, causing pcie_pme_work_fn() to exit early and drop
+the wakeup.
+
+[Severity: Medium]
+Does pcie_pme_irq() now touch config space on a runtime-suspended port
+when a shared interrupt fires?
+
+pcie_pme_runtime_suspend() sets data->noirq and lets the port enter D3
+while sibling services sharing srv->irq (pciehp, bwctrl, or other INTx
+devices) stay active, but pcie_pme_irq() never checks data->noirq before
+reading PCI_EXP_RTSTA.
+
+On a port in D3cold this performs an invalid config-space read.  In D3hot,
+if a downstream PM_PME latches PCI_EXP_RTSTA_PME, every subsequent shared
+interrupt writes PCI_EXP_RTCTL, schedules no-op data->work (which exits on
+data->noirq without clearing PCI_EXP_RTSTA_PME), and returns IRQ_HANDLED,
+defeating spurious-IRQ detection.  Checking data->noirq under data->lock
+at the start of pcie_pme_irq() and returning IRQ_NONE avoids both.
+
+[Severity: Low]
+Does clearing PMEIE here leave a stale PMEIE=3D0 in dev->saved_cap_space?
+
+pcie_pme_runtime_suspend() clears PCI_EXP_RTCTL_PMEIE before
+pci_pm_runtime_suspend() calls pci_save_state(), overwriting the probe-time
+saved PCI_EXP_RTCTL with PMEIE=3D0, and pcie_pme_runtime_resume() does not
+refresh the saved state when re-enabling PMEIE.
+
+Any reset or error-recovery path that calls pci_restore_state() without a
+preceding pci_save_state() (such as pcie_portdrv_slot_reset() for an RCEC
+or EEH-recovered port, or pcibios_reset_secondary_bus() via
+host->reset_root_port()) then writes PMEIE=3D0 back to hardware while
+data->noirq remains false, silently disabling PME interrupts.
+
+> +
+> +static int pcie_pme_runtime_resume(struct pcie_device *srv)
+> +{
+> +	struct pcie_pme_service_data *data =3D get_service_data(srv);
+> +	struct pci_dev *port =3D srv->port;
+> +
+> +	guard(spinlock_irq)(&data->lock);
+> +
+> +	if (data->noirq) {
+> +		pcie_clear_root_pme_status(port);
+> +		pcie_pme_interrupt_enable(port, true);
+> +		data->noirq =3D false;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can pcie_pme_runtime_resume() clear data->noirq during system suspend and
+cause an unbalanced disable_irq_wake()?
+
+pcie_portdrv_probe() sets DPM_FLAG_SMART_SUSPEND, so a runtime-suspended
+Root Port stays RPM_SUSPENDED across pci_pm_suspend(), and runtime PM
+remains enabled until device_suspend_late() (or throughout a suspend
+abort).  If a consumer such as pci_config_pm_runtime_get() runtime-resumes
+the port between pcie_pme_suspend() and pcie_pme_resume(),
+pcie_pme_runtime_resume() clears data->noirq and re-enables PMEIE (even on
+non-quirked ports, since it does not check port->no_d3_pme_irq).
+
+pcie_pme_resume() then sees !data->noirq and calls disable_irq_wake()
+without a matching enable_irq_wake(), triggering WARN(1) in
+irq_set_irq_wake() or decrementing another shared driver's wake_depth.
+For a no_d3_pme_irq port, pci_pm_suspend_noirq() also enters D3 with PMEIE
+enabled.  Tracking irq_wake and runtime versus system suspend state
+separately avoids both issues.
+
+[ ... ]
+
+> @@ -461,6 +502,8 @@ static struct pcie_port_service_driver pcie_pme_drive=
+r =3D {
+>  	.probe		=3D pcie_pme_probe,
+>  	.suspend	=3D pcie_pme_suspend,
+>  	.resume		=3D pcie_pme_resume,
+> +	.runtime_suspend =3D pcie_pme_runtime_suspend,
+> +	.runtime_resume	=3D pcie_pme_runtime_resume,
+>  	.remove		=3D pcie_pme_remove,
+>  };
+
+[Severity: Medium]
+Is there a use-after-free of data if pcie_pme_driver is unbound via sysfs
+while parent runtime PM runs?
+
+pcie_pme_driver does not set suppress_bind_attrs, and child pcie_device
+uses pm_runtime_no_callbacks() without enabling runtime PM, so
+__device_release_driver() does not pin the parent Root Port against
+runtime PM.  Because pcie_port_device_iter() reads dev->driver without
+holding device_lock(&srv->device):
+
+CPU0 (sysfs unbind)               CPU1 (parent runtime PM)
+__device_release_driver()
+  pcie_pme_remove()
+    kfree(data)
+                                  pcie_port_device_iter()
+                                    /* dev->driver still set */
+                                    pcie_pme_runtime_resume()
+                                      guard(spinlock_irq)(&data->lock)
+                                        <-- use-after-free
+  device_unbind_cleanup()
+    dev->driver =3D NULL
+
+Since pcie_pme_runtime_resume() dereferences data unconditionally, this
+affects all PCIe Root Ports, not only those with no_d3_pme_irq set.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-amd-usb4-r=
+p-no-msi-v1-0-edf94f443358@kernel.org?part=3D1
