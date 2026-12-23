@@ -1,49 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034001;
-	b=NVfLvMr09esqBehoX0+nQTt5NlPblLBU4bwqAswfNq2gPrg1nVWx7QJPoz03clEAkM4i
-	 kCu63JQjLhm9WT2BTwRShCyDtCCeDnb575JhLJmVaMgGu4f/BGfopCtxrTr+XOh4AGaW6
-	 BaqsVxqzmBfWgmDP4HjnHe8RRrp1sYRwb3NkbcGN2CsMIHhoar787in/Nao0JNJNMeDFk
-	 1GtooGyn2y37m+XtEPxqP5bUnkBjDnEfRpQDfEipLqeo3HghL21re28szmFdqNzTVzQLK
-	 jgQ8ehZ9d08NYbwOslCMRFSE+hiArOIfIn3S4IOednR+7kE0YhZdxMjbSMZgDTjILXQ==
+	t=1798034451;
+	b=wpFZhkQja9fzur1944otYF7c2TfLvxJIT97UxjBeLrIVjYsLl2aY4R/xwcHt0J9tMkxD
+	 TTtEcfV2upZVUaxdxCwv1l5dBSqVp/OAcxXBlZi6WglFK5OF/cytHndlcqhwWJN3Q4+/k
+	 AEifwsLkb+RoyCyG8k+Pd68QSSbk6kwaCEmhJsn6mpvhBmXQomOvQGHh6mMBXq031y9Rw
+	 FMRAw+hL8EENzNQjEpVbNxAOoS+WdH07qFJniMhkO25r30r28rX2gwYlHEsnMA3768n6K
+	 5oT0IzcC76rq/uxmyDD0sSt+N28llp7m0JGlF04eMmN1pzLYkYZ8dXojYRu4YeU5KRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034001;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=2G7qa6W2x4Ni4MWapPRl8pi/SHO7k2VCbuu6T+rlkcM=;
-	b=bpTsrsZBAVIcw5hvnOsFj+5T/PIFgKRyE7x2UVwqNZrYRA7tQXPYEuEfoihS41hqM6R5
-	 E6Usz3ursl6JFjrCBax9Vt/HbSyFS8MNDoI4jeT7kyfaT2Rx1OBhXIcaOKlb8PLizn9Zu
-	 zEvV0miyHgk+SCx7HlSPFFpaRYC9Cx7OYdqjQkpwXV5rfOtmaqss1IbATVab8bgO6HOde
-	 pbO2ym41gIdUeOUNkN2ajkQsZ+GxKhwmpeOpc1Lrqc1Ql8w3kkvznh5EOm/bTDSplEyfS
-	 aCgw624MaGuXbajVi/qvUb17vTtVpI9aacsan3ssjjf5gJivlzwiWtr/7x4DWhdHJsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034451;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+/59ldjI9t+7DUeS10d1WOsq3pUO0pMaXcXeCMnfznM=;
+	b=sHanmfx+31mHEwJ38EoT9Wy7etVtUX2R7lw0CCSOVXUEY2l/EpS9J8YAH6zTJujuZJ6h
+	 Im1a1STBA0DGCst8RubL2iNzlDpE8zN0NyguoFWTNT8hk7COU7+qrJt3qWe5j21NIUriX
+	 u6flVnIjwdpqBBkQ4zxHHw2XsYvRC8kB5mVaYw1lciAo4ltNXEoGn6WswHEF3+3LbpSEK
+	 wQmysNrXLxlj8mHDuboJe4g/5kwbJ6r7+WxG8L/jhXqIUUh6RzPYhy0S3I8QZz25XUhPC
+	 97L2qFf6sYQ2nrb7O/kP+zyJmb3vtdIhOFLZsn0KOTa6VyqhuGyd11wRa3W9NBPPX3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLuRgt8f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=laPJ2j1p;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3F5606A684;
-	Wed, 23 Dec 2026 13:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB87606A31A
+	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 14:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB87606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLuRgt8f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE0661F000DB;
-	Wed, 23 Dec 2026 13:53:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034001;
-	bh=2G7qa6W2x4Ni4MWapPRl8pi/SHO7k2VCbuu6T+rlkcM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BLuRgt8fMz0kFXaz3Oq43rBECtlVmo/cnT18W+UOGGwA+1kj4TvKdcnLoUg2ws8kR
-	 GbGEp8chI9rFeNqnsIndsW+GaT4L5EmtNuXmIAYzrQdUh/JzQHn5tujGz0vnqsT7vH
-	 a12E/RXcuBANzV2JryadzblLA7cujfHw1KHYUzs5h9BacSguEO9FVkdmUGsWpLvHCC
-	 ieHz/NWzwKaUNDccXCOs4hlGBuQpWPsuY6LeDwQPqLphI7dUc/apQow+ZY1ss5Xe7e
-	 d4LkUH3O1l7K2y/Xi+WQ4CuPqQ6QgGqMynLCexOpXL4LcY2Tsax8tVaCtWzu3zzal5
-	 mdV+0vHOKASDQ==
-From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Wed, 23 Dec 2026 07:53:04 -0600
-Subject: [PATCH 2/2] x86/PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
- Root Ports
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=laPJ2j1p
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c56b64846dbso353427566b.1
+        for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 06:00:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1798034449; x=1798639249; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+/59ldjI9t+7DUeS10d1WOsq3pUO0pMaXcXeCMnfznM=;
+        b=laPJ2j1pIyyZLJ3G1OJJ+jeC7WAsWFrdTG4EbLa3w764GkcCF6nqyu9dLeGyReJLVY
+         fB0HTQ60fLTpVQc/90kasGPw7znnrZrXY4nRZPSpgNWBUtuKhtWP60c0XNfJ99e8Tt30
+         vIAKOVjbLGdx/ZSxlPZ4cuZlJcKABR/B/fxYc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798034449; x=1798639249;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+/59ldjI9t+7DUeS10d1WOsq3pUO0pMaXcXeCMnfznM=;
+        b=Blwr/arwRBJiG2mZ9INs7GI3ZZKsx/ol9J+V87uicEYqCmhKT3kszIlaDdddW5t7IN
+         q1tOIfdkSMPU9Uqx/vEt493SbB/B1r9vpCyHKkDqIhEdWqSkkeDHMDknTBFjPM7cee2c
+         I7tdbhOFE7Pl7PtgI9gUPJwfglG0QD5BrZWqpvJEXaNO0p5zIfWisvZbGdZaQ4FKSFz2
+         JWLLTPtMgmor0T9UAI/m9VsLbQi3w5GPHBYDr7q/rLek7rAnxcs147Z5zomPfgA6LAZE
+         rkN56kXHNhTEKmSeq4yHkLc8xq97bYl3P9fjEssxnPHxIfwtXkunLoq7uixAFV+iot/A
+         wdZg==
+X-Forwarded-Encrypted: i=1; AL+hErHSPRK1OSOLirYBKWjF7/mvTxtgD3ktgDGJVadNf7P4gRRpkivmvWQ403z2UYktwlpPmSFTVchbkxQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFa8/LGyYMPz10FNME0+Sw+FtuuU6THDstwLG9w5tgoH+JeLVSJ
+	GES4dJEVxyO9pOHIDyyJ6Z6sbGi8SrhDmVbP/wcTdDTR+pnLPjCt49znyYYOmeivnw==
+X-Gm-Gg: AZFdTZeRRyreeSVsS/nDeWd7VIb/ETqLsLevNZx238+LbbzGKi/QKdw65Oz+elXOxmC
+	XLVAPgyQYpBLQEbY/O6s4Oc+YJ7fA9fj1RF3ZV9WDNgXbBCHgWkfqKwZgjDRqnEX2VmIg/OMgYe
+	fRapAsBziylFK6BwolOKXydhtD/F0ci7yLa83MWdd4UKvXXJeY7fHpKAfejDTOYYT74bnW1USta
+	bw/1/JfRhQFJ44hHYug11au7AUDE/PGDKPpxuYCLopTBZ0cR9bBB/FCFPLirNlocAbBPit6kePi
+	RebJmt1WT6m/mx+syteni3Kt9ikBMDzsm0TZBmvRkLjpOnyvviHJIVF32sYXH3NC4lwJ+5z3j8M
+	yPOeZtXMJAB7JJ8diO0UxCTk1x85/wO16HSex1ptlZo67wpFPOn+pvPZeOJWIgDbRxbH77+o0LR
+	pRSdoyxm17FyzrqlJrrwARBwJDEWuvRak8Qy7OW/ztLPkNcIYu5xalZdbv7UrAACViBm7W0tcD8
+	LyAK85fL2zWh2Uf2SdqXxE5VAMdKL7oTCbKFDMG7HAcXI8ECkaa7O6PCvHZDeDwv3RaMKMyIvFg
+	r9Ag1Vdlvso8azspxusUUQtPHOZMVJuGXdSqtxkCVsOHtyedGnpoJdekOETRgjmJLqMaA/laHPN
+	z8gx+7AnnWCmamGhPhQ==
+X-Received: by 2002:a17:907:6c17:b0:c55:7331:add1 with SMTP id a640c23a62f3a-c59e139e0f0mr491734166b.28.1798034448831;
+        Wed, 23 Dec 2026 06:00:48 -0800 (PST)
+Received: from localhost (66.122.147.34.bc.googleusercontent.com. [34.147.122.66])
+        by smtp.gmail.com with UTF8SMTPSA id a640c23a62f3a-c599a5cb4bcsm331284966b.25.2026.12.23.06.00.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 06:00:48 -0800 (PST)
+From: Andrei Kuchynski <akuchynski@chromium.org>
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
+	Joonhoe Kim <26rote@gmail.com>,
+	Zhendong Liu <yzddmr6@gmail.com>,
+	Jameson Thies <jthies@google.com>,
+	Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
+	Andrei Kuchynski <akuchynski@chromium.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/7] usb: typec: ucsi: Clear the connector state on unregister
+Date: Wed, 23 Dec 2026 14:00:47 +0000
+Message-ID: <20261223140047.1414687-1-akuchynski@chromium.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261211161608.1773-2-tvlad744@gmail.com>
+References: <20261211161608.1773-2-tvlad744@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -53,94 +111,44 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-amd-usb4-rp-no-msi-v1-2-edf94f443358@kernel.org>
-References: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
-In-Reply-To: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
-To: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org, 
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Freeman Z <SHD-ISAC@outlook.com>, Aico <igotmysoul@gmail.com>, 
- Marco Sousa <marcomsousa@gmail.com>, Joe Curzone <jcurzone@gmail.com>, 
- "Mario Limonciello (AMD)" <superm1@kernel.org>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-On AMD platforms with integrated USB4 routers, generating a PME MSI while
-the tunneled PCIe Root Port is in D3hot can trigger UR/DPC errors. These
-Root Ports have no legacy INTx pin (PCI_INTERRUPT_PIN == 0) so MSI must
-remain enabled for pciehp, and disabling native PCIe PME permanently would
-drop in-band PM_PME from downstream tunneled devices while the Root Port
-is in D0.
+On Fri, Dec 11, 2026 at 06:16:02PM +0200, Vladyslav Tymoshchuk wrote:
+> Glue drivers such as ucsi_ccg, ucsi_stm32g0 and ucsi_glink register the
+> same UCSI instance again after unregistering it. ucsi_unregister() leaves
+> ucsi->connector pointing to freed memory, ucsi->ntfy set and
+> EVENT_PENDING possibly set, which leads to use-after-free, double-free
+> on a failed re-init, or dropped connector change events.
+>
+> Clear all three on unregister, and serialize ucsi_connector_change() with
+> updates to ucsi->ntfy and ucsi->connector using a spinlock so a
+> concurrent notification cannot schedule work on freed connectors.
 
-Add a PCI final fixup for AMD PCIe Root Ports that checks for the ACPI
-"usb4-host-interface" property. When present, set no_d3_pme_irq so
-pcie_pme disables PMEIE and clears PCI_EXP_RTSTA_PME while suspended, and
-clear pme_poll to avoid 1s polling in D3hot before the first ACPI wake.
+Hi Vladyslav,
 
-Reported-by: Freeman Z <SHD-ISAC@outlook.com>
-Closes: https://lore.kernel.org/linux-usb/TYCPR01MB1092795BE7AB51121BBAB292496862@TYCPR01MB10927.jpnprd01.prod.outlook.com/
-Reported-by: Aico <igotmysoul@gmail.com>
-Closes: https://lore.kernel.org/linux-usb/20261219211716.211218-1-igotmysoul@gmail.com/
-Reported-by: Marco Sousa <marcomsousa@gmail.com>
-Closes: https://lore.kernel.org/linux-usb/CAHRsBfbYF3wocif+a0FRyBBkhcL+FtKF2qm=ne0jgLCzL8cH9w@mail.gmail.com/#t
-Link: https://github.com/omacom/omarchy-pkgs/pull/5210
-Reported-by: "Joe Curzone" <jcurzone@gmail.com>
-Closes: https://lore.kernel.org/linux-usb/!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAACGgAs7uHMuQoPHVVNZl55KAQAAAAA=@gmail.com/#t
-Signed-off-by: Mario Limonciello (AMD) <superm1@kernel.org>
----
-I've adde added a number of other bug reports that I think are the same
-manifestation of this.  I could be wrong, if it doesn't fix some of them
-we might drop them.
----
- arch/x86/pci/fixup.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+We need to protect ucsi->connector only, not ucsi->ntfy. Since only
+ucsi->connector can lead to use-after-free. I would:
+1. Keep the ucsi_connector_change() changes as you propose.
 
-diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
-index 795d81c7a4de4..0bc86ba694083 100644
---- a/arch/x86/pci/fixup.c
-+++ b/arch/x86/pci/fixup.c
-@@ -7,6 +7,7 @@
- #include <linux/delay.h>
- #include <linux/dmi.h>
- #include <linux/pci.h>
-+#include <linux/property.h>
- #include <linux/suspend.h>
- #include <linux/vgaarb.h>
- #include <asm/amd/node.h>
-@@ -1180,3 +1181,29 @@ static void quirk_tuxeo_rp_d3(struct pci_dev *pdev)
- }
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1502, quirk_tuxeo_rp_d3);
- #endif /* CONFIG_SUSPEND */
-+
-+/*
-+ * On AMD platforms with integrated USB4 routers, generating a PME MSI while
-+ * the tunneled PCIe Root Port is in D3hot can trigger UR/DPC errors. Keep
-+ * native PCIe PME enabled while in D0 so in-band PM_PME from downstream
-+ * tunneled devices works, disable the PME interrupt while suspended in D3,
-+ * and clear pme_poll since ACPI handles runtime wakeup from D3hot.
-+ */
-+static void quirk_amd_usb4_rp_no_d3_pme_irq(struct pci_dev *pdev)
-+{
-+	if (!pci_is_pcie(pdev) || pci_pcie_type(pdev) != PCI_EXP_TYPE_ROOT_PORT)
-+		return;
-+
-+	struct fwnode_handle *fwnode __free(fwnode_handle) =
-+		fwnode_find_reference(dev_fwnode(&pdev->dev),
-+				      "usb4-host-interface", 0);
-+	if (IS_ERR(fwnode))
-+		return;
-+
-+	pdev->no_d3_pme_irq = 1;
-+	pdev->pme_poll = false;
-+	pci_info(pdev, "Disabling PME IRQ in D3 for USB4 tunneled root port\n");
-+}
-+DECLARE_PCI_FIXUP_CLASS_FINAL(PCI_VENDOR_ID_AMD, PCI_ANY_ID,
-+			      PCI_CLASS_BRIDGE_PCI, 8,
-+			      quirk_amd_usb4_rp_no_d3_pme_irq);
+2. ucsi_init():
+	for (...)
+		ucsi_register_port();
+	ucsi->ntfy = ntfy;
+	scoped_guard()
+		ucsi->connector = connector;
 
--- 
-2.55.0
+3. ucsi_unregister():
+	scoped_guard()
+		ucsi->connector = NULL;
+	ucsi->ntfy = 0;
+	for (...)
+		ucsi_unregister_port(&connector[i]);
+	kfree(connector);
 
+4. Add at the very beginning of ucsi_unregister_port(), before
+mutex_lock(&con->lock):
+	disable_work_sync(&con->work);
+This will cancel/wait for any work scheduled earlier.
+
+Thanks,
+Andrei
