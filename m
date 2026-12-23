@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026492;
-	b=Yuee+F3eJ8pecphkujq0zLjG9wYCfKepCrsFXKuRzv/MR1pgCDFeIb/s2vCoI+ZBnxEp
-	 Q4jixxBliqN3+aLq3fskKaOdx+69Xa69MQjnJwSWzwz7F+PKWqtpnh38D7N/k9d7fVgIJ
-	 Wk2kSA2me/v/Aiqf+2ruAVskIn25Aep83c/JfZJmZzre95usZyXg6g32yJvOibjZ6mhrd
-	 KqFBuI1dg62WQZxSO10j5EpBxgaP6/3tOihdnJLmQOawsIMoCCmaobflHr3mO3ok+SgxQ
-	 kkErhZoEnDNJJdmpFJH2AhsA5eXehePx2GyRTGp3gfMwDwVZuybV6/b98Grh3HaB70g==
+	t=1798026525;
+	b=PtCu9mRzpNY4t5WwAjlWlUaJaVZeKJ74IMRIqPyQforlMF/7ORmMTStH9pJ+YpaCk0QE
+	 7/O/2hKATswcSF5A4/ADL5hRVwegFkNjfx69Bp2bC0gc2FgXAT9M1mlaaMQm3KYXvtDq8
+	 iLqcHnRMBrTi4/hL9pUO4Q+jwR2wap9BKZZhjjNSo7aNHIVG/I/fZ3P1owm65z6XNnpka
+	 QEEKvVPkuClyA40nqEfcgxrVo+zsXDfoFY8BVpsMPoPR8qDDCRSl0gE3jd0S5iC6veRaw
+	 jb9XUaC8GLRki6EjYjunEgQf4Kfg8WoibmUXEj0LXbSDYdhH+vm9N6mYG0DWMH3CWcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026525;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GRXrPTIm8HBxlVdCCTdlAFxgGxDRCZuJBQCjWg2n62g=;
-	b=Oa/C6zvdTa5GeS9GodVhrf55W8ThFS2bYGsWgY35F9hFZCfxT+7HKkuEF1qn/SSzSU3B
-	 1sMP4P3+rxq699PtFdvROGAxg1THY/qEIhwnI3ysD92QF0A5whqMhXI+0Uzjq5JpCXpxa
-	 SG7yNv+GZN4ymZAm8+TCIB8m424EyA3e3UJmtpLFCOe2/ZDNn4wPbmNWMzoUp0dNyKq11
-	 RuvzvLAYAvnN1A0ziIa9aokR+T5weHekeE88Nc7KpQtd9YEyjM5t9aTobjycYC11QQkCY
-	 lyU2VFXyE9FAVuzMQd5VKFltRqm3i5LiinsxCd1wbqY0l45j8NyxavUJ4jC0FyMYxoA==
+	bh=IawfKhbVEc2Sp26AUDYV6MQYT2nFnOIVc1m+2vC/cic=;
+	b=X1MDemB573rwPaFMCEXP2+pQQwjtadNaEUOvJW53KzUbHh+v+GHLGiZbdAT82kJtjZYz
+	 zBgAj2ddrmsKX1YLh/mtuQimYBCCmpmhnL3IBtWv6yLrRbNiwPj5UxaFnf+c4R+IaiIZx
+	 zQDKRIZ/ZnbjEFUdKdkc8oHK3kl23YvOmVZm43tL0r93NOfsP34kyIOeI1UDucNF7MqWT
+	 NdgEiV+tlYON6yV/hA/mvNVxgyrXU+6q1hfwP19MK1jKyCcw0fnqwZHyIRxZcXg6xzZxA
+	 6dAYE4MpEr/Eu8+QXp/5F4X764mbpLdRFMW1LzG7P9Bq5vGfJn72EjTOFYtXBcQpo8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KUUZCti1;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uqCR8Cpp;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E323D606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 11:48:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E323D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D93606A336
+	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 11:48:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D93606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KUUZCti1
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so950169f8f.2
-        for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 03:48:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uqCR8Cpp
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso1001336f8f.3
+        for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 03:48:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798026490; x=1798631290; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798026524; x=1798631324; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GRXrPTIm8HBxlVdCCTdlAFxgGxDRCZuJBQCjWg2n62g=;
-        b=KUUZCti1rU7Ai8bfOA3tL4WssOb0Qlv9fguSGlYj7J2f/e1946txE8Ha+ZPwfSRlt3
-         Wc+CKQ9ndJ78YuWgGmYi2LjWRWjfMutJ5mxdWLa9Ga+NWqoyvwJjTWHUJaUgMziGXSaC
-         AAAyyxuIB4fjH+HqADDHdhmVy+Gh6kjQDdtQeZoT/kc1v8VNTM2gcL/xq9ebMUCCnIIT
-         QYe+6s5smbG31ar21Nk01GSXpwj9xY+BZcJ4aKfPOZ/cxEuUMpFyz5eRz6m28hUgCZKf
-         vSFc6JLAzT6ss/1Yk8+KSGZ64HZNqstzy16sRruKVcN/udMSuTMGhphEOTl3qyr/tbGK
-         GJdA==
+        bh=IawfKhbVEc2Sp26AUDYV6MQYT2nFnOIVc1m+2vC/cic=;
+        b=uqCR8CppesNS7n2/8UFPd/7RXxae+dEBgi0xtrz2g0k3mWHHUYX7SNp/DCLotoc2Zp
+         UBAalkrp8V6vdfvzoyIGgsr6usUhEYVUkPl9w87He9xljRn9HvXen7nsr9nWUyW1QIuF
+         KybcOgWOdJdfqKBSXZ3BAc+tsM3g1e/nxJbR1AUNow/lZ8HdpwmS4SMlzH3zxr5TTlHY
+         8eWipdaWxxDTVLF4RDJpX5+q+6GSbZXeMzxDU3UCnJMHc5HTckhzQ/C3UIBWnxdJr3NP
+         XE+h/8TwZEgf990UF5FOQr4ywccK2zMXxWlByKyDXcoGJCabM10ltMi97pmofXiAtmi0
+         TyfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798026490; x=1798631290;
+        d=1e100.net; s=20260707; t=1798026524; x=1798631324;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GRXrPTIm8HBxlVdCCTdlAFxgGxDRCZuJBQCjWg2n62g=;
-        b=kek6TJWFh401n8C/RKOyBEuxs75H4XNIeF0L4z1N/TK3wK7JK8QJEjF62bke5+PQld
-         oYLTrLpgpKX7Bqv8SkbLGDRTv3j3BzYvcoRQLcjCZsMqNfEu6R8RCt1NufIZoQ14EHPI
-         8eBN7FOCjnQ7xbBGq9pvRzwVXz4uJA45L2RZLLG+vy7rlj4QabtVs8PDi/KMKEJEFrFZ
-         AoQAI/nlab0kUnEAj6kZzoQVuBxfjy3tG3frbh1IZ8+tSbl9gfQlRi6uyGnYrSNiV+eM
-         xlKC2mtemuYg8TJxS3IarD1SKajVJy/moF3DE2KOgWu47kuY+SidP+yztqMccL5qq0QY
-         rgnw==
-X-Forwarded-Encrypted: i=1; AL+hErEvJm/OisLkUn4J12PVPzWO6+TjU9dsncylQdvoxCBOMVA233Vj+tJrJOYaNf1leUsvADSacA8S/Hc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0RAMjyHmh1CZ+29F5XexPj/AUFax1pGTXraZjY2TUc2eKo4u+
-	F9Jf76i6SpVO4BuHIK+EFZr7bztAoYVmALU+zj+BpT7jc1qrCRP1UzbjStXgxUFU
-X-Gm-Gg: AZFdTZcqMZQ7aoklNUW3RxxAb8bj+Yu3NkE3KBYTjL1uXKpju0Rj2pS0wCj7y/5XPTp
-	uvuA+hbMrSuhg7qpK0EM1sW7QiRkVe1J9IqAl7SejiHEfC6P8NUmWWNze4CO7/i9xrhBzLmtgN/
-	NlSNwRT2oCOXW/srjGDLyIHzjmR27wBRV8OsknWvN5Yhufbn8PFap8XoWfu7Qb06rhkZLNeKHiG
-	RHGbPbTfu1BjDB82JgZktOQUMRLXwraFvVY0bETU9LJ+iavaj/+Zxfc2FVC+bOqFeX7LCjS1dKk
-	yRWkKEFVOcinX3CmMEcGMBf8RqoXUf59uhipZYJM7kX+M0BBAgjZ4ait5WEaC9cVu8JQbhSU0bW
-	E0W0TAvnW+vFoHBtljdME119CK21swdqEXu94Fe5+STU3nBkyBUaFR6URQInxRo6RDpZVBSuvxo
-	kW5xd+sTyQwTefzyKrT51aPy7O18Mzc5BP16mdRGDhZ/45RQ42WG6juS4kyMatkajxRx5N3hs1R
-	fuD7T7oPvtI7XHYQemWJFzIpdf7EqrdB4C9iJzM8qcqR6l3MMja9/unp7hsHQ935H+IM42ZAU2r
-	YwSwZ4PZKgqhYEcv3Y5K2VM0+ObP4RVL3YjX4bMeCmf87+tymFelyMBhJ4hcBDlD4UtG6ZVof2U
-	FEJ/MgGE0uh7yRbOTL1c=
-X-Received: by 2002:a05:6000:4283:b0:4ed:35eb:5722 with SMTP id ffacd0b85a97d-4effb796fdamr9034459f8f.2.1798026490296;
-        Wed, 23 Dec 2026 03:48:10 -0800 (PST)
+        bh=IawfKhbVEc2Sp26AUDYV6MQYT2nFnOIVc1m+2vC/cic=;
+        b=qoE0Eq99N1+B3rvV8I6+l2zZ87VS6WIVUi2XoH8gG2eBHUfSB8sAVCq4r10IqpMRkB
+         lIeROaoXmKiE8Wyr0R+ih2tLDo/Z8TDeYgbtaJrT1mg0jxcESzPIy2tV1khwE79KG4PM
+         PNJEASgz4afzHFLfxxVuJhPzSvYfLsL6fz7C8MlMghhyVgQpx3INJnlu6P4hfcz/7Ix7
+         jAEG/nWuyckpgfa++siXDh83ej7UzhQR2C6i3tLStNobeETJKDPMpKaK70/02Y8UvnBW
+         PwkIw9UuooAMMocrPCYKnKD+M2X6DJS6ETYgUIYM/yxrsYUC6txtAFH2omGV6tv8mefx
+         IfTg==
+X-Forwarded-Encrypted: i=1; AL+hErEt2pfRZd6B4OknugeWIvWyEGiT0x8c/X6eum122LcmpTyemYD9VrvKE3a+6U8w+XoEJ6WWEyFIN7c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfaIp6Aj/oav9nTAEWaRHVzmAcrxNH1VVymvXRjYp2KZgGtn+T
+	eNNDbxTrmtOHcAl3ag7wTI9WLoppxokeHYLUQiSHJlrIg72ElAlu7MnblUMgO+e7
+X-Gm-Gg: AZFdTZenfUdJCvIj3U6kEgIlGO/z3omwfdu3UvjdKBBX12Oo0h1AJmBdZj13jaLbSlY
+	VyTAqYLom5BBKFvwWbepKWasv9lSmFpgzoy81w6lXwkGvu3GAZTI1nEzlcTfQgxDhFK+ObWjbNZ
+	rStmvEglFw7MoF2VyFxz96BGMh5lCZWL9fy1tDgFSOxVit6gjhJcTpudtklCNJ+vTTlpxFIk6yZ
+	SPzq7gNZf684guiZUycf7stw8J8y0Q/LQe+b8Q+JmSQF1e55JDgY/1NOSYZqv7AitcqyNbUwp84
+	SVxLxOIuahkD8mveih58ew22LD7Ca0ALlmTH+pIrz4FjS6yQzVywTvN9T8PC3BpyatZq2Xwe4PK
+	t2U4nGOBk8tAkz1hverwROYoOUUyR5ggUaEFzOqJVoZvro9ME5WHeE3YJ3adto/Zqqg7yfJ9xk0
+	YBI/d+HXfiwSOg7BVrhI+1ZPd1jtHt4z/d6LrONwGR8SdNAr5AUvs5M15wiGcvQgtmb8NTxXUCd
+	vj5Czwfa05nY3yYngHIdnjKm4WKsUA/I2CnZXdt6IvZ9olaLHHgusxPnocUyI/gG6F8HnXIHHj1
+	jDcXsYumA8SDxp75IYujple4K+CQpsz41KCCcZdQgz7vW1p/hLA0/AXWHHJ94U6vB/Xcg7mYfmo
+	MVpEBEKPmniCBTQmhrDI=
+X-Received: by 2002:a05:6000:451a:20b0:4ec:455b:9f6e with SMTP id ffacd0b85a97d-4effbcc8e05mr7565089f8f.13.1798026523525;
+        Wed, 23 Dec 2026 03:48:43 -0800 (PST)
 Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeddd150dasm24384871f8f.2.2026.12.23.03.48.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm20549701f8f.42.2026.12.23.03.48.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 03:48:10 -0800 (PST)
+        Wed, 23 Dec 2026 03:48:43 -0800 (PST)
 From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
@@ -104,9 +104,9 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 6/7] usb: typec: ucsi: glink: Wake up the system on connector changes
-Date: Wed, 23 Dec 2026 13:44:36 +0200
-Message-ID: <687015eade2218a5635482cb0a086162022b1e76.1798025834.git.tvlad744@gmail.com>
+Subject: [PATCH v4 7/7] power: supply: qcom_battmgr: Allow charger changes to wake up the system
+Date: Wed, 23 Dec 2026 13:44:37 +0200
+Message-ID: <1c7ad1897fab65e1384f69add1b520d835a3c8f5.1798025834.git.tvlad744@gmail.com>
 X-Mailer: git-send-email 2.45.1.windows.1
 In-Reply-To: <cover.1798025833.git.tvlad744@gmail.com>
 References: <cover.1798025833.git.tvlad744@gmail.com>
@@ -121,127 +121,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable wakeup on the device, so that pmic_glink reports the UCSI
-notifications as wakeup events: plugging a cable in or out brings the
-system out of suspend-to-idle. So does any other UCSI notification that
-is enabled, such as a change of the negotiated power level. User space
-can disable wakeup through power/wakeup.
+Most notifications of the battery manager report battery status, which
+is not worth a wakeup. Changes of the USB and wireless charger, like
+plugging one in, can be.
 
-Notifications that arrive while a command is in flight bypass the queue
-of pmic_glink and its wakeup events, and only CCI tells a connector
-change from the completion of the command. Report the wakeup event from
-notify_work when CCI has a connector change, so that a change in that
-window still aborts suspend. CCI keeps the connector until the change
-is acknowledged, so a command that completes before that, usually the
-GET_CONNECTOR_STATUS for this change, is reported as well. A completion
-with no change pending is not.
+Make the device wakeup capable before allocating the pmic_glink client
+(with a devm action calling device_init_wakeup(dev, false) so unbind
+tears down wakeup state after the client is released), and register a
+filter for charger notifications. Leave wakeup disabled by default, it
+is up to user space through power/wakeup.
 
-For notifications that are passed on while no command is in flight, hold
-the wakeup source of the device until notify_work has passed the event
-to the UCSI core, so that autosleep cannot suspend the system again once
-pmic_glink has relaxed its own.
+According to the comment in the driver, the firmware for the SC8280XP and
+X1E80100 variants sends no notification when the charger state changes,
+so enabling wakeup should have no effect there.
 
-On SC8180X the altmode notifications have the same owner and opcode, so
-they are wakeup events there as well, unless a command is in flight.
-
-Jishnu Prakash proposed the same [1], with the event reported from the
-callback, which queued notifications now reach only after the system has
-resumed.
-
-Link: https://lore.kernel.org/all/20260722-ucsi_glink_wakeup-v2-1-b43dee56df24@oss.qualcomm.com/ [1]
 Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 ---
- drivers/usb/typec/ucsi/ucsi_glink.c | 33 +++++++++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
+ drivers/power/supply/qcom_battmgr.c | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
-index b6c645138ba1..1775071347f0 100644
---- a/drivers/usb/typec/ucsi/ucsi_glink.c
-+++ b/drivers/usb/typec/ucsi/ucsi_glink.c
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 539065978c1e..946acfcd8867 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
 @@ -5,6 +5,7 @@
+  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
   */
- #include <linux/atomic.h>
  #include <linux/auxiliary_bus.h>
 +#include <linux/device.h>
  #include <linux/module.h>
  #include <linux/mutex.h>
- #include <linux/of_device.h>
-@@ -13,6 +14,7 @@
- #include <linux/usb/typec_mux.h>
- #include <linux/gpio/consumer.h>
- #include <linux/soc/qcom/pmic_glink.h>
-+#include <linux/suspend.h>
- #include "ucsi.h"
+ #include <linux/nvmem-consumer.h>
+@@ -1724,6 +1725,20 @@ static void qcom_battmgr_sm8350_callback(struct qcom_battmgr *battmgr,
+ 	complete(&battmgr->ack);
+ }
  
- #define PMIC_GLINK_MAX_PORTS		3
-@@ -316,16 +318,32 @@ static void pmic_glink_ucsi_write_ack(struct pmic_glink_ucsi *ucsi, const void *
- static void pmic_glink_ucsi_notify(struct work_struct *work)
- {
- 	struct pmic_glink_ucsi *ucsi = container_of(work, struct pmic_glink_ucsi, notify_work);
-+	unsigned long flags;
- 	u32 cci;
- 	int ret;
- 
- 	ret = pmic_glink_ucsi_read(ucsi->ucsi, UCSI_CCI, &cci, sizeof(cci));
- 	if (ret) {
- 		dev_err(ucsi->dev, "failed to read CCI on notification\n");
--		return;
-+	} else {
-+		ucsi_notify_common(ucsi->ucsi, cci);
++static bool qcom_battmgr_is_charger_notification(const void *data, size_t len, void *priv)
++{
++	const struct qcom_battmgr_message *msg = data;
++	unsigned int notification;
 +
-+		/*
-+		 * Notifications during a command bypass the pmic_glink wakeup.
-+		 * CCI has the connector until the change is acknowledged, so
-+		 * this can report the same change twice.
-+		 */
-+		if (UCSI_CCI_CONNECTOR(cci) && !(cci & UCSI_CCI_BUSY) &&
-+		    device_may_wakeup(ucsi->dev)) {
-+			pm_stay_awake(ucsi->dev);
-+			pm_system_wakeup();
-+		}
- 	}
- 
--	ucsi_notify_common(ucsi->ucsi, cci);
-+	spin_lock_irqsave(&ucsi->state_lock, flags);
-+	if (!work_pending(&ucsi->notify_work))
-+		pm_relax(ucsi->dev);
-+	spin_unlock_irqrestore(&ucsi->state_lock, flags);
- }
- 
- static void pmic_glink_ucsi_register(struct work_struct *work)
-@@ -374,6 +392,7 @@ static void pmic_glink_ucsi_callback(const void *data, size_t len, void *priv)
++	if (le32_to_cpu(msg->hdr.opcode) != BATTMGR_NOTIFICATION ||
++	    len != sizeof(msg->hdr) + sizeof(msg->notification))
++		return false;
++
++	notification = le32_to_cpu(msg->notification) & 0xff;
++
++	return notification == NOTIF_USB_PROPERTY || notification == NOTIF_WLS_PROPERTY;
++}
++
+ static bool qcom_battmgr_is_response(const void *data, size_t len, void *priv)
  {
- 	struct pmic_glink_ucsi *ucsi = priv;
  	const struct pmic_glink_hdr *hdr = data;
-+	unsigned long flags;
+@@ -1800,6 +1815,11 @@ static const struct of_device_id qcom_battmgr_of_variants[] = {
  
- 	switch (le32_to_cpu(hdr->opcode)) {
- 	case UC_UCSI_READ_BUF_REQ:
-@@ -383,7 +402,12 @@ static void pmic_glink_ucsi_callback(const void *data, size_t len, void *priv)
- 		pmic_glink_ucsi_write_ack(ucsi, data, len);
- 		break;
- 	case UC_UCSI_USBC_NOTIFY_IND:
-+		spin_lock_irqsave(&ucsi->state_lock, flags);
- 		schedule_work(&ucsi->notify_work);
-+		/* notify_work relaxes it, also when it was queued already */
-+		if (!atomic_read(&ucsi->sync_pending))
-+			pm_stay_awake(ucsi->dev);
-+		spin_unlock_irqrestore(&ucsi->state_lock, flags);
- 		break;
- 	}
- }
-@@ -498,6 +522,11 @@ static int pmic_glink_ucsi_probe(struct auxiliary_device *adev,
- 		ucsi->port_orientation[port] = desc;
+ static char *qcom_battmgr_battery[] = { "battery" };
+ 
++static void qcom_battmgr_wakeup_cleanup(void *data)
++{
++	device_init_wakeup(data, false);
++}
++
+ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 			      const struct auxiliary_device_id *id)
+ {
+@@ -1888,6 +1908,11 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 					     "failed to register wireless charing power supply\n");
  	}
  
-+	/* pmic_glink reports the notifications as wakeup events */
-+	ret = devm_device_init_wakeup(dev);
++	device_set_wakeup_capable(dev, true);
++	ret = devm_add_action_or_reset(dev, qcom_battmgr_wakeup_cleanup, dev);
 +	if (ret)
 +		return ret;
 +
- 	ucsi->client = devm_pmic_glink_client_alloc(dev, PMIC_GLINK_OWNER_USBC,
- 						    pmic_glink_ucsi_callback,
- 						    pmic_glink_ucsi_pdr_notify,
+ 	battmgr->client = devm_pmic_glink_client_alloc(dev, PMIC_GLINK_OWNER_BATTMGR,
+ 						       qcom_battmgr_callback,
+ 						       qcom_battmgr_pdr_notify,
+@@ -1907,6 +1932,9 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 		return ret;
+ 
+ 	pmic_glink_client_set_response_filter(battmgr->client, qcom_battmgr_is_response);
++	pmic_glink_client_set_wakeup_filter(battmgr->client,
++					    qcom_battmgr_is_charger_notification);
++
+ 	pmic_glink_client_register(battmgr->client);
+ 
+ 	return 0;
 -- 
 2.43.0
 
