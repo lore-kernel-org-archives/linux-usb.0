@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798056888;
-	b=oj9HLFkBv0g4w1pndhDaFsQGLj4OEW8WvLMLb8tIX1uBdvxZg4R0hs6Ka+R/Ps8b1Mg6
-	 AucdGloGi9JJMA3XfdEPKbd47zT4Fa1rnVjQ+Gvg/V7mbmjBprx+EvA+cP4WbKhz+ZmI1
-	 vnOTwMHv5XIuC77w3Ft6r0YyfgYWVVgOdpGoh71zXcFg2RbwOo1wdxyG2arf+XqFaJY3K
-	 9po3BK1WR0q8f72OWiZowuRT7fFvt49KjfGKd4S6KS3rXRYzCimSawSKIPtCz6kpl48GF
-	 eF8m/gz5SIhfy//QO8sm/W5CR8H8LlMrqJDm055UIbYLlZTzSrykNbFB0sLCxkALzsg==
+	t=1798057489;
+	b=GXcKwCThvWfK4clATbRh53M8R5r6SnfxhiAilgHoFbVxnCFj+WfoLp13/TyPCANDLVGv
+	 DUdgbSQobSTZJCJq8lu1PzM0K0oxnvs48XC81Cwa+RAteQmHsqJxxRs9pxg3bcYybxFMm
+	 pN+Jdg/YeXHsrlnVYmRQ/YnhDbizIcWpfxlDE/Os57d6e8oE8Tl5IT3Z90xoRw1aFwypz
+	 xavdmrrUvMB/knaSDR/83kvvpmOavafxJ8KdIkiaYelEDuNKpCMbWQIQyF9SQBHGYt13y
+	 cGPDCVEe/9nEo0FQpIVr8eRBkRHdWmJZrSRNoHSZt9uBZ4d9T0U3ngQ//nojRYKhZ5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798056888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798057489;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mUR7V2PQtgVpUFe4m/EnLoWJ0MXD1Ln54TzKjNOYvxo=;
-	b=d61RpPF7BtNePb8jvcwF1EqaenBE78dpMDwoGEa2N4ijk20hQlYl3QOQwzOTFP1stcxR
-	 cZ2u/mya7muFB2UD7EW8RIbqYvVAiwjX19bOeQEnxZ2BO3CKA+GbOpF/WwjSpummRvFin
-	 USrXcmH/59IQbnJajQs9Ulv3YFdol+AIURA2RxKAvIuQEtD8f8kdHd5tz4o3zpWYI+UEe
-	 uSr5u82z2kJiqVmL5/DwLLl02BorqNyPYdFWAGW2JIrOpHp0CgXViheN7gzU4e1fJGWVt
-	 Ixj2h4xv7mfV5Kb+DltMMT4oUl1cmPUT/V8c+3GAxwPy4j4LuCSw6Td1OxsdEp73aCg==
+	bh=zGVy0mURIyj1HGYbtecLITlIuJ4KxhMiWmb1tMBE268=;
+	b=h2DRJ4aI9qUCmQPj5eoIr8QgEKTVphejvSOFOwn3i6YEwWsjiLlYuKdG1RCgJ+k2y44z
+	 MGGa1eQdLpsd3ie5405dbazEuwH0FL06a+reXX90d1bJedjnfYpauZDDoH2/U/s8eqcZc
+	 JOKQzQS956o1grcD5mrFZRU1BV1qkpKwuGV0F+RZdVdnYT9Xz66+IBIIco6dk8OyvOSQO
+	 vCSppWgm7zVC3Pp9YyrMKUUkxrtoie5WpOH8xnx8VjDkVbWckHphj616w+8VE1FiKlPev
+	 cL5MpljmayN9k36DhYVjCaMexh7wf8MpWnFDm6MzsQr5BsR95x4lViXzVcOvRO5vc9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rowland.harvard.edu;
 	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=I40PiiaX;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=obVUQGPG;
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1718B606A333
-	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 20:14:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1718B606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A52C606A31F
+	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 20:24:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A52C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=I40PiiaX
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5608e3fb9f5so25651961cf.1
-        for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 12:14:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=obVUQGPG
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-924848e9a9dso24808696d6.0
+        for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 12:24:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798056887; x=1798661687; darn=vger.kernel.org;
+        d=rowland.harvard.edu; s=google; t=1798057488; x=1798662288; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=mUR7V2PQtgVpUFe4m/EnLoWJ0MXD1Ln54TzKjNOYvxo=;
-        b=I40PiiaXOeSO0JK7nNJgkBUKWquJAEB9xNzONUI+pEJGxlque4BA+d8r2WdlbFaIWx
-         uvdwPHlDCzNemCu17zvyzp3w/Z1tZFv4f3OVaXsghRTDNJPBo7Va5cidhEHpqqVlrN7i
-         KuA9eUUx/VkXXrIGJDSBRM5u//Un4RPEItR/JjK+zr+D4GNWeqpae+j3Q44J7izGfO/P
-         4+a5lWaGf81D8ET0xZ5VIVhjQvabSLkDn68hPQIz44MohFva9PDrhWABSaOb7cj6ZuQY
-         lgwE5LdC1hVajqBQJ/POx0taXjpWpm7p3D6edpda/It/vVgec6NlXoR630jRi35o1Lrh
-         hpzg==
+        bh=zGVy0mURIyj1HGYbtecLITlIuJ4KxhMiWmb1tMBE268=;
+        b=obVUQGPGg3o62chlPB2a+jpu3wlffC1soEvP11foxAU2Ranhp1kooS1J17eSpezz4L
+         Yq2rBSvIeBT+SDnEL1MDDqc1WML4UBksvKDt4VGJ/1sT8DuV27QI9GigsU5VR844uY51
+         RAuPUQqkwXjIIQF0qeql/VXrnnTAHBlz1IrDK4nRMVJUM1o6hGmfmfWWqbqytc+tOOut
+         CgaPl+G5jGG4AVZj+PSWmVvdliiaFIwhS0p7cYKREm0pe5eJQi62kkP0ldswG/F87A1W
+         k+QArPzdxXOSlsxuq49nC8QASENP3hWDa5QxURMtcv3DkYc8uLeWMTdemzmtOzmT+iKE
+         S9Vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798056887; x=1798661687;
+        d=1e100.net; s=20260707; t=1798057488; x=1798662288;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mUR7V2PQtgVpUFe4m/EnLoWJ0MXD1Ln54TzKjNOYvxo=;
-        b=uq/Z+HN8BHrqg1TGEQqnEWkGlC76TZW5wJHNTqCdW7QCEhW5D1KcLBPZhJYUT994KL
-         nrE+38pkjlt8AhaH/+PfXSqa5ZxOsRGQn30/s+FkpNcf8O1tHkVTaELUmdjSGEM0H1O3
-         5I7SSoNxK1mcZAx7wus/DAYvRFdOXymVM8YMjR9/ALjD5zuiA6HjBYQB6H6j/JnZ739Q
-         NvQdJ6ZVY++6M/OIazdwlLWlv4Wuo2T6vu62IbJXCWm28Zm61/7mlryFmUYuE63918sR
-         lfYliwXTjNpXB4haYoOOhHgHCmXrnIft6nf0qBDPoLsjSihWj1GtTXYXcFonisAN4PN6
-         zQpw==
-X-Forwarded-Encrypted: i=1; AL+hErF0qmWyCBRIrVES6jZGO30y+3epQWshUumfd9hT+C6og10Hzp0RZ7iK4LsntCAGdXa4U6kPumBpaLw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgbg5RzHFJtkmzKQEG5YgfMk+9GuvtaDYAaiBI5SgXGSnSBmFn
-	WwSAYGFSR3/FZccC6nH4gSkYyPIC6FHyEU2NQA2Y7H/1wlOnxdS012YE4Auif4IOvQ==
-X-Gm-Gg: AZFdTZejby/oAj+Kux8paRoIPlfq6GaZKD7lKy9z1UmC1dh7UmFtf/hvbTVKo1r2h2j
-	/JMiljv3yF05/cTtN9//ge83TTAwfu9qGA/dssq3mWk7ab3qOyOmV46irWpapxI3szWa3h8K4Oe
-	E3pgRvFcb4rYgPdrnFPoaic6I7e/ba8KzYQogR8htSk8yJTB0Wfwzk0I0dHwpZzaUv2veZyuzE9
-	s13u8sa+8qD9w7CoRnxitIW9LfSib2MxYVBV+BVrplNaXyOm0MkTUpUfjK0uVH8nXA9TmVpwOZG
-	ubG2yr2rxjCQhU/B0tWRgSH9hrLJsG0bYjX2OfYrzbvHUf1f7YIR7hjt0fPcLzrqW2Y3yLwQrVQ
-	qY010CCsBEX70+kd1+1fPpqrG9kzrmLrTiw75378BVuhKkLx+hxEukngBReDt/pmb7fS+Dy5woG
-	S/DH64yrBlK+pt3EjA8eBeY3euZv3YkvBXtbHD+4lmp9rcX3blpIs4MG7daY8Xlhe3BGTwHA92J
-	3tubELBCh9KlQcyOAyVmccgUaHMY2U+CGN7GC45jnJCb+BUzRo5OYFv1o1PTC2M5Ss3TnKD+VV4
-	RdRR1Mkm5JnBeP5V+6gbtG6QOl0LMRMo6dAoWq7er2dGPoC6Ikiiqxu7PMHzo6RoUl3DbQSzdtd
-	DpQLJIn0gtEG5BCzfqg==
-X-Received: by 2002:a05:622a:5a07:b0:560:8978:21b1 with SMTP id d75a77b69052e-5608f46fcf9mr121241091cf.58.1798056886845;
-        Wed, 23 Dec 2026 12:14:46 -0800 (PST)
+        bh=zGVy0mURIyj1HGYbtecLITlIuJ4KxhMiWmb1tMBE268=;
+        b=t3mdw5CimZPy+P6X6bPMQRmGEhm9c3yvT2Iyz4z7qPcsGF/KB1p0Mnaw4WVUeShugQ
+         aM43dXI6nulcZnObme3haR0nqPX+Zfj1n77C1YIxIQPrMG7YWjjkEUPvxL7Kdkt4t7+i
+         sUGfcsXKHtWKoQjvQ76mPOuPqvLR+WMYt1bX1I1CKm0pNa1wg9dIG8Fa6vIT/epgnu2W
+         uuhHxjccJt2FgbxHTbSPspnK23p1mvZXFHPYbBA30LfvISmzSi9JQlhN/WoCNN/Xvbu6
+         lIeipUJGl9jgJNhAgPhYrMUpm5WMkK4z8GG30jDKERFp3RzkikPdu05UqGolyx4kF4ur
+         0jqQ==
+X-Forwarded-Encrypted: i=1; AL+hErGklHNK+8hT762OZMb+r7YlEd5DbDmVnKUeLAjYu0RKGvXQcca3s1+BZpGQoE64RVwxAK4vXNMbXik=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKqzCVNij9bT0k6+YO79sE5woc6pDJ0vzjhefDW+w1+zMniLeQ
+	F83OfS9zuV3T/851+EOTFXH8PG76egwkPlMz0tbkoQoRCcXuL+WmglScVvA6CZNjBA==
+X-Gm-Gg: AZFdTZcuUBrRm/PdxvcpCFHKg6W+KifC1RbqpnrbfPlQhPYJ/Q4lwvPKnvgDhoBE3RU
+	F0vtszBp3rW6+jukilLaDjPqSntEtt1Zvd5JdWOvPNooTbvc4OOyDvlRrwc2odQbsZfq+nEvURq
+	cvi3/zUj5duyx4JpxL7iG8qzX/MrVTRNbI06g++9asUQ3JN008xrrYvvodQxW8tsXMQ0br0Yfq8
+	0mxQP5KBRw6tkpOt+MSafuQEktRIxjFN+XpYO34OuVqosYDOtLRZatzU16Zo4jaK99bAZncIsZZ
+	fnC4REjyLDtyl1J6d8GOl7FqW4OoFMLeQWmK+TxiuLx8GWD9WHa9x6ZDKXVM6upbIPC/X6C1vxI
+	qMhLGeN331Rg/nUr3WAxyOy5Qlm0ATVTGUIH/nFR3o3VkhWkFQJq1YPWGYQTIj6Qn4tJVOODhts
+	uH9Dgqy4//GTjQNVnYwBvN1Pt9tPo+/VmU4ItGfv/nPdiCjxa7ibf7BooM6h4a9HYTH3KuRRY5o
+	GmnLL3tOtrsHtYIOcP12gewEOb0kHG1qweqAFYdQSpeWG9tnQjqVxhcfjofk69O64HDWyn7XsPA
+	koiGWFXWELgy/WjkzV9qBmNj9pubW2veESjqzE/A5aBqQ2u/MNx2Gk6aGN28fHn1uRjWRTYJFQH
+	IXU9X/A9VA8JZuM0x0Q==
+X-Received: by 2002:a05:6214:c4c:b0:924:487e:d783 with SMTP id 6a1803df08f44-9249fc5ac32mr127314706d6.3.1798057488363;
+        Wed, 23 Dec 2026 12:24:48 -0800 (PST)
 Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56073e16097sm109421391cf.22.2026.12.23.12.14.45
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef37f30sm113912316d6.33.2026.12.23.12.24.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 12:14:46 -0800 (PST)
-Date: Wed, 23 Dec 2026 15:14:43 -0500
+        Wed, 23 Dec 2026 12:24:47 -0800 (PST)
+Date: Wed, 23 Dec 2026 15:24:45 -0500
 From: Alan Stern <stern@rowland.harvard.edu>
 To: kayano050408@gmail.com
 Cc: Neill Kapron <nkapron@google.com>,
@@ -88,11 +88,11 @@ Cc: Neill Kapron <nkapron@google.com>,
 	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
 	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v11 4/6] usb: gadget: gadgetfs: NAK new setups until
- control-OUT data is read
-Message-ID: <ed46c0c8-8a2d-4943-9b6b-378428a50751@rowland.harvard.edu>
+Subject: Re: [PATCH v11 5/6] usb: gadget: gadgetfs: prevent ep0 event counter
+ underflow
+Message-ID: <a080914e-b26c-4c54-838c-6398d0f4ebc7@rowland.harvard.edu>
 References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
- <20261212-gadgetfs-ep0-v11-4-a3b194680dd5@gmail.com>
+ <20261212-gadgetfs-ep0-v11-5-a3b194680dd5@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -104,75 +104,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212-gadgetfs-ep0-v11-4-a3b194680dd5@gmail.com>
+In-Reply-To: <20261212-gadgetfs-ep0-v11-5-a3b194680dd5@gmail.com>
 
-On Sat, Dec 12, 2026 at 11:41:18PM +0900, Jing Lin via B4 Relay wrote:
+On Sat, Dec 12, 2026 at 11:41:19PM +0900, Jing Lin via B4 Relay wrote:
 > From: Jing Lin <kayano050408@gmail.com>
 > 
-> For a delegated 3-stage control-OUT transfer, gadgetfs_setup() submits
-> the data-stage request immediately and the controller acknowledges the
-> transfer to the host as soon as it completes, before userspace calls
-> ep0_read() to collect the payload.  If another control transfer arrives
-> in the meantime, aborting the earlier state erases the completed
-> transfer before userspace ever receives it, and reuses dev->req and
-> dev->rbuf while ep0_read() may be copying to userspace.
+> ep0_read() snapshots dev->ev_next, drops dev->lock while copy_to_user()
+> runs directly from dev->event[], and subtracts the snapshot afterwards.
+> A concurrent disconnect, connect, setup, or another reader can reset,
+> deduplicate, or consume the queue in that window.  This races on
+> dev->event[], can drop newly arrived GADGETFS_SETUP events, and wraps
+> dev->ev_next if the queue shrinks below the snapshot.
 > 
-> When a new setup packet arrives while a properly completed control-OUT
-> payload has not yet been read by userspace, or while an earlier ep0
-> request is still queued, save the setup packet in dev->pending_setup and
-> return without submitting an ep0 request so the controller NAKs the new
-> transfer.  Once dev->req is idle and any completed control-OUT payload
-> has been copied to userspace, replay dev->pending_setup and stall ep0
-> with usb_ep_set_halt() if it fails while still on that request.
-> 
-> Clear dev->setup_out_pending when a control-OUT transfer is superseded
-> or disconnected so ep0_complete() ignores stale completions, recheck
-> dev->state and dev->setup_generation after queue_ep0_req() re-acquires
-> dev->lock so stale GADGETFS_SETUP events are not queued, and check
-> dev->setup_wLength == 0 for zero-length status acknowledgments in
-> ep0_read().
+> Dequeue the events into a local buffer and update dev->ev_next before
+> dropping dev->lock for copy_to_user().
 > 
 > Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
-> Suggested-by: Alan Stern <stern@rowland.harvard.edu>
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Jing Lin <kayano050408@gmail.com>
 > ---
 
-I really can't understand the patch you posted.  It seems to do far too 
-much.
+This patch seems to be fine.  Probably because it addresses such a 
+limited and well defined problem.
 
-Perhaps you have missed a crucial point: If a request on ep0 has been 
-submitted and is still pending when the host starts a new control 
-transfer by sending a SETUP packet, that request will complete with an 
-error and be sent to the completion handler before the gadget driver's 
-->setup() callback is invoked.  All UDC drivers _should_ behave this way 
-(although I don't know if all of them actually do).
+>  drivers/usb/gadget/legacy/inode.c | 27 +++++++++++----------------
+>  1 file changed, 11 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+> index 11a15040e..e0657b395 100644
+> --- a/drivers/usb/gadget/legacy/inode.c
+> +++ b/drivers/usb/gadget/legacy/inode.c
+> @@ -1278,6 +1278,7 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+>  scan:
+>  	/* return queued events right away */
+>  	if (dev->ev_next != 0) {
+> +		struct usb_gadgetfs_event	events[N_EVENT];
+>  		unsigned		i, n;
+>  
+>  		n = len / sizeof (struct usb_gadgetfs_event);
+> @@ -1292,25 +1293,19 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+>  				break;
+>  			}
+>  		}
+> -		spin_unlock_irq (&dev->lock);
+> -		len = n * sizeof (struct usb_gadgetfs_event);
+> -		if (copy_to_user (buf, &dev->event, len))
+> +		len = n * sizeof(struct usb_gadgetfs_event);
+> +		memcpy(events, &dev->event, len);
+> +		if (dev->ev_next > n) {
+> +			memmove(&dev->event[0], &dev->event[n],
+> +				sizeof(struct usb_gadgetfs_event)
+> +					* (dev->ev_next - n));
+> +		}
+> +		dev->ev_next -= n;
+> +		spin_unlock_irq(&dev->lock);
+> +		if (copy_to_user(buf, events, len))
+>  			retval = -EFAULT;
+>  		else
+>  			retval = len;
 
-Therefore the only time when gadgetfs_setup() has to worry about a 
-pending request is when the unavoidable race occurs.  That is, the 
-response to an earlier control-IN transfer is received from the user and 
-submitted _after_ gadgetfs_setup() is called but _before_ it can acquire 
-the spinlock.  I don't know the best way to handle this race -- maybe 
-try to cancel the pending request, but it may already be too late.  In 
-any case, it doesn't justify the elaborate machinery added by your 
-patch.
-
-So contrary to what you wrote in the patch description and the comments, 
-you don't have to do anything much for the case where a new SETUP packet 
-arrives while an old ep0 request is still queued.  In general that won't 
-happen, and if it does then you can't do much about it (in fact, that 
-old request may be accepted by the host as the response for the new 
-transfer!).
-
-This means that about all the patch has to do is:
-
-	Save the new setup data in dev->pending_setup when it arrives.
-
-	When a control-IN transfer completes (or if its submission 
-	fails) and when a control-OUT buffer has been read by the
-	user (or the ep0 request for the OUT data fails), replay the 
-	saved setup data by calling gadgetfs_setup() directly.
-
-That should be a lot simpler than what you have done.
+I guess it really doesn't matter that the events get consumed even when 
+copy_to_user() fails.  Not much we can do about that, and it shouldn't 
+happen in the first place.
 
 Alan Stern
+
+> -		if (len > 0) {
+> -			/* NOTE this doesn't guard against broken drivers;
+> -			 * concurrent ep0 readers may lose events.
+> -			 */
+> -			spin_lock_irq (&dev->lock);
+> -			if (dev->ev_next > n) {
+> -				memmove(&dev->event[0], &dev->event[n],
+> -					sizeof (struct usb_gadgetfs_event)
+> -						* (dev->ev_next - n));
+> -			}
+> -			dev->ev_next -= n;
+> -			spin_unlock_irq (&dev->lock);
+> -		}
+>  		return retval;
+>  	}
+>  	if (fd->f_flags & O_NONBLOCK) {
+> 
+> -- 
+> Git-155)
