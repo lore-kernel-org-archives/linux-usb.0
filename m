@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996030;
-	b=h5w6xe8fbKsbuBXZPpebCservjzYUggAu0oh3eFet28+dCX51fGtG/uL8HScifLpNRaO
-	 lzEZu7uk5kjHW+VgZdj1HD4Ok+tu71WhuZbejiVNg9XcCtsBP8wVU7dcAf9iqBtfddnqT
-	 RIvAzRHkPvK/hKG3XSkQU2diw/fuo3Uilr0Bo8wNRejHNwPQsly95KjG18s3K5uHZh4GR
-	 OVrJDR0SVaxq+z7EqLJb3RttLxCTCp5cQILUwCmx+ooEw+XxjAfuy2ZiIMNe9qciAkFm6
-	 KFx2VflqixUxDVGLWaWAb3YoGckZsznk1iA5sJj315lI4OLWh6ZM+NZ7vXVTkZdpU2w==
+	t=1797996294;
+	b=5Fbdaepp805t6nLcMzZD6FMqoFIjurTSgCXufBJpLVb0SGmntrlh+rCNHryCI6i/rUWH
+	 CiShlSbNTl15QrXa6Tw2QguxEbGP77Gppe8R2+ZDrAzu3EPiSjKBVmtgG5yDHRkPu4e4t
+	 4J84oQdUGOC4WMgaFw8I5G8HjJ6PA9u3tjCOBit9MI4xVRkJOXQzLT33RClMnykM70PJK
+	 udylZ/RAQ1TRtVPv3HQWUH6KDEAe1CM4UecdhfnaCjMH9GcUfbAWATV+rflgR+M5w+r8f
+	 Vp5vri1YstDkLwvL3dWM09262/v9T0t4sMGwRsx94NTzKWvlsql0kH73tlEzgwQNG0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996030;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DFdAeumlgsACol7+lzNZlr2wjfC1ONwBdzgkk39imLY=;
-	b=NphAcefU1nomn0cr6mVMj/WHyO5vZ83Y7gzvcH2w8vlvVQ6RhIRcynny1NAx/KkxInH4
-	 awpPcuvaX4AAl6TTVLnyqIsUtymgc3BmZwloTFdMktl6CRSelLTLfBP9F6QDBZ8h33Vx+
-	 P0eOo0pqSIhgdnd41CLc2M5KYr3d/9/HWoj1NfctK3gnLLIO0mn7MtYOhCeL3MktGNblu
-	 P/pJy0cSDk0Kw4ipGiUq43ZBxTpth9H/TpTAvVi2RR5ajNqPWjVo2Zb/L7EwRbk9n0RM8
-	 11QfUFYqdOtO82Yu2gjuikaiR+yyo/6FPsJgFr2hhWzSfTNuPJSvItPPYPwDy4ucxXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996294;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DXm9bA3jCfU8Pl2Rg2wpUyl+L6TRYwEU+ghBeUON3Qc=;
+	b=18dojEeU/FN1MUa7tQWHuAEU8ExBUASjA+ta/hAZNacnP8NJvirF/kKJYclaU6/D786F
+	 Vvw4yaaCghQFFFgKCSAl2ul1n0DOOLl/tKFuXdYMKNx1BHzmv15GFOg7FS1CzoPeHxFFG
+	 weBGDbgNZmGwtsw4KLOVy55k5JFQ+QFGrrWbWho50FXQEa5LU3Wb+ztB1oVxsU8uz7lo0
+	 UwjaOllK0tF1Qq+mjg4pUxk0rnk4bUfdjZ/7h2B057EFBnOhFlpoY9Z0WJ+HMRpKXSfrf
+	 BL5Voz8R3fbpTShRHfPdi33j0PzSiFYgtFGR6nEgJAOp9wTSY3/hprOkEScXXiZTpcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc7aY7uF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB892606A31A
-	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 03:20:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc7aY7uF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 563BA1F000D9;
-	Wed, 23 Dec 2026 03:20:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797996030;
-	bh=DFdAeumlgsACol7+lzNZlr2wjfC1ONwBdzgkk39imLY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lc7aY7uFhSTGshZGUO5deXmaTLjtppOOmtORVuWln3Z8T5XKaKk4kYWDT8GzgJ5oc
-	 IKWNYVPcFPNWS83NmXyOqYTsfQvpuEVelbuY7wF3ZQWRLoVOW6q8PKv3JxqHwN1Wc9
-	 2TU3KTiJWS13tBxaL1na0cq9RdhYXw6wfuG6cp03iqhxJunuI9gYoq7Gmg4anhfHxj
-	 G+zyazQ4mCjASubzutEturkF4H6i6loBB88A1sax3XA7lBa3fK016KMblKlzLlk2dc
-	 T9ne04Qi7YtB8Bis1LGDZ1DGlqmUwOr1QifFCBX93VjvwfYVzUtBksFF3B1hiDHdiH
-	 1pf0aSzHlwt4A==
-Message-ID: <sashiko-outbox-285335@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: gadget: f_printer: fix cdev lifetime and rebind
- use-after-free
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bin Luo" <luob87709@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261223030832.361-1-luob87709@gmail.com>
-References: <20261223030832.361-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D23606A31A;
+	Wed, 23 Dec 2026 03:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34D23606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 6589ebc6fe8011f19a56ed5b684f684d-20261223
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:fb1c214a-a310-4e93-ad9c-4c603bb8a090,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:6ea5bc9bf3533e57ae304db0c8c45be5,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
+	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
+	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6589ebc6fe8011f19a56ed5b684f684d-20261223
+X-User: huxiaoying@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <huxiaoying@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1916570872; Wed, 23 Dec 2026 11:24:43 +0800
+From: Tom Hu <huxiaoying@kylinos.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>
+Cc: linux-usb@vger.kernel.org,
+	usb-storage@lists.one-eyed-alien.net,
+	Oliver Neukum <oneukum@suse.com>,
+	linux-scsi@vger.kernel.org,
+	Hans de Goede <hdegoede@redhat.com>
+Subject: [PATCH] usb: storage: Ignore UAS driver for SanDisk 3.2Gen1 storage device
+Date: Wed, 23 Dec 2026 11:24:08 +0800
+Message-Id: <20261223032408.919843-1-huxiaoying@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,34 +71,57 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:20:29 +0000
+Content-Transfer-Encoding: 8bit
 
-> From: Bin Luo <luob87709@gmail.com>
->=20
-> struct printer_dev embeds struct cdev directly and frees itself through
-> an independent dev->kref dropped in printer_close() and gprinter_free().
-> This breaks character device lifetime rules in two ways:
->=20
-> 1. If userspace keeps /dev/g_printerN open across gadget unbind and
->    removal, closing the fd runs printer_close() before __fput() calls
->    cdev_put(). printer_close() drops the last dev->kref and frees dev
->    together with the embedded cdev, causing a slab-use-after-free in
->    cdev_put().
->=20
-> 2. If the gadget is unbound and bound again while an old fd is still
->    open, printer_func_bind() calls cdev_init() on the in-use embedded
->    cdev, corrupting its kobject refcount and triggering a refcount
-> [ ... ]
->=20
-> Fixes: e8d5f92b8d30 ("usb: gadget: function: printer: fix use-after-free =
-in __lock_acquire")
-> Fixes: b26394bd567e ("usb: gadget: f_printer: convert to new function int=
-erface with backward compatibility")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
+The SanDisk 3.2Gen1 flash drive (0781:55a3) intermittently fails to
+enumerate after a warm reboot when bound to the uas driver. When this
+happens, the device behind the VL817 USB 3.0 hub (2-1.2) times out on
+the xHCI Address Device command and is eventually left unenumerated:
 
-Sashiko has reviewed this patch and found no issues.
+  xhci_hcd 0000:04:00.3: Timeout while waiting for setup device command
+  usb 2-1.2: device not accepting address 4, error -62
+  usb 2-1.2: device not accepting address 5, error -71
+  usb 2-1-port2: attempt power cycle
+  usb 2-1.2: device not accepting address 6, error -71
+  usb 2-1.2: device not accepting address 7, error -71
+  usb 2-1-port2: unable to enumerate USB device
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223030832.361-=
-1-luob87709@gmail.com?part=3D1
+On restart the uas shutdown callback puts the device back into
+usb-storage mode and calls usb_reset_device(). With UAS enabled the
+device intermittently stops responding on the following boot. Forcing
+the device to be handled by the usb-storage driver through
+usb-storage.quirks=0781:55a3:u made 300 consecutive reboot cycles pass.
+
+Add a US_FL_IGNORE_UAS quirk for this device so it falls back to
+usb-storage automatically without requiring a kernel command line
+parameter.
+
+Reported-by: Tom Hu <huxiaoying@kylinos.cn>
+Tested-by: Tom Hu <huxiaoying@kylinos.cn>
+Signed-off-by: Tom Hu <huxiaoying@kylinos.cn>
+Cc: stable@vger.kernel.org
+---
+ drivers/usb/storage/unusual_uas.h | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/usb/storage/unusual_uas.h b/drivers/usb/storage/unusual_uas.h
+index d6f86d5..5b9c014 100644
+--- a/drivers/usb/storage/unusual_uas.h
++++ b/drivers/usb/storage/unusual_uas.h
+@@ -52,6 +52,13 @@ UNUSUAL_DEV(0x059f, 0x1061, 0x0000, 0x9999,
+ 		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
+ 		US_FL_NO_REPORT_OPCODES | US_FL_NO_SAME),
+ 
++/* Reported-by: Tom Hu <huxiaoying@kylinos.cn> */
++UNUSUAL_DEV(0x0781, 0x55a3, 0x0000, 0x9999,
++		"SanDisk",
++		"3.2Gen1",
++		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
++		US_FL_IGNORE_UAS),
++
+ /* Reported-by: Zhihong Zhou <zhouzhihong@greatwall.com.cn> */
+ UNUSUAL_DEV(0x0781, 0x55e8, 0x0000, 0x9999,
+ 		"SanDisk",
+-- 
+2.25.1
+
