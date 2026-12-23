@@ -1,95 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026701;
-	b=O/b4dDOyHyZeXXVFy69FU55bKrYcQzfZPDSnfNfbaZWOQkAHijZfIedc2c1ICsU9xJQF
-	 i3t3RU/ATWpqGZWgmlgZxS96waQTPyFIs3bOEc219p3zHGtzZfpARmJVG185FyIEdGv66
-	 Otw3f3vkQxoisO5G4smzm1AUHG0A/2PlWOJsPvwpcZnxkabUr0lcYUgW4cJoDq9ytm2Rj
-	 yKpt52K502/Jehj4PmYWdV/AFMbyoFlXUMsZO/jk53zztAO8oPLecrkv2SQ2KglBeYtV3
-	 JIG5sH2tmQUZ6MtG0pDgE/ReAq2ttpCImcYXL/ziprR+t224oIxBpX3D949mAKn5CNw==
+	t=1798026962;
+	b=OEpZHlVUDqD2j32YzV/5kHBYmkRxqmJMlt9tTJiPclVsD8QYlrnWp9nUAYe/8ovyfH1A
+	 5DvSuxr1PBVA3XAE6XJu/zHLdvnWgeVpjAmaA/9Uxn4C+CC4tiQTRVMEXc5wjOrVwvdOP
+	 D1d3RV2K10+xKe0zo0slWK9LoOUfjS4Wbvqh4bcJGOt3zPsRiFZ+SefDLsg8ixan/dO/V
+	 U3HAKETCdM5VCXiAkSGN4+Y5Vit7EAcbgdV5aNWl56g34Jn91dZy0vw5JMCPw/eNeun3D
+	 BfNp8qs5lYWJn8OT3QVnNX7e/V/Vk7Mqhc1nasJG5gZZErdRUeQ5OxGahWvBXI9JYkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026701;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bhatF55YDQXxR/MQGwnRma191xBnhAABDwAomSvp3AY=;
-	b=3fZ/w8UeL4HWe7miR2qFQdDlX9trQ+TjoWlmJMbdT3BhJc1N3VqMh+1OqCgfYCGVdgkh
-	 oUWlksDPoH00ySTexUCuOxo3hShvApBiSo0AnrppOXrXcP0ZvKT/OPTLTRJ85kPtOVvtO
-	 gUieqfV/yCaNcXi5QeA09nLSKczOiv+hwI1Hltzb+naa15QYQ8QO6RG+BsiIpwtxo2Rj2
-	 fDCM7P6QDxLHOvoIyYnHOWt5kEc+lQPfk0bFCI+ZlxFKssnR6CC52EGweqRLBxJ3SsK5N
-	 fb53RYCRpom1ZZthpK04SoYipCjPyGQ3EIbSkWXE9ZHCr8NUKC/UZfmuZUnp0ZpU13w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026962;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=9lMVxkFzZfuMjqY4pv1V0LR9naE76ZyLoDXjhPTIt2c=;
+	b=dF3J6pWNecBGeM8X8Jn4v5sQtFiUt5p2DD/sFpO9CdbolQpBl1APi+r5j3IAeL3uzHva
+	 KxMZfSt9S/ThqeA6JDCEsV/am2U6KUhKdGBbg8dNl072YGZcRIx+OenaM6vrMTCfM/3Si
+	 Q21bJjuFkSRGjN0H90TBLev0TRBjpSULPg84i+OfkFOZSo4oDCwkoahwTEGI73XQTptU7
+	 8e0tuYhW+FRB2SrzmqnsimrZiiLR+TPbevTiQBuSjz4ASDexsDRka7jQ2zXFmt+F4XVsF
+	 0LDdYYZ/It5+mcag5P9qNsOpZLwYvVcULek0Phv3L17Axa/06pVAkR5DeYASA5yHEKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eEWREdEm;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZeZb7Wdi;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A0B606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 11:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A0B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C2A3606A31A
+	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 11:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C2A3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eEWREdEm
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso942471f8f.1
-        for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 03:51:41 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZeZb7Wdi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798026700; x=1798631500; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bhatF55YDQXxR/MQGwnRma191xBnhAABDwAomSvp3AY=;
-        b=eEWREdEmxU3lF2StOefeI5jjKVMrz6E4W4X61FGvcVK8duFegsoyv0M8M7zMrV23Dt
-         PsfCwlE7LjAHCkYhHL4c8wURbZEd2qBIg7ktDUmkvaiAm40n2qQjXLeZkVXXPN+2XtA4
-         C9Rniy2wewSzCbTv3jByT4NMXhTK4d5hHkS+d2K0aObFkqGc/4GQaZo/JQPC6PlxA2vK
-         7WeQuSYxdxBxGg+4Eh9HSKHAUkY21IlZHBi/aoq4MKIWIQk2qVCBSflUmIQ4y6Ow1Th8
-         SXKhNH3/F0st3VaLCo/yc0+Rs7JoL4VNqHhQ2kmSkc/DF7mxiFNc6SjDZtOjOy3I2Aus
-         6DoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798026700; x=1798631500;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bhatF55YDQXxR/MQGwnRma191xBnhAABDwAomSvp3AY=;
-        b=eylX6afaDww94yGpGsZnrX1sF03j5up1l/j+oYFWfopCn9TM3TRBwyfL39KJqmCQZT
-         WJv3Y7PaZ9n+YVGOp8WVet3MjcF0MEo870CLmq8gY8qrxaBrUOv1vn8LKWv7jVaHVkyQ
-         3y8YHzS1nONvdEohPUPqLuWx4HmB/eC3nrBqxt4TVKsZcLNA/ALdn5TV1WR1c7qgoWTO
-         SgNt8zGk48Dw/TlcGomvAq4QP7Z4n95pbOTtadPYOndcynLqVVtnriMiAqAxaEorSuOf
-         aONT1k+ttv8nVwuX8rHjLecACueryHtWKWWzRvPtVfbPkisJNjqAP/BFT3gyZfE9ALCW
-         tpzg==
-X-Forwarded-Encrypted: i=1; AL+hErH69NvhBxqAB9YobAo58tsGFZj/Bai2otTMq5WKJd2kyEoMYST9MOjiI7vltV1XIQ2Ylg+9S54hu0M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzOF3HoibImBWWohsLlFExJ4fLnurZ8p9oSemuGnsq7f7ogWoJ
-	SWSY+DL40rxWzrPpL9ZOccbVW+RB2/rMCT3967M4imOTEET+Na8JfRwG
-X-Gm-Gg: AZFdTZf+5C2nN31DtgajpNaczJ+yT5c0icXgOfLS6HMQbwn+cK28IC7h8OtuURG8v/H
-	KOG2GQl+NMiOxcq+z1SGeDmnSOLn7h4CEqxhBtSd56GAV5KcGNWwK9spoN0t2sDCg+Lh1BTlWxL
-	g4nDbrFCOu2CFeI8ryJss4xPq+6ci1K11vtHZxuxSMWf60eP//5AIDucr01kjK69xDcnfmqcs7b
-	0885BzudzHWU0DIQQ2sX8+cDYVQ9lKRatNKWxVd/9RjHnc1Hhdx08xRt9Q8uQuxgzUs9uYJRJ2P
-	6kK5Qj7Fxsnk6X36YNXP5t8eBUZupxRjxxFcb+njNvzBy/UMpRAErbNlyJBjsA4O8dN+n1DfHuK
-	Ks4DDLuNflcaeIrR2GlaHAOlPqmzlH03GW2TItfVrmB1LbC9a7mZ2NR4Mc97V6RzyEkY4FteB/E
-	DoO2t8HBIffX/jkl+4GprQ00KwOsKQl462KZMQeqXbtxAu4UQBGDNcTmqmrRtr3AyqRGi2ajd0M
-	qCCFHbg+OJfbgU18i3EEkFUI5T5lqOW9ShAFTCZDXy2oqPNg88jbuS+fJv+PbUUYO1sYro6/WYt
-	i8cxf5eMFZDf/fEd+9ueQt8oPvzm2IeEeFKAB5OdURJmSv0coxGya5KxjnngwcC4H/twbYwY5NU
-	lNNttFfnBiIbZGh97D5dwSKHAu1UWDdmQEKbHoGBX
-X-Received: by 2002:a05:6000:2381:b0:4a2:ee0f:4fa3 with SMTP id ffacd0b85a97d-4effb7a5b37mr10104955f8f.8.1798026699796;
-        Wed, 23 Dec 2026 03:51:39 -0800 (PST)
-Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm32674681f8f.53.2026.12.23.03.51.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 03:51:39 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: Mingxuan Guo <gmx472@qq.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-usb@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v3 0/7] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
-Date: Wed, 23 Dec 2026 13:51:29 +0200
-Message-ID: <20261223115129.12233-1-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <tencent_B9D55405BBBDAB9DDC1B3D15FDCC20881C07@qq.com>
-References: <20261211161608.1773-1-tvlad744@gmail.com> <tencent_B9D55405BBBDAB9DDC1B3D15FDCC20881C07@qq.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798026961; x=1829562961;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=9lMVxkFzZfuMjqY4pv1V0LR9naE76ZyLoDXjhPTIt2c=;
+  b=ZeZb7WdiKQPTT1wh3k/lZx0tgHOamW/cBca67ZRpuyON81GnhtL50Rph
+   4byjcRGRNsGNxITNiT2LcRXWNVuTVbqsFJ6SWa5XIC/hOSUUMncr6Wyip
+   /iAPsmbWqJxFfhCQ3u59mjnvcZH9YKLJcL7ekScb9FJeSgF1Cq6WORsLz
+   VfMWtLKi7dyyja9+l91teSlZ3swE6kXLQMaJro7qDfC5bscz+HmB1Ne5J
+   OsGdStf4seY+BBo8crfFMAh9J+nqJo2E9i8Gm9A8Vnu6MiP7d7FfBcWq3
+   RR4UDrugsNc4by9UrfzFGhf8xpMPNXAWkWghYD/JxroYo/FbvrA/5Hol9
+   Q==;
+X-CSE-ConnectionGUID: XnLyfIvdQ0K+GDqVVYdTfQ==
+X-CSE-MsgGUID: 5dFV97Y1Qrq+mi2rPi+j5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7159552"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7159552"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 03:56:01 -0800
+X-CSE-ConnectionGUID: +iKyPa/nTs22LPUjyIHbpA==
+X-CSE-MsgGUID: jYXVZXxiTZqgCDL7LriyFQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19542493"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa001.jf.intel.com with ESMTP; 23 Dec 2026 03:56:00 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 818D199; Wed, 23 Dec 2026 12:55:58 +0100 (CET)
+Date: Wed, 23 Dec 2026 12:55:58 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: =?utf-8?B?5YWo6ZaL44K544Ot44OD44OI44Or?= <zenkaithrottle@gmail.com>
+Cc: Mika Westerberg <westeri@kernel.org>, andreas.noever@gmail.com,
+	YehezkelShB@gmail.com, linux-usb@vger.kernel.org
+Subject: Re: [WARNING: UNSCANNABLE EXTRACTION FAILED]Re: thunderbolt:
+ host-to-host link does not come back after replug on JHL9580; delaying the
+ retimer scan avoids it
+Message-ID: <20261223115558.GL167635@black.igk.intel.com>
+References: <20261221132843.GD167635@black.igk.intel.com>
+ <CAKj1K6HqWQEDTWqQE8YxcfOSVymoUtpvN36bQzu4ra1ViK4tsA@mail.gmail.com>
+ <20261221152439.GE167635@black.igk.intel.com>
+ <CAKj1K6FHA0PhqhxLitBRUkSe-0RKX20kU9hN_=jkaYTmpjdyOw@mail.gmail.com>
+ <20261222063210.GF167635@black.igk.intel.com>
+ <CAKj1K6EPk_SCDb-EZ40bhiZagAu51DNwSgyj6c5tiZrw0aASPw@mail.gmail.com>
+ <20261222072834.GI167635@black.igk.intel.com>
+ <CAKj1K6GUVdzc3Eu5FXR1O0DMM0824wKoHj3FT=6-apj-GDvzOA@mail.gmail.com>
+ <20261223051337.GK167635@black.igk.intel.com>
+ <CAKj1K6HtGCTr9PA0WmHeYYsbz_rt11__yC9_XzSntc41jPy9qA@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,36 +91,39 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKj1K6HtGCTr9PA0WmHeYYsbz_rt11__yC9_XzSntc41jPy9qA@mail.gmail.com>
 
-Hi Mingxuan,
+Hi,
 
-> You mentioned that client work queued just before suspend can still
-> run during device suspend. Would you consider a separate UCSI change
-> to put both the connector work and the delayed partner checks on
-> freezable workqueues?
+On Wed, Dec 23, 2026 at 02:40:08PM +0900, 全開スロットル wrote:
+> Hi Mika,
+> 
+> > I guess same if you toggle link disable (LD) bit with the Gen4 link?
+> 
+> It is different, and I think this is useful. We toggled LD (LD=1, 1 s, LD=0)
+> on a healthy Gen 4 link between the two hosts, 24 times, without touching
+> the cables:
+> 
+> - No early unplug on either machine, 24 of 24 links came back.
+> - 10 of the 24 were with the normal retimer scan and no delay, as in the
+>   stock driver. The retimer reads completed every time on both machines and
+>   the sideband did not get stuck.
+> 
+> When we plug the same cables by hand between the two hosts, the early unplug
+> has come every time so far.
+>
+> We also counted our loopback logs from Dec 19 again (stock scan). Of 16 plugs
+> by hand, 11 had the early unplug and all 11 ended with a dead port; the other
+> 5 had no early unplug and all 5 came up. The 4 LD toggles that gave a plug
+> event had no early unplug and came up.
+> 
+> So the early unplug was only there after a physical plug, not when the same
+> link is retrained, and the sideband only got stuck when that unplug came.
+> That seems to fit your PD theory.
 
-Yes, thanks for the report and the suggestion. I sent two patches for
-that [1], on top of v4 of this series [2].
-
-The first one is needed because ucsi_unregister_port() queues the
-canceled partner tasks again and waits for them in destroy_workqueue(),
-which hangs while the workqueue is frozen.
-
-On SM8750 the work that is queued right before suspend now runs after
-resume, and unplugging and plugging in the cable during suspend gave the
-right partner state (2x each). I have no FSA4480 and only s2idle here, so
-I could not reproduce your I2C warning. Could you try both series on
-SM8475?
-
-I also saw your RFC about the partner that is missing after resume. I
-did not hit that in these runs. Do you still see it with these patches?
-
-If you would rather send your own version of the UCSI change, that is
-fine with me too.
-
-[1] https://lore.kernel.org/all/cover.1798025836.git.tvlad744@gmail.com/
-[2] https://lore.kernel.org/all/cover.1798025833.git.tvlad744@gmail.com/
-
-Thanks,
-Vladyslav
+Yea that really points to the PD since when you just toggle the LD it does
+not involve PD - the link is still in USB4 mode. When you do physical plug
+it's the PD that negotiates with the partner the link mode.
