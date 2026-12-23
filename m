@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996799;
-	b=QE7xg5N7dg3ttsir32C+J9PPi2McsolVoYd4s9++KqnkGPaVGlS8fKRdoJpWll1QGvvs
-	 9wr2vJftXzBDs+Azir/5Ztxu83rP6v1JtKe3bGqpGDqpl2bxNK2t1khIdoArUDREDVQ16
-	 O0wIkAqrEBs05hh4deKd8IUgQ21CmvQbBNLouXGdGkVAPhqd9wuDbxAQN4/SH+xVWe/Mn
-	 RjR9KcUD9Wx4QNa/9pUSeAqjQWQe3epefICMtwF1eEZOKh8G5O1TWkC/OsLLXpf8aSHuF
-	 9ieYFsTODDGL2NgsBfOvo+u9f69Wqr3F2fB+LEuL9Pp08EsspdHribM7g+WM9AYk//g==
+	t=1797997679;
+	b=TAolEZswmCRpdUbbrJWn9/ZbsmNuk0ZDLFheZAl4ERRC5UUBgKGPnoUXKObATM3bu/b9
+	 JqlNLI/RORDQT1wgt1yWG/E229gn3HcyUyW7eoI5coWG+vrlvWqVplDO57W8rCYViY7B3
+	 ZcVnuJqZkWW2UWXTdu1qFJrnIqnI8W+5EXLzD3Fdq7sLdqMSQlphon61diLH4hDnEsUyu
+	 lWpnsnXBenA5LWPtjYWbdnoYLFetRXy0ZuRmisCqNf2ybfXmxRPFJoRT+0NDUfxL7zhbM
+	 wB0kIPV1/OICMthO5v5RTA9JPny1nTx7BVl5HYAlmEsogRAXZkwtu9xbwRZRCr1LWog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996799;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=1xOpGyeU8Q19O1QfU0zemS21msS3/24ncJ9w+KnuJDQ=;
-	b=NYUCpG19vpiqPUbjBVxp6y9sywNbpLZVpXSqCQQlPBAemduwF07pY4cRA4w2+IBl35mr
-	 bDFBPFVZFhBb7Q+bXxHJmIMXMvIfXI92CbTvH3eJDtY8fsnbyy6IGZYObIjJcR0DJm+hP
-	 Kaqe82WfEjuEI7FLsVWkiPXBBfIjKONizdSiYexPvobiXlxdrwwAI0gWlugcsqC2asWup
-	 WKk0T9ytXKgwM27FdMlkjV09+yN/HZuN/ORSqGHuPQkTA30EDBFPiPQGAawS/NwP6/puy
-	 70FbijRsMHWfpH8hkbWOkW3r77ZacpuchyrdI7Nw1pZ64RnD/o3zR552CnivLv1ktnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997679;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tLO1xwvOb4eAEyAoAJO/4gAYVPVKI3Gku02nOcUmL5s=;
+	b=ayMn08AVT6ddIyv+yHicupHhwh+8wpma+mZXlTxIJO64Ex3Os/Fn8ZUR3+BD+XlOHPmY
+	 yMkwUz86iehSr+VsoskVjbhwmsou59b3/3rIonrGaWZ7/hJ3doKEjqgRlS2/BDt09ZC6X
+	 lV5QaBevQl+4yRX9ee33ogTaj17qxPzjtd9zlLDft2PrmVcxAA9NZgLT2BQMlthM3h4Tv
+	 Ae7BE0ZKICHqihpZGNofECh2mT07l4Gm4kAuCLjKbc/D9LJfk3ada8WPgA6MwbQG4ZfRg
+	 1Un/rnM6XDnD6Ql7VQaxwVVmLgSEvnFayNh3gBAQM7U5x8J3E3jWgMbQ0seQ+hgY+Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dRcUo6VH;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SI7mFvKT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0126D606A68C
-	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 03:33:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0126D606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A206A606A31A
+	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 03:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dRcUo6VH
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4ab4f652f9bso975520b6e.0
-        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 19:33:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797996798; x=1798601598; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1xOpGyeU8Q19O1QfU0zemS21msS3/24ncJ9w+KnuJDQ=;
-        b=dRcUo6VHBxPwv3iHhYs+o4nepsKdnfCrPJFLoQoKS3dfPzHJkkMaT9m58dizDfHF3A
-         46kQC6Xv4n7/Rdv/3SrsmsWfJD/Qkp9aQRt61Mu0HQZ7sY3BS3lJB6u2xtK2OA0QCuYj
-         NSew0CynMtBfkJoPKL1Tprl917MCu69bphy0BUN/kIRzKLOhLvggL+1u/RxlfWxUwUt8
-         a4ninkqOnjNy1lEljWSU7c+ZApC2MAF1KBy5t5cPGmtkMsXdiSJWHE8FDOREBculbpG2
-         lGqkIUouSv3zOQ+1hC7RXuteYQPwZHrUvQYfxI5LlpecWn2Ik/xvf8SEESem/wVsitxc
-         JzyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996798; x=1798601598;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1xOpGyeU8Q19O1QfU0zemS21msS3/24ncJ9w+KnuJDQ=;
-        b=ugAqn5R9RZkIpiZawiw7LP7ZXth7NftjzX4uIS2nuoW0QmdB6Lq/VpljxykT17ugXH
-         n6IyJvX9ak6Ccp9KS/6Uq9LMAu4HH6b8ThTfTiykiPpOdGz2jl6t8OdPntkJIUcCm3Nn
-         QFNYncPu8MBJknOU1tN88vrACqeh8KnXnV1Cgj2SYsKuaQoxgkv05RnIDo7F4m/BlYb7
-         YqXW+OZ+vbWAMRx2uODocND3wVtc9Ccn/NhQPXHNu0dyYuTyfZCSHZXhTGMbMExaaMsC
-         0Re6v1XaL/M/6JJECUyr4gDutZAkfrpJNBxuMWtaxGL6JP1Fu5JR2k+0lrc6yQfLiwFt
-         025w==
-X-Gm-Message-State: AB4q+uHQkE1uIy7tsmAwO3rvThjScL58+0Yho1dIaW7sfnsf+gqwgOax
-	0L7WHE2DD+BWeAxgAgmETU7P2rsnfLMNOsKIQBa3HI3DqoTWLBE5bbvlDg87PlWrBVKJDz1sYAF
-	Kxo8m59+i7b3m7YKfy2ZGUnEUiQAcXfVKwjubPSj/u7GGv41U7TVr2yQLbKq7Jh1Nl1oMr086kI
-	7GkjeGWoMOpdExpXk6Doe2cHWbM8iCov4xtBGlZkHyMDqavPQAHx7MyRm6eLOlwqoj9t4QxFtZ
-X-Received: from iot23.prod.google.com ([2002:a05:6602:c017:b0:9ee:2d73:b01f])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:c194:b0:539:596f:6623 with SMTP id 5614622812f47-5899ebc5eedmr3625605b6e.64.1797996797736;
- Tue, 22 Dec 2026 19:33:17 -0800 (PST)
-Date: Wed, 23 Dec 2026 03:33:16 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SI7mFvKT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 372281F000D9;
+	Wed, 23 Dec 2026 03:47:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797997679;
+	bh=tLO1xwvOb4eAEyAoAJO/4gAYVPVKI3Gku02nOcUmL5s=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=SI7mFvKTRiXWetTjg3GTC4oLNRAoAnoR0/YOEsdoYcKW1Seand4Jb6WkW4c2Zw65i
+	 M3cWhlNJPrmB2HT6MdqiX6t2N2IpuECO0ZMsGfBzGepCn2dGm5P9K9VjUUmBnSHj+v
+	 2ZjCd9ASZ7XkXqfkr6jbNHfT5a9vGKr5sGtpKSKL9LJjDHGz43pvkEGVXn//IqtnlW
+	 Z0pzinT1CAp2OCScz1y9GX4Fyenw1b+feYSUa7cDJdqy9YS10U8uy5wBY3oCkwjhM8
+	 AixFsTZA+KU7nCnqJj3/8bqtoy5CNRQxbFhPS9+7mr+b7yroKsoVzLlcf0+0gl4Lcf
+	 xG3Oi9f77lSyw==
+Message-ID: <sashiko-outbox-285397@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: cdc-wdm: do not let a blocked write() stall
+ disconnect
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhenwen Liang" <zhenwenliang@google.com>, linux-usb@vger.kernel.org
+In-Reply-To: <20261223033311.4106362-1-zhenwenliang@google.com>
+References: <20261223033311.4106362-1-zhenwenliang@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -75,58 +58,37 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261223033316.4106703-1-zhenwenliang@google.com>
-Subject: [PATCH] usb: gadget: f_fs: fix NULL deref on bind without full-speed descriptors
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: linux-usb@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Neill Kapron <nkapron@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Wed, 23 Dec 2026 03:47:58 +0000
 
-The FunctionFS descriptor format allows a function with high-speed and
-SuperSpeed descriptors but no full-speed ones. At bind time the
-high-speed pass allocates the endpoints, and the SuperSpeed pass then
-copies the endpoint address from ffs_ep->descs[0], the missing
-full-speed descriptor, so __ffs_func_bind_do_descs() dereferences NULL.
+> A blocking write() waits for the previous command to complete while
+> holding desc->wlock, and checks only WDM_IN_USE. wdm_disconnect() sets
+> WDM_DISCONNECTING and wakes desc->wait, but then blocks on desc->wlock
+> until the device completes the earlier command or the writer is
+> signalled, so unbinding a device that stops answering hangs.
+>=20
+> Commit 1426bd2c9f7e ("USB: cdc-wdm: fix race between write and
+> disconnect due to flag abuse") stopped clearing WDM_IN_USE on
+> disconnect and made flush() stop on WDM_DISCONNECTING, but left
+> write() unchanged. Do the same in write(); the writer then returns
+> -ENODEV.
+>=20
+> Reproduced on next-20261210 with a raw_gadget CDC DMM device on
+> dummy_hcd that never takes the data stage of SEND_ENCAPSULATED_COMMAND:
+> a sysfs unbind during a blocked write() hung in wdm_disconnect() in 11
+> of 11 runs; with this patch it completes (7 of 7). Not tested on
+> hardware.
+>=20
+> This problem was found with AI-assisted search for siblings of recent fix=
+es; I have reviewed the analysis and the patch.
+>=20
+> Fixes: 1426bd2c9f7e ("USB: cdc-wdm: fix race between write and disconnect=
+ due to flag abuse")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 
-Take the address from the first descriptor that exists, as
-__ffs_func_bind_do_nums() already does.
+Sashiko has reviewed this patch and found no issues.
 
-Reproduced on next-20261210 with dummy_hcd: binding a configfs gadget
-whose FunctionFS function has one bulk endpoint described for high and
-super speed only oopses (3 of 3 runs); with this patch the gadget binds
-and enumerates at high speed (2 of 2).
-
-This problem was found with AI-assisted search for siblings of recent fixes; I have reviewed the analysis and the patch.
-
-Fixes: 8d4e897bd015 ("usb: gadget: f_fs: Add support for SuperSpeed Mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
----
- drivers/usb/gadget/function/f_fs.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
-index d9f16844f008..7b1d1d16bc8a 100644
---- a/drivers/usb/gadget/function/f_fs.c
-+++ b/drivers/usb/gadget/function/f_fs.c
-@@ -3453,9 +3453,13 @@ static int __ffs_func_bind_do_descs(enum ffs_entity_type type, u8 *valuep,
- 
- 	ffs_dump_mem(": Original  ep desc", ds, ds->bLength);
- 	if (ffs_ep->ep) {
--		ds->bEndpointAddress = ffs_ep->descs[0]->bEndpointAddress;
-+		/* The endpoint was allocated for the first speed provided. */
-+		struct usb_endpoint_descriptor *first =
-+			ffs_ep->descs[ffs_ep->descs[0] ? 0 : 1];
-+
-+		ds->bEndpointAddress = first->bEndpointAddress;
- 		if (!ds->wMaxPacketSize)
--			ds->wMaxPacketSize = ffs_ep->descs[0]->wMaxPacketSize;
-+			ds->wMaxPacketSize = first->wMaxPacketSize;
- 	} else {
- 		struct usb_request *req;
- 		struct usb_ep *ep;
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223033311.4106=
+362-1-zhenwenliang@google.com?part=3D1
