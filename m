@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798005350;
-	b=XbveUkCSHYjBC1DKzyvR4mzSAgnb4Z/sZqYQtdKkPtbM2kZAGjkdEdpDTRMlqequcjNs
-	 NVrGqlaplsbDf/k0Jp4mwra1c3OBf/79VtKq6b12gZktevEaxdgXp5VNd9NtdKLDZKOYB
-	 ivnB97J88cyt9iEOkNIe/6PmfZJUXNUKnkohH6lLO1E841R5Wcw6mHJ+qScfIZx2FqIV7
-	 JI/8TePm5yxj7RVDp3B8k8JjRTlnTn0fXt3suX+lKdHBR19/mHLCboX+U8QmJj+fadjjW
-	 aHc9TVdwLkMqe7cqaEUnLuIFZNwwEMLc7fGM1xhtobngzPBvi7dotjKdVlcCLF8TNlA==
+	t=1798005356;
+	b=jbuduTplwx/fGSWMVMsfIoLyyo1Xy4C5RvGbUi5RRshAKnWHKoMIxiBbhpBD5Zr+i8nX
+	 Ior4wEE0PKBPGFkDiT7yFCfF4KGFqOMDr6FS25sSZFsueqP+ovEYw60nYFEx7Xj0u91Am
+	 /S4wMm2afr/xhHRJFkU0vqI4NP+ZA/b6d4Gn/SITjrKk8yUceQfUsWqGZxvcZQn/5uSdt
+	 J7tN66hqpmOU3Qhn9boeAVeARP8qakt9xSjZVnr6INO+7D+Nc6azsdISyybF+DWNFyEVU
+	 DR5JJp2q7XDtEo9vlYop1kU1HZNfjW9FQ5Oi32vIANcbItMwFogD/jraWzE/qCX9Y9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798005350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798005356;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SkadJ61+/7L2+eB+/cKKOItn+6sv1/ljAfj0xozknVg=;
-	b=qhSILj7LaO7vevbvU+XanRHbk0SdOve6Hbgk8/tm/X4o/dWomu2XMMTQVC1/p3Pyh6RT
-	 PwfnMVulLXTT3XdXLyrfzXDmWV+56l15BR6dzoWSoAC2zeUV4F7OHf49hRPWuzMWshabW
-	 q3wJe8e4+V3KV4XGPib1nocFWNkHaQeNRp1TQBayyzJF1m0eKXF0UmEXfzQkZ15S7ZJhq
-	 zuDBR763+Px9l/tQKUtOZkErrFKOcXpp2hit7ySpGESub2IX2TJ6pGdiZCs5yc5i3OAJ5
-	 3Blj1KSPejNhGsWjJuwowSlrafumpA7E1dQoaGkqNiWMh+ZmvY0TH6f//s6vyBHAdXQ==
+	bh=DKDiUnuqgvRFNBrKkNUPmfGQ7vGQWvsq4iCBKT58Mlg=;
+	b=jPUvZQf4G21MLeOGx9oDY6u6SPNG9U/tEDLXJHdCmUrfLa4cazzKmEP6sLQIl6Mv+F4v
+	 l7zW+iE8yo0KAYSFtyGMOU+0tPsIJHWLSe/Pd9P11VxNsG0TOtdIRD6YJwgbCcCD5y9uR
+	 576x/7mbfI5Bb15vZgpgi+uOYz1L6Nw/Xzb4sTBGUrlfXA04hKEawQXbY6eLT4ag/5Vy6
+	 u1v03YD1EV6nvVhd8uE2hIQNu+S49eJGCzX4GZZpVWBN3MRkXXYb233b8UVmwyaqkz3Uv
+	 BK+YYMvzLE7kJ416ZF15rPLMvtGnZYPY4vvwAyh5X/cvgTjG+Ys3jA3Ca+y1W9u4zLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a+uh4sLX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fFxX7/f8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE685606A31A
-	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 05:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC54B606A31A
+	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 05:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a+uh4sLX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 189431F000D9;
-	Wed, 23 Dec 2026 05:55:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fFxX7/f8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30BF11F000D9;
+	Wed, 23 Dec 2026 05:55:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798005350;
-	bh=SkadJ61+/7L2+eB+/cKKOItn+6sv1/ljAfj0xozknVg=;
+	s=korg; t=1798005355;
+	bh=DKDiUnuqgvRFNBrKkNUPmfGQ7vGQWvsq4iCBKT58Mlg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a+uh4sLX0L+k1AsllupJmQ/yKPRlZhVd0q/YAYfzQYfN9NKhEwG1e6FBFCz6QkfqA
-	 hoU/5GysHRcj3+Zx8t2Itn9r1QaB6F6EXNWSt3muuC6Lx8gqPOC+MMg1E9lJcwl4wK
-	 6E+HLvAuGoAmFzxTQkX7CgsmZMQ6Cz1Rjn1lDlKc=
-Date: Wed, 23 Dec 2026 06:40:44 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Zhenwen Liang <zhenwenliang@google.com>
-Cc: linux-usb@vger.kernel.org, Neill Kapron <nkapron@google.com>
-Subject: Re: [PATCH] usb: gadget: f_ncm: free the pending NTB on unbind
-Message-ID: <2026122325-breeding-monotone-be5d@gregkh>
-References: <20261223042302.4184323-1-zhenwenliang@google.com>
+	b=fFxX7/f86zDYqu3u6Lf3gRjFm0fjaOw8xbVnS+IYbLQER+gXuCL5Pw5Kzm6CPBXN+
+	 3He566TsokiRxHsiDmoXj33eSJXwMmZz4nOxdI5u5kGhEUBJZGT4nmAxBzPC/NiZuk
+	 NrPwokHfL5S480z3D1WILtNRegPobQqEjWN0HCdU=
+Date: Wed, 23 Dec 2026 06:43:06 +0100
+From: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>
+To: stephanbotesIT <stephanbotesIT@proton.me>
+Cc: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>
+Subject: Re: [PATCH 0/3] usb: core: harden config, companion, and BOS
+ descriptor parsing
+Message-ID: <2026122336-outward-survival-cd15@gregkh>
+References: <_tQCVIlaUKxO7vj87uyr9xSpUc1glwDccBxoAMfidnhCMCwAIPPLRLJlWF-uT0dy77z3CEpFVzQ7woBTwI60BInCX4KvdMmwYWZCntofo2s=@proton.me>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -54,23 +55,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261223042302.4184323-1-zhenwenliang@google.com>
+In-Reply-To: <_tQCVIlaUKxO7vj87uyr9xSpUc1glwDccBxoAMfidnhCMCwAIPPLRLJlWF-uT0dy77z3CEpFVzQ7woBTwI60BInCX4KvdMmwYWZCntofo2s=@proton.me>
 
-On Wed, Dec 23, 2026 at 04:23:02AM +0000, Zhenwen Liang wrote:
-> ncm_wrap_ntb() collects outgoing datagrams in ncm->skb_tx_data and
-> ncm->skb_tx_ndp until the NTB is full or task_timer fires. If the
-> function is unbound while an NTB is pending, ncm_disable() has already
-> cleared ncm->netdev, so the timer no longer sends it, and ncm_unbind()
-> does not free the two skbs. They leak when the function is freed.
+On Tue, Dec 22, 2026 at 08:16:56PM +0000, stephanbotesIT wrote:
+> Hi Greg,
 > 
-> Free them in ncm_unbind(), after the timer has been cancelled.
-> 
-> Reproduced on next-20261210 with dummy_hcd and the host cdc_ncm
-> driver: unbinding the gadget while it transmits and then removing the
-> function gave 60 kmemleak reports from ncm_wrap_ntb() in 20 cycles;
-> with this patch, none in 20 cycles.
-> 
-> This problem was found with AI-assisted search for siblings of recent fixes; I have reviewed the analysis and the patch.
+> This series addresses three descriptor-parsing bugs found during review
+> of Linux 7.4 drivers/usb/core/config.c (3 patches, +31/-7 lines):
 
-But you forgot to wrap your changelog text :(
+But you sent this all as one email, and not as a real patch series?
+Please just use git send-email for this so that it gets sent properly.
 
+thanks,
+
+greg k-h
