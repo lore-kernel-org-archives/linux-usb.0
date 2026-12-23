@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000501;
-	b=AehFzN9vGiuPVX+FYSQLZvNmCWou7UzemHF939a+mRjrAhzncgdbuwJ/aNo6EYruL+1p
-	 n63PPc2uR7SuSssKsQNnUVrqHoVn6MIW5W/m5R9ANsJY/2fK4UHzeaXDyaC5KcED+49Xm
-	 +8n0RbtYkg3O0JuJB5KAh66ypGSNLy9RRUQ2gGqYGo4/QJ8Z9QEinMT5WentJJB3k7FWS
-	 f2YvMrZbRVe/0C6fa1LLLAwKePm4isQLzDIqqq+pokf3y56yuZ2S9KQuJhC+Y70+RRafJ
-	 EDccD8Cpf3LaztRVnNhWEjjEvfyWPMVJe4PVWYS8AqFcsukXEV0QI3QIUru8mzsN80Q==
+	t=1798002821;
+	b=hV/Fzuy+p6Zr0MJFg1vFdULL+pyQQ+8p+BvF0cTHna6eee2iV9rSpgbXBTi/+9xWDLcj
+	 lprX9hAmaUmlbaunIJbxaCin4k6+9GMhaxf2ovthK83y2PkAsFKWizIZ9FjAY+77+Bszq
+	 sKk7IJKki3ioMHfuTg4FDEyKCOqJ4rEIAfe3vDoAd84rAElRrnlltIpRmUvGxZdsR2X9F
+	 sUCXjvn/glhLrIWxsMsvCdaStPqN7gKcvtDzi2oQ2uVmN5CmMgTPsNrIo1oTJWGf5w3Bd
+	 qc/QrOiUgfvfWAmFkThvIlJGpqO0vKy94SWqWDZ5gZpnM6u2+xF9Lr/M1whk7isPzcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000501;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ko1E/DbD/sU9bcshk4Ka1dsGNa9EYtaa6Pp3+yZRIW8=;
-	b=Vm7ZqUhhzR6hHK7DG6fLm8cJDQott0wDd1SGRFTROqS1wtmcQ90Tt4j3Yq42bdzOZovn
-	 /6ygBo4iwWoi3TG5H2XpHgp8UgA6BaJrA7QGwxSfts5LM+/EX6kB/I2M4qLFz2i9oUN5H
-	 3ecCVu4m7NsKuY/Ix1M91swqC1OpIv23qWJjGNi/sXSh3gaiHK4qpqhWTjoLGZp16sJwQ
-	 6dI6q2QTlRGBHXl7KZWDa4L9kSdHFAmXlc1DGaYs9mSwHDcDgHNm+d5PTDmSUGyy4aCTS
-	 VvIQFM4LkfQhMHXFzPQljG9jNlvBLzyzdn0uhN4s8vp9pv0xTvdaC39TU0Y6TMNNFwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798002821;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=6CR+YTbsSYxy+huT3LcY00E6aqlKmAtVdh9lzcLjsH8=;
+	b=uGSuaEXTy1IrHb0NAVPidrILz5l9tgaX1WlBCuN0zeRh+aWreZXX6EihKuwRI6s+aAlk
+	 NgMgMGJWbvXFVVefW6J8sTraxBsrG0/RwDRbndAvjD5i0QM58vXNp7BaIDdQoMpG1zXdN
+	 EcOJqgqR+5LTpuWN3ZgzowehJeXLUKA1LvHfByZPPgt1rKRHE9lKFY8KTSCuwm6UxbHAG
+	 twoq6Rpti2B+y2es3+Pt80DWHlnqB9B3N+PuWWI8OWaleMTv/iymRe9AiA3CSLuz0vhw4
+	 DYi1trtk+24jfe43g6H9dUVrJJxFNjrJ+RIEbjFJKw4bnADaqE2e8YgYHA0tPJRHRRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hfgh0zr9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qiljd3FK;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79ED606A31A
-	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 04:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E58F8606A333
+	for <linux-usb@vger.kernel.org>; Wed, 23 Dec 2026 05:13:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E58F8606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hfgh0zr9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AF231F000D9;
-	Wed, 23 Dec 2026 04:35:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000501;
-	bh=ko1E/DbD/sU9bcshk4Ka1dsGNa9EYtaa6Pp3+yZRIW8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Hfgh0zr9/dQYrAAcLMQTUaO31D1yzW9mVGJHFpXhMVTkUqpJoNLDxhlGl43m49KTW
-	 LOl8cZXMqP1dzTr11+YRcnZJXi/hQGJjUUqzcXKCD7+tkKC1D3UUnNvcU6g+t01MLC
-	 E3eY3O/IVtdqzgeYIxRdW8XfN7nntzDo6G0ulX2hPipG95fNXK00gnnBNfqyLyS5a5
-	 UGP2tTqQzf+gIvAqH9N++6WSMOJ6m6oxcnA74WUHqrKrYxq6l/C8fSdlA0odc8MeV6
-	 T+qfxhxrfCZ5hFnMrAWAbhL474gIc20HND6GPiGxtyPpG1XE0IpLuvcgYsnNF/vyig
-	 AJK7jsMDjURZA==
-Message-ID: <sashiko-outbox-285501@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_ncm: free the pending NTB on unbind
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhenwen Liang" <zhenwenliang@google.com>, linux-usb@vger.kernel.org
-In-Reply-To: <20261223042302.4184323-1-zhenwenliang@google.com>
-References: <20261223042302.4184323-1-zhenwenliang@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qiljd3FK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798002821; x=1829538821;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=6CR+YTbsSYxy+huT3LcY00E6aqlKmAtVdh9lzcLjsH8=;
+  b=Qiljd3FKT+eMC1mnQxSBHjLhqSXMBWno/xNRHn+0jtBGfq0HAA9z35GH
+   c31GbSaFJScw0yXnFkEzW5KIe3q3UDqGOynRtHTdYWWp2UFZgMblClybL
+   9F3HqM4hX7c/ATGhaBq6+jngYaVVyyK90ldvmfbrX2M+apKei/DfMIImu
+   hJ62OLLNn11GbiEVOYxo/rPf9A97G1iRAnE1PCewM1GTj40pgobULO/Od
+   xgQZtlUxzbcc5pH+Tf6ANWw1dKtE2VasrOVINGV79Pd1Okqmmx9rb1lUx
+   rsWbzE0yKSGU74y91GyJDYIZRL87m+EtmXZItCwn6vJ96wEXds13X+ioj
+   g==;
+X-CSE-ConnectionGUID: HYzS3Fr2QRO3xK7waKPgSg==
+X-CSE-MsgGUID: orWQfnevTmiu4G3wpMm7Xw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7001480"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7001480"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 21:13:40 -0800
+X-CSE-ConnectionGUID: JHuTMglMSjeprfe3jCHDQA==
+X-CSE-MsgGUID: /sdOJ6hSQOaZnJ4N/yz/MQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="16356612"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 21:13:39 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id DB68D99; Wed, 23 Dec 2026 06:13:37 +0100 (CET)
+Date: Wed, 23 Dec 2026 06:13:37 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: =?utf-8?B?5YWo6ZaL44K544Ot44OD44OI44Or?= <zenkaithrottle@gmail.com>
+Cc: Mika Westerberg <westeri@kernel.org>, andreas.noever@gmail.com,
+	YehezkelShB@gmail.com, linux-usb@vger.kernel.org
+Subject: Re: [WARNING: UNSCANNABLE EXTRACTION FAILED]Re: thunderbolt:
+ host-to-host link does not come back after replug on JHL9580; delaying the
+ retimer scan avoids it
+Message-ID: <20261223051337.GK167635@black.igk.intel.com>
+References: <20261221091547.GC167635@black.igk.intel.com>
+ <CAKj1K6FV=EPGMfzpTozmQ1WXDkinLVtpfHE=MH3H8CH-K8hPrw@mail.gmail.com>
+ <20261221132843.GD167635@black.igk.intel.com>
+ <CAKj1K6HqWQEDTWqQE8YxcfOSVymoUtpvN36bQzu4ra1ViK4tsA@mail.gmail.com>
+ <20261221152439.GE167635@black.igk.intel.com>
+ <CAKj1K6FHA0PhqhxLitBRUkSe-0RKX20kU9hN_=jkaYTmpjdyOw@mail.gmail.com>
+ <20261222063210.GF167635@black.igk.intel.com>
+ <CAKj1K6EPk_SCDb-EZ40bhiZagAu51DNwSgyj6c5tiZrw0aASPw@mail.gmail.com>
+ <20261222072834.GI167635@black.igk.intel.com>
+ <CAKj1K6GUVdzc3Eu5FXR1O0DMM0824wKoHj3FT=6-apj-GDvzOA@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,30 +91,39 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:35:00 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKj1K6GUVdzc3Eu5FXR1O0DMM0824wKoHj3FT=6-apj-GDvzOA@mail.gmail.com>
 
-> ncm_wrap_ntb() collects outgoing datagrams in ncm->skb_tx_data and
-> ncm->skb_tx_ndp until the NTB is full or task_timer fires. If the
-> function is unbound while an NTB is pending, ncm_disable() has already
-> cleared ncm->netdev, so the timer no longer sends it, and ncm_unbind()
-> does not free the two skbs. They leak when the function is freed.
->=20
-> Free them in ncm_unbind(), after the timer has been cancelled.
->=20
-> Reproduced on next-20261210 with dummy_hcd and the host cdc_ncm
-> driver: unbinding the gadget while it transmits and then removing the
-> function gave 60 kmemleak reports from ncm_wrap_ntb() in 20 cycles;
-> with this patch, none in 20 cycles.
->=20
-> This problem was found with AI-assisted search for siblings of recent fix=
-es; I have reviewed the analysis and the patch.
->=20
-> Fixes: 6d3865f9d41f ("usb: gadget: NCM: Add transmit multi-frame.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Hi,
 
-Sashiko has reviewed this patch and found no issues.
+On Wed, Dec 23, 2026 at 08:05:18AM +0900, 全開スロットル wrote:
+> Hi Mika,
+> 
+> > It is possible that the same unplug happens but it goes unnoticed because
+> > at the moment Windows does not access the sideband.
+> 
+> That fits what we see on Linux with 80 Gb/s cables. With the retimer scan
+> skipped for the host-to-host case, the early unplug still happens, a new
+> plug event follows about 165 ms later and the link comes up by itself: 9 of 9
+> plugs so far, about 1.5 s from the plug to "new host found" in the last two.
+> 
+> We also tried the skip with the 40 Gb/s cable (Gen 3) today, one run. There
+> the unplug came 48-50 ms after the plug and no new plug event followed, so
+> the link stayed down even though the driver did not start a retimer scan.
+> The ports were not stuck, though: after changing back to the 80 Gb/s cables
+> both links came up without a reboot.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223042302.4184=
-323-1-zhenwenliang@google.com?part=3D1
+I guess same if you toggle link disable (LD) bit with the Gen4 link?
+
+> So the Gen 3 case looks like it is below the driver, which points to the PD
+> as you said. For the 80 Gb/s case, would it be acceptable for Linux not to
+> read the retimers of a host-to-host link on hotplug, or is that access
+> needed there? If you ever want to try something in that direction, we are
+> happy to test it.
+
+I would rather get the root cause of SB getting stuck fixed. Even for
+host-to-host you may want to upgrade retimer firmware or run lane margining
+so SB access is needed (and there is nothing in the spec saying it should
+not be done).
