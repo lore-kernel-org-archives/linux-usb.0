@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798133649;
-	b=reU24lPv/wQYjePQ4J2dwTO6DZ/01Dq5HyoylPshuF8dHkO9GN4XRiKyWL+ZXxIniS0X
-	 20+/mAPd2U0F66d2G7Gd2Nv3IL438yTvB/G7uXREp11mLDw8Io+/wthWf8UzOFQmjNiuh
-	 5QHgHD1vNPvpLU6yAM4ikDRniidRFr7QJNkBvD1nPiZDHCC9vzArhkMwxWTjjsx7UTm37
-	 LIUEWfUh8XzBwg2kVsEwiUTzHRWm1Dfsnhci0TWKEnjN6nvuftHGvfZ57Fampvq2EQovV
-	 CovB2FdgsxoRgamQtZoWJSCeStut3/ww2yGHP1r5BBu7wM91pfVBcZYsKiwy/rrj06g==
+	t=1798135427;
+	b=zKt8WK1enPYlb6iirT4i7EBkGRCdtg2TK0QiJwT9i4zuloTjsztjfpFoQWxE1Ps1S8s2
+	 Oi1uS18elZYZFohjhczlg91VOtUE+RhLOLvuaHAUzEcPdDijt2TVr7AXlrj8us4zOnTvm
+	 HkYIHQ5Aydk9mgPumenN8EU7gi91ch1vRUm1kGxGgsGSmjXXwPVjYYbNA7cNTWMSX0EHM
+	 ACAGwXyoOwUCs9HnZll2CICe0Eq3Nvhm0Tqn4biiw3vG7bckELMJCsnC9K6fYnlJcfXSf
+	 LHSPdRlTS6F8jcGclkc5rCF4GvTjsMMjGgOQvvijYho2KQU/ijlehQXDWLuZmwD4yag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798133649;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=evO9BUVVJBQs1a4fULeOjL/vOFGlgUbxucsC01lum+M=;
-	b=wBy8MMBatFMc65d9+KbPmXHy7vb0O81QLtNWQNSCYj3SUxY/68k8IRdYl0pDLD97SG80
-	 g5mFMlmwkB4xEQ8PQWhga75D2UgalSt9RIIItWUGWqzVEMofUMVEJZKu7TDaK2evniit7
-	 Yo+XAVvAQ/f3MUs8++zJ274IRcfcUY2owSvuQVuKkLMSCI4AO5MMoUEkhDu298V8K0BjK
-	 7BDNfwZdcxcVcioI5U9J39AhHo8yOzDxN0pzJyYt0FWW0i0iSVgUVyXI6AQ5YNOdrxFNK
-	 gBFIifYZ8piNdlqs97k1gF+qJEzqaVxpdB67V20LauJHOigvPsNgKSf3nl0C3jHxLaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135427;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=G//NaENJdlhFhgRz3DEEBceQW5WvBnZQ5hTxFJyiwvw=;
+	b=4lXQIzFreB1vZPo0odNFZzAxKO3HhaJPkpV87KxSMq9/BQgJn7gXlxsdWsvXFOrCeYL2
+	 bRqQhpqfFtS0cZKi/xnTG1qfnWQQ1zK5IJsE78TCvh1jMmnqo4LAWCcShzTqYyxis3t4B
+	 Zvnj9hyhxPYcJyeBM5or6OGltp8Pr25kjF1AyKoje9StMBwqStA3EqfttRRQ6fWLt1EjK
+	 OX+fgMc1M3nrozNamh2pKC5tU6P/rvQA3/m4mfRINlA9AwXW6GvuNlqzL536mz+nM9IQL
+	 plHxIqBSIlbr6Nlqxl9nJaYZ2fRgya/LRYhSDN7UQC/uFkszLXvtpVFes59jqrsRxMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cHNXJPsI;
-	arc=none smtp.remote-ip=91.218.175.197
-Received: from out-197.mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7KFUGdh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85F2606A31A
-	for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 17:34:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E85F2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C177606A31F
+	for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 18:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cHNXJPsI
-X-Envelope-To: linux-usb@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=yUJeEVNqVp8zjV7iiFsNts7IJAQ2kLmmGI2pTrMqdPQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798133647; v=1; x=1798738447;
- b=cHNXJPsIxcj0Xwk9mlc6xcWnOwo7SoTQDFUQiSMcHOc0Dz3YH9Z5+puj28i8vzOZ0io8UaLP
- tCPBmjOEc+OflB5a4qVOGCnQQsNZ1rBTZJj1CAPzeabv2tDIT/lCzmBG+vixgt1bTQzX6wyMqUP
- W335SSRhZnWJmoN/UqpYMXA8=
-X-Envelope-To: linux-usb@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b1d304a608ce87ba;
-	Thu, 24 Dec 2026 17:34:06 +0000
-X-Mizu-Trace-ID: b1d304a608ce87ba
-X-Migadu-Flow: FLOW_OUT
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>,
-	yphbchou0911@gmail.com,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] USB: core: Accept 1-byte Device Status replies
-Date: Fri, 25 Dec 2026 01:33:29 +0800
-Message-ID: <20261224173342.14067-3-cheng-yang.chou@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7KFUGdh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EE871F000D9;
+	Thu, 24 Dec 2026 18:03:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798135426;
+	bh=G//NaENJdlhFhgRz3DEEBceQW5WvBnZQ5hTxFJyiwvw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=d7KFUGdh14ZEqTHJJcl+3xiOwURjfvYy+EI14meKoCXRNd5VynmZ9UeivBu38Wu2A
+	 i1iQZTPoGEBtRLGLwWcwlPQgxnl90wZd8Ff4Kos6I+vnbgWOj+dlXvyP3un4+xySxR
+	 mM1NRQWzQB+eqYXhzdc4De/oPlmbU9cQJuus/KESfNkxEOBT32vrhmizslLXRlmEej
+	 LUlllKvW/gTaSHPpidyyQcGDOIMRcu2BhctPSk/KCnd1e3J75zWjqtFPOPDrANBjyT
+	 PAYtnHdQQwgcHJh5iInLzk+8PxsNY8kqZ6+h5BNKporvqlhSsXmBlGnlWTRLwit1uE
+	 U+1kw3rd08tqg==
+Message-ID: <sashiko-outbox-287578@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 0/2] USB: Fix resume of SanDisk U3 Cruzer Micro
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cheng-Yang Chou" <cheng-yang.chou@linux.dev>
+Cc: linux-usb@vger.kernel.org
 In-Reply-To: <20261224173342.14067-1-cheng-yang.chou@linux.dev>
 References: <20261224173342.14067-1-cheng-yang.chou@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -70,49 +59,10 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 18:03:46 +0000
 
-A SanDisk U3 Cruzer Micro (0781:5406) answers a Get-Device-Status
-request with 1 byte instead of 2. usb_get_status() returns -EIO for
-that, so the stick is disconnected when it resumes.
+Sashiko has reviewed this 2-patch series and found no issues.
 
-Commit 46dede4690bb ("USB: accept 1-byte Device Status replies, fixing
-some b0rken devices") allowed such replies, but that was lost in
-commit 15b7336e02d9 ("USB: simplify the interface of usb_get_status()").
-Accept them again, as the missing byte is reserved and always 0.
-
-Fixes: 15b7336e02d9 ("USB: simplify the interface of usb_get_status()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
----
- drivers/usb/core/message.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
-index a738d03c23ea..4fd25c55def9 100644
---- a/drivers/usb/core/message.c
-+++ b/drivers/usb/core/message.c
-@@ -1229,6 +1229,20 @@ int usb_get_status(struct usb_device *dev, int recip, int type, int target,
- 		*(u16 *) data = le16_to_cpu(*(__le16 *) status);
- 		ret = 0;
- 		break;
-+	case 1:
-+		/*
-+		 * Some broken devices send only the first byte of the Device
-+		 * Status. The second byte is reserved and always 0.
-+		 */
-+		if (type != USB_STATUS_TYPE_STANDARD ||
-+		    recip != USB_RECIP_DEVICE) {
-+			ret = -EIO;
-+			break;
-+		}
-+
-+		*(u16 *) data = *(u8 *) status;
-+		ret = 0;
-+		break;
- 	default:
- 		ret = -EIO;
- 	}
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224173342.1406=
+7-1-cheng-yang.chou@linux.dev
