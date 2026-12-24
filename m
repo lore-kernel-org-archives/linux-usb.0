@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124043;
-	b=4xuLh+8ChiAyds4wUf/QkDUDhJFJfY192gjpYH0SfoLg/iq+wXT1KTSRT5ffYPLZ1GsE
-	 OZ3bf91KNp0TZMcbJV3+OhWEaNSRiXk+wAM5vJt1N/IH2NFruwJRIEsclZAb9Pa27hhKW
-	 A0lNJKm1acBxBxe8y6uPeGDHy/pZyY/FiWOo1feDQQzjh1AnWcPNXCFNob+5g9P+EVfGg
-	 8aPudvw9IhM9OxzQF+ImczMdxCmhcTcObzMwdHFs8sPw40iBwNm5G2mXl0Pd93W6dRxHH
-	 mIE5EbkR3B3dJ1EvS5+MsjJ/Tqdvo+mAyGlUOmiNrAIudQfchDv0ulJ3fbqSslrZ0RA==
+	t=1798124148;
+	b=kPcEwg3soj/oPzBdY0xluWIjRrApwUHZBvr59gbXtFR0RfRiX6BfaSwnD7v3D2EGAp+C
+	 k8lEOSLMCqhnsW+QgYeCAgP7+WeRH+IoAgB/wXKWCAPUeq3HcCewoVnz77b1bwfUmSNIK
+	 nPKBziR1f+b2Gkx5pUXRCuohnvxbrQbC0cjeB0dafuVd9t/7At7In66kyYZQ4SGq/qzYn
+	 hIZQ9tueqHPpQX1dkCNUiameDVhh7tHQiMNEUlxJQj2YmHAPwu9uPerCdDHQ688vzVFvq
+	 omBll+nmOLLPYX6XPdWFQHl0Xq58Nu8XmaGUfe+FyewBtSzVWb3xZ+NhF1/iNwspfEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124148;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tBWbcQaFFFXUgKOPlgc0SBRMqtN4hQBoogZy85xoZAA=;
-	b=u/j3wv/KUHfxjGNpRL+K0tGhx7lxdkoNX3Iwk2LO8ekns9u3u7mTfk3OH8wxjIQ4ZgmQ
-	 1ub8/XWk15WwCN3V/ngCATfo8WrXRDFYPfl5ZpWUz6D+piuQOvZsrLuygxvMgT/inu2jR
-	 3XmFWz4l4ctpcCwXoTXeVS0IUug5j7/IgJrGIZEB76emp650eegvtY9+5XX6iCZNMZGhg
-	 OIzuhGIFxDwU6FKK/Ue8kggG2kaQZAi0ux9CSMLFasXaf5MoWdpZHgkLf8dLqpAajn54R
-	 +rGSyf547Xl/b/xM5R7L0InXwC96ywSgujU2oKfzWjPauOThb3GxB0F3bGxei6vDLVg==
+	bh=oeBuIJK04KMT/CzlItjo8QqNnoPQhYZwrbQo0WRg/Ag=;
+	b=gKQwRuRsmETb5xjXrzSLFtUanrpXfCCfCyrMJQ1ceQD7b5Rgx144tsd0p7hJq1oJM+D7
+	 CdLgDDrtdcHa/f1EeehVyJS2dTsHhTO9BgCrLwga1TDK0F9Iz+WtqSKAdyQBuwzygU0EC
+	 CpYn9vRQzx02MTRnMqM/EgXYXYCztcWypSll1Ng2yq69o6GuCdTEGYWUELBtuO3VGnWRB
+	 +VYWkynfGqOPG0I1VXbEiI7m0WkI5LwyMmF2hf29vb3jvHtBfO//ZnUaGO+AQDd0sPffp
+	 DRdepl7o4rZMnAoCBizR98mL7SgFdPf10TKnbzI2XybkODJqmsCt+n/FGSz6zm1hDgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM5Svs06;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lxk88Te2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF55C606A31F
-	for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 14:54:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F7A606A31A
+	for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 14:55:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM5Svs06
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84DD01F000D9;
-	Thu, 24 Dec 2026 14:54:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lxk88Te2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86BFB1F000D9;
+	Thu, 24 Dec 2026 14:55:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798124043;
-	bh=tBWbcQaFFFXUgKOPlgc0SBRMqtN4hQBoogZy85xoZAA=;
+	s=k20260515; t=1798124147;
+	bh=oeBuIJK04KMT/CzlItjo8QqNnoPQhYZwrbQo0WRg/Ag=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fM5Svs06Xvl2+IV/P5kloqHKuXcYZUNfQ178yuA7mU2zuMu3ZWBkiJfDYLHKu8J0d
-	 W8d3XOWPO2uUYgmzuONogT9pXNx/9wmq3vLAic6Ju/7xuNuZ2AGbUtsZCa9Z4l2PeB
-	 brjPPJIfGIPNRePtrCrW5xIpVVn8/bmulKGENyZl1XoAKJFRbscb9K9dmdwKe5H/3r
-	 1pcRnfh+5lWrU0ArZnjC6makru08UszLSb93YKVY0lyohWqJRI8yr4zTe0lvWCQiba
-	 6l91espjYKceClGh5Mmj/LCSxbULg/gXYQtsMOyIziVVP5k0xjFcUHVwZX9ZeEt4EH
-	 dG3nFQVRnIbfg==
-Message-ID: <sashiko-outbox-287452@kernel.org>
+	b=Lxk88Te2VjyDLKgk0YcFhTi42bBaRw5bhvq3zqp1tHtOZ2XwK4VTeXuq0L11d5hAE
+	 p6dlfUtDOqrc4gfrt8neIndu1SZSlpnunz948MqwEGIqFiLRcvORLluRSi3KUGSubm
+	 coJf+9v23SCmszEOyt4gazcmsoqTt5qiqGOzzLXF+fcAa+kEg2Y935e6rcQ0Hg1Lb9
+	 G+Vs5O/lrAGkYYNDyes/IemJv5LrfLRgayiw+EGbukdnHFn73gIRmd3YMUMCxkALlL
+	 AThkbdqdegOCQReGBpm4se5e3pd/SgzTUqgp5+DhBuT7rZORkQbnv5x7lCPcqhq51i
+	 jbMYBoAgR5B4A==
+Message-ID: <sashiko-outbox-287453@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_printer: return the request to the free
- list on disable
+Subject: Re: [PATCH] usb: gadget: f_fs: Detach descriptor and string buffers
+ before free
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ibrahim Zain" <zeroxjacks@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261224144037.1312-1-zeroxjacks@gmail.com>
-References: <20261224144037.1312-1-zeroxjacks@gmail.com>
+In-Reply-To: <20261224144418.1087-1-zeroxjacks@gmail.com>
+References: <20261224144418.1087-1-zeroxjacks@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,102 +60,112 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 14:54:03 +0000
+Date: Thu, 24 Dec 2026 14:55:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] usb: gadget: f_printer: list_add() in printer_write() races
-  with unbind
-- [Medium] usb: gadget: f_printer: stale tx_reqs entry causes cross-UDC
-  type confusion
-- [Medium] usb: gadget: f_printer: printer_write() misses tx_wait wakeup
-  on requeue
+- [Medium] usb: gadget: f_fs: ffs_data_clear() leaves ffs_eventfd
+  undetached
+- [Low] usb: gadget: f_fs: missing Fixes trailer for concurrent teardown
+  bug
 --
 
-commit 8a605122bc8cd5a9005790c941be814e51763e8b
+commit 17bc0c91c6461a92f37c0653c57fcd0a7c52f4e4
 Author: Ibrahim Zain <zeroxjacks@gmail.com>
 
-usb: gadget: f_printer: return the request to the free list on disable
+> usb: gadget: f_fs: Detach descriptor and string buffers before free
+>
+> ffs_data_clear() may run concurrently from reset work and filesystem
+> teardown. It reads raw_descs_data, raw_strings, and stringtabs from
+> ffs_data and frees them without clearing the fields first, so a second
+> caller can free the same storage. raw_descs points inside
+> raw_descs_data and must be cleared with its owner.
+>
+> Detach raw_descs_data, raw_descs, raw_strings, and stringtabs under
+> eps_lock, then free the local pointers after dropping the lock.
+>
+> The later null assignments in ffs_data_reset() remain.
+> __ffs_data_got_descs() and __ffs_data_got_strings() install these fields
+> under ffs->mutex, while reset does not take that mutex. An install
+> racing the later reset assignments can still leak a newly allocated
+> buffer; that separate install/reset synchronization issue is outside
+> this patch.
+>
+> Previously reported testing used commit 36727e33dc6a
+> ("myri10ge: fix arm64 build error") with KASAN_INLINE. With a
+> diagnostic delay, reset work and filesystem teardown produced a
+> double-free without the change. The same overlap completed without a
+> report in three patched boots; this is not a statistical result. In a
+> pristine QEMU microvm run, 39 boots and 1,199 unmounts completed without
+> a KASAN report. This review did not rerun those tests.
+>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
 
-This commit reinserts the detached usb_request back onto dev->tx_reqs in
-printer_write() when dev->interface < 0 after copy_from_user(), before
-jumping to out_disabled.
+[Severity: Low]
+This fixes a concurrent teardown bug and is tagged for stable.  Should
+this include:
 
-> diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget=
-/function/f_printer.c
-> index 0fa632d5bc948..0d1d1bc32969b 100644
-> --- a/drivers/usb/gadget/function/f_printer.c
-> +++ b/drivers/usb/gadget/function/f_printer.c
-> @@ -685,8 +685,10 @@ printer_write(struct file *fd, const char __user *bu=
-f, size_t len, loff_t *ptr)
->  			return -EAGAIN;
->  		}
+  Fixes: 18d6b32fca38 ("usb: gadget: f_fs: add "no_disconnect" mode")
+
+> diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/func=
+tion/f_fs.c
+> index d003f85156b0e..0158800ede2ba 100644
+> --- a/drivers/usb/gadget/function/f_fs.c
+> +++ b/drivers/usb/gadget/function/f_fs.c
+> @@ -2317,15 +2317,32 @@ static struct ffs_data *ffs_data_new(const char *=
+dev_name)
+>  static void ffs_data_clear(struct ffs_data *ffs)
+>  {
+>  	struct ffs_epfile *epfiles;
+> +	const void *raw_descs_data, *raw_strings;
+> +	struct usb_gadget_strings **stringtabs;
+>  	unsigned long flags;
 > =20
-> -		if (dev->interface < 0)
-> +		if (dev->interface < 0) {
-> +			list_add(&req->list, &dev->tx_reqs);
->  			goto out_disabled;
-> +		}
-
-[Severity: High]
-Can this list_add() corrupt dev->tx_reqs or cause a use-after-free when
-the gadget unbinds?
-
-During unbind, usb_remove_function() calls printer_func_disable() to set
-dev->interface =3D -1 and immediately calls printer_func_unbind(), which
-drains and frees dev->tx_reqs without holding dev->lock or
-dev->lock_printer_io.
-
-CPU0                              CPU1
-printer_write()                   usb_remove_function()
-  list_del_init(&req0->list)        printer_func_disable()
-  copy_from_user(...)                 dev->interface =3D -1
-                                    printer_func_unbind()
-                                      req1 =3D dev->tx_reqs.next
-  spin_lock_irqsave(&dev->lock)
-  if (dev->interface < 0)
-    list_add(&req0->list, ...)
-      next =3D tx_reqs.next /* req1 */
-                                      list_del(&req1->list)
-                                      printer_req_free(ep, req1)
-      next->prev =3D &req0->list  <-- use-after-free write
-
-The commit message notes that printer_func_unbind() does not take
-dev->lock, but claims this interleaving can only leak the request; in
-fact it can corrupt the list, write into freed slab memory, or double
-free req1.
+>  	ffs_closed(ffs);
+> =20
+>  	BUG_ON(ffs->gadget);
+> =20
+> +	/*
+> +	 * Detach every resource under eps_lock and free the local copies only
+> +	 * after dropping it. ffs_data_clear() can run concurrently from the
+> +	 * reset work and from filesystem teardown, so a resource that is freed
+> +	 * without being detached first can be freed a second time by the other
+> +	 * caller.
+> +	 */
+>  	spin_lock_irqsave(&ffs->eps_lock, flags);
+>  	epfiles =3D ffs->epfiles;
+>  	ffs->epfiles =3D NULL;
+> +	raw_descs_data =3D ffs->raw_descs_data;
+> +	ffs->raw_descs_data =3D NULL;
+> +	/* raw_descs points inside raw_descs_data: drop it with its owner */
+> +	ffs->raw_descs =3D NULL;
+> +	raw_strings =3D ffs->raw_strings;
+> +	ffs->raw_strings =3D NULL;
+> +	stringtabs =3D ffs->stringtabs;
+> +	ffs->stringtabs =3D NULL;
+>  	spin_unlock_irqrestore(&ffs->eps_lock, flags);
+> =20
+>  	/*
+> @@ -2343,9 +2360,9 @@ static void ffs_data_clear(struct ffs_data *ffs)
+>  		ffs->ffs_eventfd =3D NULL;
+>  	}
 
 [Severity: Medium]
-What happens if this list_add() runs after printer_func_unbind() finishes
-draining dev->tx_reqs and the configfs gadget is later rebound to a
-different UDC?
+Should ffs->ffs_eventfd also be detached under eps_lock?
 
-purge_configs_funcs() keeps the same struct printer_dev for reuse.  On
-rebind, printer_func_bind() overwrites dev->in_ep with the new UDC's
-endpoint and appends new requests to dev->tx_reqs without clearing any
-stale entry.
+Despite the new comment stating that every resource is detached under
+eps_lock, ffs_data_clear() still reads ffs->ffs_eventfd, calls
+eventfd_ctx_put(), and clears it outside the lock.
 
-A later printer_write() or printer_func_unbind() then passes the old UDC's
-usb_request to the new UDC's usb_ep_queue() or usb_ep_free_request().
+When ffs_fs_kill_sb() and ffs_reset_work() run concurrently with
+FUNCTIONFS_EVENTFD, both callers can call eventfd_ctx_put() on the same
+ffs->ffs_eventfd for the single reference from __ffs_data_got_descs().
+That underflows ctx->kref, causing a use-after-free or double free.
 
-Because UDC drivers downcast struct usb_request via container_of() to
-their own wrapper struct (as in dummy_free_request()), this causes type
-confusion, out-of-bounds heap access, and an invalid kfree().
-
-[Severity: Medium]
-Should this branch also call wake_up_interruptible(&dev->tx_wait) after
-reinserting req?
-
-printer_poll() drops dev->lock and dev->lock_printer_io before calling
-poll_wait() and checking list_empty(&dev->tx_reqs).  When q_len is 1, a
-concurrent printer_write() empties dev->tx_reqs during copy_from_user(),
-so poll() sleeps on dev->tx_wait.
-
-If printer_reset_interface() runs while dev->tx_reqs_active is empty,
-neither tx_complete() nor printer_reset_interface() wakes dev->tx_wait.
-Returning req here without waking dev->tx_wait leaves the poller blocked
-indefinitely even after the interface is re-enabled.
+Detaching ffs->ffs_eventfd into a local variable under eps_lock and
+calling eventfd_ctx_put() after unlocking would close this race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224144037.1312=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224144418.1087=
 -1-zeroxjacks@gmail.com?part=3D1
