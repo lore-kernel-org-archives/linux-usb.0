@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124148;
-	b=kPcEwg3soj/oPzBdY0xluWIjRrApwUHZBvr59gbXtFR0RfRiX6BfaSwnD7v3D2EGAp+C
-	 k8lEOSLMCqhnsW+QgYeCAgP7+WeRH+IoAgB/wXKWCAPUeq3HcCewoVnz77b1bwfUmSNIK
-	 nPKBziR1f+b2Gkx5pUXRCuohnvxbrQbC0cjeB0dafuVd9t/7At7In66kyYZQ4SGq/qzYn
-	 hIZQ9tueqHPpQX1dkCNUiameDVhh7tHQiMNEUlxJQj2YmHAPwu9uPerCdDHQ688vzVFvq
-	 omBll+nmOLLPYX6XPdWFQHl0Xq58Nu8XmaGUfe+FyewBtSzVWb3xZ+NhF1/iNwspfEA==
+	t=1798127030;
+	b=bipT5vZuixzW28alnCVY7NDBNOw9/s8TgjMkYhcIlRquYwiMiJZs9sb1UdwNsaOIQCkg
+	 JeR5hF8tfnDihDa3Qez9Fgot2VWICWFHRCiMxfbtxw2qD0avbslFmi3VH4TVYZ8o+9Mje
+	 ZdlpJr+hOZ1I89v8C+rlt9Fl37R31CUicNl0RyewTrLpokNZjJCFXZXtiVmcpTahV+nwI
+	 Ke5AFa9mB1+g/aBR/OHPp2gEj2TP4GQQ/AXs+1hVII1eg2pFPls68aDKFgbG7cSJBjJCx
+	 cMWN1y0GD4GpdChy8ysQWSGOL/VCnrNT9iXddWsIcTLX0k6drmPbXs5d7v0IF3zcgfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124148;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oeBuIJK04KMT/CzlItjo8QqNnoPQhYZwrbQo0WRg/Ag=;
-	b=gKQwRuRsmETb5xjXrzSLFtUanrpXfCCfCyrMJQ1ceQD7b5Rgx144tsd0p7hJq1oJM+D7
-	 CdLgDDrtdcHa/f1EeehVyJS2dTsHhTO9BgCrLwga1TDK0F9Iz+WtqSKAdyQBuwzygU0EC
-	 CpYn9vRQzx02MTRnMqM/EgXYXYCztcWypSll1Ng2yq69o6GuCdTEGYWUELBtuO3VGnWRB
-	 +VYWkynfGqOPG0I1VXbEiI7m0WkI5LwyMmF2hf29vb3jvHtBfO//ZnUaGO+AQDd0sPffp
-	 DRdepl7o4rZMnAoCBizR98mL7SgFdPf10TKnbzI2XybkODJqmsCt+n/FGSz6zm1hDgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798127030;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=089pBpNkyjm8i+lTuwjnxis3e8IsZ02QcWyEqClzbuA=;
+	b=Aum7eJp4P3edmcNfWaBCaYlMBFuEltI6UCxhu64FdwotgjXnCvKs8WlApIRnwrxl59zH
+	 cNTvGl49LiXkAx/YJnIHvDJW+3yO+/09i4kuwrU5gbJxP/AuSSmdogI5NYvz3aYEVOKVr
+	 AvD+QJlOuRS97zmTvD08scjQ6f1arRVnvJ0cyEoFP2JVAOy6N9V+Zc4A/L8tCr5qjRrHP
+	 f+TeFOZVGU5Wgjq5aqXGotGBDvTXcLp6cL/cAghNEZXXOVrZHmYPWFEqgutBlQQSfJTHg
+	 l4d9/0oxvBxgR94lYln/234D3ok6rXDCs9Bi8+8XCx+M/kGlNNYc4tWLK1cAHUVtayw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lxk88Te2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=u99VQZoV;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F7A606A31A
-	for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 14:55:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF113606A31F
+	for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 15:43:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF113606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lxk88Te2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86BFB1F000D9;
-	Thu, 24 Dec 2026 14:55:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798124147;
-	bh=oeBuIJK04KMT/CzlItjo8QqNnoPQhYZwrbQo0WRg/Ag=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Lxk88Te2VjyDLKgk0YcFhTi42bBaRw5bhvq3zqp1tHtOZ2XwK4VTeXuq0L11d5hAE
-	 p6dlfUtDOqrc4gfrt8neIndu1SZSlpnunz948MqwEGIqFiLRcvORLluRSi3KUGSubm
-	 coJf+9v23SCmszEOyt4gazcmsoqTt5qiqGOzzLXF+fcAa+kEg2Y935e6rcQ0Hg1Lb9
-	 G+Vs5O/lrAGkYYNDyes/IemJv5LrfLRgayiw+EGbukdnHFn73gIRmd3YMUMCxkALlL
-	 AThkbdqdegOCQReGBpm4se5e3pd/SgzTUqgp5+DhBuT7rZORkQbnv5x7lCPcqhq51i
-	 jbMYBoAgR5B4A==
-Message-ID: <sashiko-outbox-287453@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_fs: Detach descriptor and string buffers
- before free
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ibrahim Zain" <zeroxjacks@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261224144418.1087-1-zeroxjacks@gmail.com>
-References: <20261224144418.1087-1-zeroxjacks@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=u99VQZoV
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-56077e737d8so31140631cf.3
+        for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 07:43:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1798127029; x=1798731829; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=089pBpNkyjm8i+lTuwjnxis3e8IsZ02QcWyEqClzbuA=;
+        b=u99VQZoVGxNlyV60MZQ8Tzvw9bJVSO7I01E64ZU4gzEDyRXfNgQg6LKz7yF/23gwfw
+         fkmPJfyg5+UuejRaMrcejqRbQIRhp4WPoxpha6K0U8dDUZihb+RdS9J53Z/I2+m8g98U
+         SXr7b/LXTaaeVo+cocvbt40zYBEFvkIlt2v6Xyx8HJzuFaHTETcRNcaCfNB0lKlsnFHR
+         rF46zKrWwPNXYO++6U0gG1MBlmDJk677+iEQxkTQhhcstma+L9klsXDK/k2qf/iYV6J5
+         mYncozItu+UY2m14qTRWP+QPsfvcH5qZ9ZHPrSqJoYjePSzYGl1KmUoU34xOsXM0PxpV
+         OoMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798127029; x=1798731829;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=089pBpNkyjm8i+lTuwjnxis3e8IsZ02QcWyEqClzbuA=;
+        b=KvvxBUj1QUmzja3ma1DtOTs1dkjpkAFD11hrPAMspy76SdmZ3gVj7im3vehjWi5Ehy
+         CRUJfJFinfB1yThaYUImSswrMohD1b1/rt4afPdAx0t7awAoM/a+eTHH0jxPkjDakgCW
+         efSlDynU7BuDeTy19Ts9r6qOb5BGgGOdLNTGRlxGUoYcm6N6GUlROrTLSOYPOKNXsMXi
+         UHneniAq27bj6nGhw2oA7nle7449F7CJCUGw+ZZV+Q7pcUWjichtTDjlJ2j1REXWCE8a
+         uCI8zQ2rv3jfm94dVMTwTeN2+yAim92ADmHNTLN+Zfqg1R44ZLYBOJCJc2eAqWA1rhQs
+         AjVg==
+X-Forwarded-Encrypted: i=1; AL+hErGhFNOHSVt5WBXJ1+J6LGnB1t8c/ZoylV2qlfA1R1tt9kJMclEhNuMgSgGx2rDVDQb3oqc5C1wa2N0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEF4QDE9bVaLLSJrfWyrEQ0zrKoNpT57HERbHkkJPim7W9ll36E
+	1zo66stMaHB32w8OiMgUrpZMK+jS9SqqTZVa2kFYcheZY73fGq/1WwSFoydM0uqQEw==
+X-Gm-Gg: AZFdTZf00iYea/gVvO16oyLOGoB/tc8QIwrzWIEBaxKTB2arKthI7agFOsxiUBfj7BQ
+	lzeF13He/+xukrQlg7k5/sLLKEQhm514aGdFBq7m6aoozzM+ZBim/gBUaUoiYjR83vJvODYUf9z
+	Lriy2yarIzp7S1ynOcqz+uaZXXYRpxN0LR6sySv0v8QSJNd5+QcCMrg1YAWcgBTlp+agZWAJkh9
+	fLusUYqSh73b38WoMqbhyTG4xyQ71JZkcnl+7AD9FM56XimyJxZGGM1b2wGnbkQKxa5TygbOBb9
+	YQenbV+NlwWbB+alN83Kpq0dHYhpiR73EW6KrFcov28U03roRK5oo/K8sF/LBoMB7ur4Yb5IaAZ
+	/IY+Y+SOPUlqbtPX+NyitsVD6kV+ogGTVHDeHkHlavHya5JCfVzdZGAotdDMay21Q5CSS1Uj8am
+	ZkxhV+2fFVBwDfLU1OjYbIknA+jJ8057ItWvSGg8DR9gojZV9uJq634FyukDaAIj54OcboUrWxO
+	nRmQ1erh1aXP2U5YYObHJtTJZGh+CWzGAw5uLfgTNIZ8OiN/l0Z8ZG3ibF1TTC7Nq3iW7tcwXED
+	rNRNIX94A9voOSNENl2Ejo/rbW6juEbxrcQL38AUycODDkm8lsI=
+X-Received: by 2002:a05:622a:448:b0:560:8046:a9ee with SMTP id d75a77b69052e-5608f45b640mr162418941cf.32.1798127028632;
+        Thu, 24 Dec 2026 07:43:48 -0800 (PST)
+Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a42bb6csm143909341cf.0.2026.12.24.07.43.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 07:43:48 -0800 (PST)
+Date: Thu, 24 Dec 2026 10:43:45 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: kayano050408@gmail.com
+Cc: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v11 6/6] usb: gadget: gadgetfs: avoid writing through the
+ const setup pointer
+Message-ID: <a542aae9-1cd1-4333-a9ad-76f1dc4bcedf@rowland.harvard.edu>
+References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+ <20261212-gadgetfs-ep0-v11-6-a3b194680dd5@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,112 +101,67 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 14:55:47 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-gadgetfs-ep0-v11-6-a3b194680dd5@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: gadget: f_fs: ffs_data_clear() leaves ffs_eventfd
-  undetached
-- [Low] usb: gadget: f_fs: missing Fixes trailer for concurrent teardown
-  bug
---
+On Sat, Dec 12, 2026 at 11:41:20PM +0900, Jing Lin via B4 Relay wrote:
+> From: Jing Lin <kayano050408@gmail.com>
+> 
+> gadgetfs_setup() receives the setup packet as const, but clamps an
+> oversized control-IN request by casting away the constness and writing
+> the truncated length back into the caller's wLength field.
+> 
+> The setup() callback has no business modifying the setup packet, and
+> ctrl->wLength is only used afterwards when initializing event->u.setup.
+> Store the clamped w_length into event->u.setup.wLength directly instead.
+> 
+> Suggested-by: Alan Stern <stern@rowland.harvard.edu>
+> Signed-off-by: Jing Lin <kayano050408@gmail.com>
+> ---
 
-commit 17bc0c91c6461a92f37c0653c57fcd0a7c52f4e4
-Author: Ibrahim Zain <zeroxjacks@gmail.com>
+This patch needs no comment.
 
-> usb: gadget: f_fs: Detach descriptor and string buffers before free
->
-> ffs_data_clear() may run concurrently from reset work and filesystem
-> teardown. It reads raw_descs_data, raw_strings, and stringtabs from
-> ffs_data and frees them without clearing the fields first, so a second
-> caller can free the same storage. raw_descs points inside
-> raw_descs_data and must be cleared with its owner.
->
-> Detach raw_descs_data, raw_descs, raw_strings, and stringtabs under
-> eps_lock, then free the local pointers after dropping the lock.
->
-> The later null assignments in ffs_data_reset() remain.
-> __ffs_data_got_descs() and __ffs_data_got_strings() install these fields
-> under ffs->mutex, while reset does not take that mutex. An install
-> racing the later reset assignments can still leak a newly allocated
-> buffer; that separate install/reset synchronization issue is outside
-> this patch.
->
-> Previously reported testing used commit 36727e33dc6a
-> ("myri10ge: fix arm64 build error") with KASAN_INLINE. With a
-> diagnostic delay, reset work and filesystem teardown produced a
-> double-free without the change. The same overlap completed without a
-> report in three patched boots; this is not a statistical result. In a
-> pristine QEMU microvm run, 39 boots and 1,199 unmounts completed without
-> a KASAN report. This review did not rerun those tests.
->
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
+Now that I've gone through the entire series, one thing sticks out: 
+Patch 2/6 (always allocate a separate buffer for control-IN data) is (or 
+maybe I should say, could be) rendered unnecessary by the later patch 
+5/6.  Consider dropping it.
 
-[Severity: Low]
-This fixes a concurrent teardown bug and is tagged for stable.  Should
-this include:
+Please feel free to respond with your own thoughts about my comments if 
+you disagree with any of them.  And go ahead with resubmitting the next 
+version of the patches when you're ready.
 
-  Fixes: 18d6b32fca38 ("usb: gadget: f_fs: add "no_disconnect" mode")
+Alan Stern
 
-> diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/func=
-tion/f_fs.c
-> index d003f85156b0e..0158800ede2ba 100644
-> --- a/drivers/usb/gadget/function/f_fs.c
-> +++ b/drivers/usb/gadget/function/f_fs.c
-> @@ -2317,15 +2317,32 @@ static struct ffs_data *ffs_data_new(const char *=
-dev_name)
->  static void ffs_data_clear(struct ffs_data *ffs)
->  {
->  	struct ffs_epfile *epfiles;
-> +	const void *raw_descs_data, *raw_strings;
-> +	struct usb_gadget_strings **stringtabs;
->  	unsigned long flags;
-> =20
->  	ffs_closed(ffs);
-> =20
->  	BUG_ON(ffs->gadget);
-> =20
-> +	/*
-> +	 * Detach every resource under eps_lock and free the local copies only
-> +	 * after dropping it. ffs_data_clear() can run concurrently from the
-> +	 * reset work and from filesystem teardown, so a resource that is freed
-> +	 * without being detached first can be freed a second time by the other
-> +	 * caller.
-> +	 */
->  	spin_lock_irqsave(&ffs->eps_lock, flags);
->  	epfiles =3D ffs->epfiles;
->  	ffs->epfiles =3D NULL;
-> +	raw_descs_data =3D ffs->raw_descs_data;
-> +	ffs->raw_descs_data =3D NULL;
-> +	/* raw_descs points inside raw_descs_data: drop it with its owner */
-> +	ffs->raw_descs =3D NULL;
-> +	raw_strings =3D ffs->raw_strings;
-> +	ffs->raw_strings =3D NULL;
-> +	stringtabs =3D ffs->stringtabs;
-> +	ffs->stringtabs =3D NULL;
->  	spin_unlock_irqrestore(&ffs->eps_lock, flags);
-> =20
->  	/*
-> @@ -2343,9 +2360,9 @@ static void ffs_data_clear(struct ffs_data *ffs)
->  		ffs->ffs_eventfd =3D NULL;
->  	}
-
-[Severity: Medium]
-Should ffs->ffs_eventfd also be detached under eps_lock?
-
-Despite the new comment stating that every resource is detached under
-eps_lock, ffs_data_clear() still reads ffs->ffs_eventfd, calls
-eventfd_ctx_put(), and clears it outside the lock.
-
-When ffs_fs_kill_sb() and ffs_reset_work() run concurrently with
-FUNCTIONFS_EVENTFD, both callers can call eventfd_ctx_put() on the same
-ffs->ffs_eventfd for the single reference from __ffs_data_got_descs().
-That underflows ctx->kref, causing a use-after-free or double free.
-
-Detaching ffs->ffs_eventfd into a local variable under eps_lock and
-calling eventfd_ctx_put() after unlocking would close this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224144418.1087=
--1-zeroxjacks@gmail.com?part=3D1
+>  drivers/usb/gadget/legacy/inode.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+> index e0657b395..54de44388 100644
+> --- a/drivers/usb/gadget/legacy/inode.c
+> +++ b/drivers/usb/gadget/legacy/inode.c
+> @@ -1664,10 +1664,6 @@ gadgetfs_do_setup(struct dev_data *dev, const struct usb_ctrlrequest *ctrl,
+>  
+>  	if (w_length > RBUF_SIZE) {
+>  		if (ctrl->bRequestType & USB_DIR_IN) {
+> -			/* Cast away the const, we are going to overwrite on purpose. */
+> -			__le16 *temp = (__le16 *)&ctrl->wLength;
+> -
+> -			*temp = cpu_to_le16(RBUF_SIZE);
+>  			w_length = RBUF_SIZE;
+>  		} else {
+>  			return value;
+> @@ -1823,6 +1819,8 @@ gadgetfs_do_setup(struct dev_data *dev, const struct usb_ctrlrequest *ctrl,
+>  			/* state changes when reader collects event */
+>  			event = next_event (dev, GADGETFS_SETUP);
+>  			event->u.setup = *ctrl;
+> +			/* Report the length we can actually handle */
+> +			event->u.setup.wLength = cpu_to_le16(w_length);
+>  			ep0_readable (dev);
+>  			/*
+>  			 * Return USB_GADGET_DELAYED_STATUS as a workaround to
+> 
+> -- 
+> Git-155)
+> 
+> 
