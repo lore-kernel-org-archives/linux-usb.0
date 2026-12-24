@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798112126;
-	b=fzB0TsOS+8v1y5hMk+ZG3k/IPLbqjjZFhK7hnxJV6sC/lQibhqJSYzMcKewLPl+YK0Ey
-	 64qUTS0ook5Iudfj+0Q3AChWBTYyszdF6rrbmNAKFnvK9710+RzpYI3iDRGvqvRLBmxav
-	 FYz+yNv2nxfpw5XLjpfckUDT4ZrBz/efDXbkc6uGQTR9MgMLqOSfeA+S9hsjXx1zlxgsa
-	 6JL0GpDewH1VKS2GPqcXT2o8gcwdF2tEyFi8eEDtpg5YSkGOVnuprJQN3vx6X79OcwFGZ
-	 7LvxJbFg9+UNR1Dmmu5BIDme0bTIC+zRGT7Y2sJe9c1QbpT7zN/oePbOttMdu52XpMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112126;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Z4ARcMyEw7ec8jOJgFcHzYvfYqgUca7+KukF/DSLfQg=;
-	b=l169reo4RHp+VmbuIrRShObGBKnIRCq4UJ4a16DKF8KWkfMSXywKbCaIPEF0Ro6iHXI6
-	 d5b4Bi4hJTeDd6q01bADOUUIga/0YEhTUUJ0SmFVD3MjYHmP2PCFe8DJcv34UXJhOVt27
-	 /HVIzJw1Z21syaFyfgeSJvq344VuR4Goq457ZgQ+CYQoFZdb7vXxa+UAvuLoLBoW9B2OW
-	 hKnNzVZpHwilGkN5MxHUjGSAyn7VKmTyxiFLhogo12qQlXyZc8uFqH3EGR7wltpPCpuRO
-	 btHfRZu3rnZAd38UUJqh3QSmrCWAMT4KMQ7CLheteq8RU+LQDWJRRSkOEOrOy+hZo0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/oeIQce";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DA9606A68F;
-	Thu, 24 Dec 2026 11:35:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/oeIQce
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798112126;
-	b=ppxCuBgRajQdQLES27sa7Oe6SsVl3oQOiae4GrUnNrN2e/8aVF0L6wRYcd0tRYzrm2mE
-	 RAyz4/8Vn3IPiqGPPdrCxRV9sJZbx7TPcwyUwWygtCuuhwmpCMLuGc8TEdJzowop7XD+O
-	 FTiK3dWrnfjXhC5hKBd5jQTdNe8F5gwBU3QJBUlD6Et3OdWn0UjzriKU+co9sWOVgkYcA
-	 koYpvxWI5ac6SVJtLvyjX3t1pBXbWamozrCGPOfS3ub0bhXcvhMMZ1MVaABPJirvcsBT/
-	 5vhXjxtno/ZGFJ9hMfq45sBBm6X9kAqIgE1BI2fSDlu18VZ5x+nR0sacfEw9sPvDJpw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798112126;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Z4ARcMyEw7ec8jOJgFcHzYvfYqgUca7+KukF/DSLfQg=;
-	b=0liXd6vKAOay66CE6M29aS0LhKbapVXUzSua0mnN426VTbhrHuY05pNNPB1NLhvaC340
-	 /eSzP6KwOX3OuvKBf77P/ojOOgtNesStNJ6jBwJ39VSUATP3iir2BJ8+EXtuKMkoS5r+i
-	 wBg/VKP7cQlwXsGmkeJUCuI1QS/BehAkqbiFJFragEt0I7JNvGrUgk8fxY6DyJj05t4Cr
-	 LQYsTyy7s8hJvkpua6AqE4dturmFMd8aPKxJBpEOtedJuaPtHgsNioUXQsPt3wbPG49Bt
-	 S8Wq346gK/xpcPo4f6jemC9TqgP7+qP8Z6vK+/NLCbX7RmjHb3DxhIzXDb5C1sv3hFg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798112537;
+	b=HUiehUmKK73+8M+BaK6dm4V74ldOU0+8qpsWQaQbGOe6UzuQFikNoOUU59EUctH+GDYC
+	 Ep5XbAx1gsr6Hii0rqz0b6FmcgpWIzYh7CJQrJc6Jbmqxy0b2FDQK5rYeW0U1dYhCNA1A
+	 nts4ED+XVk55Wx70vVkRw7v9xaHm9ZQ0OKm/vaeBXXTVhsdIoq2czCGoJnrg1wu2acu/t
+	 0PmCFpBmoxwxtUwHfR2qv1Q8RVPt69zW4Mkfvn0FiL/1wxtDz6fmO4FDPWiNVR5PrF8Q5
+	 IItRztRY2Owk2mSPMhDi57KN2tQlcjhDqTrTcFm8VodAYxOT6DChp8dB5A+1JV7duTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112537;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
+	 Date:Message-ID;
+	bh=0Ub9qF/xeEObv4Bei7XBcRCseIVRz9t0MfLl5ALWKBk=;
+	b=Jz5MWoDF7PwlItfCDhcjxM1S64DVKS69EQXbKmyqJEOva3kbPvI6k60XTsvLCk/aP7N6
+	 uBRAKPsgBEIW3jKMiEjUg5lGu1YQtxmG6+FX29XzL73EMTJxtOsH2rsMA3iJbUt5vmkBc
+	 F1236d1xCtBf/HO0BtCaET2Fa0rAE1L6cmzfhDU7ZhQCFS5hiLK/U3lnCL9Qjfke6joXQ
+	 absy+18QIXqexkatQcRBTewTZbfdBeLn0h0+W9wWPMeiWxW9k/sSJk5C83HUM5dO1gnYR
+	 vHhCPqtMAX9FfUylOTvbSzUE5SUXVBTA3bUU1k89T3BpUgWPnGpJcdtFCvFS2s4F+UQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uOTfyqX5;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EB21A1F000DD;
-	Thu, 24 Dec 2026 11:35:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798112126;
-	bh=Z4ARcMyEw7ec8jOJgFcHzYvfYqgUca7+KukF/DSLfQg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N/oeIQceDWR9wZPEC9qouu2gvWJdZiwG7fVHmtGF6Sv95PmjVbdXio8i14yVzQNnQ
-	 hIFzPspUQb78oBVb2b4LNQ2fqW9ExMtvFu6bP921IeH8A7xoe3fLFDVU60fqOrCzub
-	 N/jgl5fxPv67EppSfzadWQeJ0a8ka7eq6XJyKX6shOTr80WOh64x2TSO8E5RwY2ND5
-	 qvxEw607d8EnqjGQjymkpswV13JG/qnrRSdpenNYys+tlUXUfNQG1bLsnxAsDyLcut
-	 ScdYNFgI7EPmIB+beGgLalPY8QpRPdpUY9a/zbZGUx2wBB4B/slDTtn+0N44R50QBQ
-	 nTJC2SOWTjmcA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7B12F57500;
-	Thu, 24 Dec 2026 11:35:24 +0000 (UTC)
-From: Bobek Brzeczyszczykiewicz via B4 Relay <devnull+admin.roadbobek.com@kernel.org>
-Date: Thu, 24 Dec 2026 22:36:33 +1100
-Subject: [PATCH v4 2/3] phy: sun4i-usb: Assert PHY resets in
- sun4i_usb_phy_probe()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9A8606A31F
+	for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 11:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9A8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uOTfyqX5
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso1713234a91.2
+        for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 03:42:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798112536; x=1798717336; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0Ub9qF/xeEObv4Bei7XBcRCseIVRz9t0MfLl5ALWKBk=;
+        b=uOTfyqX5/N9UJxVxRF012npKMt7mlwPnxCAIR3bC6Jp9+JWls/V6bmqIxuFAEOUf+5
+         /5AuAuis83YXwDlx+dyT5BVgfzyACQEwCX56tFAtTmXYaMJdtyv9p8wQNP6opki62SUo
+         t1OWxioe93v+PQPPaXDu4LeacoHTCY+9ubkP2KGP6gf7Bx6qYcr7mNe+VHRlmJ89kmd9
+         vRW6UUvQwcgeLUn1irMK2uFXKk/H3eHXVGfjZ3x0Ll4Jmkm1VTJ9VBWS7Zn8TaqWhVIP
+         CrXp81u7Fq5zW3sqJXh/gPGbXImqlsWfz3od1qU+QNKNHbcFgfy/0TBOzlKjmKzpSi0l
+         SABA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798112536; x=1798717336;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0Ub9qF/xeEObv4Bei7XBcRCseIVRz9t0MfLl5ALWKBk=;
+        b=qRlXx6HVHQVXsDN3A9BkVZXtpt8PP17qjWbcbicYj27ivWs1XKGQaz+TF0GQXL0js8
+         6TcPuCeRW6Xshdxl6Mfg/nboz0c7aX9IV1yiutdQcWxqpfw9njMoEl8oliWNv6safzyN
+         E/MtcaFalJD1SXNCkmDwZVJ3lEirkpN+pPDwdPgTF2gR9Kw+y9S0JPX+xHsGMPCLEMOQ
+         g8miBnqHW0RuFaSwr5lhvL4k7plZWsWwdpcbBCCWL6d4jtDLdskPjuhRLrf2qnAV70Il
+         qC69wpJg6NlZCFkQmbG7Yhpyu10I+g2Lcc2nSVvKTgd03CIHeJi9Nf6fpCVE4Wrw8uPw
+         CBnQ==
+X-Gm-Message-State: AB4q+uH9rWt0lRY539LkBP4/VpkzILy9k27nqW8CLu8uFYntUJEFA87h
+	Z0uFfIc1xKH8gRkdIEpOa686Sx2N19Z2fpC5L54fUTajVElflUQZHop/
+X-Gm-Gg: AZFdTZf1JprfRDogV/F6EMbxXdoKt9CoD6Yx9ozjP7ZRr7PG93wNEgWqxBZluyjBGBq
+	DNc+Yxn+t05Cmcf6pWZOrSqRgFh/g9rZzNHEZx5TzTJXPaeDuN3UfiXGBYHcLtlt9/ecStwVKfo
+	bANgy5HD0tfBvBDW9/p5H7YTxf2AaqGGY4EWsxDT6u/cH9S2Xj4rOCWZ90rh2fL1lq7Wa9dSaf9
+	CXf/ObHchdGeDgVB0KLmKb4eJGpwMQsJmxT1AB5nK7HDPII9ln8rhwGx2IH/pxlSyKA1M/mukrO
+	t7ZS9F5aZVT7M87mweMVNf7fhjEoTL8Xa7rD/2aM2/1PwX7VnfIAszVRQpIdbveBOU2RxIPPZeg
+	zymXzwOzD6sv0JIiIsf8YGFKUF3EtSrHYrR7+dFrGOQRn6NVr/cdtoQF1Hch/wH9PVcYCMo6fkd
+	893bhlflEVQixsJOinNB4cMv4MIBmWwLiz/l3vi0jX2DMyMkQfbd7wlHalgtSdcKkQMvM+cBDFo
+	qx652amPpJyLYN0qrlhaORKNaHIkhwy1k3xHH1k3egN51jFjsUyWiSuiqRWDQMNOEgLCOYHbg5R
+	kSbmQh+ef1WF5t1Rf6H8tBV1I4QQV4y2LPgGPcqTIZ/79kBg5mbRnbLBAwJSGVj/hYlyS9tFBvH
+	BbQd98+M=
+X-Received: by 2002:a17:90b:3d43:b0:3b9:4bc8:b1f4 with SMTP id 98e67ed59e1d1-3bbbb6b5b5bmr8111305a91.24.1798112536038;
+        Thu, 24 Dec 2026 03:42:16 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm6243998a91.6.2026.12.24.03.42.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 03:42:15 -0800 (PST)
+Subject: [PATCH] usb: usbtest: avoid a divide by zero for isoc endpoints with
+ maxp 0
+From: Alex Guo <alexguo1023@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 11:42:11 +0000
+Message-ID: <179811253157.3896389.18078345190041347404@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -82,93 +90,56 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-usb-sunxi-reset-fix-v4-2-efb9ae349374@roadbobek.com>
-References: <20261224-usb-sunxi-reset-fix-v4-0-efb9ae349374@roadbobek.com>
-In-Reply-To: <20261224-usb-sunxi-reset-fix-v4-0-efb9ae349374@roadbobek.com>
-To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Felipe Balbi <balbi@ti.com>, 
- Hans de Goede <hansg@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
- Kishon Vijay Abraham I <kishon@kernel.org>, 
- Andre Przywara <andre.przywara@arm.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- linux-phy@lists.infradead.org, 
- Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798112191; l=1976;
- i=admin@roadbobek.com; s=20261117; h=from:subject:message-id;
- bh=Jk67JGfwsiTmSjZoKbf36Sv7TFnLCu1BtW4YMaWyuNw=;
- b=2CcFySDXWFiMKtgQPgQ07yWiM6sR2LPjNrINIv88uOeuBAbVC1fM3RamLCRnbIzOZX9TvP44p
- WOg5VN41tuqA0MQyJHRzkiWHJhSq1Z/kzUL4AjSJN6X0W67ItN6/jA+
-X-Developer-Key: i=admin@roadbobek.com; a=ed25519;
- pk=TcWSTwITMylwCZLYbw80sv2LQx1zButqiT90TFVvhas=
-X-Endpoint-Received: by B4 Relay for admin@roadbobek.com/20261117 with
- auth_id=1548
-X-Original-From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
-Reply-To: admin@roadbobek.com
-Content-Transfer-Encoding: 7bit
 
-From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+iso_alloc_urb() computes maxp from the isochronous endpoint descriptor
+and multiplies it by a packet count that is at least 1. It then divides
+by it with DIV_ROUND_UP(bytes, maxp) without checking for zero. The USB
+spec allows an isochronous endpoint with wMaxPacketSize 0 (the usual
+zero-bandwidth altsetting 0), and the USB core only prints a notice
+for it when parsing the configuration.
 
-When a bootloader initializes USB before booting Linux without first
-tearing down the controller, phy->reset may already be deasserted when
-Linux probes the USB PHY driver.
+get_endpoints() can pick such a descriptor for dev->iso_in or
+dev->iso_out, so running test 15, 16, 25 or 26 against a device like
+this hits the division by zero.
 
-Because reset_control_deassert() alone is a no-op on an already
-deasserted reset line, stale USB PHY state can persist across the
-bootloader-to-kernel handoff. Asserting phy->reset inside
-sun4i_usb_phy_init(), however, could disrupt active PHYs on SoCs with
-needs_phy2_siddq (such as the Allwinner H616), where PHY0, PHY1, and
-PHY3 depend on PHY2 remaining out of reset once enabled.
+Return NULL when maxp is zero. The caller already treats a NULL return
+as a failed allocation. The same kind of check was added to
+alloc_sglist() in commit 564e69893c63 ("USB: usbtest: prevent a divide
+by zero bug").
 
-Assert all PHY resets in sun4i_usb_phy_probe() before registering the
-PHY provider so every PHY starts from a clean reset state before any
-consumer calls sun4i_usb_phy_init().
-
-Tested on an Allwinner A33 Q8 tablet (Laser MID-786).
-
-Fixes: ba4bdc9e1dc0 ("PHY: sunxi: Add driver for sunxi usb phy")
-Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
- drivers/phy/allwinner/phy-sun4i-usb.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
-index f26eed0db17e..0e9593b8de59 100644
---- a/drivers/phy/allwinner/phy-sun4i-usb.c
-+++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-@@ -855,6 +855,23 @@ static int sun4i_usb_phy_probe(struct platform_device *pdev)
- 	}
- 	data->num_phys = i;
+    Similar fixes:
+      564e69893c63 USB: usbtest: prevent a divide by zero bug
+      8e58b7710d66 usb: isp1760: check maxpacketsize before using it
+    
+    Build: Compile-tested with x86_64 allmodconfig: drivers/usb/misc/usbtest.c.
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
+
+ drivers/usb/misc/usbtest.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/usb/misc/usbtest.c b/drivers/usb/misc/usbtest.c
+index 8759df49be28..6ee8e0b76931 100644
+--- a/drivers/usb/misc/usbtest.c
++++ b/drivers/usb/misc/usbtest.c
+@@ -1991,6 +1991,9 @@ static struct urb *iso_alloc_urb(
+ 	else
+ 		maxp *= usb_endpoint_maxp_mult(desc);
  
-+	/*
-+	 * Assert reset on each PHY before they get deasserted in
-+	 * sun4i_usb_phy_init(), in case the bootloader left them active.
-+	 */
-+	for (i = 0; i < data->num_phys; i++) {
-+		struct sun4i_usb_phy *phy = data->phys + i;
++	if (!maxp)
++		return NULL;
 +
-+		if (data->cfg->missing_phys & BIT(i))
-+			continue;
-+
-+		ret = reset_control_assert(phy->reset);
-+		if (ret) {
-+			dev_err(dev, "Error asserting PHY reset: %d\n", ret);
-+			return ret;
-+		}
-+	}
-+
- 	data->id_det_irq = gpiod_to_irq(data->id_det_gpio);
- 	if (data->id_det_irq > 0) {
- 		ret = devm_request_irq(dev, data->id_det_irq,
-
+ 	packets = DIV_ROUND_UP(bytes, maxp);
+ 
+ 	urb = usb_alloc_urb(packets, GFP_KERNEL);
 -- 
-2.53.0
-
+2.43.0
 
