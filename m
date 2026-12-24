@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798123431;
-	b=4NcHaA5P2rONfvhkMjeLFIkbSr3yiqf/FukghEKatIWvm+RT60BUbWXDT+C9oGDvsnJi
-	 887Cj61i0QWMGGrFzLfp56aXA4kF7mI35g7jyhmRbNt1XKMe51JLYvKfwlwzIwRYNScoS
-	 UzuP3FePuGLKdQRDAgfPTBxyQZKs6NE8jiJzkfkmauaMxDdfPXTHYnQ/nj0FH4oHKFeQX
-	 EilG8dVzqEwLOcbtKTzUuUghlEG0bZQXO7/Q4GfoslQv7eFbQftA0FZtfFbDDd3gyV9Bv
-	 xW5I7c5YSWvL0tkf5mkuGiKHZfqKn1tYxS/z5RGmR4f87UrZWO+TwMf015T+qL5r2zg==
+	t=1798123462;
+	b=sUQPHm+Egzm4ZpBU0d2MObuuPAWgh7tfqcrxwJcc1DXnWnp+PZaXxmYQxITUIc8PqRBi
+	 APIo8MVSY6lwOa03v5ptLHVW/gZlYSl05Gb5ISCYSepZ2A/OSMsGg8+apovErQoKePZ4h
+	 z+CBKzWcov6cjlvPzHh4mqeE/6Z/1Hs/0bJnj5FI5ZkBrV7RxJjo7Odf7eGR91ugvW9o1
+	 ad/lIRtDU4tR5uDL4GcIFwM0vjkowl+wWhfzQkix9jQ5kcf/NWRoSOb45L2i6nyR+q0oo
+	 bP4SeFe29CFEBEZl7V6LJx/ctElA3q+tjCrhaecPv8CrulEyVZmaw4vkf9hVCdr4Dpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798123431;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GrJQt5dKisiWOG+0fyIpDv1I2OxqMmHDQG14VqsJ7b8=;
-	b=WizO2K2u03PybYOo1YjTDo2bhhiBztyDbBNrKATA7IqwuWtesHxjqclzTBxvZSNUWG0+
-	 Z7w3hpBf8SlBVgk1H+iMyxWHBih1xYqMG1NYPp2dg/JxrtUshzibumJbtO2vcUhXtfDz4
-	 XNtSdnrQqKU01DAsHn7d4S2EuCvxbakeuioksO4HYKw4FYjAhD89gTKljiBKBAD5H/IQK
-	 gW5LYFdmE7xp5crsus4WxGkJSjXZEXAXQScEMpO5VJKCXnci/xXLT25sPUkov3KfboOli
-	 FnnHH266ukjXtUM+lwEwGIS3sOvHaTxaaDS1CVirjCEP89R0GODIDEzuymG4U48K+hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123462;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=5mxxoG1KZx8iyf0m53tgk7laI8khFzLWrGBjBiUuZTQ=;
+	b=n6UJaazvi4MJqrHL2yUf2hTciYN2DfBE+iT5cckEM7PGSSgwSC3TJlBVberz7qunWTPt
+	 JnenG/mzDjVDX56tjuaRaRdYiW4OKCZUc8k06u/Ce8byXngzXai2sHmRTRMYKrzKqUHP/
+	 7CB6bRjKmXlZWp2qbEYEhHiIwHGyz5foKxc0O6pOvQquzF+xeyCl/ph0sa6jrbhKyHSEK
+	 OaXGcQvs8jAFvWRDrwyUH2p2mZw0R9HNSOn56rqlHqJwWKaMqZDgyHwP/cNccIAVy9UPN
+	 jWpDApsLal8oNXEPIFP1fKW0JY7kq4lsDrKSApwFI9QMQEFK/JOiU8mLoY8RMaOYN1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1yvVeh0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uMcsCaMO;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E272606A31A;
-	Thu, 24 Dec 2026 14:43:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DE0606A31A
+	for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 14:44:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10DE0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1yvVeh0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF4E81F000D9;
-	Thu, 24 Dec 2026 14:43:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798123431;
-	bh=GrJQt5dKisiWOG+0fyIpDv1I2OxqMmHDQG14VqsJ7b8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d1yvVeh0jqoMfnGcYX+5jbFSdMATcNM/AK/Eriq4rZgN11XzBAfhqO4QH+4yZ6V0q
-	 eFfXgEm+86Gol5cKjwq6lMutm/MlpaC8WXVSklkRBGIObQkfTtYvQxLfiTycx1OXz/
-	 s1eJdn4uOKcsXkAMCE5lwnx/U3i6wYZ3LSkfDaR3lSlr/voR8taXsrrMis2sJ0CkcD
-	 r6YDPaUbSyR2mgg3KOkXEM7VFKhYPXV1bCGSplKE2ZQb3x7XPUxzjhMsDhSwqfxinj
-	 p0uFPw3X+aUfqkLK0+8flp79qSKcBN4HCoQ6YVeJmM9p2E5eQYJ8a2PGUL+e+hfq4L
-	 NbxWch7VNJuWA==
-Message-ID: <sashiko-outbox-287439@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 3/6] usb: gadget: udc: crg: Add ring and transfer
- management
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Petar Stepanovic" <pstepanovic@axiado.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224-axiado-ax3000-usb-device-controller-v9-3-7f45ec1ce2eb@axiado.com>
-References: <20261224-axiado-ax3000-usb-device-controller-v9-0-7f45ec1ce2eb@axiado.com>
- <20261224-axiado-ax3000-usb-device-controller-v9-3-7f45ec1ce2eb@axiado.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uMcsCaMO
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1d1abd4ecfdso427855c88.1
+        for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 06:44:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798123460; x=1798728260; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5mxxoG1KZx8iyf0m53tgk7laI8khFzLWrGBjBiUuZTQ=;
+        b=uMcsCaMOz0zjCnt4TojRubbc202exkRL7fH9Pycar5GR6fumKbC39WRsjo/5a16RFh
+         Q7qeD5t3zJi4ZgqhwWue20jfmNpH4ZbcAo8HNDpZlM2wCDNhdELklhKfS517NINvSxxx
+         Qj0dLE2lsV9PaNagzABpJAoupCowKTCB+XMdZRFAzVPAVxdFs0B72rIy0fESOpNaHlag
+         eXzoEs++nDks4otUvM8kjhY5Srcag+QhrCYFS0OTSnRUyeLN3PaQGJyRuJtKqofYk3KY
+         eh445+vwfuyTMM4DTy6uHdfn3ayJBThHkL7P50gmx00+1jS0kfCOqRt2tVt3p3+UZAi6
+         1hLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798123460; x=1798728260;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5mxxoG1KZx8iyf0m53tgk7laI8khFzLWrGBjBiUuZTQ=;
+        b=QhPOfFZQNAnUkheUcS/DysRVxnxhBUZ7782GTZ1Kd5mCqbRNNXsVXtC+oAbp0ddaOc
+         oYSO/e9KgT7ozHFJe9/R9Jy83vbrlz7jGA5YnY2za09m9xC5Lb9P+UAsA2YTHYBOdI2K
+         DkcBta8V/nCU37JwjLBjEqnCxR8+HvZWRkg7tJLdqbMj9CrBtdv6uG3tbgrXZTFflAdY
+         BB0tGyZxO4sjoUa8tuvPFyEYZ1Blv8P+r7ubcv3BVnniAb5fP6MFfvmUPmagLhVY9Vkc
+         KlvAM3gwpxmjEgD1a64ymtacO13SGOPOKilJ4bb7tVpvMzS114uIleyDqEF7Mv074Emw
+         zY8w==
+X-Gm-Message-State: AB4q+uEb2lL21MutksFTGsxF8Zq7k2QiLvoyW1kEUN5phrXzS8PdIuJs
+	++MhnH8C5ULSi1pF5A/4ybXnzlvukUCipL2KrCshuEg8IDBCB1AHenU=
+X-Gm-Gg: AZFdTZeKUPj4+AY49Y0SnQcOLfVydb89KgMJKg4GG1R4sctdKe2pR/y6fde9C46T3od
+	/gmRn5KMyVbNmdSgkLC7mRh4L3mPhu7TUS3wn1CZVnbFyJUbu7/cxlSBc5Pq7Jv4Eb7s+yQhSD6
+	pXSKgjRiT3Mla4caZULX8lizVIHLZUpKgyOnn6ZkJnAg3KPncIj/OKpqS00tngf7uaWvUABse6r
+	o8LIb/0hIcNkBVbFplynSPcrJBYZnrZu1IF0JiLSPH1gYjeP13Tv97ieYQK0BcPijSLIFkNo154
+	Xiqy7iebazwFhSOf01mNiIHZpE5YpFjKSJ2eKITG7s+gKK3tddZc41kVYS4K/XuaLTXBZKpb1SQ
+	Y4jrQbKjn5hSErJoX+/X6JTA3xPOAADQmJXnhzNHt9Gtlmrhb24H7FvLOg8S5JNSufYDlci1LbV
+	oRPs/+TpWgFAWH+V/j39GRmcTXTjEnuKBrKFQ1/ewW7rZU+EczP2pnr1xF+YP3cFjY8Qk+TlyX9
+	46MMtJGErWoRJ+RyMjd4Hh+wXDikZcyrjLi54/HrLFgcA618R/qFUF7A3epCIH2GMqwF8oGaK+U
+	5NFwd7I/O7oBLs2UjYAaKFXrLEB6tvy/w0GVv4AEPBlstxJ9ceMHUK/LMyF4
+X-Received: by 2002:a05:7300:a94e:b0:386:a193:7eeb with SMTP id 5a478bee46e88-38b27904de0mr12851159eec.30.1798123459780;
+        Thu, 24 Dec 2026 06:44:19 -0800 (PST)
+Received: from localhost.localdomain ([144.90.86.124])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm5861138eec.7.2026.12.24.06.44.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 06:44:19 -0800 (PST)
+From: Ibrahim Zain <zeroxjacks@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	Neill Kapron <nkapron@google.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: gadget: f_fs: Detach descriptor and string buffers before free
+Date: Thu, 24 Dec 2026 16:44:18 +0200
+Message-Id: <20261224144418.1087-1-zeroxjacks@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,86 +93,95 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 14:43:50 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] usb: gadget: crg: inconsistent 64-bit ERDP write order across
-  ring helpers
-- [Medium] usb: gadget: crg: hardcoded 1 ms IMOD in
-  crg_udc_init_event_ring()
---
+ffs_data_clear() may run concurrently from reset work and filesystem
+teardown. It reads raw_descs_data, raw_strings, and stringtabs from
+ffs_data and frees them without clearing the fields first, so a second
+caller can free the same storage. raw_descs points inside
+raw_descs_data and must be cleared with its owner.
 
-commit 2211c33cd697dbc7c554229b3f459647aa6bf20f
-Author: Petar Stepanovic <pstepanovic@axiado.com>
+Detach raw_descs_data, raw_descs, raw_strings, and stringtabs under
+eps_lock, then free the local pointers after dropping the lock.
 
-usb: gadget: udc: crg: Add ring and transfer management
+The later null assignments in ffs_data_reset() remain.
+__ffs_data_got_descs() and __ffs_data_got_strings() install these fields
+under ffs->mutex, while reset does not take that mutex. An install
+racing the later reset assignments can still leak a newly allocated
+buffer; that separate install/reset synchronization issue is outside
+this patch.
 
-This commit adds the event ring, transfer ring, and TRB management helpers
-for the Axiado AX3000/AX3005 USB device controller driver.
+Previously reported testing used commit 36727e33dc6a
+("myri10ge: fix arm64 build error") with KASAN_INLINE. With a
+diagnostic delay, reset work and filesystem teardown produced a
+double-free without the change. The same overlap completed without a
+report in three patched boots; this is not a statistical result. In a
+pristine QEMU microvm run, 39 boots and 1,199 unmounts completed without
+a KASAN report. This review did not rerun those tests.
 
-> diff --git a/drivers/usb/gadget/udc/crg/crg-udc-ring.c b/drivers/usb/gadg=
-et/udc/crg/crg-udc-ring.c
-> new file mode 100644
-> index 0000000000000..64468d372df33
-> --- /dev/null
-> +++ b/drivers/usb/gadget/udc/crg/crg-udc-ring.c
-> @@ -0,0 +1,664 @@
+Cc: stable@vger.kernel.org
+Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
 
-[ ... ]
+---
 
-> +	writel(CRG_ERST_SIZE, &uicr->erstsz);
-> +	writel(lower_32_bits(udc_event->event_ring.dma_addr) |
-> +		       CRG_U3DC_ERDPLO_EHB,
-> +	       &uicr->erdplo);
-> +	writel(upper_32_bits(udc_event->event_ring.dma_addr), &uicr->erdphi);
-> +	writel(lower_32_bits(udc_event->erst.dma_addr), &uicr->erstbalo);
-> +	writel(upper_32_bits(udc_event->erst.dma_addr), &uicr->erstbahi);
-> +
-> +	/* Interrupt moderation: 4000 * 250ns =3D 1ms */
-> +	writel(4000, &uicr->imod);
+Concurrent reset work and filesystem teardown can both free FunctionFS
+descriptor and string buffers. This patch detaches the three buffer
+owners under eps_lock before freeing. The diagnostic KASAN overlap was
+clean in three patched boots, with 39 pristine boots and 1,199
+successful unmounts.
+ drivers/usb/gadget/function/f_fs.c | 23 ++++++++++++++++++++---
+ 20 insertions(+), 3 deletions(-)
 
-[Severity: Medium]
-Should uicr->imod be hardcoded to 4000 (1 ms) in crg_udc_init_event_ring()?
-
-All 32 endpoints share one interrupter with a 256-entry event ring.  Capping
-completions at 1000 IRQs/s adds up to 1 ms of latency per phase on
-synchronous workloads like EP0 control transfers and increases the risk of
-event ring overflow (CMPL_CODE_EVENT_RING_FULL_ERR) under bursty traffic.
-
-Other xHCI-style UDC drivers such as cdnsp-gadget and tegra-xudc override
-the 1 ms hardware default to 0.
-
-[ ... ]
-
-> +static int crg_udc_update_erdp(struct crg_gadget_dev *udc, int index, u3=
-2 ehb)
-> +{
-> +	struct crg_udc_event *event =3D &udc->udc_event[index];
-> +	struct crg_uicr __iomem *uicr =3D udc->uicr[index];
-> +	dma_addr_t erdp =3D event_trb_virt_to_dma(event, event->evt_dq_pt);
-> +
-> +	if (dma_mapping_error(udc->dev, erdp))
-> +		return -EINVAL;
-> +	writel(upper_32_bits(erdp), &uicr->erdphi);
-> +	writel(lower_32_bits(erdp) | ehb, &uicr->erdplo);
-> +	return 0;
-> +}
-
-[Severity: High]
-Why does crg_udc_update_erdp() write uicr->erdphi before uicr->erdplo,
-while crg_udc_init_event_ring() writes erdplo before erdphi?
-
-Whichever register write latches the 64-bit ERDP and acts on the RW1C EHB
-flag, one of these two paths violates the hardware commit order.  If
-hardware commits on erdphi, every runtime crg_udc_update_erdp() leaves the
-new erdplo and EHB clear uncommitted, stalling event processing.
-
-If hardware commits on erdplo, crg_udc_init_event_ring() commits a torn
-64-bit ERDP whenever the event ring is allocated above 4 GiB, which is
-enabled by the 64-bit coherent DMA mask in crg_udc_probe().  Both paths
-should use the same 64-bit write order required by the controller.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-axiado-ax3=
-000-usb-device-controller-v9-0-7f45ec1ce2eb@axiado.com?part=3D3
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+index c4fba4d..7c7dd4f 100644
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -2316,15 +2316,32 @@
+ static void ffs_data_clear(struct ffs_data *ffs)
+ {
+ 	struct ffs_epfile *epfiles;
++	const void *raw_descs_data, *raw_strings;
++	struct usb_gadget_strings **stringtabs;
+ 	unsigned long flags;
+ 
+ 	ffs_closed(ffs);
+ 
+ 	BUG_ON(ffs->gadget);
+ 
++	/*
++	 * Detach every resource under eps_lock and free the local copies only
++	 * after dropping it. ffs_data_clear() can run concurrently from the
++	 * reset work and from filesystem teardown, so a resource that is freed
++	 * without being detached first can be freed a second time by the other
++	 * caller.
++	 */
+ 	spin_lock_irqsave(&ffs->eps_lock, flags);
+ 	epfiles = ffs->epfiles;
+ 	ffs->epfiles = NULL;
++	raw_descs_data = ffs->raw_descs_data;
++	ffs->raw_descs_data = NULL;
++	/* raw_descs points inside raw_descs_data: drop it with its owner */
++	ffs->raw_descs = NULL;
++	raw_strings = ffs->raw_strings;
++	ffs->raw_strings = NULL;
++	stringtabs = ffs->stringtabs;
++	ffs->stringtabs = NULL;
+ 	spin_unlock_irqrestore(&ffs->eps_lock, flags);
+ 
+ 	/*
+@@ -2342,9 +2359,9 @@
+ 		ffs->ffs_eventfd = NULL;
+ 	}
+ 
+-	kfree(ffs->raw_descs_data);
+-	kfree(ffs->raw_strings);
+-	kfree(ffs->stringtabs);
++	kfree(raw_descs_data);
++	kfree(raw_strings);
++	kfree(stringtabs);
+ }
+ 
+ static void ffs_data_reset(struct ffs_data *ffs)
+-- 
+2.34.1
