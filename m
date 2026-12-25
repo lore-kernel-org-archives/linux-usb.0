@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798209877;
-	b=GIUIFetTaZGDqzrEvgrCDe18wxji4xxDs37DXjCso2Z9FgVFHCqGsRvoX1gc+zo5Nng3
-	 YrudHf4vozhyQWNGPIRWMBd/KQFkvRqwQdnMKsxwQdTdBxs0d967wSyKD7Lzqe5ACbBLd
-	 PE1CgEguiMUagazYhPlIO4cgN3kqzaO5FR5wA1f6qCYEPuedtFGKqhHN8WivzllZkX0dO
-	 jTpgkdhd0f1GPCz1Xj6NlsYQXEPmv+UWoByiv0mQ/tnplq8+5WGHwubTABkQxXOj+284I
-	 eRVl7aI8L1juGo7FXknZfxOmfpDrvk6CFmR1vhQxA2s+LRqZClWmfjMDY2TmVCWABGg==
+	t=1798212135;
+	b=GxnYpW0qui1obeboF/RstfwWrm18BYS43xVCEgjRfvxtkKuVwKORd+UPsjxhPksNLDvZ
+	 fRvF3FOVJeoutn933fZ2wsjaQ/SC6N5Iqvh8B3Snq9AP9iHbpX+EBM8BiA+g4hrlyyloc
+	 CfHN6kwVkgYWN1egWu52gGSzNS9lWaDvHc0D3ecQgq6kp8gewlN5wLjoLq9BhrT20jd6y
+	 uqUISTVh1UVEctPIu3V1Ur0dWvlYNI8t02D1k0tg1P2EW++RBZ6szDq7Ue97bTTxDa3dA
+	 /2Qia0IwgUl15rXsA/opVMmIJLklMP6DNWM3GwrzJBDEnmy9FCo67DweG8ArPNwnG6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798209877;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Q3mS7JRX5a9FyhI9n4GoaVdjoxdzx6KcuyzKoNQ0NM8=;
-	b=a+Iqx51Vtu83T3dkkMDpcuys+401s4rTiCvYpg0EjMkbhqmQewxhJL08ltq1LPsMbrSS
-	 kYRpimaOtAURxWCFncu9q1dnGY/aRI2zcmI4xxjfAQrAweK2rKTnRE9NfWvoL9I4jg2eP
-	 AEEAk+1FedhH2gjnWT71Z4hlLgGvPkb28+jyWSmJFu0MoB4aOlYgjklBSriv5/H2CdVJ8
-	 oO/a1Q7ZLYUsRVUjnN9LbtKUKh88Fyf2IjGjYbkJNeLwBN1XsHOtt0cP1UVgFMjH9zq1A
-	 lySyx5Ak41lsNbJ+XNHZPN8/2DyQscwBdGlLKCadWRvqAw5i2vaZnff2+6lBWfGnHDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798212135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=TK1AwJ6/3rsBdpKmgSHx7NOwlgZq06j49tfE8ITeTnk=;
+	b=U6D88DgYEMescpTp0xeHYFD7rgwLC8KoBnbk3Wa6AgK9avBRJBpQ/Fi65Y0SDvbiyGoO
+	 R9bSg2AxlBXvm63F5g3imw2xu1gvq/CqlAzb1HKfI9l9NjWbcgL4I4jenws1yFIsbVL0E
+	 sy6sMRH+nQnLo+FLzOYJSkLtd9+tRusBEl6pStzy84gUGz8DswjCAgSlwfewXpGboLYFG
+	 SxDlts/CNwm3hdMojbpwkYg6H4dQhT2QZdPM7iXCOJqxi1hJKXtyWq/wA5C7Auhwl+Xb+
+	 +5RNkkOsXYMssSiU+l13KbFfyO2+dp2wCznsla/HCCVtF/GbCwJ0f7lW4s2vImTBuCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKf6aQSh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crwClxj2;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCA0606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 14:44:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5902606A31F
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 15:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5902606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKf6aQSh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EB121F000D9;
-	Fri, 25 Dec 2026 14:44:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798209877;
-	bh=Q3mS7JRX5a9FyhI9n4GoaVdjoxdzx6KcuyzKoNQ0NM8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LKf6aQShmSTI5+OatzdL3MqehfXGcEEEZzqozNkIuWmiVHf0ENq1VeQQ3iMHnU0At
-	 Rjk5Xz4GmG2+IJnd1xpa5EzuI0/zPr1gn0VJBaBkaCCex/jRAKcWz95+1EVyQtrzID
-	 H10619gKqbyOw76zf6LlRpPSu0b5ixbXekOqJ/I4tEXjQ3CIdDy5zuW+gOOqJ/c2bu
-	 YS+jm6A2m5WAWrrcuOD0RQO1Q1rM087mk6lKXsnC9wSYTc8gjHe7PXAOJE/tbtqWgi
-	 G/RMVn+A2G0CJBbZ3S6bWOPMyWyuZxQ7OMSrqUNSs55WCtVvyaFKJEEja05JFpG4va
-	 7vyN2NaPc0znA==
-Message-ID: <sashiko-outbox-288321@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: lpc32xx_udc: free IRQs and drain
- pullup_job on teardown
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cong Nguyen" <congnt264@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261225143216.1217393-1-congnt264@gmail.com>
-References: <20261225143216.1217393-1-congnt264@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crwClxj2
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f5a104417eso31009275ad.0
+        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 07:22:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798212134; x=1798816934; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TK1AwJ6/3rsBdpKmgSHx7NOwlgZq06j49tfE8ITeTnk=;
+        b=crwClxj27psIZ+2uxQ6PW0Erk32/tJoOTCteH9demTcjGygiOJmYvSeXEl0CuCGPPL
+         tydjZeCSQC5/+ona6dl4JPfOCuEx4PCrNZQX1SbmuUc0loUP6YtIHgR9Fr7474JCg20H
+         OQLPDcY+zXnaxzKuVIH4TXKCT4nRpmCbG0C5ULk8FyzR8ZZIprssH5+Y3GanzG38P5BF
+         aiavf/YJD7G1//QHWJONmxqrrAx3PZz2jtMxfpg4EN5OvGN2XhrbidIBYupey+i7FvEd
+         lU4ivwsFaGZ/CBlQ6rqohflKMecn/3kGg2RhsulvsddQXE2noHCl+l5Al6n5PvOyagl5
+         rjzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798212134; x=1798816934;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TK1AwJ6/3rsBdpKmgSHx7NOwlgZq06j49tfE8ITeTnk=;
+        b=oAGnY2TsDgg5OsLg5JIvRz9a8qV/b3JRWuNwKnXpl/WgmN0G1iaBPB4kDRWqOzb7Ao
+         rxNxltdFWINSgqx9YAIVQ+T0Hh7DW2Tey+SB/AjttI0WVAqAb7m1U2OuTElIilPrC6Td
+         2DVzIJYXXuxijQsrpvh46eaA2Bcr0wyhGhyTR+FwoPEeBl1XRRFZ8i+ps7jD6mCD0y9u
+         YG8km0T60wNu0zLYTOWrKjxJzvacR+1bLEM4Wjf81xXVtNHg6qFPBx/dYhjsxBL9+ftI
+         Q2KuqvPMcWx2C/P3tNqkmlkhtwH0K4qF0O6aZKlaqAee+gjbf2CqvX9SQywJOCZuQ6Pa
+         23sg==
+X-Gm-Message-State: AB4q+uE0gmrwn15iEHayu0WVfcAlKQBRS8PMbcIvWKuPJ37ajmBV+Whr
+	Db6WpaT0lsYXZiPxvDGcc5Q6LZcY1s6qcV7dg/e9paNL31HV23jpyb2q
+X-Gm-Gg: AZFdTZcplF8/Bq4Bo7mLsnNFehr7G3mUcFWOPSCUooSaciK+3oRwn4WhGqJwbJ9xMDm
+	zjdxN4ue+ylnSTC8Uml8Rj72aAkHJfcIISHHZwqKS+VlOiAIoFiIUxJvCVdDSPNgBWepq7z+zwr
+	MEU2cRXR+cj79JH4Ca78q9Xx5GUJ7uzSmgkYSx2s8yrA+PxFgpc73QutR7fE7RvSBhRgC0yxdOs
+	8ghHsvnC9cbbaUqZlX/wEZUmp/3siexJgnnpf0V8u5L8s9d6Fh1Ff1SeQXskiLP1moOqIWsYLWc
+	aMZuXyKZmwBa1Xu+gl50HOWLJOEnY27Llfwe/UcuiOfJsJ/76KLM5yCLUHvjr+7MZH2lu8NjmpL
+	w3fuGER1NrZYwJNN6T7mChcD0zvTVaKeLdZK5THCe3tim6+bqJ1tX3NgV7bgTzrJWifXdisG9OX
+	J/+LIctqq8IdFAQq/U4nc8iXS7q3eKOrBl1WWVkBduVPjkHbyyosSQinGQliHqNmAzOAKY/GMki
+	YaHryv9Vj+yxILaStEOaDXZIPsHetl79DAP7+IfB6xndzHaMFLdzbiqZFrWVIMTw0kwmGoFbJbo
+	369zqlQh2QrOo+uSwbHDfx4kIdwyrY4o8trjGI//4cS0PK0=
+X-Received: by 2002:a17:902:ef12:b0:2f0:c1cb:c61d with SMTP id d9443c01a7336-2f7659eb464mr84925905ad.33.1798212133986;
+        Fri, 25 Dec 2026 07:22:13 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462530e6sm15217727b3a.26.2026.12.25.07.22.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 07:22:13 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC] usb: typec: pd: EPR AVS APDO sysfs support
+Date: Fri, 25 Dec 2026 22:22:07 +0700
+Message-Id: <20261225152207.1323917-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,138 +93,24 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 14:44:36 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] usb: gadget: lpc32xx_udc: cancel_work_sync() runs before
-  freeing IRQ_USB_LP
-- [Low] usb: gadget: lpc32xx_udc: cancel_work_sync() can drop
-  pullup-disable work
-- [Low] usb: gadget: lpc32xx_udc: inaccurate Fixes tag and commit
-  message
-- [Low] usb: gadget: lpc32xx_udc: manual devm_free_irq() defeats
-  devm_request_irq()
---
+Hi Heikki, Greg,
 
-commit ba5feac55ff39d517bbe693c200f076f1bcf5903
-Author: Cong Nguyen <congnt264@gmail.com>
+include/linux/usb/pd.h already defines APDO_TYPE_EPR_AVS and its field
+accessors (pdo_epr_avs_apdo_min_voltage_mv, max_voltage_mv, pdp_w, and
+src_peak_current), while drivers/usb/typec/pd.c currently only exposes
+APDO_TYPE_PPS and APDO_TYPE_SPR_AVS in add_pdo().
 
-> usb: gadget: lpc32xx_udc: free IRQs and drain pullup_job on teardown
->
-> lpc32xx_udc_probe() registers four IRQs with devm_request_irq() and
-> devm_request_threaded_irq(), and both lpc32xx_usb_vbus_irq() and
-> pullup() schedule udc->pullup_job. Neither lpc32xx_udc_remove() nor the
-> probe error paths free these IRQs or drain pullup_job before destroying
-> DMA pools, disabling the clock, and dropping the ISP1301 I2C client
-> reference.
->
-> Free the IRQs and flush/cancel pullup_job before tearing down DMA,
-> clock, and I2C resources on remove and probe error.
->
-> Fixes: c67d4262f617 ("usb: gadget: udc: lpc32xx: rework interrupt handlin=
-g")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+Is adding APDO_TYPE_EPR_AVS sysfs support to drivers/usb/typec/pd.c
+wanted now, or is it waiting on broader EPR capabilities work?
 
-[Severity: Low]
-Does the Fixes: tag point to the right commit?
+If wanted, what sysfs naming do you prefer?
+- Supply name: "epr_adjustable_voltage_supply" (matching
+  "spr_adjustable_voltage_supply")
+- Attributes: maximum_voltage (%umV), minimum_voltage (%umV),
+  peak_current (%u, source only), and for PDP either "pdp" (%uW) or
+  "maximum_power" / "operational_power" (%umW, matching battery PDOs)
 
-Commit c67d4262f617 ("usb: gadget: udc: lpc32xx: rework interrupt handling")
-only replaced disable_irq()/enable_irq() with PHY interrupt masks.  The
-conversion to devm_request_irq() that removed free_irq() from probe error
-paths and remove was commit 408b56ca5c8e ("usb: gadget: udc: lpc32xx:
-simplify probe"), and commit 24a28e428351 ("USB: gadget driver for LPC32xx")
-originally introduced pullup_job without draining it on teardown.
-
-Also, lpc32xx_usb_lp_irq() -> udc_handle_dev() schedules udc->pullup_job as
-well, which the commit message omits.
-
-> diff --git a/drivers/usb/gadget/udc/lpc32xx_udc.c b/drivers/usb/gadget/ud=
-c/lpc32xx_udc.c
-> index f692ee46f8281..df97665de3498 100644
-> --- a/drivers/usb/gadget/udc/lpc32xx_udc.c
-> +++ b/drivers/usb/gadget/udc/lpc32xx_udc.c
-
-[ ... ]
-
-> @@ -3157,6 +3157,15 @@ static int lpc32xx_udc_probe(struct platform_devic=
-e *pdev)
->  	dev_info(udc->dev, "%s version %s\n", driver_name, DRIVER_VERSION);
->  	return 0;
-> =20
-> +err_free_atx_irq:
-> +	devm_free_irq(dev, udc->udp_irq[IRQ_USB_ATX], udc);
-> +	cancel_work_sync(&udc->pullup_job);
-> +err_free_dma_irq:
-> +	devm_free_irq(dev, udc->udp_irq[IRQ_USB_DEVDMA], udc);
-> +err_free_hp_irq:
-> +	devm_free_irq(dev, udc->udp_irq[IRQ_USB_HP], udc);
-> +err_free_lp_irq:
-> +	devm_free_irq(dev, udc->udp_irq[IRQ_USB_LP], udc);
-
-[Severity: Medium]
-Can lpc32xx_usb_lp_irq() re-schedule udc->pullup_job after
-cancel_work_sync() returns here?
-
-lpc32xx_usb_lp_irq() calls udc_handle_dev(), which schedules
-udc->pullup_job on suspend/resume and via stop_activity().  If
-usb_add_gadget_udc() binds a waiting gadget driver in device_add() and then
-fails in sysfs_create_link(), IRQ_USB_LP is still registered at
-err_free_atx_irq:
-
-CPU0                              CPU1
-lpc32xx_udc_probe()
-  usb_add_gadget_udc() -> err
-  devm_free_irq(...IRQ_USB_ATX)
-  cancel_work_sync(&udc->pullup_job)
-                                  lpc32xx_usb_lp_irq()
-                                    udc_handle_dev()
-                                      schedule_work(&udc->pullup_job)
-  devm_free_irq(...IRQ_USB_LP)
-  put_device(isp1301_i2c_client)
-  return retval (devres frees udc)
-                                  pullup_work()
-                                    isp1301_pullup_set()
-                                      <-- use-after-free
-
-Draining udc->pullup_job after freeing all four IRQs, as
-lpc32xx_udc_remove() does, closes this window.
-
-[Severity: Low]
-Can cancel_work_sync(&udc->pullup_job) drop a pending pullup-disable work
-item and leave OTG1_DP_PULLUP asserted in hardware?
-
-If usb_add_gadget_udc() binds a gadget driver (asserting the pull-up) and
-then fails at sysfs_create_link(), gadget unbind queues udc->pullup_job to
-clear OTG1_DP_PULLUP over I2C.  Cancelling that work leaves the D+ pull-up
-enabled, causing a connected host to see an unresponsive device until reset
-or reprobe.
-
-Calling pullup(udc, 0) and flush_work(&udc->pullup_job) after freeing all
-four IRQs, matching lpc32xx_udc_remove(), ensures the pull-up is cleared.
-
-[ ... ]
-
-> @@ -3183,9 +3192,15 @@ static void lpc32xx_udc_remove(struct platform_dev=
-ice *pdev)
->  		return;
->  	}
-> =20
-> +	devm_free_irq(&pdev->dev, udc->udp_irq[IRQ_USB_ATX], udc);
-> +	devm_free_irq(&pdev->dev, udc->udp_irq[IRQ_USB_DEVDMA], udc);
-> +	devm_free_irq(&pdev->dev, udc->udp_irq[IRQ_USB_HP], udc);
-> +	devm_free_irq(&pdev->dev, udc->udp_irq[IRQ_USB_LP], udc);
-
-[Severity: Low]
-Should these four IRQs use plain request_irq()/request_threaded_irq() and
-free_irq() instead of devm_request_irq()?
-
-Because every probe error path and lpc32xx_udc_remove() now frees all four
-IRQs manually with devm_free_irq(), devres automatic release is never used
-for them and only adds devres tracking allocations and list lookups on
-teardown.  Switching to plain request_irq()/free_irq() (or converting the
-manual DMA, clock, and I2C teardown to devm actions) avoids that overhead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225143216.1217=
-393-1-congnt264@gmail.com?part=3D1
+Thanks,
+Cong
