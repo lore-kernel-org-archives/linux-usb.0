@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798241779;
-	b=FXxHzbujrWAe/gtuSuFBHaNHr3fS/Sz0RfdluNmJQgZQ/0PjQzZWPY55r1V6J8MGKZML
-	 LWiN5ftqJMUuAXJQ21bwQ8ypQy7HIZMOSW6dEGIU1sauy+o1gwEpZC9evtPwFiWFb1NNO
-	 1qZVjCG2iRN+YLJzrq2FlDN1z/BXhLXBhP8QKB3v4uL5ZAgQ2ZOXc8zA4EUoVJK2scRKy
-	 XzOmCIVkzKLDBOf24WUI7MmhJzO1xvo3hPG2C/ypsKJ8+aKcaVOHxU7nN8LlG51VTAofu
-	 6fTcApJNNjKJ7UzqrmyY47p2ZsaW8BiHJYzBydSzqmF9HKAAJlF0bhngy3l03Az4CFA==
+	t=1798241782;
+	b=pfG3cfs/e5Z9X1ppBBgvlpzCpr5bYzT2UKMg3GDx14L2Nw7gTbOjYOg4rF1E6D/YxL7V
+	 fRzdQf8GSGIwWS1fFTtLGhtkK9dChpwl4zUTk6oIhwDi5v3EKwRW2WqtvM/g8wHyu0bT9
+	 DGyWCnG/L5VQqDW6jZDcm2WDPvkVRLB4vJnVdNrFLxscZJEjDmDWXFXfVj2Io5hltcsS6
+	 C7MrzAVOtAnYBrrhHU0eepu/no5pwZ8IiwIux1/ZGZje1oAdUOFJ/pKTyzOXy1RREQxar
+	 iKUxcWjp60LfVTzfTym/CEndxziw9i1ReJiYbPWKN/+ZRbustCXmxxSs0Vc0HszMs4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798241779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241782;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n4VFeyuBGW1K3/wBjtrnhieDVwTI6PFPt7jfctqOX9M=;
-	b=TTe6q59vUWC5qQIwYJ4SEO61XltSGt3LwAU7wsKfreGzEI62/Oippyjfz1c3VbXYztUz
-	 ECTTm9pUM7pa3YZoWp9YK7yHHkG/baNvNZa/nSShMBPR1769FzEhIFwIKqQQXCn/Kui/Y
-	 rcr3Ke+hGtXNvORFx/41S0d8aBhHQxhQrJV+Tlk8ZcmmjSHGBNwvTE5JbBX5xX3CoTY1d
-	 ZVyOhTcGFymoA6uCv46LeuX0TZ+ARjSskF1Wx/6OjMSC/+jmsBJzjU1uvb8u2oREWOggB
-	 kNT1twDfC+u5Cvuaish1fV3ZTd1rgDdI9gbd2P46BkDhmE0BW1h0MHRWR2oGdtMECEg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cAAEPWYGmoZK2kB3XFh19e3PomkeKxjAyUV5iu+BIY8=;
+	b=jauEddl2fnZRwbRZgYPKBL7wKof0g02kplWGVWzFyhC7jYoG9rXZv6ZNrJbYUCot7ufs
+	 3Ik7RfuBdY4p8nRkygwnZT3kykn8yw8xjwy92OR5LuRqi1MN8ADw6GBm3iylXgXgDEHdH
+	 gPJx+4E/Q/ufE5IWL/DMylStEp6Fof3KtRoHvaUewVX+UoDq0QH/9HSplHeGYPTCYVcLn
+	 vQDqIrbupl0YZFxGrLEHtcVFKwA/V0MZRb8Af1OqfAuqXH05p+wUExX2F/KQFHyVmgLEf
+	 TC9eK7BPFr2tQwbyu1I7rPCuQZ3pmjNSkcFJp5eaYg0uogeRutnEAVsLGbNBVxgQtuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9i4DHBy;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJr4eePx;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37481606A31F
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 23:36:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37481606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B101606A685
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 23:36:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B101606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9i4DHBy
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso2749523f8f.3
-        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 15:36:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJr4eePx
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso524754f8f.3
+        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 15:36:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798241778; x=1798846578; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n4VFeyuBGW1K3/wBjtrnhieDVwTI6PFPt7jfctqOX9M=;
-        b=w9i4DHByOfSZZECo+SYlvMkUlpv5O1L/q9BAF2PGTpzRSEEVj+iJhHZr2s6KU9WSes
-         PYUq/Bl9cuXiVVbJSXLQS7mZXThuxUkZF/OKwFar2gE6M2UasXZkbKmdV0Ef5Q63vSnV
-         UPwlltCzT4s5lkkusNVgpN/oISrj8a4Xrot0ok4HnDjsQd1RaWOJpBOBMwWbrQr/qsSH
-         H/dcJMy8s8i4Nq7qi347hYnn5Ny2PWgWmwhIxr8YExlq5hddWjexUqoqWGi//FSBTF4f
-         IXN/mfb+CoW1tLmLyux4/JZi2TTc868UXe6MXuaOHs9pKhLmroZLa5ioCCPDoVYIkiGK
-         cjmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798241778; x=1798846578;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798241780; x=1798846580; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n4VFeyuBGW1K3/wBjtrnhieDVwTI6PFPt7jfctqOX9M=;
-        b=lq9cCqvxar9pcuZ8y5+kL9FHtoPCrCbvYA74TOBC/L2DVSkBRtXSGIspp6JKpOKL5L
-         U59P541FppDrIyFnZRn8xeIKznajgGVfoqE28dBJ0LXIxdRB671GEcIALSGhikcAv7aK
-         fey8b1rCvNzKSmN1pm9ePtZJtSkbpIocNCoC+8r0kMb714ScsSQMIDQcBU4MnEkT0yjL
-         ZUX7Y/W/7tXk0kBQUV18g9k8zHdTQ11jUXPaZdIGd+d+O/kNMXC7zV+rtrHjqe07zj2b
-         Q1b5hY6j1kNpMHwBf2ZItCFBIClY+oXnVXj7d3m3BSadRzJRPoOlnoBsRDKSk+Sx9jEa
-         0bPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFqL8yr7UDaMY1nOiCrOTLhs52GkaAH6MNJBf6PNU7mBuzCbJAogQUd2JgAC78rtUKlaX/gGXPm0zk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEP8xumzvc09xqDbGb15agSsNX7FgOkZKxDgj+uEDGA5t4lv/zc
-	uzQp3a1HPWGj3zjJLA8BMsfyvyCBDgqU4YoFQgaJNexcu0YPHpy9P04=
-X-Gm-Gg: AZFdTZc4cOXB8LcXg/0MhqPkVjDAKxKMsx4AWhQZNI/Q0nxPZlUkRgHjcfJ9LBy+DRM
-	qjUgo4l3Xvm8wi1QB53eQrjH368VPSml9AteKJv/VzRy0w1PifCQENPNuOe3j6G9V07A183askB
-	jiZ164wGYQlV3pxCvXe7b/K/ff3DRhWRjH/pqpd96p5h7jbLm5K8UDWUWBe+bqio7U0Tt/nVw0Y
-	QMMF7fhotl+QjVVw2aaFve9CkJpX9KO5UYxKP/t/BBW80PTO2//ClujqONJjpmJdcsr0ESm43qZ
-	jZVr6K5I/Ye8tkg3Xihxn6ATI6ZYsV6wmI1Fwtl5gS2NFsc5p6CQQ6n3VEsgHAtVen4S24ZoNhC
-	nN+M+NBiognlv9F0Qe1cgGuVU6b6MJI/ysy0RmKjkyHK56wN6LIiMU1OrRny7IvZiIxyq5hEdT1
-	Zy6+G38B71+F2knecpgXFbERDU9/0kysq7UNCEyj5GF68JIC1+xi9Wimte3FlGnNWL/+86gIjcS
-	ICS5It7O3FIyaYGZI6joh1mYBENnbZ5sEY6hX4IDKBmUQFh2XFmxeadtzRx9Pn9qhtJj/603S0h
-	EedU3e2R9WMRiLmIz1MJsCiBnQnlaXbRgwEAxnF3Je7CY1AnDIdROcICDdlnBiURd8GtTHd9y4i
-	xBGSvVpjZyYFP+/XEow==
-X-Received: by 2002:a05:6000:2011:b0:4f1:57a8:faa5 with SMTP id ffacd0b85a97d-4f157a8fcfcmr4370400f8f.24.1798241777576;
-        Fri, 25 Dec 2026 15:36:17 -0800 (PST)
+        bh=cAAEPWYGmoZK2kB3XFh19e3PomkeKxjAyUV5iu+BIY8=;
+        b=OJr4eePxdNCxaBD+iZCAduKaSav0ALAZjU5ukfN93rxCPLJDqRD/g+R825ud3aINVS
+         8id7hgGYe3GsHxP2geNfYlJlhlrcll1K2J4smcZSzdnHe3JNi9rjUgYoTOuXBWJzIli6
+         9hsoBmU9QgsyaZZ5QATRWbkMYJ96zowMeWgewOiNPUHj6duYCDmjm6IyQiKPpTHYG6xG
+         DQWL5yFsusxZ57a7dTMkM++VLJN1eL0/5zX4v7AyAzFgLB4Ku1JLB25nqmbErRxlW8Kj
+         KtMJQ6VJw4Tud7uNcW5bV4p++FnDo5YTHhTM1dE88TrhOFAI3otm8Oq6BkDwHdXHyeJx
+         MuSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798241780; x=1798846580;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cAAEPWYGmoZK2kB3XFh19e3PomkeKxjAyUV5iu+BIY8=;
+        b=QsZ0+nBcHk2DN+Oli9lQAma1WTluGisFfMXiiFIdIxZLF/uurVR8yBDhTeF7J5XxQY
+         bMOKdvL/D2qytguqeskav04q0lPuzCZZzy7S8pO11bkTJ+u2TjS1RtyMnQp0MggQQ91Q
+         vreVSHLYfCaAMaXHk+9DQHtsVYDomrLy2AGdPVGPM2PbckROloErD5eqcLhayeKnarKF
+         Lj4mRXJ3DN0hwls/OIbMt8u0AY+A7TkT7A7taldPBbYfrpk05uWymnBR8MvT6fUnmdZk
+         0G6d/J4B8ARl6zZw/YeYCVlIBmVHsiRpJicCy6ffmnocJjCMGQ0OgifI2pVDi9JeUWTr
+         lWSg==
+X-Forwarded-Encrypted: i=1; AL+hErGGTLGBZ65iMWWD6SffmsWZGccRAhhRy5dGNtZ/we0yTrVQsjJFIirSJlA0u3TpYQlIU19npDYlaFU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWdK+ZP1tkrm1aWB27YI943MvGzR006O9eHlC2kp9sD/8duRt2
+	cydWSv+pEcHSZjQJ8t/oVXW7mUpiptVuLk1PnmDScQ0wU2WC26K76+M=
+X-Gm-Gg: AZFdTZdj4v8fpjzBaU+9YRYW/orsTe96F/J8WDTMUysW/s5HiooeoioNzbvTgxsOpIy
+	nF0bz1jw+QpLfT64zKZ6bVrF35Elq+HWx2MiVx+Pj7B/asHUdGRFudc6MaGh+lcuzdKuHSF4o7r
+	yKTdq2IckURWtQHCJbm8BWP+0wmPkeWeoY+L6JMNiMiA/6v6JItgIjzjHLBJJrK2pRfm75ToMeg
+	veIj6IPgu8MmNFZIVFJAxg5KDjxY+6E71P7NpvF659kjrdADJzvczGQ/T7lFHnUJPZC/5Q1EYXF
+	lSFsSYlKZ1HSf/NTRwfDsjlI7GjrIWduOmXpfS7WUHCHkIuYkwsR8sQYKLbmDSBm1DUbaMB0WoV
+	GJM+ORYIgquN/ZhBQ7ZZ+ZaCYjUBcoON5TdG/PIwppyjbRzLjeMQXDn9AgcSFT7DLkJX4t0+MEH
+	YHBFK7qIl7aY6dpmUH5Dz862jyJ7mAEJ5bKv0lYedNAtlj8gW0/ZNZ3yLKlttSmTs1vwGX5X73A
+	6OavXEzRWuM2zR3pKdrfKp2i3RONwLDwp01sK6xyTy2CUjVkbupi1X/7DNL6tXVoVRQnEYSmNIj
+	StjHT1iy0JZQcoWhm2VD7BSH3TkHKhJ2KfbFGbVtT3bZUr15WI0XtWyi7VmPUsYrGh6b71Bf1Z3
+	fj0Wds/imAR23ZwHXCuQ=
+X-Received: by 2002:a05:6000:4308:b0:4f0:29a4:e36f with SMTP id ffacd0b85a97d-4f029a4e3e4mr23501739f8f.1.1798241780416;
+        Fri, 25 Dec 2026 15:36:20 -0800 (PST)
 Received: from gm-5411 ([193.207.99.255])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm37786889f8f.27.2026.12.25.15.36.16
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm37786889f8f.27.2026.12.25.15.36.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 15:36:17 -0800 (PST)
+        Fri, 25 Dec 2026 15:36:19 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -91,10 +92,12 @@ Cc: Pengyu Luo <mitltlatltl@gmail.com>,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH 0/2] usb: typec: ucsi: glink: support per-port vbus-supply control
-Date: Sat, 26 Dec 2026 00:36:01 +0100
-Message-ID: <20261225233603.23795-1-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH 1/2] usb: typec: ucsi: notify connector_status on polled changes and port teardown
+Date: Sat, 26 Dec 2026 00:36:02 +0100
+Message-ID: <20261225233603.23795-2-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261225233603.23795-1-gianfranco.mariotti94@gmail.com>
+References: <20261225233603.23795-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -106,46 +109,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Platforms using Qualcomm PMIC GLINK with an external Type-C VBUS load
-switch describe the switch via the optional vbus-supply property on each
-pmic-glink usb-c-connector child node (inherited from usb-connector.yaml
-in qcom,pmic-glink.yaml). Because ucsi_glink currently ignores
-vbus-supply, boards have had to mark that regulator regulator-always-on,
-violating vSafe0V while unattached and preventing clean initial
-attachment with self-powered USB-C sources and monitors.
+Both ucsi_register_port() and ucsi_handle_connector_change() invoke
+ops->connector_status() after refreshing con->status via
+ucsi_get_connector_status(), but ucsi_check_connection() (run after
+attach and on system resume via ucsi_resume_work()) does not. As a
+result, transport drivers relying on .connector_status() miss polled
+connection changes (such as a disconnect while suspended).
 
-This 2-patch series adds optional per-port vbus-supply control to
-ucsi_glink and ensures core UCSI notifies .connector_status() across
-polled connection changes and port teardown:
+Likewise, when ucsi_init() fails partway through registering connectors
+or when ucsi_unregister() tears down a connected port,
+ucsi_unregister_port() clears UCSI_CONSTAT_CONNECTED without invoking
+ops->connector_status() to release per-port state.
 
-- Patch 1 notifies ops->connector_status() when ucsi_check_connection()
-  observes a connection state change and when ucsi_unregister_port()
-  clears UCSI_CONSTAT_CONNECTED under con->lock, and updates
-  gaokun_ucsi_connector_status() to reset orientation when !CONNECTED.
-- Patch 2 acquires optional per-port vbus-supply regulators in
-  ucsi_glink (guarded with of_property_present() on each connector node
-  to prevent of_get_regulator() from falling back to sibling connectors
-  via dev->of_node) and enables VBUS only while connected in
-  TYPEC_SOURCE power role, disabling it on disconnect, TYPEC_SINK
-  attachment, PDR service down, and driver removal.
+Invoke ops->connector_status() when ucsi_check_connection() observes a
+connection state change and when ucsi_unregister_port() clears
+UCSI_CONSTAT_CONNECTED under con->lock, and update
+gaokun_ucsi_connector_status() to reset orientation to
+TYPEC_ORIENTATION_NONE when !CONNECTED.
 
-Tested on Qualcomm QCS6490 (SECO E81 SOM with an external
-GPIO-controlled Type-C VBUS load switch) across bus-powered USB-C
-devices, USB-C-to-DP cables, and self-powered USB-C DisplayPort AltMode
-monitors.
+Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+---
+ drivers/usb/typec/ucsi/ucsi.c               | 8 +++++++-
+ drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c | 5 +++++
+ 2 files changed, 12 insertions(+), 1 deletion(-)
 
-Based on usb-next (190437dbf86e).
-
-Gianfranco Mariotti (2):
-  usb: typec: ucsi: notify connector_status on polled changes and port
-    teardown
-  usb: typec: ucsi: glink: control per-port vbus-supply based on power
-    role
-
- drivers/usb/typec/ucsi/ucsi.c               |   8 +-
- drivers/usb/typec/ucsi/ucsi_glink.c         | 121 ++++++++++++++++----
- drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c |   5 +
- 3 files changed, 108 insertions(+), 26 deletions(-)
-
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index ef9b1c9ce73f..e1a50b87018e 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -1415,10 +1415,14 @@ static int ucsi_check_connection(struct ucsi_connector *con)
+ 	if (UCSI_CONSTAT(con, CONNECTED)) {
+ 		if (prev_state)
+ 			return 0;
++		if (con->ucsi->ops->connector_status)
++			con->ucsi->ops->connector_status(con);
+ 		ucsi_register_partner(con);
+ 		ucsi_pwr_opmode_change(con);
+ 		ucsi_partner_change(con);
+ 	} else {
++		if (con->ucsi->ops->connector_status)
++			con->ucsi->ops->connector_status(con);
+ 		ucsi_partner_change(con);
+ 		ucsi_port_psy_changed(con);
+ 		ucsi_unregister_partner(con);
+@@ -2031,7 +2035,9 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
+ 
+ 	if (con->wq) {
+ 		mutex_lock(&con->lock);
+-		clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
++		if (test_and_clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status) &&
++		    con->ucsi->ops->connector_status)
++			con->ucsi->ops->connector_status(con);
+ 		ucsi_unregister_partner(con);
+ 		/*
+ 		 * queue delayed items immediately so they can execute
+diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+index 6a9d50c1c11f..23a4f2222fc0 100644
+--- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
++++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+@@ -200,6 +200,11 @@ static void gaokun_ucsi_connector_status(struct ucsi_connector *con)
+ 	struct gaokun_ucsi *uec = ucsi_get_drvdata(con->ucsi);
+ 	int idx;
+ 
++	if (!UCSI_CONSTAT(con, CONNECTED)) {
++		typec_set_orientation(con->port, TYPEC_ORIENTATION_NONE);
++		return;
++	}
++
+ 	idx = con->num - 1;
+ 	if (con->num > uec->num_ports) {
+ 		dev_warn(uec->dev, "set orientation out of range: con%d\n", idx);
 -- 
 2.50.1
+
