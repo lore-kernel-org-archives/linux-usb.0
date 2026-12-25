@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798163436;
-	b=01KrGCqphCRYZbt6UycDs78F/IBkEoyD36VmJi4vnQhHYicghwPYsnlNkUG8kOejTgxH
-	 +LMThv4M9ZMj4t1zU0xoRUcRvRW8cK2jxp++W8aa8WHB2bcQdH30oeuWyaHS8p20RhQEF
-	 FLTrYttJuVbjvv/vGA8f50q4oRzofymqBub8AK7qc04wYDLFa7ITZbXSjzLAMguoXVPi6
-	 TKy8N1WFuiCXNs7VpjZz265bi2ivHTKj+6iSblHeO2whlQdsYVXWZniGJOl758VYxpeq5
-	 j3rDLLKdQ8ZzhhPr8n/OXS47sR5nlgu3sf/olxm7D+8UXWI8SosB0vqrJUGfQVWspAw==
+	t=1798163764;
+	b=RhZxeP+C17Q62QoXRJaEOhe8NMbTbbDvnQw4ZbMt+7eB74WjNxwV0AWOl1iBWPDhDgQP
+	 1Jkys2nsnySsPjX/cWbUq+D838wvxVJYfGWV6nq1tuM8RLr86l37D9xsiwQRRhl/jlbsv
+	 m9ZzTvmrWypmTcHrIU7jP2C0kq3/9NodxZDYuL4ma0qKfdQ9njA9LtPCQ2ds1yuG4ZCA8
+	 rpr9DUYlzUmjmxwY2CicxXKzcFeXawt9RSe8pdrkoBfIKAPS5j9Rg6hQllkURuEPLcVuW
+	 oHOTVcYvC9w0liPLtjH1/XueTGhj4C/LyEynYm/LuGNrZcbOSu8aDM1m8cKjQSuF7JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798163436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798163764;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6zKccdU4ma6ZKK59fMUWFPDbkIKS8H8TzCgyHnjiQWw=;
-	b=h/Ws2yDgNASK6nGwEiIuNVGhDwQT6i0XLN2Hv4vjUgLtxTukdf00MYFNdRxXqxMM2JpU
-	 UWrPJRhj9+bd4aI7v55vKV2sFF4SCwFYFJ11ar6DvXDy++IQjABgNiGyAT/IIze/AvR8j
-	 00YGMPB0i+dvqIQFm8PzzsWUCQv7fvwP4DDAjxRkra6lPuOxqXahBLXyGINk4fSSd8soT
-	 5TzzMm1eZt15IQNQJJiXolIRWCwmRnvwoxKk58aIP1jdaLG4uQb48lOiieuHjvyi1tjj/
-	 Sy+2VnF82PNdFHu9tU5clh+kz9J2zB2CEXemV5y6w+KSkrXTDnRBGwCHpizEqbZ+RdQ==
+	bh=V3VrdxKCdYTW7zZ6Mn3WNLu09H9K30qcPoZYFWSqfOg=;
+	b=DOJwWDylDNPrNCDCDuQjY/Yq0ShF7uNOe9RK3R0njFCB4h0DNhVQcTl6KvjZUeZ2cAkr
+	 OHRoDKA2zQDmr64gbME0QxWy+5ywla3ujEojPcnFuhCy8NFHRiuvAC8Tn8j+taN4jp07h
+	 jojYZoKGSIksc8FfJ74n3MkSXpHlDn2sZF0qhRVuE6A/Foc8MXZv5U6oapPN3WAbS15ky
+	 DYk4eFGLdt2lWlu9Md1ipAfhEbrxV/5ZQkCzSGMjyO1dsNwQuuCy0obY9o3MKrJkrlUMH
+	 OD3do/0DshZ7ozRYBilw8/8v3wYyGrt+DtHMjitYWOQ8I5MP1XAT+6tpkZwWnn2pf6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqV03JQI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyBuNXqY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68823606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 01:50:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0253F606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 01:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqV03JQI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAA1F1F000DA;
-	Fri, 25 Dec 2026 01:50:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyBuNXqY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBABD1F000D9;
+	Fri, 25 Dec 2026 01:56:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798163436;
-	bh=6zKccdU4ma6ZKK59fMUWFPDbkIKS8H8TzCgyHnjiQWw=;
+	s=k20260515; t=1798163763;
+	bh=V3VrdxKCdYTW7zZ6Mn3WNLu09H9K30qcPoZYFWSqfOg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oqV03JQIbo+6PdPE0O94ohR/5WyiGsiQDQA0uTHkq+F/AFunYbZi1L9RysG+/EhCx
-	 O13PRkHI1bnp4QBB8zZrOUWeVgEvsyQt/wTpi3b6/fNQvo7au3E49pXmDdYxpBPI6P
-	 61UDdclAB2tpHYtyh9BOLDpKZvKUbJCWM+9IYPIyHcSQPUrB85BszyhxR1rHl6dQ9S
-	 pI7PTYxZyCZYMhzMSMnaYNjEqBOpLPqrlxKakabfiYA9huXbd3uFImlIL4vBNmLpjY
-	 wbiNIRjCxEnfa2Nbh9clZIRd2cQLX879X3ITpaeXT0t85dnNfiY0h8gbkZNsUq5LIg
-	 CtIBNsbvZiNyg==
-Message-ID: <sashiko-outbox-287832@kernel.org>
+	b=nyBuNXqY+2xHLHvtLexBifwoPr0OIMLD8k6itod96Bsq6iBRTCFHQ5QkLeNSC41+/
+	 +k5elAAIvG/bN/ko5FMXlbFwz9qEXaRr4hyIDKmuxSy6q7HTvGllv9YqPjURC9MUoz
+	 qZxesTgkQkgz1mx+aNM0k3zPIDQ8An9o0+R7ZEXgE+7KTBOa/UEoDwXFeHcxVoh9p4
+	 aJapEOUiZckjRwmZtTzGNeEHhc7c7NulR+UuLMXtREBzMx1K2e50W5HRflxfJiDK87
+	 5rXKQZfxdZ+idJSVXw+psbDJjsu9q+Y7plvhBOebF1cCNZInaWHsfuhHY0YlEizawn
+	 sFfDGTrWOwkuw==
+Message-ID: <sashiko-outbox-287837@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 2/5] usb: gadget: gadgetfs: fix ep0 setup_abort
- tracking and reporting
+Subject: Re: [PATCH v12 3/5] usb: gadget: gadgetfs: NAK new setups while ep0
+ buffer is in use
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jing Lin" <kayano050408@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261225-gadgetfs-ep0-v12-2-91590e57938d@gmail.com>
+In-Reply-To: <20261225-gadgetfs-ep0-v12-3-91590e57938d@gmail.com>
 References: <20261225-gadgetfs-ep0-v12-0-91590e57938d@gmail.com>
- <20261225-gadgetfs-ep0-v12-2-91590e57938d@gmail.com>
+ <20261225-gadgetfs-ep0-v12-3-91590e57938d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,118 +61,241 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 01:50:35 +0000
+Date: Fri, 25 Dec 2026 01:56:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] usb: gadget: gadgetfs: ep0_poll() masks EPOLLHUP and EPOLLERR
-  on unbind
-- [Medium] usb: gadget: gadgetfs: gadgetfs_bind() leaves stale
-  setup_abort on rebind
-- [Medium] usb: gadget: gadgetfs: gadgetfs_suspend() abandons EP0
-  transfer without halt
+- [High] usb: gadget: gadgetfs: missing ep0_zlp_queued checks allow req
+  reuse
+- [Medium] usb: gadget: gadgetfs: ep0 dequeue in queue_ep0_req() stalls
+  new setup
+- [Medium] usb: gadget: gadgetfs: dq < 0 clears ep0_zlp_queued on
+  non-dequeue UDCs
+- [Medium] usb: gadget: gadgetfs: ep0_complete() replay deadlocks on
+  cdns2 lock
+- [Low] usb: gadget: gadgetfs: unbind stalls 1s on delayed-status UDCs
 --
 
-commit 3a1e71e6a9120b8cb0a25e675e97ec4b704dcedc
+commit 7e40e33ef93ba904106ea4f7088a806dc828f478
 Author: Jing Lin <kayano050408@gmail.com>
 
-usb: gadget: gadgetfs: fix ep0 setup_abort tracking and reporting
+usb: gadget: gadgetfs: NAK new setups while ep0 buffer is in use
 
-This commit changes ep0_poll() to report EPOLLIN | EPOLLOUT without
-clearing dev->setup_abort, consumes setup_abort via a new ep0_check_abort()
-helper in ep0_read() and ep0_write(), and updates gadgetfs_setup(),
-gadgetfs_disconnect(), and gadgetfs_suspend() to discard stale
-GADGETFS_SETUP events and record setup_abort.
+This commit saves newly arriving SETUP packets in dev->pending_setup while
+ep0 is busy or userspace is copying to or from dev->rbuf, and replays them
+via ep0_replay_pending_setup() once ep0 becomes idle.  It also dequeues
+zero-length requests when a new SETUP arrives during submission and updates
+ep0_read(), ep0_write(), and ep0_poll() for the new state tracking.
 
 > diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legac=
 y/inode.c
-> index d172517fa0614..531c85f815c86 100644
+> index 531c85f815c86..15e27bf45ac63 100644
 > --- a/drivers/usb/gadget/legacy/inode.c
 > +++ b/drivers/usb/gadget/legacy/inode.c
 
 [ ... ]
 
-> @@ -1412,10 +1445,9 @@ ep0_poll (struct file *fd, poll_table *wait)
-> =20
->  	spin_lock_irq(&dev->lock);
-> =20
-> -	/* report fd mode change before acting on it */
-> +	/* report fd mode change without consuming it before read/write */
->  	if (dev->setup_abort) {
-> -		dev->setup_abort =3D 0;
-> -		mask =3D EPOLLHUP;
-> +		mask =3D EPOLLIN | EPOLLOUT;
->  		goto out;
->  	}
-> =20
-
-[Severity: Medium]
-Can this early return mask EPOLLHUP and EPOLLERR after a UDC unbind?
-
-During unbind, gadget_unbind_driver() calls usb_gadget_disconnect_locked()
-before udc->driver->unbind().  When ep0 is in STATE_DEV_SETUP,
-gadgetfs_disconnect() sets dev->setup_abort =3D 1 and gadgetfs_unbind()
-moves to STATE_DEV_UNBOUND without clearing it.
-
-Jumping to out: here skips the STATE_DEV_UNBOUND check below, so pollers
-waiting for hangup or error miss the unbind until a read() or write()
-consumes setup_abort.  Checking STATE_DEV_UNBOUND first (or clearing
-dev->setup_abort in gadgetfs_unbind()) would avoid hiding the unbind.
-
-[ ... ]
-
-> @@ -1992,7 +2034,12 @@ gadgetfs_suspend (struct usb_gadget *gadget)
->  	case STATE_DEV_SETUP:		// VERY odd... host died??
->  	case STATE_DEV_CONNECTED:
->  	case STATE_DEV_UNCONNECTED:
-> +		dev->setup_out_pending =3D 0;
-> +		dev->setup_out_ready =3D 0;
-> +		dev->setup_out_error =3D 0;
->  		next_event (dev, GADGETFS_SUSPEND);
-> +		if (dev->state =3D=3D STATE_DEV_SETUP)
-> +			dev->state =3D STATE_DEV_CONNECTED;
+> @@ -999,12 +1009,18 @@ static void ep0_complete (struct usb_ep *ep, struc=
+t usb_request *req)
+>  	dev->ep0_zlp_queued =3D 0;
+>  	if (dev->setup_out_pending) {
+>  		dev->setup_out_error =3D (req->status !=3D 0);
+> +		if (dev->setup_out_error)
+> +			dev->setup_out_len =3D 0;
+> +		else
+> +			dev->setup_out_len =3D min_t(unsigned int, req->actual,
+> +						   sizeof(dev->rbuf));
+>  		dev->setup_out_pending =3D 0;
+>  		dev->setup_out_ready =3D 1;
 >  		ep0_readable (dev);
->  		fallthrough;
->  	default:
+>  	} else if (dev->state =3D=3D STATE_DEV_UNBOUND) {
+>  		wake_up(&dev->wait);
+>  	}
+> +	ep0_replay_pending_setup(dev, &flags);
+>  	spin_unlock_irqrestore(&dev->lock, flags);
+>  }
 
 [Severity: Medium]
-Does abandoning the control transfer in gadgetfs_suspend() without halting
-ep0 or dequeuing dev->req leave the UDC hardware out of sync after resume?
+Can calling ep0_replay_pending_setup() synchronously from ep0_complete()
+self-deadlock on the UDC lock?
 
-Unlike disconnect or bus reset, USB suspend and LPM do not reset the UDC
-ep0 state machine or dequeue requests (as in dwc3 and dummy_hcd).
-Dropping the transfer in software leaves userspace without a response or
-halt, wedging dwc3 with delayed_status set until a full bus reset.
+On cdns2, queueing a zero-length status request finishes the status stage
+on the wire immediately and defers request->complete() to
+pending_status_wq.  If a new SETUP arrives while dev->ep0_submitting is
+still set, cdns2_thread_usb_irq_handler() invokes gadgetfs_setup() without
+draining the pending status completion, leaving replay to ep0_complete().
+cdns2_pending_setup_status_handler() holds pdev->lock across
+request->complete(), which then re-enters the UDC:
 
-For an active control-OUT transfer with dev->req queued, clearing
-setup_out_pending without dequeuing also leaves the request active in
-hardware, so after resume the UDC can ACK the OUT data stage while
-ep0_complete() silently drops the payload.
+cdns2_pending_setup_status_handler()
+  spin_lock_irqsave(&pdev->lock)
+  __pending_setup_status_handler()
+    ep0_complete()
+      ep0_replay_pending_setup()
+        gadgetfs_do_setup()
+          queue_ep0_req()
+            cdns2_gadget_ep0_queue()
+              spin_lock_irqsave(&pdev->lock)  <-- deadlocks
+
+halt_ep0() -> cdns2_gadget_ep0_set_halt() hits the same recursive lock on
+pdev->lock, and cdns3_pending_setup_status_handler() similarly holds
+priv_dev->lock across request->complete().
 
 [ ... ]
 
-> @@ -2180,6 +2227,7 @@ gadget_dev_open (struct inode *inode, struct file *=
-fd)
->  	spin_lock_irq(&dev->lock);
->  	if (dev->state =3D=3D STATE_DEV_DISABLED) {
->  		dev->ev_next =3D 0;
-> +		dev->setup_abort =3D 0;
->  		dev->ep0_req_queued =3D 0;
->  		dev->ep0_zlp_queued =3D 0;
->  		dev->ep0_submitting =3D 0;
+> @@ -1052,6 +1068,21 @@ static int queue_ep0_req(struct dev_data *dev, uns=
+igned long *flags)
+>  	ret =3D usb_ep_queue(ep, req, GFP_ATOMIC);
+> =20
+>  	spin_lock_irqsave(&dev->lock, *flags);
+> +	if (ret =3D=3D 0 && dev->ep0_zlp_queued && dev->setup_pending) {
+> +		int dq;
+> +
+> +		/*
+> +		 * A new SETUP arrived while a 0-length request was being
+> +		 * submitted.  Dequeue it if the UDC actually queued it; if
+> +		 * not (e.g. delayed-status UDCs that never call complete()),
+> +		 * clear ep0_zlp_queued so pending_setup can replay now.
+> +		 */
+> +		spin_unlock_irqrestore(&dev->lock, *flags);
+> +		dq =3D usb_ep_dequeue(ep, req);
+> +		spin_lock_irqsave(&dev->lock, *flags);
 
 [Severity: Medium]
-Should dev->setup_abort also be cleared in gadgetfs_bind()?
+Does calling usb_ep_dequeue() on ep0 here stall and abort the newly
+arrived SETUP on UDCs that reset ep0 on dequeue?
 
-If a UDC is unbound while dev->setup_abort is set and rebound while the ep0
-fd stays open, gadget_bind_driver() calls gadgetfs_bind() without
-gadget_dev_open() running.
+On dwc3, dwc3_gadget_ep_dequeue() on ep0 calls dwc3_ep0_reset_state() ->
+dwc3_ep0_stall_and_restart(), stalling ep0 in hardware and resetting
+ep0state to EP0_SETUP_PHASE; renesas_usbf and aspeed-vhub do the same.
+Because ep0_complete() clears dev->ep0_zlp_queued during the dequeue,
+queue_ep0_req() then replays dev->pending_setup for a control transfer
+whose hardware transaction was already stalled and reset.
 
-Because gadgetfs_bind() resets all other ep0 state flags but leaves
-dev->setup_abort set, the stale abort leaks into the new binding.  That
-causes ep0_poll() to report EPOLLIN | EPOLLOUT and the first ep0_read() or
-ep0_write() on the new binding to fail with -EIDRM.
+> +		if (dq < 0)
+> +			dev->ep0_zlp_queued =3D 0;
+> +	}
+>  	dev->ep0_submitting =3D 0;
+>  	--dev->udc_usage;
+>  	if (ret < 0) {
+> @@ -1061,6 +1092,8 @@ static int queue_ep0_req(struct dev_data *dev, unsi=
+gned long *flags)
+>  		if (dev->state =3D=3D STATE_DEV_UNBOUND)
+>  			wake_up(&dev->wait);
+>  	}
+> +	if (!dev->ep0_req_queued && !dev->ep0_zlp_queued)
+> +		ep0_replay_pending_setup(dev, flags);
+>  	return ret;
+>  }
+
+[Severity: Medium]
+Can clearing dev->ep0_zlp_queued on any negative dq lose track of a still
+queued dev->req on UDCs that do not implement ep0 dequeue?
+
+mtu3_ep0_dequeue() and musb_g_ep0_dequeue() unconditionally return -EINVAL
+even when req is still linked on the ep0 request list (for example when a
+new SETUP with wLength > 0 arrives before usb_ep_queue() runs).  Clearing
+dev->ep0_zlp_queued then lets ep0_replay_pending_setup() overwrite dev->req
+while it is still queued, and lets gadgetfs_unbind() skip waiting and free
+dev->req while still linked on the UDC queue, causing a use-after-free.
+
+[ ... ]
+
+> +static int
+> +gadgetfs_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *=
+ctrl)
+> +{
+> +	struct dev_data		*dev =3D get_gadget_data(gadget);
+> +	unsigned long		flags;
+> +	u16			w_length =3D le16_to_cpu(ctrl->wLength);
+> +	int			value;
+> +
+> +	spin_lock_irqsave(&dev->lock, flags);
+> +	if (dev->state =3D=3D STATE_DEV_UNBOUND || !dev->req) {
+> +		spin_unlock_irqrestore(&dev->lock, flags);
+> +		return -ESHUTDOWN;
+> +	}
+> +	/*
+> +	 * Do not clobber an active ep0 request, an in-progress userspace
+> +	 * copy on dev->rbuf, or a completed control-OUT payload waiting to
+> +	 * be read.  Save the SETUP packet and leave ep0 unqueued so the
+> +	 * controller NAKs until ep0 is idle and we can replay it.
+> +	 */
+> +	if (dev->ep0_setup_active || dev->ep0_req_queued ||
+> +	    dev->ep0_submitting || dev->ep0_copying ||
+> +	    (dev->setup_out_ready && !dev->setup_out_error)) {
+> +		dev->pending_setup =3D *ctrl;
+> +		dev->setup_pending =3D 1;
+> +		spin_unlock_irqrestore(&dev->lock, flags);
+> +		return w_length =3D=3D 0 ? USB_GADGET_DELAYED_STATUS : 0;
+> +	}
+
+[Severity: High]
+Does omitting dev->ep0_zlp_queued here (and in setup_req() and the
+ep0_replay_pending_setup() loop condition) allow dev->req to be reused
+while a zero-length request is still in flight?
+
+queue_ep0_req() clears dev->ep0_req_queued for zero-length requests and
+tracks them only in dev->ep0_zlp_queued.  On UDCs with asynchronous status
+completion such as cdns3, the status stage finishes on the bus before
+pending_status_wq runs ep0_complete():
+
+CPU0 (IRQ / SETUP)                 CPU1 (pending_status_wq)
+------------------                 ------------------------
+queue_ep0_req() (ZLP)
+  ep0_req_queued =3D 0
+  ep0_zlp_queued =3D 1
+  cdns3_gadget_ep0_queue()
+    status stage sent on bus
+    queue_work(pending_status_wq)
+  ep0_submitting =3D 0
+
+gadgetfs_setup() (next OUT)
+  !ep0_req_queued -> not deferred
+  setup_req() -> overwrites dev->req
+  setup_out_pending =3D 1
+  ep0_req_queued =3D 1
+  usb_ep_queue() (OUT DMA active)
+                                   cdns3_pending_status_wq()
+                                     ep0_complete() (stale ZLP)
+                                       ep0_req_queued =3D 0
+                                       setup_out_ready =3D 1  <-- DMA still
+                                                                active
+
+The stale ZLP completion clears dev->ep0_req_queued and marks the new OUT
+transfer ready while hardware DMA into dev->rbuf is still running, leaving
+dev->req unprotected against reuse or freeing on unbind.  On completing
+UDCs such as dummy_hcd or dwc3, a SETUP arriving before the ZLP completes
+similarly mutates and double-queues dev->req.
+
+[ ... ]
+
+> @@ -1907,6 +2025,10 @@ gadgetfs_unbind (struct usb_gadget *gadget)
+>  	dev->setup_out_pending =3D 0;
+>  	dev->setup_out_ready =3D 0;
+>  	dev->setup_out_error =3D 0;
+> +	dev->setup_out_len =3D 0;
+> +	dev->setup_pending =3D 0;
+> +	if (dev->ep0_copying)
+> +		dev->ep0_copy_aborted =3D 1;
+>  	ep0_discard_event(dev, GADGETFS_SETUP);
+>  	wake_up(&dev->wait);
+>  	while (dev->udc_usage > 0) {
+
+[Severity: Low]
+Will gadgetfs_unbind() stall for a full second on every clean teardown on
+non-completing delayed-status UDCs?
+
+After a normal SET_CONFIGURATION acknowledgment via ep0_read() ->
+queue_ep0_req(), bdc and mtu3 complete the delayed status stage without
+calling req->complete(), leaving dev->ep0_zlp_queued set until unbind.
+Because commit "usb: gadget: gadgetfs: fix ep0 request lifetime on unbind"
+waits up to HZ when dev->ep0_zlp_queued is set and ignores the -EINVAL
+returned by usb_ep_dequeue(), every clean unbind sleeps for 1 second (and
+logs a spurious dev_err() on bdc).  Tracking delayed-status acks separately
+from queued zero-length requests would avoid the stall without making
+unbind unsafe on mtu3 or musb.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-gadgetfs-e=
-p0-v12-0-91590e57938d@gmail.com?part=3D2
+p0-v12-0-91590e57938d@gmail.com?part=3D3
