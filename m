@@ -1,89 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798212135;
-	b=GxnYpW0qui1obeboF/RstfwWrm18BYS43xVCEgjRfvxtkKuVwKORd+UPsjxhPksNLDvZ
-	 fRvF3FOVJeoutn933fZ2wsjaQ/SC6N5Iqvh8B3Snq9AP9iHbpX+EBM8BiA+g4hrlyyloc
-	 CfHN6kwVkgYWN1egWu52gGSzNS9lWaDvHc0D3ecQgq6kp8gewlN5wLjoLq9BhrT20jd6y
-	 uqUISTVh1UVEctPIu3V1Ur0dWvlYNI8t02D1k0tg1P2EW++RBZ6szDq7Ue97bTTxDa3dA
-	 /2Qia0IwgUl15rXsA/opVMmIJLklMP6DNWM3GwrzJBDEnmy9FCo67DweG8ArPNwnG6A==
+	t=1798213208;
+	b=IBxvOvsI/RQdeDEITEUo7kQTc4d0dfhQ+Y/cNTG0pMWPSMoDcWXoGMLm1iNJjvgiqUbs
+	 t2+16AS89cC3hS1M840smR9S0AFoC8MeHEY6AGa5tsWkCIHDevgu5+fbb3dYuBwi106i7
+	 JW76rBHGtKw4OSyX4WG+zWCPFSj7JXMlacbU/qCeGn61dQWA09DmfXvI2Olh0Shcrascj
+	 mzvpnkz85KQV9gCF7wHtQUOyobr+vlDu46nIrffhvkdtGzTJ+28Ho/rDpk5s8UDSvAM5u
+	 7L1Ngv4ePcHW/LFkswhvB7nQd1yeaDC9wtr8nYaTUe+XdLtHz1GT5m2x2VticSkgsYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798212135;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TK1AwJ6/3rsBdpKmgSHx7NOwlgZq06j49tfE8ITeTnk=;
-	b=U6D88DgYEMescpTp0xeHYFD7rgwLC8KoBnbk3Wa6AgK9avBRJBpQ/Fi65Y0SDvbiyGoO
-	 R9bSg2AxlBXvm63F5g3imw2xu1gvq/CqlAzb1HKfI9l9NjWbcgL4I4jenws1yFIsbVL0E
-	 sy6sMRH+nQnLo+FLzOYJSkLtd9+tRusBEl6pStzy84gUGz8DswjCAgSlwfewXpGboLYFG
-	 SxDlts/CNwm3hdMojbpwkYg6H4dQhT2QZdPM7iXCOJqxi1hJKXtyWq/wA5C7Auhwl+Xb+
-	 +5RNkkOsXYMssSiU+l13KbFfyO2+dp2wCznsla/HCCVtF/GbCwJ0f7lW4s2vImTBuCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798213208;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ok5X9aheP9FMKqoZMRbyXTYqgehjWWflMXol1gsgjTA=;
+	b=wk09LmAzpeeKfbLEdy91y2tJRjwAfivF3Ds5gUWx5QxSBjZWbVkjIqjGeghM2r/74sv3
+	 kr+jeSl3ui+iwZ5Whs61aIlt8qpJ0agZI1mnXC1X7k8mIueXNk00lCG3dZVxCCZpa2HEI
+	 7BfcahMORkxnqUCMe7h2h8SEsV3Gmd08clMFFIrGg2Q4VIqZHSqGM3SA3LStP+oy+A5LJ
+	 qhpTab230llVFEa9bQxevVWcFGIb9UFRtMI2A4y5CKRoWXR0QPkjmJ2uBMpT/236lZAQc
+	 b87RVT87r+vRC5oX+CMskMeoAunBfld1hwmpHlwJ3DfwP3MZjGTN1LNilqfoVNh75EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crwClxj2;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OpQ8vVa2;
+	arc=none smtp.remote-ip=91.218.175.180
+Received: from out-180.mta0.migadu.com (out-180.mta0.migadu.com [91.218.175.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5902606A31F
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 15:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5902606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B47F606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 15:40:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B47F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crwClxj2
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f5a104417eso31009275ad.0
-        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 07:22:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798212134; x=1798816934; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TK1AwJ6/3rsBdpKmgSHx7NOwlgZq06j49tfE8ITeTnk=;
-        b=crwClxj27psIZ+2uxQ6PW0Erk32/tJoOTCteH9demTcjGygiOJmYvSeXEl0CuCGPPL
-         tydjZeCSQC5/+ona6dl4JPfOCuEx4PCrNZQX1SbmuUc0loUP6YtIHgR9Fr7474JCg20H
-         OQLPDcY+zXnaxzKuVIH4TXKCT4nRpmCbG0C5ULk8FyzR8ZZIprssH5+Y3GanzG38P5BF
-         aiavf/YJD7G1//QHWJONmxqrrAx3PZz2jtMxfpg4EN5OvGN2XhrbidIBYupey+i7FvEd
-         lU4ivwsFaGZ/CBlQ6rqohflKMecn/3kGg2RhsulvsddQXE2noHCl+l5Al6n5PvOyagl5
-         rjzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798212134; x=1798816934;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TK1AwJ6/3rsBdpKmgSHx7NOwlgZq06j49tfE8ITeTnk=;
-        b=oAGnY2TsDgg5OsLg5JIvRz9a8qV/b3JRWuNwKnXpl/WgmN0G1iaBPB4kDRWqOzb7Ao
-         rxNxltdFWINSgqx9YAIVQ+T0Hh7DW2Tey+SB/AjttI0WVAqAb7m1U2OuTElIilPrC6Td
-         2DVzIJYXXuxijQsrpvh46eaA2Bcr0wyhGhyTR+FwoPEeBl1XRRFZ8i+ps7jD6mCD0y9u
-         YG8km0T60wNu0zLYTOWrKjxJzvacR+1bLEM4Wjf81xXVtNHg6qFPBx/dYhjsxBL9+ftI
-         Q2KuqvPMcWx2C/P3tNqkmlkhtwH0K4qF0O6aZKlaqAee+gjbf2CqvX9SQywJOCZuQ6Pa
-         23sg==
-X-Gm-Message-State: AB4q+uE0gmrwn15iEHayu0WVfcAlKQBRS8PMbcIvWKuPJ37ajmBV+Whr
-	Db6WpaT0lsYXZiPxvDGcc5Q6LZcY1s6qcV7dg/e9paNL31HV23jpyb2q
-X-Gm-Gg: AZFdTZcplF8/Bq4Bo7mLsnNFehr7G3mUcFWOPSCUooSaciK+3oRwn4WhGqJwbJ9xMDm
-	zjdxN4ue+ylnSTC8Uml8Rj72aAkHJfcIISHHZwqKS+VlOiAIoFiIUxJvCVdDSPNgBWepq7z+zwr
-	MEU2cRXR+cj79JH4Ca78q9Xx5GUJ7uzSmgkYSx2s8yrA+PxFgpc73QutR7fE7RvSBhRgC0yxdOs
-	8ghHsvnC9cbbaUqZlX/wEZUmp/3siexJgnnpf0V8u5L8s9d6Fh1Ff1SeQXskiLP1moOqIWsYLWc
-	aMZuXyKZmwBa1Xu+gl50HOWLJOEnY27Llfwe/UcuiOfJsJ/76KLM5yCLUHvjr+7MZH2lu8NjmpL
-	w3fuGER1NrZYwJNN6T7mChcD0zvTVaKeLdZK5THCe3tim6+bqJ1tX3NgV7bgTzrJWifXdisG9OX
-	J/+LIctqq8IdFAQq/U4nc8iXS7q3eKOrBl1WWVkBduVPjkHbyyosSQinGQliHqNmAzOAKY/GMki
-	YaHryv9Vj+yxILaStEOaDXZIPsHetl79DAP7+IfB6xndzHaMFLdzbiqZFrWVIMTw0kwmGoFbJbo
-	369zqlQh2QrOo+uSwbHDfx4kIdwyrY4o8trjGI//4cS0PK0=
-X-Received: by 2002:a17:902:ef12:b0:2f0:c1cb:c61d with SMTP id d9443c01a7336-2f7659eb464mr84925905ad.33.1798212133986;
-        Fri, 25 Dec 2026 07:22:13 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462530e6sm15217727b3a.26.2026.12.25.07.22.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 07:22:13 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC] usb: typec: pd: EPR AVS APDO sysfs support
-Date: Fri, 25 Dec 2026 22:22:07 +0700
-Message-Id: <20261225152207.1323917-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OpQ8vVa2
+X-Envelope-To: linux-usb@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BgERqmvDOxFY3zB/GKs8PL0Ciyvj6iLkmieRQ++7s/s=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798213204; v=1; x=1798818004;
+ b=OpQ8vVa2OzE5UpXSr7ogD1w6O7RkQTit+rW4krFn/vcGgrEV2zUUY8yUgC5vugzuJznLKvya
+ PEt7uqB+La368PDQjLRskER60YU2UPkU3bwRBtcSJpO/URt9OGW9cKRujLk0BtGt38vlFYQ5Y9o
+ DBvA+CrtaQgcKuHtjHTw5rcY=
+X-Envelope-To: linux-usb@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 78329bb956658331;
+	Fri, 25 Dec 2026 15:40:03 +0000
+X-Mizu-Trace-ID: 78329bb956658331
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 25 Dec 2026 23:39:51 +0800
+From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+To: Alan Stern <stern@rowland.harvard.edu>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-usb@vger.kernel.org, Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, 
+	Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com
+Subject: Re: [PATCH 0/2] USB: Fix resume of SanDisk U3 Cruzer Micro
+Message-ID: <20261225233848.28d2@ccyhp.duckdns.org>
+References: <20261224173342.14067-1-cheng-yang.chou@linux.dev>
+ <b9ec8b3f-6836-47b2-9c85-d1712a7e44c3@rowland.harvard.edu>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,24 +65,30 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b9ec8b3f-6836-47b2-9c85-d1712a7e44c3@rowland.harvard.edu>
 
-Hi Heikki, Greg,
+Hi Alan,
 
-include/linux/usb/pd.h already defines APDO_TYPE_EPR_AVS and its field
-accessors (pdo_epr_avs_apdo_min_voltage_mv, max_voltage_mv, pdp_w, and
-src_peak_current), while drivers/usb/typec/pd.c currently only exposes
-APDO_TYPE_PPS and APDO_TYPE_SPR_AVS in add_pdo().
+On Thu, Dec 24, 2026 at 03:36:12PM -0500, Alan Stern wrote:
+> On Fri, Dec 25, 2026 at 01:33:27AM +0800, Cheng-Yang Chou wrote:
+> > On a RPi 5, my SanDisk U3 Cruzer Micro (0781:5406) fails to resume and
+> > comes back as a new device:
+> > 
+> >   usb 2-1: PM: failed to resume async: error -5
+> >   usb 2-1: USB disconnect, device number 2
+> >   usb 2-1: new high-speed USB device number 3 using xhci-hcd
+> 
+> Does the device behave the same way when it is connected to a Linux PC 
+> rather than a Raspberry Pi?
 
-Is adding APDO_TYPE_EPR_AVS sysfs support to drivers/usb/typec/pd.c
-wanted now, or is it waiting on broader EPR capabilities work?
+I only have the RPi 5 right now, so I can't tell yet.
 
-If wanted, what sysfs naming do you prefer?
-- Supply name: "epr_adjustable_voltage_supply" (matching
-  "spr_adjustable_voltage_supply")
-- Attributes: maximum_voltage (%umV), minimum_voltage (%umV),
-  peak_current (%u, source only), and for PDP either "pdp" (%uW) or
-  "maximum_power" / "operational_power" (%umW, matching battery PDOs)
+The stick also returns 1 byte for GET_STATUS(device) w/o a suspend, 
+while other control transfers on the same port are complete. That points
+to the stick, but I will test it on a PC when I can get one.
 
-Thanks,
-Cong
+-- 
+Cheers,
+Cheng-Yang
