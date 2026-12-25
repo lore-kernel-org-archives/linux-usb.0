@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798232632;
-	b=SlHkhnnO+K2oYloiN/15Uavnzpkg1mLkWx3cZ+VPyKMCosxj3XJuFwj6gy//LWdjxPBJ
-	 Ed0atP8t4ot0cYoMtrvZoDY/+lgK5tVlgAy1aLLM+BbODnoW9hzHVXAb6PJhfyDjRI6G1
-	 RQxbk4tkBTM8aKlcszPqiyMEct3LjW3D9j1YrNYYjD3qyRfbwrkTvtoxtaCmA9tLJsMxs
-	 Vcqq80DNsmZQHBOYvBS97spZjgGmbSKsRQ/1H2MUYwesxJycfL88pkPsjo+MjprPcfu5g
-	 xtCtpXE/NnH6b/3hoRjNZXHqR2BlIy3yD+Q+JhZeZJCQlj/agbHz9m6oMVCXbij86Xw==
+	t=1798233131;
+	b=HzAYSmtQOGA8NOZVX/EVKvKJPeZmEdUu9ZCD7SuaXnJoBGv1sx2DcTqQDgK8zs48MREf
+	 ETDS5mK2pCPHdYnOUklsKyFTLRy7oDrjAyJt/OTsm8dVVg6YaeUg6dS640RQql56QtATp
+	 gHCZtbBRhXd//99zrjX5BX293748NpH26wjijQ0N4skQCHfISJYPG+rb8W3bAon6mXJ42
+	 OGdd4Em+PD3bJcePbvof4kxnO1V/SkP40VLI9iZIpGFUagaSV0J8DCZdEnJGxViMSxjT5
+	 0hyuUmwGmkKAcVCmUx7++km8nQGpkm76jny2tlngCJTqft0LThQ4iI25C54XZh2/LIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798232632;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TDATSgAxSAk+q6oGahWVXlAeuRmkQuFQni4EsSgXOQI=;
-	b=gOjgMApfDVFiv/oMNXtmoC1skOrEB2/BTBAxtUolOXh+K8a6hTP3T2BqkviNlcqIFcUl
-	 9eJ8E4kFMHkyuPs3GgVXQcEBh/x96WxWsSZZ977XEkxHGWsB7VrCayyGdDAqD9hwMGzcO
-	 5PjoepRs25W4eb+TVyYwThhA2gWOcuWZUDJyTia8uMgxZH5eInLGlzY9qoXghJFKqCebl
-	 y+2Fmoi7rUXhPZwejJ7v2MNQ3Zl64yo0vBlEmC5QNb2a9HZeRPqBHwFLj2BpL2NFa+Nfk
-	 1LYvxcM2sVD7NBMFfqf5Z7XEVANk5p8T3KYPaBWo2qJa+1q414Ssz9gUWLv7dy4ThFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798233131;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=e/3n4fO/HiaNXOyRnd2i1Dttiol1glM+qx4GOMHtOb8=;
+	b=20lQORWd3UYnE+IabzT4Cwk/J8otwQQUU0cLQYAf217AtPIICv2WcsBgycMn+1WAJmor
+	 QsVxM/0glCL8yT/zXz8/LGBHtSswEaPhJkzS1y0SCW4lZ4K72pMpgNgqX7gVQ/fePebOg
+	 KBgkFfRzHbvhoa+HMLBZRUQR6kGdcRY2Ctu76bfb50ujFrRi0dunlXaAtQVnQUK/8TBBR
+	 4G3OXwapPuc80A8uhEINFsZi3q81pIquNinS1lRvjPTny3lAg74V6FjvNXtCWNO3grGsR
+	 NNpKXOMTKdxWwFgIvFY36LnijBmomooOa7jKbs5zvGxxPyfQlYKbdA1ADsLtOQVr6RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eu2oL+10;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Oxddqv2s;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14584606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 21:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DFA606A320
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 21:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2DFA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eu2oL+10
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4B31F000DA;
-	Fri, 25 Dec 2026 21:03:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798232631;
-	bh=TDATSgAxSAk+q6oGahWVXlAeuRmkQuFQni4EsSgXOQI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Eu2oL+10dzWXXpzsQ/FLuj1PxuQ4LeiLDaRW/uH0CMlVhoxFP6HKj8l/hDs+YjdEH
-	 lee+QulpZhDZWSuIPDOJUuQT5GhLYSt5DF72b7jd+/AgYWgCa8u/P8QTI/GwmbDbqK
-	 wtdUcNJ4xFsyHSxUqe8dty3mVQ1dq06vmLmXqauBGVU5yHW8j1N/VpNYqdtL8UTEcf
-	 5LfvpnpvIiruyseK+aKd+fLaPKHUN/UuKSuVN3AsxPhbrljRxw1DFEebxkI4AsRJSD
-	 RkUaZ0vjN/mexWoDKEk+/6UNMzfSuezK1LwKtmJcNrr9dH5Jwb0Gds5euZbvZYcu34
-	 0ltA+KA6P09vQ==
-Message-ID: <sashiko-outbox-288453@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] usb: gadget: f_tcm: detach the tpg before freeing it
- on rmdir
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ibrahim Zein" <zeroxjacks@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <1798231919.3157-2-zeroxjacks@gmail.com>
-References: <1798221552.1609-1-zeroxjacks@gmail.com>
- <1798223150.9685-1-zeroxjacks@gmail.com>
- <1798228673.3800-2-zeroxjacks@gmail.com>
- <1798231919.3157-2-zeroxjacks@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Oxddqv2s
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-5608ce4f308so38782831cf.3
+        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 13:12:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1798233130; x=1798837930; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e/3n4fO/HiaNXOyRnd2i1Dttiol1glM+qx4GOMHtOb8=;
+        b=Oxddqv2sdmO0hlRuoAeo86YwbjFW8W8M/JU4vaMhi6gS8kb12Wn3CPwO4trV9qMg36
+         mcZUVz6EwwUOVujqHDaO/2joMPE7YM1v+lM1Hg7PQ0cs6qCNfTKHH17Rzjyf7/FgrnpE
+         frRgUMhSyRjnL4uAzGHtlKhVR+QGviMPY3hErLpkVxdnS5Uvv0xaskUIPkEM1VfYS4gq
+         5cIGCf40NzxTXJq7nR7I3RVqMost2drlz8OeCgf/nKV6Ce7T6C0KxldXOYmP3h6IDt9z
+         GCbsT3OFAoJoPWXL/7zuLUpSy/v4LB/mQWaumN2qw/WYGcV2jVPUf1C+YsuIvp9Fi6oa
+         ZJ8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798233130; x=1798837930;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e/3n4fO/HiaNXOyRnd2i1Dttiol1glM+qx4GOMHtOb8=;
+        b=iw/5OuHilVqb+Lt9O4IbucUZNVpq/LoOwN2gkyRyXm35dY7iHK7HO/og3epwuNCM2r
+         0MnKC1XgVNqwF4vUfKgdqN2uus4BS88Jz7amHZ7aY87k1rWRJ9QRIB9ZHixfXMXMYmGo
+         Dco3VHfEhHgmY6ztgfA2nAiHhyiIMaPUEk5PdSloHhtyQFIsVn0JKsZoaH7x7Lmsth/k
+         6VOgyrrX7uPK++oIm8jbNYIR8+oPO+2XVbt7tt+6wBN4yV/S/O48DcGsog9xafMIoipm
+         ThFm5Pdat7U6bT2Q4ntm9Ztzy6ZtqPXVcw/n2idc4L5Mt95KKaEsReKPWAlXrz3vdGh5
+         49zQ==
+X-Forwarded-Encrypted: i=1; AL+hErE+uoAGQ8Syt+7e7WNoV16Zf+2I0Tv5PmBX4QvYQMFKDtw/WYb6zf6k0/DYD4fm4doKoQui260OcKA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcNDquTvHvskNws2Kd93nUCQqjwoHf/O16GPW3NXD7zDCbeCF/
+	VR0gzFsi6F/l6b7acykysIjC6rNsB0vPqqguYzU1cEgK3OQACmeO/qEI+a4OQVwOZQ==
+X-Gm-Gg: AZFdTZcVVcMpoDcM8XErmFGkJhGV1q58TvvRKD4EiMSlLuYeEoBd3kohJA+JIEaMz+G
+	0AbNGh1UBQbRDppqpCwu0BUdFN8PBBzDN57+CSRBqeg5Km2xs7hrYTVD1X+o/OqKmYCV7DEL7Q2
+	Jl5qyAj+hehppMMdwrnliq0n9BQxPSOqHSPcyHYZgN7JL7SQ1HJjrkabJqYicL7fQrN+QFbYf72
+	5pHHq7VmOueTYOKFn9Lg6Yxniim4za8U37m0tdPa3WMMFW7ma6Wkg0xwoomnhxQEzTkAu5yIVm9
+	Nf3u4JJrnXHid19uYq2m+NeVmRfdFOre55rCW7UgchLGa7kjBctMtQ0OfGW8NqXOhTvVz8TPU6q
+	MVKoiqqlktXglQJfsMz7tov7lLRIfuugwKQtL17zvZJeyK7LIfjVIp1vHl7ri/1PCaCDCnhnqjq
+	235w2Cf3pttpfgPrxZW4FKAvP2QA503/VQwaRiwQ0bNiRmIwrYXZMJaCUfiMFmzs0bLT+rvQaQY
+	dvb+DkCA6MHI8wnGFrig9dw5mukanFoEdN/TEy9j80AFKIGz3e7BtawEeGOffGqhk7IOdqK2h0Y
+	+1piGEiRhnjcc2TPY2NfmCAab6aEA0QrCJV3GZfbJApalsROlFA=
+X-Received: by 2002:a05:622b:289:20b0:55f:c7e8:6b62 with SMTP id d75a77b69052e-5608f4a6046mr176922531cf.73.1798233129862;
+        Fri, 25 Dec 2026 13:12:09 -0800 (PST)
+Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a698462sm174102671cf.29.2026.12.25.13.12.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 13:12:08 -0800 (PST)
+Date: Fri, 25 Dec 2026 16:12:05 -0500
+From: "stern@rowland.harvard.edu" <stern@rowland.harvard.edu>
+To: Daniel Owens <dowens@arescorporation.com>
+Cc: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+	"mdharm-usb@one-eyed-alien.net" <mdharm-usb@one-eyed-alien.net>,
+	"usb-storage@lists.one-eyed-alien.net" <usb-storage@lists.one-eyed-alien.net>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] usb: storage: add timeout budgets to alauda and freecom
+ status polling
+Message-ID: <97e6b8f9-aa73-4baa-a909-88480f25af0c@rowland.harvard.edu>
+References: <PH1P110MB1363D29B82C1F2EBAD07F87DDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -63,130 +101,116 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 21:03:51 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <PH1P110MB1363D29B82C1F2EBAD07F87DDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: gadget: f_tcm: usbg_drop_tpg() detaches and drops nexus
-  before draining work
-- [Medium] usb: gadget: f_tcm: concurrent enable stores race on
-  tpg->gadget_connect
---
+On Fri, Dec 25, 2026 at 07:11:13PM +0000, Daniel Owens wrote:
+> alauda_init_media() in drivers/usb/storage/alauda.c and
+> freecom_transport() in drivers/usb/storage/freecom.c poll a
+> device-supplied status byte inside an unbounded msleep() loop with no
+> retry limit or timeout budget.
 
-commit 83f2595e0ea6d9fead213e6670ee5343dfcd0328
-Author: Ibrahim Zein <zeroxjacks@gmail.com>
+These two different fixes should be submitted as two different patches.
 
-usb: gadget: f_tcm: detach the tpg before freeing it on rmdir
+> A malicious or malfunctioning USB device that holds the busy/not-ready
+> status bit set indefinitely pins the usb-storage control thread in
+> TASK_UNINTERRUPTIBLE (D) state for the lifetime of the attachment,
+> stalling the SCSI queue and triggering hung-task warnings or panics.
 
-This commit calls usbg_detach() in usbg_drop_tpg() when
-tpg->gadget_connect is set, so an enabled TPG is detached from the USB
-gadget before configfs rmdir frees it.
+Have you tested this and observed it happening?
 
-> diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/fun=
-ction/f_tcm.c
-> index 3af28419a8bca..692992cf8469c 100644
-> --- a/drivers/usb/gadget/function/f_tcm.c
-> +++ b/drivers/usb/gadget/function/f_tcm.c
-
-[ ... ]
-
-> @@ -1756,6 +1757,24 @@ static void usbg_drop_tpg(struct se_portal_group *=
-se_tpg)
->  	unsigned i;
->  	struct f_tcm_opts *opts;
-> =20
-> +	/*
-> +	 * A tpg can be dropped while the gadget is still bound: rmdir never
-> +	 * goes through fabric_enable_tpg(), so nothing else detaches first and
-> +	 * the command paths keep dereferencing fu->tpg after this function
-> +	 * frees it.  Detaching unbinds the whole composite gadget, not just
-> +	 * this function.
-> +	 *
-> +	 * The flag is read with READ_ONCE() because usbg_enable_tpg() writes it
-> +	 * outside dep_lock; a store cannot be in flight here, since
-> +	 * configfs_rmdir() holds frag->frag_sem for write while the enable
-> +	 * store takes it for read.  The check matters on the legacy g_target
-> +	 * path, whose unregister callback is usb_composite_unregister(): unlike
-> +	 * unregister_gadget() it has no already-unbound guard, and a second
-> +	 * driver_unregister() uses a freed driver_private.
-> +	 */
-> +	if (READ_ONCE(tpg->gadget_connect))
-> +		usbg_detach(tpg);
-
-[Severity: Medium]
-Can concurrent writes to the enable attribute leave tpg->gadget_connect
-at 0 while the gadget is still attachable, causing usbg_drop_tpg() to
-skip usbg_detach()?
-
-configfs_rmdir() excludes concurrent stores, but separate open file
-descriptors on the enable attribute can run
-target_fabric_tpg_base_enable_store() concurrently because
-flush_write_buffer() only takes frag->frag_sem for read and
-configfs_write_iter() only locks the per-file buffer->mutex.  Neither
-target_fabric_tpg_base_enable_store() nor usbg_enable_tpg() holds a
-lock across attach/detach and the plain store to tpg->gadget_connect:
-
-CPU0 (write 0, fd1)      CPU1 (write 0, fd2)      CPU2 (write 1, fd3)
-usbg_enable_tpg(false)
-  usbg_detach(tpg)
-                         usbg_enable_tpg(false)
-                           usbg_detach(tpg)
-                           gadget_connect =3D 0
-                         se_tpg->enabled =3D false
-                                                  usbg_enable_tpg(true)
-                                                    usbg_attach(tpg)
-                                                    gadget_connect =3D 1
-                                                  se_tpg->enabled =3D true
-  gadget_connect =3D 0  <-- overwrites 1 while opts->can_attach is true
-
-A later UDC bind succeeds while tpg->gadget_connect stays 0, so rmdir
-skips usbg_detach() and frees tpg while the gadget is bound, triggering
-the fu->tpg use-after-free this patch aims to fix.  Note also that
-READ_ONCE(tpg->gadget_connect) is not paired with WRITE_ONCE() in
-usbg_enable_tpg().  Serializing usbg_enable_tpg() under a mutex such as
-tpg->tpg_mutex would prevent this race.
-
+> Bound alauda_init_media() with a 5-second jiffies deadline and bound
+> freecom_transport() with the SCSI request's own timeout budget, returning
+> USB_STOR_TRANSPORT_ERROR if the deadline expires.
+> 
+> Reported by Daniel Owens of ARES, Ron Edgerson of Amtrust, Cory Dunn
+> of Citizens Bank, Logan Coulson of RSM
+> 
+> Cc: stable@vger.kernel.org
+> Reported-by: Daniel Owens <dowens@arescorporation.com>
+> Signed-off-by: Daniel Owens <dowens@arescorporation.com>
+> ---
+> 
+> 
+> diff --git a/drivers/usb/storage/alauda.c b/drivers/usb/storage/alauda.c
+> --- a/drivers/usb/storage/alauda.c
+> +++ b/drivers/usb/storage/alauda.c
+> @@ -377,16 +377,31 @@
+>  }
+>  
+>  /*
+> + * Wall-clock budget for waiting on the media-ready bit. Reporting ready is
+> + * a short hardware operation, so this is generous for a working reader and
+> + * stops one that never reports ready from polling for the lifetime of the
+> + * command.
+> + */
+> +#define ALAUDA_READY_TIMEOUT_MS		5000
 > +
->  	tcm_usbg_drop_nexus(tpg);
->  	core_tpg_deregister(se_tpg);
->  	destroy_workqueue(tpg->workqueue);
+> +/*
+>   * Examines the media and deduces capacity, etc.
+>   */
+>  static int alauda_init_media(struct us_data *us)
+>  {
+> +	unsigned long deadline = jiffies +
+> +			msecs_to_jiffies(ALAUDA_READY_TIMEOUT_MS);
+>  	unsigned char *data = us->iobuf;
+>  	int ready = 0;
+>  	const struct alauda_card_info *media_info;
+>  	unsigned int num_zones;
+>  
+>  	while (ready == 0) {
+> +		if (time_after(jiffies, deadline)) {
+> +			usb_stor_dbg(us, "Media never became ready\n");
+> +			return USB_STOR_TRANSPORT_ERROR;
+> +		}
+> +
+>  		msleep(20);
+>  
+>  		if (alauda_get_media_status(us, data) != USB_STOR_XFER_GOOD)
 
-[Severity: Medium]
-Does calling usbg_detach() before destroy_workqueue(tpg->workqueue)
-leave in-flight commands dereferencing freed or cleared gadget state?
+alauda_get_media_status() calls usb_stor_ctrl_transport(), which does 
+not have a timeout.  What happens if that call lasts a very long time?
 
-usbg_detach() runs tcm_unbind() -> tcm_cleanup_old_alt(), which frees
-the USB requests and zeroes fu->flags without flushing tpg->workqueue
-or waiting for active target commands.  On configfs,
-configfs_composite_unbind() also clears cdev->gadget; on legacy
-g_target, guas_unbind() calls usb_put_function() and frees struct f_uas
-while cmd->fu still points to it:
+> diff --git a/drivers/usb/storage/freecom.c b/drivers/usb/storage/freecom.c
+> --- a/drivers/usb/storage/freecom.c
+> +++ b/drivers/usb/storage/freecom.c
+> @@ -226,6 +226,7 @@
+>  	int result;
+>  	unsigned int partial;
+>  	int length;
+> +	unsigned long deadline = jiffies + scsi_cmd_to_rq(srb)->timeout;
+>  
+>  	fcb = (struct freecom_cb_wrap *) us->iobuf;
+>  	fst = (struct freecom_status *) us->iobuf;
+> @@ -276,10 +277,21 @@
+>  	 * command that only waits for the interrupt and then sends status,
+>  	 * without having to send a new ATAPI command to the device.
+>  	 *
+> +	 * Re-reading the status is therefore how a legitimately long command
+> +	 * is waited out, so the only safe bound on it is the command's own
+> +	 * SCSI timeout: once that has passed the error handler is going to
+> +	 * abort the command anyway, while a bridge that never clears
+> +	 * FCM_STATUS_BUSY would otherwise keep this thread polling forever.
+> +	 *
 
-CPU0 (rmdir)                      kworker / target core
-usbg_drop_tpg()
-  usbg_detach()
-    tcm_unbind()
-      tcm_cleanup_old_alt()
-        free requests; fu->flags =3D 0
-                                  usbg_send_status_response()
-                                    uasp_prepare_status()
-                                      stream->req_status->is_last =3D 1
-                                        <-- NULL pointer dereference
-  tcm_usbg_drop_nexus()
-    target_remove_session()
-      kvfree(se_sess->sess_cmd_map)
-                                  usbg_cmd_work()
-                                    uses cmd (in sess_cmd_map)
-                                      <-- use-after-free
-  destroy_workqueue(tpg->workqueue)
+I don't get the point of this comment.  What is it trying to say?  That 
+the deadline value should be computed using the SCSI timeout?  If that's 
+the case, why isn't this comment placed where the deadline is computed?
 
-Once fu->flags is cleared, even completing BOT commands fall into the
-UASP branch in usbg_send_status_response() and dereference NULL
-stream->req_status (and on legacy g_target, accessing cmd->fu is a
-use-after-free).  In addition, tcm_usbg_drop_nexus() frees
-se_sess->sess_cmd_map, which embeds the queued cmd->work items, before
-destroy_workqueue(tpg->workqueue) drains them.
+>  	 * NOTE: There is some indication that a data transfer after a timeout
+>  	 * may not work, but that is a condition that should never happen.
+>  	 */
+>  	while (fst->Status & FCM_STATUS_BUSY) {
+> +		if (time_after(jiffies, deadline)) {
+> +			usb_stor_dbg(us, "Bridge still BUSY, giving up\n");
+> +			return USB_STOR_TRANSPORT_ERROR;
+> +		}
+> +
+>  		usb_stor_dbg(us, "20 second USB/ATAPI bridge TIMEOUT occurred!\n");
+>  		usb_stor_dbg(us, "fst->Status is %x\n", fst->Status);
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1798231919.3157-2-z=
-eroxjacks@gmail.com?part=3D1
+Doesn't the regular SCSI command timeout handle this already?  What 
+additional benefit is there in checking against this deadline?
+
+Alan Stern
