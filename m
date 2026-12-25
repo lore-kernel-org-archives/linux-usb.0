@@ -1,69 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798178689;
-	b=5XyuOg5MrSpxVptTDCJXWqhcT/Qe9CUH1DRFdj0cAMkNuXO/yTv7HiMu8hQDUb8DZl/U
-	 0CgCS6hhksy8t+GjD2L5fI/uDr0C5HyyUUg1x1lgX/Ds9GZRaJTGm+vnmpkCyELZN+Igo
-	 /1GKQWOyMdk5yr9agISPszGreSQGn4zydXvB6tVHgJ4/KPW3IbrVqjM3mi9AlJ9LQaFMc
-	 Vh0uvAghEslvhnYngv5TGeb0qyT5R4kxymno6hoayOoktmPsVtopMyx9eXrJO0kdG8Bxg
-	 2er7ijgewe+OodQS7QMylzF1TJ3HEZJqKIw2FVXuRRMJXlRzhuIUlzmBxtkTH72u61g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798178689;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
-	 In-Reply-To:References:Message-ID:Date:Subject:From:To:Cc:
-	 Content-Type;
-	bh=3hZTGWzV4ePth2EHTPGQGvGOrRkbpihIw+t/Ew18aoA=;
-	b=wOPYfE+skf7epAbzdZ+t3WOjl0DcGMnD0lRC7ERKKnxH4HJ+E1dp7XHbsKY66KoRwYlI
-	 +eLcvIPQyRARU00PNvNNGQfcbKSFPoZpU8E+Pm3KeQOXzU/9TpjEdrU1cT3URTisHyWR8
-	 rSVuh4+t0DPADk9XgNvoUNK1HsXL71FJ0oEfxCgPDSMo51VFDxcwPVaew0V/MZswtw54W
-	 qmMgtlV/PjiNntQTizZnKkbYaY6LB/n5OIA7meLt5DX3Qgiy1Jsdlyr738Lz26cqtE4Ec
-	 BP7VmQ4d+g28A16dzbW0Cmg4Z7GNA5j6fF4CGiLvPENFcNr8tqHQ9YAdRUb7VKfPgDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rohithkollalsi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qh4Xwwpw;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798180445;
+	b=mo5hKJNYLGGke/SKEkrB9i1JMr5yTi0qYSccQeXF42QAoKlx+XozAw55RSp9IDBsKtMr
+	 uNz7OM4LxM1wbE1jSFqNTP7ivzWth+VPUhpaOQxfcgfnoiZnOCu6PACiJcaVpxCrQh1wK
+	 khH0cLu753MKztAs2LTxQVMnHcJDWfDwGXSBPSJCnXceEWFqdjylGGKSl4b6sAItPgVFP
+	 IIY7QbxvMiDQ1wRegOXYO9V6ZE1m0myZpCIa6aHY8jOhIJdJ7s9Xq1eJlihD73Qy1jUi8
+	 TyeIseIY2vdg+jmClXtRjFsVobxow19AcOY3rJrzrpqA+FKhdizSwbleL7NQ4Sx7QDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798180445;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
+	b=etfP+Koqy61r2w4NnZ5Lg5YLPoSlrlbLwJ0X6yPFR76gMHpGGvMwr0zApx5L7KiLpf+Z
+	 BbV7YmT52vz94WbubzIed6yJq50AWysOTIasgI6mwQ+7YE2IsnU1B0ryNM2+xrJqV5C48
+	 FSfii/2zgRcKuJNZ9Y5KJFBAAIv8Mza2Hq8oCOa/8b79qVUHVcDjRR2tIsIJIbgcHJYnr
+	 48PNp00kcaMzNyUivaKVIolorLOuV0LPhXF89rag8D+62lSDpf5K/6tjOf1sBs9rH4UzC
+	 oRTST/1SxAcNLHJVVa3zjBN4QTe7BZn+6T2fbWiUlTEQooKpS2Exz1sPoOfOXaM12dg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhAoQLsb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54DF606A31A;
+	Fri, 25 Dec 2026 06:34:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhAoQLsb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798180445;
+	b=odbqcA9wUHWxwniTVwpqBdS/NBXZsfLyoNajNiAYMR7DbvDlp7SiqQ3rJ6n1jomPbObo
+	 tbbE+ZqmtsOnOQQYSvIeIbUIrFG2EW9r/iiifariXgv3CsFNRgnUU4niBDGM78vkYHn/O
+	 5wwfRL9xGcJI1bY8tEGum3UZy/2sNH5hNNj9xPayTqJkNWe377nP9OvExEP2H8J5lPjdZ
+	 PHGujQS6Hr2Lo+Nxm13qGdZ/moRxBSRwsbE89dvNxFx/K+rQ94QfykKD2OzHUEa9yKQF2
+	 QULBwgJ7tZ1CjImu9OrdVh/SOqWwcEVKaFYnx41ZSUse+5dPlbfisjiBZwrcOEzBl5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798180445;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
+	b=0yw+Se3GANi7Sr9IY/U7hfrTlUbnorrDZRTDb1qzcJjBQzYRNpkV8wPQ785pEtRERA9D
+	 w0y17sLqpd0lIOFruu7lg2NkLr1Dxy0IJvW0OsCJo3KUvX+rfXHaFF7OF4syz7W3vj5Nx
+	 slVwefWAgG/5t3ho6isUL0j2hJ0D1x0eLIVnKWXSwJhdkG+LudwYRBHBln7CWeblI7W/s
+	 g8D+Ya7Kj5/v5KTLaWqr//BzuTbPOAKi03iFPQR2AOiwxIlluh4bM58EDCdtHJcI6fnft
+	 VIA7wD4v9Ph9mmVzgjTJCwV0hDiFvtVOrS5JObh8R6KXfmp+UHtOLB63jtH9FJccpJQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7774D606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 06:04:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7774D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rohithkollalsi.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qh4Xwwpw
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4f8281066c4so3561769b6e.2
-        for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 22:04:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798178688; x=1798783488; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:date:message-id:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3hZTGWzV4ePth2EHTPGQGvGOrRkbpihIw+t/Ew18aoA=;
-        b=Qh4XwwpweaoILBo4KO22RQEDl4tObPqVo9XKTci+AlgsEr/+sNUaR4UTnotzlNQxmT
-         RkYBSmfhesJ1G5XL1HmNlGbIFc1TmJlIz+yGoAyE+7lExYuWbb76j5y0u1Cxmf2tiwjN
-         7xZob+H27iJ7Zv9RmVUY5SXw+YXWrCn2hCLhDVsFXjh/bgXJC/8XQ4r044VpzaLObHd4
-         qsSQCvkMsx1g5EZD9rT5WKZjXta4WtQjLMLdeSr2r5lE1iDBIi92vRRbtM+vwb5tUMh5
-         nDmDwhp+MImxKpMawf7+rBWrbeluJGVKNulJYCXwYkvUtcOyC+i4NrJj676aXbl2jWap
-         +oEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798178688; x=1798783488;
-        h=content-type:cc:to:from:subject:date:message-id:references
-         :in-reply-to:mime-version:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3hZTGWzV4ePth2EHTPGQGvGOrRkbpihIw+t/Ew18aoA=;
-        b=FoleZiTHoRQEZqIfIOlV7W0xyvoAO7Oluea7xvFd/S9tVQinpNiXvw74zV1IeVZ2IE
-         YAihmKPha6hKniuzxXW4R9sGnsHgzmiX1lihY+vkQfdUlqyxrV2uEhwXh923+kFbAZ6y
-         lvRhakQhOqdIq6z2bI9v69OsuYeHC/HaMOWqFD+7NdhrGkmGrRkZ9m3BarwIC17aFaM0
-         4fsyQT1eI0m1NgQyG5zKaXsonmWtLTIFZ8s3mCH9hE3JkHLYRIGcDJKOZ041RmvDwZBj
-         fkOlD+UQMmUYWeKIGRFbRK6keK+v5AA3xI6mkm8eyJ8pU2JfmoyL5jmIMft9N/BsRvU7
-         eigA==
-X-Forwarded-Encrypted: i=1; AL+hErECMgE8hNMvc/ik5brnCy+Bkl8LyHJpeYO+AlQN73WpCkJ0Qo6w53i4lnI72fv5sbulXr3EOWkZLJM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAYCubXbNVGdoKS177ZHI9tTCt6PC5AHF5pqxdFdaEq/av6yEp
-	eySdyKuqo7+eKQ0AvK+SE9Gk4xy7OxTSR8TuzDqeZD3co+Ba85rH6Yt2Vy7uRCo38ypA/szL0pi
-	On/VfMx4xlnpOhzXTegLIeVKb05uZHwqdOZgbEQ==
+	by smtp.kernel.org (Postfix) with ESMTPS id F3EB21F000DA;
+	Fri, 25 Dec 2026 06:34:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798180445;
+	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XhAoQLsbGoNZNeLLxl1cbrIkBpJi9q0AD135qIXs2g2lcJgAlMmJ3ft+lu7YqXEw8
+	 WLhkKvhTyh0FGHR/plh1OWDIoQ+vZgJe4JPddarA3pVq/vzpssZYR+z6GXmbkx3BUW
+	 +UiXyC/XrbdCkf345HJRWw3/nQV7gcgjUQ8s3p3L+X5aqanPgZEEA7GRS8ys8SHQXa
+	 +3YUCGDdmpPPAUUv5oapW2Po57FTwk5jlVKBGxLd8pefWB73gucyw60m+GPvZ9s2wr
+	 7X/iH1D6mnIbJJPXBu42QaHt2VbCg9wEANgpHwqaMOhFNdmPuClhZ8b2s59k6RvmlU
+	 Kzw0KtJqKR4wQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8577657850;
+	Fri, 25 Dec 2026 06:34:04 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Fri, 25 Dec 2026 13:34:04 +0700
+Subject: [PATCH v3] usb: chipidea: host: Bounce pre-mapped URBs properly
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,28 +82,139 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: from jabiu33.prod.google.com ([2002:a05:6638:8621:b0:622:d691:50fd])
- (user=rohithkollalsi job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:2389:b0:4c4:3997:ef2f with SMTP id 5614622812f47-589a2727be0mr9926358b6e.17.1798178688105;
- Thu, 24 Dec 2026 22:04:48 -0800 (PST)
-In-Reply-To: <20261224144037.1312-1-zeroxjacks@gmail.com>
-References: <20261224144037.1312-1-zeroxjacks@gmail.com>
-Message-ID: <18f469fd594f6866.3137322e31392e36362e3634.2b2728.0000sendgmr@google.com>
-Date: Fri, 25 Dec 2026 06:04:48 +0000
-Subject: Re: [PATCH] usb: gadget: f_printer: return the request to the free
- list on disable
-From: Rohith Kollalsi <rohithkollalsi@google.com>
-To: Ibrahim Zain <zeroxjacks@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
-	Neill Kapron <nkapron@google.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-chipidea-premapped-urb-v3-1-3feb5d62db16@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6toa2oaAr72FctNMWxog0LTQaw
+ t2luGFjXL7Mn/dmEm1AG8m5mEmwCSMOzxXEoSDQqWdrKZqVCS+5ZJw1FDr0aKyiPtheeW8NnYK
+ mWgIoUQrDHZD1eb06fG3i6+3LcdJ3C2O25UWHcRzCeysnlnd/I4lRRsGBZJWoedlUl7ZX+DjC0
+ JMcSXyvOf3U8KypNVPOSSEN32uWZfkA2Ms3jBUBAAA=
+X-Change-ID: 20261218-chipidea-premapped-urb-b6cca303d2fc
+To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Dmitry Osipenko <digetx@gmail.com>, Thierry Reding <treding@nvidia.com>, 
+ Peter Geis <pgwipeout@gmail.com>
+Cc: =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Xu Yang <xu.yang_2@oss.nxp.com>, linux-usb@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798180443; l=4069;
+ i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
+ bh=Obq03Jq/tT2AReG1NCtVZW54PEVFLHiKUZMPEbaRB0A=;
+ b=LKfdmhNb1xzC8+D6YeOxE1RHAW42zco4l4BJ+3wvpc//lz/n8qewBAJ5gkshovvVBV8jFlGRn
+ HY4oWaKCdcdD5JZpFavSWa2BYbm5Q/Zkw453rANTVRUwDPyjCz5yf9P
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
+ auth_id=774
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Following up on my earlier reply: my Tested-by covers only the test I
-described (dummy_hcd, KASAN and DEBUG_LIST, UDC unbind/rebind during
-writes). I didn't evaluate the unbind race raised in the Sashiko review,
-where printer_func_unbind() drains tx_reqs without dev->lock while the
-writer re-adds the request. That looks worth addressing, so please
-don't read my earlier "looks right" as covering that interleaving.
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-Thanks,
-Rohith
+With URB_NO_TRANSFER_DMA_MAP the controller uses urb->transfer_dma, so
+replacing urb->transfer_buffer with a bounce buffer changes nothing: the
+transfer still goes to the original buffer, and for IN the untouched
+bounce buffer is then copied over the received data.
+
+This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
+reports never change.
+
+Check the alignment of transfer_dma for these URBs and drop the flag
+while the bounce buffer is in place, so the core maps it. transfer_dma
+and the flag are restored afterwards. Pre-mapped URBs without a CPU
+address or with an sg table are left alone.
+
+Fixes: fc53d5279094 ("usb: chipidea: tegra: Support host mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+---
+Tested on the NVIDIA SHIELD Portable (Tegra114, roth) on v7.4-rc7:
+the built-in gamepad reports stick and button state again.
+
+I wrote v1. The v2 rework and v3 review updates were drafted with an AI
+assistant; I reviewed them and tested them on the device.
+---
+Changes in v3:
+- Rename original_flags to no_dma_map_flag since only
+  URB_NO_TRANSFER_DMA_MAP is saved.
+- Restore urb->transfer_dma and URB_NO_TRANSFER_DMA_MAP unconditionally
+  in ci_hdrc_free_dma_aligned_buffer().
+- Link to v2: https://patch.msgid.link/20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com
+
+Changes in v2:
+- Bounce unaligned pre-mapped URBs instead of skipping all of them
+- Fixes tag points at the commit that added the bounce code
+- New subject, was "Do not bounce pre-mapped URBs"
+- Link to v1: https://patch.msgid.link/20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com
+---
+ drivers/usb/chipidea/host.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
+index 3862aebccb23..746c4ba13f1f 100644
+--- a/drivers/usb/chipidea/host.c
++++ b/drivers/usb/chipidea/host.c
+@@ -32,6 +32,8 @@ struct ehci_ci_priv {
+ 
+ struct ci_hdrc_dma_aligned_buffer {
+ 	void *original_buffer;
++	dma_addr_t original_dma;
++	unsigned int no_dma_map_flag;
+ 	u8 data[];
+ };
+ 
+@@ -397,6 +399,8 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
+ 	temp = container_of(urb->transfer_buffer,
+ 			    struct ci_hdrc_dma_aligned_buffer, data);
+ 	urb->transfer_buffer = temp->original_buffer;
++	urb->transfer_dma = temp->original_dma;
++	urb->transfer_flags |= temp->no_dma_map_flag;
+ 
+ 	if (copy_back && usb_urb_dir_in(urb)) {
+ 		size_t length;
+@@ -415,11 +419,20 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
+ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+ {
+ 	struct ci_hdrc_dma_aligned_buffer *temp;
++	bool aligned;
+ 
+ 	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0)
+ 		return 0;
+-	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
+-	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
++
++	if (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP) {
++		if (!urb->transfer_buffer || urb->sgt)
++			return 0;
++		aligned = IS_ALIGNED(urb->transfer_dma, 4);
++	} else {
++		aligned = IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4);
++	}
++
++	if (aligned && IS_ALIGNED(urb->transfer_buffer_length, 4))
+ 		return 0;
+ 
+ 	temp = kmalloc(sizeof(*temp) + ALIGN(urb->transfer_buffer_length, 4), mem_flags);
+@@ -431,7 +444,10 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+ 		       urb->transfer_buffer_length);
+ 
+ 	temp->original_buffer = urb->transfer_buffer;
++	temp->original_dma = urb->transfer_dma;
++	temp->no_dma_map_flag = urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP;
+ 	urb->transfer_buffer = temp->data;
++	urb->transfer_flags &= ~URB_NO_TRANSFER_DMA_MAP;
+ 	urb->transfer_flags |= URB_ALIGNED_TEMP_BUFFER;
+ 
+ 	return 0;
+
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-chipidea-premapped-urb-b6cca303d2fc
+
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
+
+
