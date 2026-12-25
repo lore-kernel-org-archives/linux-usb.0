@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798227729;
-	b=kEfyHFrANOCLuTjlFORhiXw1AbEr1xF4NkqVrj2Bdscw1z6+/kWKRcEEJosppHySqRqZ
-	 WMjNwsJhsuaVzlf6YMBDDXYp4c0z0iF/2T2+E4nAIURsWxaROpDNtCcnL299dOH2LFCwI
-	 DV2DsV1FIk6UJgvybbTN0fxCtU5R3e6fVzlTrW/mS2yetTrARQPho7W6msLomYOBlebb7
-	 R8sfxOrG4EGq77e7neoZf7KUAu/LExZVFuVwhFUfT0eKRJUZCx7Tng6X7eCa8PrQvaw5x
-	 ONp/HkroDtNjyPPJ1iXuMfPO0bGhg08h9xej34dl4wFQbq1qyX5dkGnd85AEJpOZjyw==
+	t=1798228239;
+	b=Y/0NNZhQVLJJ9fw4cNBPlVS6ge9ZqwxTR0q422dWKXwhbnjv4SGQMunW+W1mEzz9HG9X
+	 XqigX2S5Tv0Rtfjq9KvXvvcKTTaSNCoU4fmh8gS9ZBAaYMJyz1OubTdMd4kE+2JJ0jdwl
+	 k9AQS1l2p4Q8U6z21Z8CiPjNdAJO/zqqJOmHA9Kv/g6uAy78zljFq9j1hNZ2aVhty0Xxa
+	 B7dxSBU8OaaIoMOpgDGL3tnpZMYca1eQ2q1I+RdM/Wn3sgmcQ9kSAOCpikeme+iPs7LIO
+	 Oe66n4cUWRnEvQlzJxNNxMIo1fEhMsn+3NKo2xjjsmTHko33N/cQ0D7YLvC4tK3OZvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798227729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798228239;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=x/R78iQ5YGPOOvN6xCiYnklnrxjGU5+/cC6hHRoVkBE=;
-	b=xclVFTrO6xzYk6AkYaPOMR4GJS3enABBXm3DwYlt4Ec+VTItpwjWrKzitMlYcKsT5qFB
-	 mdHjbp650jah3V2Xay+QOWu3FAQHQtyafQZ6J9WNj8ZHts/GtSOfnxuXuIC+21uaoq3i/
-	 IvmQJaq9JELNirg2R038eBRxxENqC1QOZyVgLVz8qGYz/p6zpPhQAVH/kL+xFwxf3w4V8
-	 Qw2aF69YQ2TCT08DE7p+3XVubmQmW5oExG66nf2DPmTNRzGoVNB/41qj4WgXsTrcLDCTL
-	 ut2HDDWnAJKYOPOblrZehnyYRUrZzJ8GW21t82wPViWJdH68dd1feaqW1bUfq0kDbtQ==
+	bh=BOoRr45ecD6E+0nc8ueuXcWJxCsi3KMBRLXMRQK2cB4=;
+	b=uLvhaVqISNXZaa4yInIE+ZCRUuxEBvm15fqkgrePtA5UMhWjzhbAJsguG4h1ziXijXHt
+	 ZDwCIpY9Q6RyeTsZgGyUGEDhowYOBf/wfasiKHj70BPiEIozosj8vGHYOoPOJ4MrBkgUq
+	 /TfQP+JS2BtbhL9yH8x4cp/ouzeyhOhrO4s2FpveICxyeBFO+OiZYHs7Dd5ZB9D/+XD77
+	 VWYC6sFOXqcUu3T973fQu8ZrdbO7apWbf/2LKoWo0C6yKECUVEWTHvwzoa2oAlJ3tobhk
+	 IBcbhkMnG5U+b8i3C1+iTe8q/laQ4nSSZwve3upvB3oUZTzGDga0GaM27jfkRgwV9bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iL5Fqm3X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwZKAOGX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9273606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 19:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEBFD606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 19:50:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iL5Fqm3X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1575F1F000D9;
-	Fri, 25 Dec 2026 19:42:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwZKAOGX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA6B81F000D9;
+	Fri, 25 Dec 2026 19:50:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798227729;
-	bh=x/R78iQ5YGPOOvN6xCiYnklnrxjGU5+/cC6hHRoVkBE=;
+	s=k20260515; t=1798228239;
+	bh=BOoRr45ecD6E+0nc8ueuXcWJxCsi3KMBRLXMRQK2cB4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iL5Fqm3X+dtU3vnCppnlFEf6S0SpvYPOxWHeIsPfysM8NIqV+/ptQG1XQiBiHGXbv
-	 5xHJTKEOSLbJTlcMw9IxOCfs9guOQ96vcbS5RakJGsttduZmAqF669zuux8vU7hiYp
-	 TPOZ1tfbHuEWtimysGJVA4wD1ACD0G28PIU2D2dPgLhEOyngf82NTmyJ0DlTxUz4Ac
-	 pi5LD4nL343TRBJ0hQVWRRMEDOKG7j6UPz2KorlNS6jwJgosoPM0o6vJubHC+K1nc9
-	 JaQNTZheliCjJubq5CCKnTCm/v8EmlpgbadAVqOfrjrlFyGFuTuOBQV9K6oBSTtALi
-	 d6+SiHZATrysw==
-Message-ID: <sashiko-outbox-288403@kernel.org>
+	b=EwZKAOGX4m1psTJjGFKqC+G3PhYnB6PUZ6CDP7pIVfjWF5tkmsSmpGL2EtpImJTED
+	 pcPGves43Wg43Lh+V7LKi77osOGcKTWIr+UThjXL867jz+yeAbj7qMp+Y2uaml8UN9
+	 XxRif3EKjmMMr0POUL0OzI6JIc81tlY6luO/UlBOOaJYYEImlbdzxSSHas2vGMeWvu
+	 UIzujBCk/lnck7kAjT6y8KqMhJ1X2SwueqkAqiCWDjtL+7J3m2g4/R6mrgpP9A3kh0
+	 sZ/o17fBklNMfmnSjlsW9ZdBGOSEkVwlLiSFcGKAVoDC4R317mOpwUOdqevXBoV/P7
+	 E5+TIccARiJQA==
+Message-ID: <sashiko-outbox-288412@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: gadget: f_tcm: detach the tpg before freeing it
- on rmdir
+Subject: Re: [PATCH v3 3/4] usb: gadget: f_printer: clear the receive
+ request that unbind frees
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ibrahim Zain" <zeroxjacks@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <1798223150.9685-1-zeroxjacks@gmail.com>
-References: <1798221552.1609-1-zeroxjacks@gmail.com>
- <1798223150.9685-1-zeroxjacks@gmail.com>
+In-Reply-To: <1798224336.8387-4-zeroxjacks@gmail.com>
+References: <1798224336.9820-1-zeroxjacks@gmail.com>
+ <1798224336.8387-4-zeroxjacks@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,119 +61,45 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 19:42:08 +0000
+Date: Fri, 25 Dec 2026 19:50:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] usb: gadget: f_tcm: unconditional usbg_detach()
-  double-unregisters g_target
-- [Medium] usb: gadget: f_tcm: usbg_drop_tpg() unbinds active
-  multi-function gadget
-- [Medium] usb: gadget: f_tcm: usbg_drop_tpg() detaches gadget before
-  draining commands
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] usb: gadget: f_printer: missing Fixes trailer referencing commit
+  b26394bd567e
 --
 
-commit dd9942b484e2cad19b11576e385e40d3b8809a16
+commit b8be7fffb4163b8ef2b2f3d90f539d7829c6c9b7
 Author: Ibrahim Zain <zeroxjacks@gmail.com>
 
-usb: gadget: f_tcm: detach the tpg before freeing it on rmdir
+> usb: gadget: f_printer: clear the receive request that unbind frees
+>
+> printer_func_unbind() frees dev->current_rx_req but leaves the pointer,
+> dev->current_rx_bytes and dev->current_rx_buf in the printer_dev, and
+> configfs keeps that structure across an unbind for the next bind.  A
+> read that stops with data left in the buffer, on a short copy or at the
+> end of the loop, leaves all three set, so the first read after a rebind
+> takes the freed request and the stale count, finds data that no longer
+> exists, and copies to userspace from the freed buffer before adding the
+> freed request to rx_reqs.
+>
+> Clear all three where the request is freed, under dev->lock as
+> printer_read() reads them.
+>
+> This defect is older than the series; it is here because the teardown
+> that the previous commits change is the same one.
+>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
 
-This commit calls usbg_detach() unconditionally at the start of
-usbg_drop_tpg() so that removing a TPG via rmdir unregisters the gadget
-before freeing the usbg_tpg.
+[Severity: Low]
+This fixes a use-after-free introduced when printer_func_unbind() was
+decoupled from freeing struct printer_dev without clearing current_rx_req,
+current_rx_bytes, and current_rx_buf.  Should this include:
 
-> diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/fun=
-ction/f_tcm.c
-> index 3af28419a8bca..7dce34725a65c 100644
-> --- a/drivers/usb/gadget/function/f_tcm.c
-> +++ b/drivers/usb/gadget/function/f_tcm.c
-
-[ ... ]
-
-> @@ -1756,6 +1757,15 @@ static void usbg_drop_tpg(struct se_portal_group *=
-se_tpg)
->  	unsigned i;
->  	struct f_tcm_opts *opts;
-> =20
-> +	/*
-> +	 * A tpg can be dropped while the gadget is still bound: the rmdir path
-> +	 * never calls fabric_enable_tpg(), so nothing else detaches first.
-> +	 * Detach here rather than testing tpg->gadget_connect, which is written
-> +	 * outside any lock.  usbg_detach() is a no-op when nothing is bound and
-> +	 * is the same call the enable=3D0 path makes.
-> +	 */
-> +	usbg_detach(tpg);
-
-[Severity: High]
-Does calling usbg_detach() unconditionally double-unregister the legacy
-g_target driver?
-
-usbg_detach() is only a no-op in configfs mode.  In legacy g_target
-(drivers/usb/gadget/legacy/tcm_usb_gadget.c), opts->tcm_unregister_callback
-calls usb_composite_unregister(&usbg_driver) unconditionally.
-
-In an enable=3D1 -> enable=3D0 -> rmdir sequence, enable=3D1 sets
-usbg_driver.gadget_driver.unbind and allocates drv->p in bus_add_driver().
-enable=3D0 then runs bus_remove_driver(), which frees drv->p and drops the
-gadget_bus_type references without clearing drv->p or .unbind.
-
-When rmdir calls usbg_detach() again, usb_gadget_unregister_driver() and
-driver_unregister() both pass their guards and re-enter bus_remove_driver(),
-causing a use-after-free and double free of drv->p plus a refcount underflow
-on gadget_bus_type.
-
-If a prior enable=3D1 failed in bus_add_driver(), drv->p is NULL while .unb=
-ind
-is set, so rmdir instead hits the WARN() in driver_unregister().
-
-[Severity: Medium]
-Can this also unbind an active multi-function configfs gadget when an
-inactive TPG is removed?
-
-In configfs mode, tcm_unregister_callback() calls unregister_gadget_item()
-on the parent gadget_info, which unbinds the entire composite gadget
-whenever a UDC is bound to it.
-
-If a gadget has functions/tcm.0 instantiated (not linked into configs/c.1,
-or already disabled via enable=3D0) alongside another active function such =
-as
-acm.0 bound to a UDC, removing the inactive TPG with rmdir now disconnects
-the entire gadget and all unrelated functions from the host.
-
-> +
->  	tcm_usbg_drop_nexus(tpg);
->  	core_tpg_deregister(se_tpg);
->  	destroy_workqueue(tpg->workqueue);
-
-[Severity: Medium]
-Will detaching the gadget before tcm_usbg_drop_nexus() and
-destroy_workqueue() leave in-flight commands dereferencing torn-down
-function state?
-
-CPU0 (rmdir)                  CPU1 (tpg->workqueue)
-usbg_drop_tpg()
-  usbg_detach()
-    tcm_unbind()
-      tcm_cleanup_old_alt()
-        fu->flags =3D 0;
-        /* frees/NULLs reqs */
-    guas_unbind()
-      usb_put_function()
-        kfree(fu)
-                              bot_cmd_work()
-                                usbg_submit_cmd()
-                                  tpg =3D cmd->fu->tpg;  <-- use-after-free
-  tcm_usbg_drop_nexus()
-  destroy_workqueue()
-
-In legacy g_target, guas_unbind() frees struct f_uas while work items or
-completing target commands still hold cmd->fu.
-
-In configfs mode, tcm_cleanup_old_alt() zeroes fu->flags and frees the USB
-requests while configfs_composite_unbind() clears cdev->gadget, causing NULL
-pointer dereferences in fuas_to_gadget() and on stream->req_* when
-completing commands fall through to the uasp_send_*() paths.
+  Fixes: b26394bd567e ("usb: gadget: f_printer: convert to new function int=
+erface with backward compatibility")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1798223150.9685-1-z=
-eroxjacks@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1798224336.9820-1-z=
+eroxjacks@gmail.com?part=3D3
