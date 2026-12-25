@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798206210;
-	b=GV+5eL8TBvB6ylDyhrMAGw9cYO5QmzdCWFogVtcr0EQdFbkoyffE8q/jrNuZMzpHG24Q
-	 T3TOxmOIRqxm7Q/geNTYO3WLFa4Cm4F0guOeTBEaeCyCRv3b3XQu9epeBg+VQbUvy1JY7
-	 9w7+Gwehyv6ieZoaSpfvi63cLLyzpP6zG6unqmueZsYTxanNDSGeV/yJtEoLr1y+uXhyq
-	 Uabxtq8mwTsw5lwGuUHdPNXvahWBaueruc6Bhv7FtyobRsTHcEXXMTko4CaMqfzsZWVda
-	 9iy1habkT1XfHAzHQ/mIZFi8N+5nJAFzPBTdsIrx2vurF3CkUXJUVuQDf7kx/hNMzIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798206210;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WuHHiSklJsuKgqsvMg/7AEFrMoN4JWwfWXtTBBxy8Nw=;
-	b=pd7/eB0SSN9qcJd1bYIJMiFZEbJL7KzeDw0xC0WOb2UBsW/Y2/TbpdfPhmCOCbJ61ozF
-	 VXTh/B52vtk4kuo+D7TRl1wE3gvnr1ueDQz8veYp0RmxNuvRuBcryNpUbYoSTyIgMl1z0
-	 1n7zoV0exugJTGHEut4syaCSsBFJCvNUw90OWP9pjwv3BlmpYa1bnHXPdWXYx+nL+cb7b
-	 L7i/UtbmsIkKwnnl328c0gU/DZh2jU1Tz+lqdgWK1dFeOUQYcsu+zSBo4eeRja0FBoJte
-	 tezMBXESSyzDxp5r4b1mRhxacZgbYMzMZBsuh068YVVNXBASWQ62E1eV0hE3v3JM68A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWGdyfzr;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798207934;
+	b=UgQ7jdt5AWu6po2gJ8EsKxg0206GMSG02igeQgn8/kwFLxIIWqGHEwuVBfA2fqLL07x9
+	 U5ChNdaZaZ32B4jhi9zitioX4anV9GYAiWzOb4nVrhXoantMMHyihqFhe0QKj5ahbMDmT
+	 1juPWZvKzECwd1JdAupoJjYfRRHrlBlnWg86V4EsEZNxTzEreTKAkTMfbDkTv4YQdYyfh
+	 y3ZFpXZ9LrxEsOsrHmBKpqVLlKyCb8E1AltiojtB5AG+GhfyWrFqIITfqmQFXtRZp7YYe
+	 lutqi4IfQgBTN9XHg2TTN2vEAVDYWZ5vdShyBPhcyIyxEo3b7JnGriSopygwnOAB58Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798207934;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=P2LB4s87Xgs9QhJSjBy7QvN3tzJcB0syD4QkvH66IRU=;
+	b=UsmecncaJ3X3JOZ++XATT66jqxE+6TtjF0RbEhv3lCjsPWdxCuub3uaG2j8SuUa26DPH
+	 l75H5jw5ewQxQ1w+PgwFjGVx+PYKAmZdtCU1CHEku+CuQtj6g0ps58RYRX7O/xNiQobke
+	 LJPv4efbHYD1x0pVe+YpO4kHjbgqKIZ/TVSm5Et+1nLK428pQTmjqktrI1RSbuDosw0UC
+	 SoDwkdVuEEoLAflhsRnKuJLoaDJfVkvEnf3QBPAsblx8dKbJOiLovI3CfnyhXFUOGZbs7
+	 DMCBfzXxK7noJKWe5y/N+vhAm+E+P4KVByyg5hBYA236yLmDH9s5SqohyxdT1bdxTZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWwgX4r7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC613606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 13:43:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B256B606A31F;
+	Fri, 25 Dec 2026 14:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWGdyfzr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391981F000D9;
-	Fri, 25 Dec 2026 13:43:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWwgX4r7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798207934;
+	b=ChORKYzLPk4Cec7xORqg8MiSg+cSvks59kIzgjFUeLBezX5AM9cZHJ1pCLSAWwG9ttwx
+	 BecYxar/ooD4PxzpcETYPA+LFNl3yGHau9l9fIruYTy9Hwn8MviDCg1ujimv508TTDkLs
+	 UIxQvkExNQOD2FyMftOUPJD/NgoDqWfxRZueHvH+vdP5vOmB4nFH0dvNOZjBZgSnBMftD
+	 r553Wsi+89ZH1Yf9a9zwgf/HCCXXU6mHSXOED+9xQv7v7WDCreF2tRbrurYQ/42Bi5cqY
+	 w0PG0MCqo5d9IAdGm5017y65PyA9eMSz+V1yONW0r1yFqW9/oQdgft3fBmVzJ5reAAw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798207934;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=P2LB4s87Xgs9QhJSjBy7QvN3tzJcB0syD4QkvH66IRU=;
+	b=QnOUqFxnqOYOob5BCAXhCYqTY6abV8tf5NfF6YjstWqD0SJ1euULM7AzExT/Nu0xUwfZ
+	 mLhxcsw9ZvOtqQ9BnpePdLqD6Avei7ZgElV0sTM98377osevTp+N5YSoKHlmd5unFyud9
+	 fiCKBZNBdY7SaXi09xF9dh6dT+B2XEIufKKa/u0kozTvMcMdlb9ZuMu4V2TRMUCJL1jQJ
+	 BNhr+SyZJKg7LSBnl28uAD4jYagB/33RbI9gucXcLaZpxnVknpwzaXGw9E+jJ9BU1T9jZ
+	 z7kfeOqnLBEoRobuGGDR6SFmNT6OBwJ+FbJNBGc8ppul/AqIe0VJmIZhzCoWu1Mey0g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D9B031F000DA;
+	Fri, 25 Dec 2026 14:12:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798206210;
-	bh=WuHHiSklJsuKgqsvMg/7AEFrMoN4JWwfWXtTBBxy8Nw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PWGdyfzrfJ6FgvXrxrzr7XpN5+W101Km9ODUkgXvaSzOfZO3E2uxd3YkWAIKTnk0E
-	 sCEADRlJ+v6KWjjTROL9NwGpQoGYZB0oCbqWmhUFGkgX0v70JhyBEjspIFBL/htuza
-	 Hv+NfI+PSeqw8l+E0xrq2q5bPlGwgnpA6zKSlirSH5ILGPN8M4UM3c9oYqNsFOSvtd
-	 aSbViOvfq2F2MvaBo2V1udIsIwOW8Yg1EL1YMfrCNeMnQeM0D8L8c9pzeMpCnvz7n6
-	 zGYOF0HD7XR/Oi0x0kNEbMpn0ee6BSjXY960x0YvnI83RWIy6TvNAgsqkvLSKLfjYU
-	 cviG5GldG9t7w==
-Message-ID: <sashiko-outbox-288289@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: aspeed_udc: cancel wake_work on remove
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cong Nguyen" <congnt264@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261225133436.1077014-1-congnt264@gmail.com>
-References: <20261225133436.1077014-1-congnt264@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798207934;
+	bh=P2LB4s87Xgs9QhJSjBy7QvN3tzJcB0syD4QkvH66IRU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=IWwgX4r7iXvqMBn0Zie/nBXKyXpx+jkwpyQ7QfXE/AvWn31cRQpbD4z8K4HqCX9XN
+	 ACjunJLN8Hk/3Grbputzcbo4HwZsgXzSpowR4M9MBHUnNYC35W3A99PCyc+XaTbevs
+	 3zwu789nNxAON9JVYHJ9MydwQrJIu/dfg/GoYuCmwH/dJAAgQtJUy7YjHI2sb1+dgL
+	 3yMtVbuDTdUc4FcfPRy+3uu6AK5OlgKn0dS+WQoVzipTK5LYI4NcT4YaD6+j9yvakf
+	 giQk/Ftp+I4TxrcP30V+V+QOP+OT/Mec5vfblODXdyRsTtEySsUDcVFkAqqKbDAolO
+	 OBoKyvaRzJS+w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 64AFF579A5;
+	Fri, 25 Dec 2026 14:12:13 +0000 (UTC)
+From: Bobek Brzeczyszczykiewicz via B4 Relay <devnull+admin.roadbobek.com@kernel.org>
+Date: Sat, 26 Dec 2026 01:13:22 +1100
+Subject: [PATCH v5 1/3] usb: musb: sunxi: Assert reset before deasserting
+ on init
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,49 +83,85 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 13:43:29 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-usb-sunxi-reset-fix-v5-1-e1f66b70555d@roadbobek.com>
+References: <20261226-usb-sunxi-reset-fix-v5-0-e1f66b70555d@roadbobek.com>
+In-Reply-To: <20261226-usb-sunxi-reset-fix-v5-0-e1f66b70555d@roadbobek.com>
+To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Felipe Balbi <balbi@ti.com>, 
+ Hans de Goede <hansg@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
+ Kishon Vijay Abraham I <kishon@kernel.org>, 
+ Andre Przywara <andre.przywara@arm.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ linux-phy@lists.infradead.org, 
+ Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798208001; l=1559;
+ i=admin@roadbobek.com; s=20261117; h=from:subject:message-id;
+ bh=5xUxniYj9t/qtCmiwvx8EeuUlfNsD71iFitOONmG7ek=;
+ b=9i3sPBGJ7DqF1v8/1Ho47/GOM6nBWTN6PSNxh+0NGPcRkMXoQLTh9rdDiND1xDAssFkXMe0mS
+ lKJrwZlhY2gB76VdCovI+fQy18y/kF3ka879obvt20VKeBHne5hfVNf
+X-Developer-Key: i=admin@roadbobek.com; a=ed25519;
+ pk=TcWSTwITMylwCZLYbw80sv2LQx1zButqiT90TFVvhas=
+X-Endpoint-Received: by B4 Relay for admin@roadbobek.com/20261117 with
+ auth_id=1548
+X-Original-From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+Reply-To: admin@roadbobek.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: gadget: aspeed_udc: commit message mismatch and unnecessary
-  wake_work
---
+From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 
-commit e93c8dd023586bb5a9ef0cadee9d4c8a2cd512e3
-Author: Cong Nguyen <congnt264@gmail.com>
+When a bootloader such as U-Boot (for example with
+CONFIG_USB_MUSB_HOST=y) initializes MUSB and boots Linux without
+stopping USB first, the controller reset line is already deasserted at
+probe time.
 
-usb: gadget: aspeed_udc: cancel wake_work on remove
+In that case reset_control_deassert() in sunxi_musb_init() is a no-op
+and stale MUSB register state persists across boot. On Allwinner A33,
+MUSB stays wedged in a_wait_bcon with DevCtl=0x99, Power=0xf0, and a
+frozen Frame counter even across hot-unplug and replug.
 
-This commit cancels udc->wake_work in ast_udc_remove() before calling
-ast_udc_cleanup().
+Assert glue->rst briefly before deasserting it when
+SUNXI_MUSB_FL_HAS_RESET is set so MUSB starts cleanly.
 
-> diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc=
-/aspeed_udc.c
-> index cb0da726e45c7..dc55bea6ded9b 100644
-> --- a/drivers/usb/gadget/udc/aspeed_udc.c
-> +++ b/drivers/usb/gadget/udc/aspeed_udc.c
-> @@ -1473,6 +1473,7 @@ static void ast_udc_remove(struct platform_device *=
-pdev)
->  	}
-> =20
->  	devm_free_irq(&pdev->dev, udc->irq, udc);
-> +	cancel_work_sync(&udc->wake_work);
->  	ast_udc_cleanup(pdev);
->  }
+Tested on an Allwinner A33 Q8 tablet (Laser MID-786).
 
-[Severity: Low]
-Can udc->wake_work actually be scheduled, or can it be removed instead?
+Fixes: 132e23775779 ("usb: musb: sunxi: Add support for musb controller in A31 SoC")
+Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+---
+ drivers/usb/musb/sunxi.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-In ast_udc_wakeup(), the only path to schedule_work(&udc->wake_work) is
-gated on udc->wakeup_en, which is never set in the driver.  So
-ast_udc_wakeup() always returns -EINVAL, and the post-remove
-use-after-free described in the commit message cannot be triggered.
+diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
+index a17b1c150626..cc13b5d4beb8 100644
+--- a/drivers/usb/musb/sunxi.c
++++ b/drivers/usb/musb/sunxi.c
+@@ -9,6 +9,7 @@
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/extcon.h>
+ #include <linux/io.h>
+@@ -239,6 +240,10 @@ static int sunxi_musb_init(struct musb *musb)
+ 		goto error_sram_release;
+ 
+ 	if (test_bit(SUNXI_MUSB_FL_HAS_RESET, &glue->flags)) {
++		ret = reset_control_assert(glue->rst);
++		if (ret)
++			goto error_clk_disable;
++		fsleep(10);
+ 		ret = reset_control_deassert(glue->rst);
+ 		if (ret)
+ 			goto error_clk_disable;
 
-Furthermore, ast_udc_wake_work() only sets USB_REMOTE_WAKEUP_EN in
-AST_UDC_FUNC_CTRL under udc->lock, which ast_udc_wakeup() already holds.
-Writing AST_UDC_FUNC_CTRL directly in ast_udc_wakeup() and removing
-wake_work would be simpler and avoid workqueue teardown altogether.
+-- 
+2.53.0
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225133436.1077=
-014-1-congnt264@gmail.com?part=3D1
+
