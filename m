@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798207935;
-	b=hd3x4PxpRj8AM55jnfn+3eWc3C61foJ7Gw86dNz3OkUeBOHSTnVQRWssj938QPTrS7sh
-	 /jOlH6OitYGqob+85mHdEqYqM7xwE7HrVBlak2kQW/QyVDB6TxAoqtIcnmdJgClrwW00T
-	 lpa327C1m7lymgumIFaBmC1PTnoef8w3mtp2waap94P30bzau9PqhzfXNyR8Sxdm9R8KW
-	 W95DTGcI+PkMdDs7H3q6meyBk7I4ExFdwK82te1UpyH57WBKII8AVe3d8V/onRL/pI6Nj
-	 yXnLH3zk930PUQZbM/REQK7p5Z592O8bbi+rr7+XVDfvrNxyk/0Fr5JMBHcJsCy6Igg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798207935;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=op0saHtB19+3sgEC6weHO9Q43JK6rouUNr0WcAfWZwA=;
-	b=UOetmX7SWx9Ax5+fh2ekJaLJDkdMbVcba7naU+0SmNXXNZZdZHQPJsR0k+eftuTudlL3
-	 9eiMdjw3Mfa31ri2ZhHrt3nEb+2irSNKFjJfkQ9EPXAn/VGkkl+ZZO9t+aBAGk08D8y1Z
-	 /dZSdNjT1NuA3pc2hmWWMXqGdoQPfEt/w/UChasm39MqHd054Ggt3ZgIv7g5xi22ie2kL
-	 0fdmfOzSAsfj2edXQz6tiKgJ+b8AszYhHVPptOjcR4kSsgtCR6Le8wZGYTO7npfvfqHoS
-	 m440irJicAoow+GJmlYTrIQCe3K9ArSxcB86lqyypUjydxB+gYCeYPAeKQKgOYSGcmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiVWyW5+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798208022;
+	b=COZ3+5LQ34gNcWFEaLfkfglyRG55Gq2JsaVNrUyV2PKDZ4mmtm3+tM3EdaE7SlcTFN/R
+	 ZWk4g+V31zfGTSFht9ZrJHJw6VUQadatbqjzkDcI0HlkX7mx61w61buc2GA6evX4I6Yz8
+	 GrzMUkqkWN7O9dfqw5mRo4w1brHqwuCMWX2TXr+IRawehTF01gJgQNzU4Rb/dpEFRxWeU
+	 3a87Y4BdqFPxCrp2CGC9gr24VxxBFNCXZD5M0TO269kCkJ44gI7kK2iFEKotypOZ4m6N3
+	 mzPDkMLP9SMNHcewdfKkL1CdANoTlFrDQROX6MAMxNGCIxRnQe2QCTOXGZz9cbsQzuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798208022;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vAlVoJHeI4BNHoXE3MleGWfNLjoE5GiG3I6Kd/RrrAs=;
+	b=nlVKK46hH6coBrdE5EnrUzhG9D6dw66/Kix/bBSuAy4rP4jA6DUo7af/oJTSW6E9iAKm
+	 0WUrUjHAETqTtnC+5/iap9yHm8mkU+TyZVEcIP25cKO6kShrA7KMxMU67PQmhk8WyHSr4
+	 SQrI9Jie9tQSkIlxy0xBJwN2CZ4N9o55yDHZKhMso0RwVS/g/KBdRXTgwbaGulGCNohP2
+	 1qp4APWMH7VsZ6O+azes36Pg0LOH7ZzBCx1capC4Wt2rIGQ7BE44pltfrWi10WQDCV3ki
+	 BYj+CedxXOrWExE6dQv8theFvRjbO/jBkB29X/SLaD3inN0e8hPTon+izLoxu21H6uw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGsb9Ewg;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF6E606A329;
-	Fri, 25 Dec 2026 14:12:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DECD606A31A;
+	Fri, 25 Dec 2026 14:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiVWyW5+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798207935;
-	b=R69PhBxt++Q5Jsr6skTi/yNI49juFLErNV/4RU7plWZS1XdzjZaStm5tncAf7taz8UGW
-	 oGsJG9tyN0mgLOS7N9Qc2KjoZiM6JnulmV93Sq51t/ZHOL2qbl4U2+eRljr10Rur9sMR0
-	 r+5DQGNcdbo2KlpwTDVZ7RybwI5rPMku/VXkAY+rRVoeOttih+wdld5aBJ41+3k64/xME
-	 niwPfoefji3H1Cgg5/v7tvZaCjdO92s8ZQ1Lwv4o2rprM/32NRnoiLEtOFbyUEo2Fzl7r
-	 EB4GmUknd0YTw8SbychzzC51d7uZtg6S+9DUCxXcl1QpqGm8vMwQX7VmkjXmbXJaNsg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798207935;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=op0saHtB19+3sgEC6weHO9Q43JK6rouUNr0WcAfWZwA=;
-	b=cWPFXiEfbuK/DOqWYsbvQOlyxbqGLNr60lHo3kQXwF6bNBVaAMS/teer659L4OODvgaK
-	 D71mlbA20Ft77pgWH8V0MczI/cLsvycFTEJ5lcQkJj1UHWS8NC6yiIqjV0OUSIpTsmIRI
-	 /rBbFjkAU/Qac+sfYGzN0fAyyDnfp+VEYVD10jihT+s5Gk/7ETkAlSMo+OUwboUZtvcGV
-	 BXunlTO+iUiyWlVSFNgvpRHsTw2d4W4QDqaG7PeiyuO/yBk88jzXAiJKWhczvUfvoAXwF
-	 AGukiOHR0c52lDDUkvKktv664a20EeJxhAOG1NSUbMeQOJ+rSOiSVlUEAT6oMwXtQiQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 671D61F000DD;
-	Fri, 25 Dec 2026 14:12:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGsb9Ewg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 493D71F000D9;
+	Fri, 25 Dec 2026 14:13:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798207934;
-	bh=op0saHtB19+3sgEC6weHO9Q43JK6rouUNr0WcAfWZwA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iiVWyW5+t8I81xRo2K9JES16W/UidmyyVQCXq1sgKUtnQ1lVzs2JgqI+ivvzimK2A
-	 RLfNyrHDhW8kVxDVM+kN7FN+aO5c1UQdzPLpzUz9LV0kWrLHE4kAts27bNXgj3x0mD
-	 DofyLaUd5+18lLIff2dnYZcJMXFfhErjq5+lKEEeMNs+Te5f9na6JOltphfMY+0Hnj
-	 B7w/+xOnU4zJzCzsoLlRtBHv1H/5jObKSLx6efHnJ8XwWu4oZ3f/5/dFxNDP7jsBuh
-	 kwLvOXy5VmGk9yqLHieTVdRHfHd/hszJ0OZJVmJ5rWeYbOjM3YHKxZI9jWGFcMh8dc
-	 FAnzGGl2UwbrQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EB45C579B5;
-	Fri, 25 Dec 2026 14:12:13 +0000 (UTC)
-From: Bobek Brzeczyszczykiewicz via B4 Relay <devnull+admin.roadbobek.com@kernel.org>
-Date: Sat, 26 Dec 2026 01:13:24 +1100
-Subject: [PATCH v5 3/3] phy: sun4i-usb: Fix phy2->clk2 reference imbalance
- in sun4i_usb_phy_init()
+	s=k20260515; t=1798208021;
+	bh=vAlVoJHeI4BNHoXE3MleGWfNLjoE5GiG3I6Kd/RrrAs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nGsb9EwgV+NjmpbW5Ae1vbEZQkVelmXG1915646a7TAgJbJw4OG8u7OuRRgJm8ms3
+	 tRyUhPkN75IpnFwkLQXIb6fYme+0ZZzZD+QqPRYEvkCKozxiz6bTH/EENzoSSgYotQ
+	 2nMe9+zNxMp8+V8aI1PtUoL93OJZjpcP24Ywh8Z/hMhiLCbNjOIu56yXLXOU8NkSYN
+	 yJpCWtGrqpYtuzoJTfyVzF2Jvmbwo2psuGvvH7RKbtXIQnzOMR70zE2GYIW0Zuk5/6
+	 /UGKvEq1XSFSVw1RzSIP9qRlw7yLwL6CJGtAjzFR0n/6Ue/pPUM4KE8WZHNYOaHn9w
+	 IiXLfEjVxZOag==
+Subject:
+ Re: [RESEND PATCH v2] nfc: nfcmrvl: fix skb leak in nfcmrvl_usb_nci_send()
+From: netdev-bot+sashiko@kernel.org
+To: dmantipov@yandex.ru
+Cc: david@ixit.cz, 25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn,
+ 26031212468@stu.xidian.edu.cn, oe-linux-nfc@lists.linux.dev,
+ lvc-project@linuxtesting.org, linux-usb@vger.kernel.org,
+ netdev@vger.kernel.org, syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com,
+ kuba@kernel.org
+Date: Fri, 25 Dec 2026 14:13:40 +0000
+Message-ID: <179820802083.179043.15728231442495961957@kernel.org>
+In-Reply-To: <20261221135756.427301-1-dmantipov@yandex.ru>
+References: <20261221135756.427301-1-dmantipov@yandex.ru>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,72 +65,190 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-usb-sunxi-reset-fix-v5-3-e1f66b70555d@roadbobek.com>
-References: <20261226-usb-sunxi-reset-fix-v5-0-e1f66b70555d@roadbobek.com>
-In-Reply-To: <20261226-usb-sunxi-reset-fix-v5-0-e1f66b70555d@roadbobek.com>
-To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Felipe Balbi <balbi@ti.com>, 
- Hans de Goede <hansg@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
- Kishon Vijay Abraham I <kishon@kernel.org>, 
- Andre Przywara <andre.przywara@arm.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- linux-phy@lists.infradead.org, 
- Bobek Brzeczyszczykiewicz <admin@roadbobek.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798208001; l=1226;
- i=admin@roadbobek.com; s=20261117; h=from:subject:message-id;
- bh=GLxa3Fjus1j6ZfHOPQlZuxkiaGTAMM5sFRXCFjcZrKs=;
- b=Tzz9Xa2WgPSTam518EH2Nv4hvEC/6TdLC5VkiZYSXzmFHzQuXpxuZArJHgQBm7ZNH8gabLBWi
- LCsMArYfj1mB6h4FAEEnZlUYZSSuAf2mwa0TUj0HJTkXAiRe9pTid3L
-X-Developer-Key: i=admin@roadbobek.com; a=ed25519;
- pk=TcWSTwITMylwCZLYbw80sv2LQx1zButqiT90TFVvhas=
-X-Endpoint-Received: by B4 Relay for admin@roadbobek.com/20261117 with
- auth_id=1548
-X-Original-From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
-Reply-To: admin@roadbobek.com
-Content-Transfer-Encoding: 7bit
 
-From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-In sun4i_usb_phy_init(), the needs_phy2_siddq path enables phy2->clk2
-to access the REG_HCI_PHY_CTL PMU register for PHY2, but then disables
-phy->clk2 instead of phy2->clk2.
+Critical: 0 · High: 2 · Medium: 0 · Low: 1
 
-This leaks a prepare/enable reference on phy2->clk2 while prematurely
-disabling phy->clk2, causing a clock disable/unprepare underflow when
-sun4i_usb_phy_exit() later runs.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Disable and unprepare phy2->clk2 instead of phy->clk2.
+- [High] The fix is incomplete: TX skbs placed on the `deferred` anchor
+  still leak whenever those URBs are dropped without being submitted.
+- [High] nfc: nfcmrvl: recursive txlock deadlock in
+  nfcmrvl_usb_nci_send()
+- [Low] nfcmrvl_tx_complete() (drivers/nfc/nfcmrvl/usb.c:148) now calls
+  consume_skb() for every completed TX URB without checking urb->status.
 
-Fixes: b45c6d80325b ("phy: sun4i-usb: Introduce port2 SIDDQ quirk")
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
----
- drivers/phy/allwinner/phy-sun4i-usb.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+--
 
-diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
-index 0e9593b8de59..be84c799237b 100644
---- a/drivers/phy/allwinner/phy-sun4i-usb.c
-+++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-@@ -318,7 +318,7 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- 			writel(val, phy2->pmu + REG_HCI_PHY_CTL);
- 		}
- 
--		clk_disable_unprepare(phy->clk2);
-+		clk_disable_unprepare(phy2->clk2);
- 	}
- 
- 	if (phy->pmu && data->cfg->hci_phy_ctl_clear) {
+nfc: nfcmrvl: fix skb leak in nfcmrvl_usb_nci_send()
+
+On error paths in nfcmrvl_usb_nci_send() (missing bulk endpoint, urb
+allocation failure or urb submission failure), the skb is now freed with
+kfree_skb(). nfcmrvl_tx_complete() now uses consume_skb(). The
+tx_in_flight increment moves under txlock and happens only after
+usb_submit_urb() succeeds.
+
+Closes: https://syzkaller.appspot.com/bug?extid=6ff33f5523299c56d363
+
+> diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
+> index c9a6b59606cf2..383b6d1385d0b 100644
+> --- a/drivers/nfc/nfcmrvl/usb.c
+> +++ b/drivers/nfc/nfcmrvl/usb.c
+
+[ ... ]
+
+> @@ -159,7 +145,7 @@ static void nfcmrvl_tx_complete(struct urb *urb)
+>  	spin_unlock_irqrestore(&drv_data->txlock, flags);
+>  
+>  	kfree(urb->setup_packet);
+> -	kfree_skb(skb);
+> +	consume_skb(skb);
+>  }
+
+[Severity: Low]
+Should nfcmrvl_tx_complete() check urb->status before choosing
+consume_skb()? The commit message says consume_skb() is used "to denote
+successful completion". This handler also runs for TX urbs that failed or
+were killed.
+
+usb_kill_anchored_urbs(&drv_data->tx_anchor) in nfcmrvl_suspend() and in
+nfcmrvl_usb_nci_close() completes in-flight urbs with -ENOENT. A stall,
+protocol error or disconnect mid-transfer completes them with -EPIPE,
+-EPROTO or -ESHUTDOWN.
+
+Those NCI frames never reached the controller. After this change they
+are reported as consumed rather than dropped by the kfree_skb tracepoint
+and drop monitor.
+
+Would something like this match the intent better?
+
+	if (urb->status)
+		kfree_skb(skb);
+	else
+		consume_skb(skb);
+
+[ ... ]
+
+> @@ -237,11 +228,12 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
+>  	usb_fill_bulk_urb(urb, drv_data->udev, pipe, skb->data, skb->len,
+>  			  nfcmrvl_tx_complete, skb);
+>  
+> -	err = nfcmrvl_inc_tx(drv_data);
+> -	if (err) {
+> +	spin_lock_irqsave(&drv_data->txlock, flags);
+> +
+> +	if (test_bit(NFCMRVL_USB_SUSPENDING, &drv_data->flags)) {
+>  		usb_anchor_urb(urb, &drv_data->deferred);
+>  		schedule_work(&drv_data->waker);
+> -		err = 0;
+> +		spin_unlock_irqrestore(&drv_data->txlock, flags);
+>  		goto done;
+>  	}
+
+[Severity: High]
+Can nfcmrvl_tx_complete() run while this lock is still held?
+
+The patch now keeps drv_data->txlock held, with interrupts disabled,
+across usb_submit_urb(). nfcmrvl_tx_complete() is the completion
+handler for this urb. It takes drv_data->txlock unconditionally to
+decrement tx_in_flight.
+
+For host controllers that do not set HCD_BH, usb_hcd_giveback_urb()
+calls urb->complete() directly in the caller's context. Some of those
+drivers give back the urb from inside their .urb_enqueue() method:
+
+  - renesas_usbhs: a short bulk OUT transfer can go through PIO, for
+    example below pio_dma_border (64 bytes by default). In that case
+    usbhsf_pio_try_push() finishes the packet immediately, and
+    usbhsf_pkt_handler() calls usbhsh_queue_done() ->
+    usb_hcd_giveback_urb() before usbhsh_urb_enqueue() returns.
+
+  - r8a66597-hcd: when the FIFO is not ready, packet_write() calls
+    finish_request() -> r8a66597_urb_done() -> usb_hcd_giveback_urb()
+    with -EPIPE.
+
+In both cases nfcmrvl_tx_complete() is entered from within
+usb_submit_urb() on the same CPU. It then spins on txlock forever with
+interrupts off. With lockdep enabled this shows up as a recursive
+locking splat.
+
+The NCI commands sent during bring-up, such as CORE_RESET_CMD and
+CORE_INIT_CMD, are well under 64 bytes. On renesas_usbhs this looks
+like a hard lockup on the first small frame sent after the device is
+opened.
+
+Before this patch, nfcmrvl_inc_tx() dropped txlock before
+usb_submit_urb() was called, so this could not happen.
+
+Could tx_in_flight be incremented under txlock, together with the
+NFCMRVL_USB_SUSPENDING check, and the lock dropped before
+usb_submit_urb()? The counter would then be decremented under txlock
+only if the submission fails.
+
+nfcmrvl_suspend() would still see a non-zero tx_in_flight while the
+submit is in progress. A failed submit would no longer leave the
+counter elevated. And the driver would not call into the HCD with
+txlock held.
+
+[Severity: High]
+Does the skb still leak for urbs that take this deferred path?
+
+Here err is 0, so the new kfree_skb() at done: is skipped. After that,
+urb->context is the only reference to the skb. Only nfcmrvl_tx_complete()
+can free it, and it runs only if the urb is submitted later.
+
+nfcmrvl_play_deferred() has the same submission failure pattern that
+this patch fixes in nfcmrvl_usb_nci_send(). In both loops the urb is
+freed but urb->context is not:
+
+drivers/nfc/nfcmrvl/usb.c:nfcmrvl_play_deferred() {
+	...
+		err = usb_submit_urb(urb, GFP_ATOMIC);
+		if (err) {
+			kfree(urb->setup_packet);
+			usb_unanchor_urb(urb);
+			usb_free_urb(urb);
+			break;
+		}
+	...
+	/* Cleanup the rest deferred urbs. */
+	while ((urb = usb_get_from_anchor(&drv_data->deferred))) {
+		kfree(urb->setup_packet);
+		usb_free_urb(urb);
+	}
+}
+
+Two other places call usb_scuttle_anchored_urbs(&drv_data->deferred):
+
+  - the failed: label in nfcmrvl_resume()
+  - nfcmrvl_usb_nci_close(), which also runs on disconnect through
+    nfcmrvl_nci_unregister_dev()->nci_close_device()
+
+usb_scuttle_anchored_urbs() only drops the anchor's reference. That is
+the last reference, because nfcmrvl_usb_nci_send() has already called
+usb_free_urb(). The completion handler never runs, so the skb is never
+freed.
+
+The trigger is nfcmrvl_suspend() setting NFCMRVL_USB_SUSPENDING. This
+happens on system suspend, and on autosuspend when tx_in_flight is 0. An
+NCI send in that window anchors its urb on the deferred list. The skb
+then leaks in any of these cases:
+
+  - usb_submit_urb() fails during resume, for example with -ENODEV after
+    an unplug
+  - bulk urb resubmission fails in nfcmrvl_resume()
+  - the device is closed or disconnected while urbs are still deferred
+
+Should nfcmrvl_play_deferred() call kfree_skb(urb->context) before
+usb_free_urb()? The usb_scuttle_anchored_urbs(&drv_data->deferred) calls
+could also be replaced with a usb_get_from_anchor() loop that frees each
+skb.
 
 -- 
-2.53.0
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221135756.427301-1-dmantipov%40yandex.ru
