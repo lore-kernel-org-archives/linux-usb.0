@@ -1,69 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798178526;
-	b=Q1UmXfdQ5ix10sm2isZFDfpPH3C08qPqyTQA69Hx7DvmaZI65OntGG9zOjXqNbd3jfUF
-	 2+6EP4ibt16MYVWCRWTAIpaINRxK3kDAoni7NZ0BI1oSmfg4lHneQi2o//Njqh6FYc5Il
-	 OaTbaZ6BWyMAXONf+jrO/FA2RxJSp/KGkv2yUuKSRuSD5QctCg2OyZ89TY0UbupN516rH
-	 03zJbzTwFEecH5m0v6rp8Sras4moFZHDM//denXxp2vI+SZISO98SeEnRrzfauUG4xp+m
-	 5yIUc3Inrs8ZZjEjcuyngnNn1ZQrI6kSnK2Qpml68saLW4tdc6XeUo+lbccRfUDxrIw==
+	t=1798178689;
+	b=5XyuOg5MrSpxVptTDCJXWqhcT/Qe9CUH1DRFdj0cAMkNuXO/yTv7HiMu8hQDUb8DZl/U
+	 0CgCS6hhksy8t+GjD2L5fI/uDr0C5HyyUUg1x1lgX/Ds9GZRaJTGm+vnmpkCyELZN+Igo
+	 /1GKQWOyMdk5yr9agISPszGreSQGn4zydXvB6tVHgJ4/KPW3IbrVqjM3mi9AlJ9LQaFMc
+	 Vh0uvAghEslvhnYngv5TGeb0qyT5R4kxymno6hoayOoktmPsVtopMyx9eXrJO0kdG8Bxg
+	 2er7ijgewe+OodQS7QMylzF1TJ3HEZJqKIw2FVXuRRMJXlRzhuIUlzmBxtkTH72u61g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798178526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178689;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
 	 In-Reply-To:References:Message-ID:Date:Subject:From:To:Cc:
 	 Content-Type;
-	bh=q3fVvDvtqxCAfDWXxoGpKwYOL3jch/L/FB74w1s/QZI=;
-	b=pmYYJEA/gl/7DtDMEO/QVEAuXrApPam0GiQVn+Jjpo1HK7FRQCwLw9m0fQnRpzXNYa5T
-	 Qbw3xjV6BOvXCKTbssFcbc3viZ0VPkt/oL5NR5JWX910wQ5Sj0mH8to4CwqZsrON9E1E7
-	 70Kk6TpEQYTyHTkGs5pAmK5ijV49bRJ+XcD19e7nsQLaCHlfoIM5JsVBvrjV0Sad07mKW
-	 LFE6k3iCwG1OA9ACR6D7u/+0pRsoTdKyQHQVkULga49ebliMeiw/jE+aCBojrscSKi+Hq
-	 94A5Cac4GXAWSinmmBdIlcjWRyxWuFZQ5um0dWKWR5w35x0MLNya1zS8ib7qLuIr48Q==
+	bh=3hZTGWzV4ePth2EHTPGQGvGOrRkbpihIw+t/Ew18aoA=;
+	b=wOPYfE+skf7epAbzdZ+t3WOjl0DcGMnD0lRC7ERKKnxH4HJ+E1dp7XHbsKY66KoRwYlI
+	 +eLcvIPQyRARU00PNvNNGQfcbKSFPoZpU8E+Pm3KeQOXzU/9TpjEdrU1cT3URTisHyWR8
+	 rSVuh4+t0DPADk9XgNvoUNK1HsXL71FJ0oEfxCgPDSMo51VFDxcwPVaew0V/MZswtw54W
+	 qmMgtlV/PjiNntQTizZnKkbYaY6LB/n5OIA7meLt5DX3Qgiy1Jsdlyr738Lz26cqtE4Ec
+	 BP7VmQ4d+g28A16dzbW0Cmg4Z7GNA5j6fF4CGiLvPENFcNr8tqHQ9YAdRUb7VKfPgDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rohithkollalsi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jnELQPGX;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qh4Xwwpw;
 	arc=none smtp.remote-ip=209.85.167.200
 Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72A2606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 06:02:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B72A2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7774D606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 06:04:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7774D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rohithkollalsi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jnELQPGX
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-5804db92640so3783457b6e.2
-        for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 22:02:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qh4Xwwpw
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4f8281066c4so3561769b6e.2
+        for <linux-usb@vger.kernel.org>; Thu, 24 Dec 2026 22:04:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798178524; x=1798783324; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798178688; x=1798783488; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:date:message-id:references
          :in-reply-to:mime-version:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=q3fVvDvtqxCAfDWXxoGpKwYOL3jch/L/FB74w1s/QZI=;
-        b=jnELQPGX5bQtU9q8NW1YXWizv3JAf9vZqd6lMkcXu5pVIdpJKAUx0sCfaSz7D4v0Y1
-         DsDT1vCQ0xvJ0U3rNtEv1lbqVVBy4ciHN/IZRddlFHt+8+6EP4hnAncI4jJKnTvHe746
-         czVEpVefv3Uf1dxPr2DFKiABglTldv+zxMJJ5hFxbTSliPuFDIDWR9WqKzoMpiHUGXwn
-         7gNrYq0XDvKX8/H9HyrwqkmWdJGEwDU6z19xDmyLsl14qvhufNQjlIcus9tzXiqFussY
-         Fy6yV3kBc/UWpe7CEoBKV0RE5mja2Dv/NUyRM4C4yfEFJjyrdRqkXSDgJtStCqjYqxb7
-         cveA==
+        bh=3hZTGWzV4ePth2EHTPGQGvGOrRkbpihIw+t/Ew18aoA=;
+        b=Qh4XwwpweaoILBo4KO22RQEDl4tObPqVo9XKTci+AlgsEr/+sNUaR4UTnotzlNQxmT
+         RkYBSmfhesJ1G5XL1HmNlGbIFc1TmJlIz+yGoAyE+7lExYuWbb76j5y0u1Cxmf2tiwjN
+         7xZob+H27iJ7Zv9RmVUY5SXw+YXWrCn2hCLhDVsFXjh/bgXJC/8XQ4r044VpzaLObHd4
+         qsSQCvkMsx1g5EZD9rT5WKZjXta4WtQjLMLdeSr2r5lE1iDBIi92vRRbtM+vwb5tUMh5
+         nDmDwhp+MImxKpMawf7+rBWrbeluJGVKNulJYCXwYkvUtcOyC+i4NrJj676aXbl2jWap
+         +oEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798178524; x=1798783324;
+        d=1e100.net; s=20260707; t=1798178688; x=1798783488;
         h=content-type:cc:to:from:subject:date:message-id:references
          :in-reply-to:mime-version:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q3fVvDvtqxCAfDWXxoGpKwYOL3jch/L/FB74w1s/QZI=;
-        b=lXenezVggcfDDT5cXA9p4RQpK9Kxy9BKqpg7SahP0baE8jcZdYR04gKOvne4hltnzH
-         ITBuaKWYr4FztZ+uUQKoqjdAOPhLbuBqqgrcY2OQe5/myDnwIxDMPVhOlIKj817LTj2o
-         tXThStwJd2LiHeHShfHmxer+bKXSSswW/vlfTWeuWk76dtugOU64Hbl6d5vz2XEstviT
-         HmjWGO3x2uQQhf0eql1iaQ3mwFCbUp1Pa0EiFUUa9ndkny1zIWl7vqmjwjsPJD4X/qgy
-         Ohm+6WFBfwUpleNZKuGcmsmizVymdgKywo8NpksBejAL8kLNYrrfX6VWUUR/RXIQtpWh
-         aB3A==
-X-Forwarded-Encrypted: i=1; AL+hErGBW0JzXx4eqPNCJj71u2Ly9ZA563NbbwcLlL/DN4WRAVmsPSz+AWmEVJvfBnZP/ocKyuerWgyuZig=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMCxesIYs4cZG8dfczhQDw3tuzmsOAflnIA/iybqQwIDF/mMDw
-	gDLTg0TfrNU9AbNR4cBJDR28nHb0HcTEUKhKKkkCJLUmqB3+wvnwzhKXbGKAckw1YfwUWVBfzgP
-	xJSO2oUuFzwlXE86hVT4iYP+t0Qgp57/EhgJD4g==
+        bh=3hZTGWzV4ePth2EHTPGQGvGOrRkbpihIw+t/Ew18aoA=;
+        b=FoleZiTHoRQEZqIfIOlV7W0xyvoAO7Oluea7xvFd/S9tVQinpNiXvw74zV1IeVZ2IE
+         YAihmKPha6hKniuzxXW4R9sGnsHgzmiX1lihY+vkQfdUlqyxrV2uEhwXh923+kFbAZ6y
+         lvRhakQhOqdIq6z2bI9v69OsuYeHC/HaMOWqFD+7NdhrGkmGrRkZ9m3BarwIC17aFaM0
+         4fsyQT1eI0m1NgQyG5zKaXsonmWtLTIFZ8s3mCH9hE3JkHLYRIGcDJKOZ041RmvDwZBj
+         fkOlD+UQMmUYWeKIGRFbRK6keK+v5AA3xI6mkm8eyJ8pU2JfmoyL5jmIMft9N/BsRvU7
+         eigA==
+X-Forwarded-Encrypted: i=1; AL+hErECMgE8hNMvc/ik5brnCy+Bkl8LyHJpeYO+AlQN73WpCkJ0Qo6w53i4lnI72fv5sbulXr3EOWkZLJM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAYCubXbNVGdoKS177ZHI9tTCt6PC5AHF5pqxdFdaEq/av6yEp
+	eySdyKuqo7+eKQ0AvK+SE9Gk4xy7OxTSR8TuzDqeZD3co+Ba85rH6Yt2Vy7uRCo38ypA/szL0pi
+	On/VfMx4xlnpOhzXTegLIeVKb05uZHwqdOZgbEQ==
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,14 +73,14 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: from iony15.prod.google.com ([2002:a5d:9b0f:0:b0:9eb:4203:8059])
+X-Received: from jabiu33.prod.google.com ([2002:a05:6638:8621:b0:622:d691:50fd])
  (user=rohithkollalsi job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6809:153:10b0:58c:f9b1:98d9 with SMTP id 5614622812f47-58cf9b19b50mr1775714b6e.7.1798178524376;
- Thu, 24 Dec 2026 22:02:04 -0800 (PST)
+ 2002:a05:6808:2389:b0:4c4:3997:ef2f with SMTP id 5614622812f47-589a2727be0mr9926358b6e.17.1798178688105;
+ Thu, 24 Dec 2026 22:04:48 -0800 (PST)
 In-Reply-To: <20261224144037.1312-1-zeroxjacks@gmail.com>
 References: <20261224144037.1312-1-zeroxjacks@gmail.com>
-Message-ID: <18f469d73a5cfa50.3137322e31392e36362e3634.2b08ad.0000sendgmr@google.com>
-Date: Fri, 25 Dec 2026 06:02:04 +0000
+Message-ID: <18f469fd594f6866.3137322e31392e36362e3634.2b2728.0000sendgmr@google.com>
+Date: Fri, 25 Dec 2026 06:04:48 +0000
 Subject: Re: [PATCH] usb: gadget: f_printer: return the request to the free
  list on disable
 From: Rohith Kollalsi <rohithkollalsi@google.com>
@@ -89,24 +89,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
 	Neill Kapron <nkapron@google.com>
 Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-On Thu, Dec 24, 2026 at 04:40:37PM +0200, Ibrahim Zain wrote:
-> printer_write() removes a request from dev->tx_reqs, drops dev->lock,
-> and copies data to it. If the interface goes away during the copy,
-> printer_reset_interface() sets dev->interface to -1 and the writer
-> jumps to out_disabled. The request is then on neither tx_reqs nor
-> tx_reqs_active, so no completion can reach it and
-> printer_func_unbind() frees only requests it finds on a list.
+Following up on my earlier reply: my Tested-by covers only the test I
+described (dummy_hcd, KASAN and DEBUG_LIST, UDC unbind/rebind during
+writes). I didn't evaluate the unbind race raised in the Sashiko review,
+where printer_func_unbind() drains tx_reqs without dev->lock while the
+writer re-adds the request. That looks worth addressing, so please
+don't read my earlier "looks right" as covering that interleaving.
 
-The requeue matches the existing reset_printer branch just above it
-and is done with dev->lock held, so this looks right to me.
-
-I tested it on usb-next (190437dbf86e) in QEMU with dummy_hcd, KASAN
-and DEBUG_LIST enabled, using a configfs printer gadget bound to
-dummy_udc and the usblp driver on the host side. The test covered
-host-to-gadget data transfer and 40 cycles of unbinding and rebinding
-the UDC while the gadget was writing. I saw no KASAN reports, list
-corruption or warnings, and no regressions compared with the
-unpatched kernel. I did not inject a delay to hit the exact
-copy_from_user() window described in the commit message.
-
-Tested-by: Rohith Kollalsi <rohithkollalsi@google.com>
+Thanks,
+Rohith
