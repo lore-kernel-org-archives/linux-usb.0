@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798204648;
-	b=WJSWKvdMAC6eeqIjes3dc+FV0lNrP/b0O61Iq0TJn1Pl5EBbfXnGPfzUyVCewJD6a1FZ
-	 NW7QYNDK4LxkjofQGZDyagM8DeVMFgu3DjJ8Wyjj2zbtBt2V7qA/j4YOMUT995OUB0qDU
-	 E2Un06l3S5OdUF6plQY0GmWW6BY4553HG9LBqwokpDQmN9vsrYAtBGMEw8HZl5+SvSGaC
-	 WZ/pe8wRCFPIbbEXTSpCWfLtNw1Uvnu7d4B0wvAfLLpipevZ2pGXoo1UHzQjobmKsnMv4
-	 CZXFUUCiDWDObPhJziinJSmRFttZsJzA40fvGvi9/PF3N71KC+PE53a3dbCja9zl62Q==
+	t=1798205683;
+	b=NwMkRAxf6Y02+1IYmQP8m7ok9APlYJV1/YqquBcckq3qe+dC5qKjg5GTeOe/JCfH01l+
+	 /mgu7/fDZCV37/ZhaA6UKePckND3cS0BwjxM8vze9fjAUS941ts8DN4+FqLrmkOWvCHj4
+	 JkFfMWM7LbHWm6Rqpj3OYWlWJh5XBaEttZYhp66DT0Kg0O2F8YAYiobcuKsLik0bb+CCS
+	 OyBvzN3D+Xmpbuxm98IMMXKfo0Z/uGbjEIxPunCHUGJ0aelfBZ2d2edMkIw6nkO5fXqGM
+	 1zOFVflxSR/necasjp6R1utJ/tyNhvcict2lzteDzRuGWFVm0EBcepGeJXvlMMWOQzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798204648;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SRRQa7AErBiPLEYLBaDcqeeFkZIsEStKGLTrqG+a79U=;
-	b=fZz6Z0g4ol33jZQCwxnAj4WodxeEOfWrQHOwt2/xpO5x7U31X8Byjb+SyNswG4O1Qva6
-	 w8SHlGcmrqhq9xndhyxuDCgoQy7Aq1ul+7cCCt1/ZsLa9SxahWAIP7zqFqHucx9nvrD4J
-	 wcwduQlELk3Ix36ovOqjW7adpQFUW506kaJ9XhlPaBiwA6pNwC6elqt0DpsmOWIrkASOv
-	 Yocwad2JBAGX6jqYlrekQ2ykLaGpCQd3XijgKFtIdO3MVGB1rzjL4S5JHLSRyojwMvVsx
-	 K53rLSNtkiqsvjPt1KPTl1LjkbZgP+KgXWi79CAGRijlEKnJQuxKJYRoHxExwjbI3Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798205683;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=f3mi6loGYaT4U7dPD0YLP9W2z8Z8Ki7cSf4HORyr3QY=;
+	b=T5WkwIzpbctNyfOFAEakoaGX0ekeaAvnvkh10TkyxsPjf2n6zH88d9/k/OUXkdC0TfLt
+	 MkMZjGhPu+8cTv3SXETOrFj9NR7PnGOT8URYmvMpND8E5NDpdbysf6p2hA3C3d48oyZ/4
+	 9N1aT69iPtnJ3qNTxv47unL/SG/vmHFR3Cc1r3T3Y3ztQYvCc1SNZ8xOE/F7OH/iautE5
+	 6XubtjpnN2BAHjmFTZEwhccoJN+/XzboOZIr4ju4i8vHV6wYyR6DMDRQnPasCZ5pOm3x2
+	 9P/KnJ0f22uKqwNcGBrGp9R4H802ffztlpSz+nM5CDCZORTS3s5YAVBebrBMcGP5ayg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KROyEgFK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylHuU84T;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7E3606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 13:17:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80755606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 13:34:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80755606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KROyEgFK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D847E1F000D9;
-	Fri, 25 Dec 2026 13:17:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798204648;
-	bh=SRRQa7AErBiPLEYLBaDcqeeFkZIsEStKGLTrqG+a79U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KROyEgFKtERbj578rR/pfE31B7v60RmXY+ZdBB0TPXF26yIY2WiQEI+27QEGv+3zK
-	 z7nm+EzgxKDp7MTbr6cfxjkUe+3dUYzfRguiRFLDljfXCw7r/MnYUjhgqlKcXt5xJ2
-	 Ar/qcG2aYrGP1uPT6njyIeyfbsxhEa5tLhXS0apIUrqwgvc6CwLlhT1G/IBZnGiVdW
-	 qfQqSEBELEd2RD49mElcCYvAkGdqQUR7IMv5amBDpID3VrHrkR3wYqMs3aEw72nBKX
-	 3wfsm232BtYd/czuV9d5r3WnRoiC6XMDxmMIn3sHf7F3skeX5fQFUOckjZmQMMcG6J
-	 zvj+zRj70qfFw==
-Message-ID: <sashiko-outbox-288268@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: cdc-acm: Add DISABLE_ECHO quirk for Cypress
- CY7C65215
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Gerasiov" <gerasiov@avride.ai>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261225130922.1325638-1-gerasiov@avride.ai>
-References: <20261225130922.1325638-1-gerasiov@avride.ai>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylHuU84T
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38431138772so4257196eec.1
+        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 05:34:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798205682; x=1798810482; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f3mi6loGYaT4U7dPD0YLP9W2z8Z8Ki7cSf4HORyr3QY=;
+        b=ylHuU84TJBfUlFlBhuHeT/9DbmmKyh5fHGs1+s/6nDttmaysiCh+wl+uo3Pn01a60l
+         aLDBIfw7Xp0sIUH0mOezCdAIMKU027/8djSIVtfqu8P741aWfqah8pzt4bViOotJBOMT
+         Ah64v/yv2aQus52hsBmYQ0PtKMYM6/RIw99XcnCHZVPnkU0o3tgkEOzsA0Dl/mp2zPtU
+         Eu6ZOx3OIusED7zGCXMygnF1Rq5Pp15JCLQ2NB7V3wYgDSIVSU3qMGaFEP11tcdMWIBy
+         ohwMJtQQoMG5tIjGbs2jA9W80zJbhHUS9sXpv3CvJDWb1s78K1OyO7Mhfsc3tRR141s6
+         ff/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798205682; x=1798810482;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f3mi6loGYaT4U7dPD0YLP9W2z8Z8Ki7cSf4HORyr3QY=;
+        b=BGDSbWVYFTqTfOoZ9Z3zcGDEkALxZuSnQEnf9wf1W2+x3lFO6hBrdDtVKFq57BL6jR
+         mgkG0KsJFne4VUxf+j1pY3aPOnBUh2Rcd/jb0W1ElrhOc7cTDTv245m32q5/Cm5AApy/
+         s3lYtHMR3V8sVoFCUcEAKiSKRp6iIozOgVjjsNCmIOIeLP6qLEWaMnbx9XnlID27/mK+
+         LIrJVnB4eYQwm/20jTiNHu1T7j7SxVWzQc2Hrdr1PpHg2IySHNEIjHsfnislNPezWp8k
+         9lrO4s/0t2eVFAFDldYgagiG9MZtNceaVsqoKp1XcSNUZq1SAxrzVsWigWf4Ah2sTEbV
+         HB0A==
+X-Forwarded-Encrypted: i=1; AL+hErEJyVlqVeQbJnZaF/cFb7C2oAOuG7c7uL17WWYOuxiYxG940gJi4Ay7ZCsMMPFzzUdwz1I80GOjV4c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWDKSKpIPwuAlon5Tgu7AT/0qH/ELcUaZx8OWWUNdewRlD31lP
+	iO/GEqeQTbyJMncwAAiGhOk2p6KSWBb5Yn4y5nV3hxBA8DSbhrlPJG5W
+X-Gm-Gg: AZFdTZeN7QZ4uaBKd2rsqeXYzQSGlDK6ZJJHIe/AqiR25GXqBpNVfvQH5O9a00o/OhK
+	df6YqAcZPIjz6sJ2VIBr68ne1pSkqGfCwte3G960mpkp/biV8w1qL3mDWE3R6AvqXg5loH8Lp3+
+	nzsFFl68brhKxjafUcxj5J0niNAL7QsvIoYjiEYY1+Cn4TBvY0jcNwzCBx6ASdVYkgNJJUPQibm
+	00N3yHryrRlMqHRKnl1GoybFEhingtflSFjhU3DDAanm7MH4vYmFwocyTll01XSPaP4Xq8586FK
+	Njbeiuxrp96OQ4YkVg5RmmzlQ4n/NeHCFtdRAQIHXnxbMIqd8MDosV1xtS64M6By7W+3Wbgt6qx
+	qyeNCrnL/cpcBqcN4BS7kO95DzqtclLzf0zO+pZ2NptXF4NRFsXyLw+ByKpk1KqyXKSDMdEVTYt
+	i6DZBgJ9o77oWGLAIeNNjl0SQF+wen5LfG1i4LI2l9yuWCRsnq0DI8qHV8Mi5tDREs7tqVqFtNI
+	AI5aLBXtZoSVgUv9+xwiW0y5J81Mjk/oadBGQsx41PTUGMkwH6zojSt+vvRkVLkWfbUJjiqPG0M
+	l1H2zjRRUccu1ASV909jD9pU+AUpQi+KUYN6/Rlfr3emcQ==
+X-Received: by 2002:a05:7300:7301:b0:376:203e:7d7b with SMTP id 5a478bee46e88-38b181e9ac6mr15332066eec.2.1798205682425;
+        Fri, 25 Dec 2026 05:34:42 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm58089787eec.4.2026.12.25.05.34.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 05:34:42 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Neal Liu <neal_liu@aspeedtech.com>,
+	Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: gadget: aspeed_udc: cancel wake_work on remove
+Date: Fri, 25 Dec 2026 20:34:36 +0700
+Message-Id: <20261225133436.1077014-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,64 +99,33 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 13:17:27 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: cdc-acm: DISABLE_ECHO on CY7C65215 breaks ECHO UAPI and
-  misses TX hang
---
+ast_udc_wakeup() schedules udc->wake_work, which accesses device
+registers under udc->lock. ast_udc_remove() frees the IRQ and calls
+ast_udc_cleanup() without cancelling wake_work, leaving it able to run
+after the clock is disabled and udc is freed.
 
-commit ae0e2f5f63b3ff548593035a5ea6e654ffe272d7
-Author: Alexander Gerasiov <gerasiov@avride.ai>
+Cancel udc->wake_work before ast_udc_cleanup() in ast_udc_remove().
 
-USB: cdc-acm: Add DISABLE_ECHO quirk for Cypress CY7C65215
+Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/usb/gadget/udc/aspeed_udc.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-This commit adds DISABLE_ECHO quirk entries to acm_ids[] for the Cypress
-CY7C65215 USB-UART bridge product IDs 04b4:0005 and 04b4:0007, matched on
-USB_CLASS_COMM interfaces.
+diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
+index cb0da726e45c..dc55bea6ded9 100644
+--- a/drivers/usb/gadget/udc/aspeed_udc.c
++++ b/drivers/usb/gadget/udc/aspeed_udc.c
+@@ -1473,6 +1473,7 @@ static void ast_udc_remove(struct platform_device *pdev)
+ 	}
+ 
+ 	devm_free_irq(&pdev->dev, udc->irq, udc);
++	cancel_work_sync(&udc->wake_work);
+ 	ast_udc_cleanup(pdev);
+ }
+ 
+-- 
+2.25.1
 
-> diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
-> index 86e43d322ddf6..9ae153c98ed6d 100644
-> --- a/drivers/usb/class/cdc-acm.c
-> +++ b/drivers/usb/class/cdc-acm.c
-> @@ -1804,6 +1804,11 @@ static const struct usb_device_id acm_ids[] =3D {
->  	/* quirky and broken devices */
->  	{ USB_DEVICE(0x0424, 0x274e), /* Microchip Technology, Inc. (formerly S=
-MSC) */
->  	  .driver_info =3D DISABLE_ECHO, }, /* DISABLE ECHO in termios flag */
-> +	/* Cypress CY7C65215, TX hangs if line coding changes right after outpu=
-t */
-> +	{ USB_DEVICE_INTERFACE_CLASS(0x04b4, 0x0005, USB_CLASS_COMM),
-> +	  .driver_info =3D DISABLE_ECHO, },
-> +	{ USB_DEVICE_INTERFACE_CLASS(0x04b4, 0x0007, USB_CLASS_COMM),
-> +	  .driver_info =3D DISABLE_ECHO, },
-
-[Severity: Medium]
-Should DISABLE_ECHO be applied to the generic Cypress CY7C65215 VID/PIDs
-(04b4:0005 and 04b4:0007), given that it breaks standard tty ECHO semantics
-and saved termios persistence across opens?
-
-Unlike existing DISABLE_ECHO entries for fixed-function devices, CY7C65215 =
-is
-a general-purpose USB-to-UART bridge whose default IDs are shared across
-unrelated boards and adapters.
-
-Because acm_init() uses TTY_DRIVER_RESET_SAVED_TERMIOS, tty_init_termios()
-restores saved termios on reopen and acm_tty_install() then unconditionally
-clears ECHO.  Both default ECHO and saved settings such as "stty -F
-/dev/ttyACM0 echo" are silently discarded on every fresh open.
-
-This also leaves the underlying TX hang unresolved in acm_tty_set_termios(),
-where acm_set_line() is still issued immediately after bulk OUT, so any
-application that writes data and then changes line coding still hangs TX
-until a USB reset.
-
-Handling the SET_LINE_CODING-after-TX timing hazard directly in the line
-coding path with a targeted quirk would fix the hang for all workloads with=
-out
-breaking tty ECHO behavior on generic CY7C65215 bridges.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225130922.1325=
-638-1-gerasiov@avride.ai?part=3D1
