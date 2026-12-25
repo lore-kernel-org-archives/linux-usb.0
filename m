@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798197373;
-	b=ZMNJV+5x25lejQnA370idD8Px/fdpT8nf1SV7qSzyl0YAWcGFU4SgjRWhL6C8E8fugHa
-	 kQsUKwmsSuy3IKWvb7yJhtuQi48BYi02CODe9Ix99ujhcHUvulxPFI7oAmN7HnZaJFLgU
-	 EJPq4X8vvIXw8yUrWIRUkVWW+DYtpH0Xk+Kwt5qw3yib47ws1d1Fs8on0Xu6Sk6P5vpoc
-	 5BMnpzWebTCkUNbQxeUy7c6fCXZ5jQlBhOEx0aVFJK/zkSXtWCkkARdYumo+i6UPCJfXh
-	 lJXbRGZqc4JUcbeCJgoQq8/UQF3thEjv+KLwNosD0E25xtQGjZJ3ODSgqwZAyMr11eg==
+	t=1798201584;
+	b=cvhLk9wfXqKmt+VxRBryEoqHPMeWOb3DV/79gon1CTVF+NUre27TSha4QYQjDFthoKTC
+	 B9C6ilxb8LXpk7RkjOG9NWAyrvhEnIJ9iUxcXTbEqnkX0e4F1MX7dAz63x3XID93BI23N
+	 gy+J671mREaHidas1/6ccT5aK0x1MIEHm5OikPiwwIEyb6St7GAJzTETWha0jURdcYy3T
+	 4R3z+3qtVwhfhkzRoPqIuDUx16vkByImOZqvIDcIxGyTT1UxGf27uz3A8mKTxHw8/4yzV
+	 6heweWTyOJYeUlvQyri2Cji6CCI5JeuEKIt29rQBmPG82Hnbu7KKqNd6mMF8VNDZ0eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798197373;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bbyZiHtW8hBfI0mYCKGa1ck2gWa9rkMxyBzD8I18y8I=;
-	b=DwpnGF5OMxXINY41xouMGwfSccp2WTcAOvtfm2zvcFLy7h04dft0MF//qAo9zVWcC4Ar
-	 lXrOg3zJzDKnHBDoeX8HyHBqq/HjT9yaqZDt86Dv/OxaRWQ/7NiWYEqm8uOGuDsslAQkR
-	 AhLSVAXfebvycmIL3yn1Sy886V0l6XYi1uPLstF69u6EnL/zI02AWUcI4zhotnS84ePDW
-	 BHXwkkUTW1f+wciWgBobxz75H8QWbrLoA8xtYgRTJBnMZPqnY52MmfvNXiEFjFnP8DcqX
-	 Vj0iGdbQC/M/vL7mjD9nRfbH2IA/5xQb9rjvJC0Glx/KB/adA1zPaftEcqoM0Ksramg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201584;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AwLlgvHNtVgy1roIWHM4USYLEsWDJupy6dBudrTa+3g=;
+	b=43y3hyhqkSs0ki74Wo51KmTpkWzW4EZKSuTPHaQuF11Tjbk6hBuYxehRRjg/rAJrrGKz
+	 Qwz2EgCwZIX3Tg+VsI9UioLY6hu9sVBBjOXUWTMMXl2j3oAubPH8YqGB2rcttC+E1yyFL
+	 aM0boo7krfVCjtpYuZv7PWzl6dGpOPWHZ0rKRn/SURmYdOiNqP9Y0N7HeuwgpWn8WKIPO
+	 VP4UashT/DrGhGFpqA7HeP38olrSfk7einLmAZPFozgEQEZ0NgmHLcW7XK2DVgekbUpII
+	 T/yuyVi8w5THh5NShtKVwihoA/HVxQujjPxdKaMnafqK5huu0sTfnwwNrED9wFbO/cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZgGzUzA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bg8fUFSV;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A575F606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 11:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440D7606A31F
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 12:26:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440D7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZgGzUzA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 273B11F000D9;
-	Fri, 25 Dec 2026 11:16:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798197373;
-	bh=bbyZiHtW8hBfI0mYCKGa1ck2gWa9rkMxyBzD8I18y8I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RZgGzUzA8wn1dLp4PtgkRVkAfRIO3nCOl4UyXh4/jHTifZlcCH72E63yKsywv4KUp
-	 HzethOfzeBVMoAAOG4VokZ+Hez0TmPY4NzTie0BgzYb9JdliJ8HTZ0MbZiPTHKiZdC
-	 et/Z/LM4lXRbqXZTfsII9oI5S+LeIS2ue8mmR0KYw0jyPAwhUA0gmFJcsOT8JDKhY/
-	 Z0Ax5vMJZJzvRdBowtqdjvZjV4g53ZH7AwaazQtB9kSdtq5pHvqd6p9S21yGO1Xoll
-	 J6BJAuKC0H8MIHI4K73nxyhbK0NQvydLHgUQOQL+A3vLglCZ5/vGqWp/sFnVkG1Unr
-	 ve/j1ZlNU5HCw==
-Message-ID: <sashiko-outbox-288182@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: gadget: u_ether: Clear stale is_suspend flag on
- connect
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Malcolm Macdonald" <malcmacd@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261225-u_ether-stale-suspend-v2-1-4704321614a5@gmail.com>
-References: <20261225-u_ether-stale-suspend-v2-1-4704321614a5@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bg8fUFSV
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f715bcb8fcso21872985ad.0
+        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 04:26:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798201583; x=1798806383; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AwLlgvHNtVgy1roIWHM4USYLEsWDJupy6dBudrTa+3g=;
+        b=bg8fUFSVY+oSQ9nfXs/COh/XNBknMQQubwpKePbappMk5KBFjsMd99M7qEKV8IN8uM
+         ZNPWtm63TLq+cdwnEMSdUsixs5/qqgNnWTqWRZllPPdt9zXHiYZyGKjv5QKKfJRMxYcZ
+         DpunuQRQkJlxjtWau4d8BduiNDD78Oieh4AGsUgAj5FHxhE0sAYbueZGtkMBUjQ8n1fb
+         cBYgqU1C3nVPVkaO0ELU6UGi7Bu4sXjBqV2LCS3EIRNNNJCzPAq8Q+DnBUSVqG4rutrJ
+         MkhjUbT82yowi7UXSisEikaIhU5loQfw8ZqvjHkloos8uxn6ecI00IxPDA5duUn8UctP
+         l8Cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798201583; x=1798806383;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AwLlgvHNtVgy1roIWHM4USYLEsWDJupy6dBudrTa+3g=;
+        b=dqNodocVPCCfjQJI/mFOS+E4XF476vV207v+bTAgq5GVXDuO53GPIyTBTfsjNtxStg
+         TsaTnoO2pI4R293Ykx5LRn0x0e7F/Gst35qm6aE+Emc/UY1EDRP4dpLYyLrDjYsXyBg9
+         /mbCEEgt8Lvl+nppcpFQEJsNGmEQ5gsSZeu2E8BwQYRD1dIN0vJeXwe5B4vI5hrKP/w7
+         vWw/f+jcF9pni6Sn4zVK17HwVg98qNGnREZGdsvdwsd4kgkzmhluJ7NWZDskcCLRYE2q
+         Yt8CDuD6EuqwRmqI7UF53BzZLvoz4ioIko2knOSDyVNDwbLsa2uhAE8WVyNh2h8XNTuA
+         IkCA==
+X-Gm-Message-State: AB4q+uEWqp7rXjhUVeP2DnSMX2qZgB1gyo1hy1FO1REoKWySOBBp2FqN
+	nBlO/QrQSFe8Ro/ROzIjP1w7RXiL2OLySL2NzTLaj3A70n0iMzRb8REgtpf6Ia7J
+X-Gm-Gg: AZFdTZduQu0YOUhN+7SxVfldu8Yqd8CBpfpiDWzR+8RPqSfIf5oT1VSOPafx+PGoST3
+	jXEbEp2OWB0x4UleTJwrsGYgPgVHXDGbXk20dNS4vwEioZWNCfz4phc0gWJz8I6S/u3WxzJ7gEa
+	8HFu0W70EhswOjjyfewdvyUG2LLxrfy0A/0zoAsjQX3fUthaAOeXGhX4ZhK1ipY7nx73sNeuqgq
+	2rYz1q+OXaYfiOB+oI7oe1O4Xb/YDpoZ82bcGA/nTgxCAzTDTT51BCHCHRX37WnuRoG5hMs+RBE
+	i1a1jULkCIfly9G67EGeuih1ZFAJIc95k56Y5wqllELWzpbm6Kp6DUFP3SuvsyvHE/Ur1o4qwM3
+	3MJZYFxpqYurGTZ9DmJTZbav54h/o2nu7WUa1KIKXP+OVxCCW+Z1nwVepv1mLJ/8R+a70KF8EzT
+	k2epIhm6lvKKgZ3wkgr9OMfZtikC5FXJI6bM+V7UUQ5KvsEY2llRkOOlJNxWZkSnXz7WVVNUeSl
+	pDt9pivCGEqANKBx9ay6cbAA6PGQkowptYAJVIrLU4I9RrV5+G85ZKpFk+4TWHFSNhqnsVG7FbB
+	rA1VbielbFoEJdiyRP4FjNfjHdCpmJtsskdVlIopqrPmk8CzVgRxTkogrraZnCIsysI=
+X-Received: by 2002:a17:903:98d:b0:2e2:e3aa:7a35 with SMTP id d9443c01a7336-2f7723259fdmr101513975ad.36.1798201583526;
+        Fri, 25 Dec 2026 04:26:23 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246098215sm14951060b3a.8.2026.12.25.04.26.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 04:26:23 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] usb: typec: hd3ss3220: put role switch on probe error
+Date: Fri, 25 Dec 2026 19:26:16 +0700
+Message-Id: <20261225122617.918250-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,93 +93,62 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 11:16:12 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] usb: gadget: stale func_suspended across reset defeats
-  gether_connect() guard
-- [Medium] usb: gadget: u_ether: gether_connect() clobbers concurrent
-  suspend flag
---
+hd3ss3220_probe() acquires hd3ss3220->role_sw before looking up the
+optional vbus regulator and ID GPIO IRQ. If any of those lookups or the
+IRQ request fails, the error paths jump to err_put_fwnode and leak the
+role switch reference.
 
-commit 746d686ebcba8aa6e2bab00c4cb1e15ee1cdd58e
-Author: Malcolm Macdonald <malcmacd@gmail.com>
+Jump to err_put_role instead so hd3ss3220->role_sw is released on those
+error paths.
 
-usb: gadget: u_ether: Clear stale is_suspend flag on connect
+Fixes: f8d2bf7c0c5d ("usb: typec: hd3ss3220: Enable VBUS based on ID pin state")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/usb/typec/hd3ss3220.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-This commit clears link->is_suspend in gether_connect() when the function is
-not in USB 3 function suspend, so a stale suspend flag left by a bus suspend
-followed by a reset does not leave the link unable to transmit.
+diff --git a/drivers/usb/typec/hd3ss3220.c b/drivers/usb/typec/hd3ss3220.c
+index e8b93da9f491..baa2d44a5c12 100644
+--- a/drivers/usb/typec/hd3ss3220.c
++++ b/drivers/usb/typec/hd3ss3220.c
+@@ -453,7 +453,7 @@ static int hd3ss3220_probe(struct i2c_client *client)
+ 	if (IS_ERR(vbus) && vbus != ERR_PTR(-ENODEV)) {
+ 		ret = PTR_ERR(vbus);
+ 		dev_err(hd3ss3220->dev, "failed to get vbus: %d", ret);
+-		goto err_put_fwnode;
++		goto err_put_role;
+ 	}
+ 
+ 	hd3ss3220->vbus = (vbus == ERR_PTR(-ENODEV) ? NULL : vbus);
+@@ -464,7 +464,7 @@ static int hd3ss3220_probe(struct i2c_client *client)
+ 							      GPIOD_IN);
+ 		if (IS_ERR(hd3ss3220->id_gpiod)) {
+ 			ret = PTR_ERR(hd3ss3220->id_gpiod);
+-			goto err_put_fwnode;
++			goto err_put_role;
+ 		}
+ 	}
+ 
+@@ -475,7 +475,7 @@ static int hd3ss3220_probe(struct i2c_client *client)
+ 			dev_err(hd3ss3220->dev,
+ 				"failed to get ID gpio: %d\n",
+ 				hd3ss3220->id_irq);
+-			goto err_put_fwnode;
++			goto err_put_role;
+ 		}
+ 
+ 		ret = devm_request_threaded_irq(hd3ss3220->dev,
+@@ -485,7 +485,7 @@ static int hd3ss3220_probe(struct i2c_client *client)
+ 						IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+ 						dev_name(hd3ss3220->dev), hd3ss3220);
+ 		if (ret < 0)
+-			goto err_put_fwnode;
++			goto err_put_role;
+ 	}
+ 
+ 	typec_cap.prefer_role = TYPEC_NO_PREFERRED_ROLE;
+-- 
+2.25.1
 
-> diff --git a/drivers/usb/gadget/function/u_ether.c b/drivers/usb/gadget/f=
-unction/u_ether.c
-> index 1e93cbdfae7c7..9b63661fbc315 100644
-> --- a/drivers/usb/gadget/function/u_ether.c
-> +++ b/drivers/usb/gadget/function/u_ether.c
-> @@ -1179,6 +1179,14 @@ struct net_device *gether_connect(struct gether *l=
-ink)
-> =20
->  		spin_lock(&dev->lock);
->  		dev->port_usb =3D link;
-> +		/*
-> +		 * The host has just selected this link, so the bus is active:
-> +		 * drop an is_suspend left by a bus suspend that came while the
-> +		 * link was down and was followed by a reset, not a resume. A
-> +		 * USB 3 function suspend keeps it: its resume will clear it.
-> +		 */
-> +		if (!link->func.func_suspended)
-> +			link->is_suspend =3D false;
-
-[Severity: High]
-Can a stale link->func.func_suspended flag defeat this check on USB 3?
-
-When a SuperSpeed host suspends the gadget with remote wakeup enabled,
-composite_setup() handles SetFeature(FUNCTION_SUSPEND) by calling
-f->suspend() (setting link->is_suspend) and setting f->func_suspended.
-
-If the host then resets the device at alt 0, reset_config() in
-drivers/usb/gadget/composite.c clears f->func_wakeup_armed but never clears
-f->func_suspended, while ecm_disable() skips gether_disconnect() because the
-data endpoints are not enabled.
-
-After re-enumeration, gether_connect() leaves link->is_suspend true.  On the
-first packet, eth_start_xmit() stops the queue and calls usb_func_wakeup(),
-which fails with -EINVAL because func_wakeup_armed was cleared.
-
-Subsequent bus resumes in composite_resume() also skip f->resume() while
-f->func_suspended is set, leaving TX permanently wedged.  Should
-reset_config() clear f->func_suspended as well?
-
-[Severity: Medium]
-Can clearing link->is_suspend here clobber a concurrent bus suspend?
-
-composite_setup() holds cdev->lock across f->set_alt() -> gether_connect(),
-whereas composite_suspend() calls f->suspend() -> gether_suspend() without
-taking cdev->lock.  On a UDC that drops its controller lock around setup()
-and suspend() without serializing them, such as dummy_hcd, the two can race:
-
-CPU0                                CPU1
-composite_setup()
-  ...
-  gether_connect()
-    alloc_requests()
-                                    composite_suspend()
-                                      ...
-                                      gether_suspend()
-                                        spin_lock_irqsave(&dev->lock, ...)
-                                        link->is_suspend =3D true
-                                        spin_unlock_irqrestore(...)
-                                      cdev->suspended =3D 1
-    spin_lock(&dev->lock)
-    if (!link->func.func_suspended)
-      link->is_suspend =3D false      <-- clobbers suspend state
-    spin_unlock(&dev->lock)
-
-This leaves link->is_suspend false while cdev->suspended is 1, so later
-eth_start_xmit() calls skip ether_wakeup_host() and queue transfers onto a
-suspended bus until the host resumes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-u_ether-st=
-ale-suspend-v2-1-4704321614a5@gmail.com?part=3D1
