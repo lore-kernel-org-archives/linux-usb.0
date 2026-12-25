@@ -1,88 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798188890;
-	b=w9nckxMmkjbHR8imp/wTpr62KLx7WzNJLdLE6O/dW6LmOjZuEsvDQgb8V44GisMMDg0W
-	 chGAhJQ4fFLrxJeDjzH3edK3wRC0SYO0Q5Lgmmx2GY1GMEU2i6kARwaCQpCEUlmtuCrwW
-	 K2TDX8gZCWnU5WwxST2947JUE/wpQ5hJf4JVui1XDdDEDl9r77E6MM8DL+D7BruJv5ZG9
-	 iod0f0ZFpCjBghDfX40VNXB3wA4d2KtY4DGp8qkYeO5vz9S1oT+AsiPoftuGfMB/KRK/a
-	 RhcnXJc5K2evO4xZNFNCwIO3fBWMKibw8so6wj5qvNUmlcy4y0nPwApY82TVlSpaAuA==
+	t=1798189308;
+	b=5tR/fZ05kocwS/X9BLSlW98vFFebscR8cdKjgvTGa+EahE0zdh2hqNFvtWhwk+tLUAsa
+	 kMtz37DcPxgoxAbzYDlhpwtIC/0Jm+18OSTuXMTfEJCE2MleNSeRzu7CRmTGuEG5kWOOk
+	 OHlynkusg1lFwLU0GB1AVYhgr+h5V/Kv09qnguZ/JIfU19AqlewxvzsQwaCfs6xqepL6D
+	 oJZhpuNPD1zVxQTbZ1Q/lMC7mFYSquIQtgRuVIzsOQhQPmEU1L1419K/wQFqOcecEmnYa
+	 GuVuxptUxRxXqNuLTwVWgYYOrwYJU7K/iXWwnUJGpvqPh1/GIBJeWj7yo09FoAEoouA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798188890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798189308;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=s0bEDQGRvprfKQQTy0m3S2XLa33BM99PpK71uFGkIzg=;
-	b=uQlYrw/kn8Nlie+B4I0QsBncHq/1zTquzKbHpdTH7gxLSslUMAJHcHNA2mFSJ+zv9Xwp
-	 Bdf/ITYlRBNDhcgayFG93L1weERYtZgtWOv7k1A/CfASmHuwzI3XEF0um8bBwGFPy3c94
-	 dRjltD5iCK715pD8eKwqfDfiwKq3s0VSlTLSz1T7NjN3x5J07CEih/9c68tH2QlQ2xrJ2
-	 GKX1ygtO8qnJGeozUXObYwcDrAYK0HrYZ1/tq2pEjn22tAQ1wobBTNHNEqDP50bukL6Zy
-	 v7Bar7G2No2Sjh5lxHMSPwz5eWQjC7VdbN2jdqBHQ2gntUFo6+uCrse2lAEcmrQvlRA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oX3Gk9xOL9MEYSvABUl2+bJ10GF5uxiKgn1eIFmX5EY=;
+	b=2LfqhLchk6QoGNdeVVTewDZ1+Ym/w/RilAQenhbd/M7r+0JjwoPHEfOhI4AsEzC/YbBN
+	 q5DB/RNnM/IMpUVyZOlmXd2hMzrZJcSMpuBE1+x4r9aBNgRiFEkN68xYaV8JlMkNvjCdq
+	 82g9jFTh3DCVdjY/8HCERsEf+KF9NEH9n/QUwD2YfWVgrErFCF04PECXhr5SYnYbtb+Tk
+	 SR6xIYctpIgGXGTTzNyO9P3X1burCE4O/GObZjAg3hbPuW/RjiHh0zu8hvRdUm04Ho8zq
+	 rSnIXRc50r7U5loWlISQhV+ibs8SokgmwWUr7+/iycJwMLzgfzPpEzfx2YExOu//Bng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YlfbIQ8P;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=duARoPbm;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8689D606A326
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 08:54:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8689D606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDE3606A31F
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 09:01:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BDE3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YlfbIQ8P
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8f29820c39fso442903b3a.0
-        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 00:54:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=duARoPbm
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38adbe81e8dso4325851eec.1
+        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 01:01:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798188890; x=1798793690; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s0bEDQGRvprfKQQTy0m3S2XLa33BM99PpK71uFGkIzg=;
-        b=YlfbIQ8PirIWJB3OjGmVUwYFVvBwwhSmrKBSaFXMnkQooPHYBDtxIxj2Ir02UASLs6
-         rXgreN6z60HhKcxmZOARc+apmUAs2t5Ba27nb/jttdqaDM8SRpBYrP3Tuzwq9WBThxOi
-         cCxWLTAEvul/Mjdxk1AAy1D4NVzyHeF1ZpXh4cmF0kd+PPPjUN3GOiiDMOM8Px5Vk9eG
-         icCbvFxbhpWUTT6dsXm68suF2RiD9CkqpxfTdiVPTw0es4WRR0HDWQ6e5Bt4pwlvhW39
-         73ACm1Y9Ey9VAkne0y958cgIhV5cWrv+6w7D5PHiGYuMO7X06AYujG3n1u0IfgYc9Yqu
-         fSVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798188890; x=1798793690;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798189308; x=1798794108; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s0bEDQGRvprfKQQTy0m3S2XLa33BM99PpK71uFGkIzg=;
-        b=rUBGk188r+nGchQBcuNGFTB/lqwWAunP3bfgAGZyDMjmsjJMIUB/1uag2xnUgxF8S1
-         EYUhHe39f3noobr/K5SGjMia90fodCR2yIIKl18LlvJRhHUByyxzOA8n5t+lMWZ1YGt7
-         pCs+fUNmYBmx0kdB6iYUgu4WlKddGuiciAMv4zCsvsoAkqwpGo8i07wKBLJ2BhLlrUw7
-         9/GfQI5n9tBvlMyyjtDp4j5hlWO5931+N1+VwF8m7A0F28maJNbqPo77AXTh3ShQpEOh
-         XBn4Ik85X/S3hzG/tWfI77cqyWvOKRSHnv8SDWSYazi99sEgALdB+TL3uvK+V3RkGw4u
-         OPLg==
-X-Gm-Message-State: AB4q+uFU2kco8dpNPQPAUC8nqYiIgCk6JRA4x4m5RpVKNop4TNh4e9Nc
-	pBnRHJfk+33u0vMdbZH4ktRBpJ1osMeEgFHdPYG7hI8SNcOXcFCkIboru+k5nN2cy9M=
-X-Gm-Gg: AZFdTZdPPtKf+m54CrggS9Yjk1XFVjOsCOoN81pSmUNYvrKw1pTqH8uxtfaFpvqxdxT
-	2gmnPVtGqwHwaW4+x2Z4jP9TGFP8aN8ffKlhs9dhPjtdGZQrxdwZqQJzrv/WpXKNvI86D5/8I41
-	EtvI0y7TBnkdUhO745qECvzTW4KuGsrZ3IlbHBitsNUeVFTJq1o9K47Tzy7/sVg3ByN+JkJdJmG
-	F6wgnkaBktrihAVm63NgWVZwKa9nqvaoIOADa0zNWZ+adSBgibdeVRYgO9VeJ49cROUfCv9GJ++
-	Yuop/sRlml4gOq5LcUiMuA7JCjtiARiEbdBIfyFTMVs/uYIM6aZJX2NMi8n0+oDx6tnI/Z2VIzl
-	2aRvdUObXVPwLE2sCPzW+8Tt0uKrKNLRHTnXp23E1RBLxVHzw3MKG0IlbnlH6YFeaTcRtAnE5m3
-	PjMOzOB8239gewNs3EY5t7pG55y0APStUcG/Nn7ijZQMP/rhKv/0az2JS9ivu7b1wf4S4x18Wb0
-	0u+3wV9YtCzj/2Xd5X7tkajMvXkfgnHQ+zXEchc6fMWA/R5ifUiGp4q2XksZci3JZ/28gzmyRv9
-	Y4inPw67RKu6BxojoNGwrYQu4BdaaftE5zWTGzhL6lOnE3TcmpKCtMmEVZfqVYTcYeQXqr5Acg7
-	n9M4p1x8=
-X-Received: by 2002:a05:6a00:2e8f:b0:8e0:467b:9b2a with SMTP id d2e1a72fcca58-8f274d71fbamr8975129b3a.25.1798188889648;
-        Fri, 25 Dec 2026 00:54:49 -0800 (PST)
-Received: from localhost.localdomain ([175.159.215.10])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264551sm14503837b3a.30.2026.12.25.00.54.48
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 00:54:49 -0800 (PST)
-From: Ginger Li <ginger.jzllee@gmail.com>
-To: johan@kernel.org
-Cc: linux-usb@vger.kernel.org
-Subject: [PATCH] USB: serial: cypress_m8: Fix two races in cypress_send()
-Date: Fri, 25 Dec 2026 16:54:47 +0800
-Message-ID: <20261225085447.37214-1-ginger.jzllee@gmail.com>
-X-Mailer: git-send-email 2.46.0
+        bh=oX3Gk9xOL9MEYSvABUl2+bJ10GF5uxiKgn1eIFmX5EY=;
+        b=duARoPbmc98TNdamsFBCJc0ti3mh+oY7h22pEaJsNqq8VwIvXVUyGcGkFuFzos+Wu7
+         37256aodm/0qTA1VbZjWbG5D2LzZ3FP5CdE/Oerhx0sNKgk4Lds+H6jIXu5THNz+7cOR
+         0I+EJxWKmTqfR+i4OAYxEtqgOqGcRSHqWavz2FK3U++++Z7POfzCkv8AmDqkyFFyBn3/
+         qJRGnxEmP8i0IPk4WdSpsPyuHuciSlcw+w5VafWaXGIWvDhXd1NQkGHn7Qq0rpi07xdG
+         8xMEqXgX4aPVZCtwnJ/1JPW0lJX4fnq+j1boX/l/Zx7a+V/ToErKPWFqkpzB0+z3zH1X
+         yIUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798189308; x=1798794108;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oX3Gk9xOL9MEYSvABUl2+bJ10GF5uxiKgn1eIFmX5EY=;
+        b=wpnncaXe5M+Jnxgt9vvsWry6/RMc4MpOZztU1shRO0zV8zDJzjmZpGwYIG3yf+dSda
+         KAcC4mSv2fWCZNFX4tW0ld9FH633bf6TcLfz09X8PsDgxoY2hJs6idP26cEjaUgkTjSK
+         3FVcfwH/ey8nRLgr7NcMsFc4R5s29DnMbhMYwt7sZyneblzaoc+uqK0y41ZQxrXWeP5Z
+         8ksV1PcKSmJVmkVc7tUNVEm+XsaIoQ9MAWmEQJxOWTDX4XY0LHQMy1Gzak8c3g0Y38As
+         tYyNs04zP9z11PQTYEa+6eHSNi48lO8h5AUk3t1zoCLunWhfRT2GS7+FdSd+xB+/n5er
+         AgDw==
+X-Forwarded-Encrypted: i=1; AL+hErHvyr4pMjw3mvf2JyzDWeKsaJqYZAWbEZFemHHV8L0/LQ7PzFbXCKCQh6M24MhjPoExJuzxcFQ3/pw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4mAKT06FA0/odieHKiAKNRDqlWnRayZwGMNb2VqBbxlrOmSRr
+	kLg2TbgGN6fr/YkeCZm2RC3N3vM6UR+1vZgF5dRZ/pVUgrNzH6Qcwvv9
+X-Gm-Gg: AZFdTZdXtWho5gTEhE1A5K36i2Yq9jr3jAHOpnKnVlT7Cm02nrpg6Wrouo0/ZM1ACMY
+	fZ7QM/v6er/7RZZ484GRAsfGyL1JQbcBcHDgAfIrgkCirTvRzvCnE7FpB58jNIQhfAYrbYNb8s9
+	/F5+kFa023VeJhIxL0sM2OmpigtCIKl7dPPQ7uVjRupu6CuMYIKchA1epNxP+1opIGAUQgyCpz1
+	aoki3OQRgtvs/CiJ3xDe3+3aboCtiw5+Bgm8fwfdfN3cqnMkT6PgQzWOP5zIcoaiT4pmDsbQMG4
+	7Go7EFBkEGqtH7Zv+6WiljEUxb/EoO36E7eBbnTMYiXgmi69rxHYXS6mlJKVBZ3mY/Dq1Oviwly
+	FBDwZSFxHvltrT2xt8d1ZGkS7ddFpwPqJHO81zwGIf1oWEpI5GixU4DK8Q8YZyDhgbHUzPMFABj
+	l857BgdM7ieNPzyAaLCUN86Ttx7cervfX6XBxRUL2I9xQwgSVUKQdyg6P5nYZdCareWklXP6euu
+	TDV3ssb6ocWcfeSN+DnHCg1AaSKbgO6mCNnFuiSQk+Unh5kmvX4tG50D98xOQeFKDXAktkIaFZB
+	Qp3Sgv0aZ3Kp9YRPnNg+DU5ZIvsFTTx+qLA59FlKObUpy0HSJ3VX2Y/S53ACzT4p
+X-Received: by 2002:a05:7300:6902:b0:38a:4b1b:1b3 with SMTP id 5a478bee46e88-38b278334a5mr16509356eec.20.1798189307453;
+        Fri, 25 Dec 2026 01:01:47 -0800 (PST)
+Received: from vineet-kernel.. ([115.242.144.166])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm6403381eec.9.2026.12.25.01.01.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 01:01:46 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: sst@poczta.fm
+Cc: gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	driver-core@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: Re: [PATCH v3] driver core: bind an already claimed device even if drivers_autoprobe is 0
+Date: Fri, 25 Dec 2026 09:01:33 +0000
+Message-ID: <20261225090133.77773-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <aypSPporLQRNYe0D@nr200>
+References: <20261220083029.57763-1-vineet789thakran@gmail.com> <aypSPporLQRNYe0D@nr200>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -94,109 +105,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cypress_send() tests write_urb_in_use under priv->lock but sets it only
-after dropping the lock. Concurrent accesses to priv->write_urb_in_use 
-in the completion callback and a tty write can therefore change its
-value between the test and the set in cypress_send().
+On Tue, Dec 22, 2026, Slawomir Stepien wrote:
+> used sp->no_drivers (introduced by Rafael's 57c59c0bda8b) here, so the whole ACPI bus is skipped. I
+> guess it is worth considering? Not sure how big "gain" would be anyway...
 
-Similarly, cypress_send() also checks cmd_ctrl under the lock and reads
-it again without the lock to size the packet and clear the flag.
+Thanks for looking. I tried it in QEMU (arm64, UEFI, acpi=force) with
+test-only counters in device_initial_probe(), using my two-patch rework
+of v3 (same logic, u32 flags). I compared three cases: without
+the fix, with it, and with it plus a no_drivers check.
 
-Claim the URB in the critical section that tests it, save cmd_ctrl while
-holding the lock, and set cmd_ctrl under the lock in
-cypress_set_termios().
+In all three, the 47 ACPI devices had no dev->driver before or after the
+call, none had a driver link in sysfs, the bus had no drivers and no
+drivers_autoprobe file, and there were no warnings.
 
-This potential bug was found by an experimental static analyzer 
-for concurrency bugs. The fix was assisted by an AI assistant (Claude).
+The only difference is that the fix now calls __device_attach() for the
+ACPI devices, which takes and drops the device lock. That was 24 to 28 us
+in total for the 47 devices over five boots (emulated CPU, so not a figure
+for real hardware). A no_drivers check avoids it.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
----
- drivers/usb/serial/cypress_m8.c | 25 ++++++++++++++-----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+I think that is too small to justify a second condition, so I would rather
+leave it out, but I can add it if the maintainers prefer.
 
-diff --git a/drivers/usb/serial/cypress_m8.c b/drivers/usb/serial/cypress_m8.c
---- a/drivers/usb/serial/cypress_m8.c
-+++ b/drivers/usb/serial/cypress_m8.c
-@@ -690,6 +690,7 @@
- 	struct cypress_private *priv = usb_get_serial_port_data(port);
- 	struct device *dev = &port->dev;
- 	unsigned long flags;
-+	int cmd_ctrl;
- 
- 	if (!priv->comm_is_ok)
- 		return;
-@@ -703,6 +704,7 @@
- 		spin_unlock_irqrestore(&priv->lock, flags);
- 		return;
- 	}
-+	priv->write_urb_in_use = 1;
- 	spin_unlock_irqrestore(&priv->lock, flags);
- 
- 	/* clear buffer */
-@@ -727,7 +729,8 @@
- 	if (priv->line_control & CONTROL_RESET)
- 		priv->line_control &= ~CONTROL_RESET;
- 
--	if (priv->cmd_ctrl) {
-+	cmd_ctrl = priv->cmd_ctrl;
-+	if (cmd_ctrl) {
- 		priv->cmd_count++;
- 		dev_dbg(dev, "%s - line control command being issued\n", __func__);
- 		spin_unlock_irqrestore(&priv->lock, flags);
-@@ -739,8 +742,12 @@
- 					&port->interrupt_out_buffer[offset],
- 					port->interrupt_out_size - offset,
- 					&priv->lock);
--	if (count == 0)
-+	if (count == 0) {
-+		spin_lock_irqsave(&priv->lock, flags);
-+		priv->write_urb_in_use = 0;
-+		spin_unlock_irqrestore(&priv->lock, flags);
- 		return;
-+	}
- 
- 	switch (priv->pkt_fmt) {
- 	default:
-@@ -754,11 +761,7 @@
- 	dev_dbg(dev, "%s - count is %d\n", __func__, count);
- 
- send:
--	spin_lock_irqsave(&priv->lock, flags);
--	priv->write_urb_in_use = 1;
--	spin_unlock_irqrestore(&priv->lock, flags);
--
--	if (priv->cmd_ctrl)
-+	if (cmd_ctrl)
- 		actual_size = 1;
- 	else
- 		actual_size = count +
-@@ -781,7 +784,7 @@
- 	}
- 
- 	spin_lock_irqsave(&priv->lock, flags);
--	if (priv->cmd_ctrl)
-+	if (cmd_ctrl)
- 		priv->cmd_ctrl = 0;
- 
- 	/* do not count the line control and size bytes */
-@@ -949,13 +952,13 @@
- 	} /* CT_CYPHIDCOM: Application should handle this for device */
- 
- 	linechange = (priv->line_control != oldlines);
-+	if (linechange)
-+		priv->cmd_ctrl = 1;
- 	spin_unlock_irqrestore(&priv->lock, flags);
- 
- 	/* if necessary, set lines */
--	if (linechange) {
--		priv->cmd_ctrl = 1;
-+	if (linechange)
- 		cypress_write(tty, port, NULL, 0);
--	}
- } /* cypress_set_termios */
- 
- 
--- 
-2.46.0
-
+Thanks,
+Vineet
