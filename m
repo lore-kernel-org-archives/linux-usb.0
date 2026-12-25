@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798162570;
-	b=fOe3WDi7W7FJLhSvMZSAeV8LaFWiz/P6PX0xv2qxYodTbrVeRrEpulD+thyLDedgJBdV
-	 3JGiy3/BpceKP2uA5FopFrrtM8YD61SjusLMMP7kso3oOL+2xDi9nhhVJqUCwfbDi62xs
-	 AMU3AEOhtrk671sBmuGzhj3stxyHkRwpB1UQYNVeeNV6XRgXzR8Dx7eipkvSTnLdVK7lC
-	 TdZf8SYpW6rW/ueDDClSJxlmlG+41KhOVA8SiEJ9w06FqVUalj1OyZU+63oPrHTVbJnR6
-	 jQT9p4m/OG3bokH0Igygx6XrqwNWuvrCPvNIv/57UYruw0DwK5C7FjWurgFV+ZABLRw==
+	t=1798162568;
+	b=5BPDJdyDUZul7ceICMVpJ9DqSHotdW+/gqdgwtf86fn6aJ1kn3Usx6ashR4JFIwRthwq
+	 8cgyA+50Xn6862mmxESmnKLQqaOthnZqQtzQ6JphwW86NhrvwzcWrDiLHQGZNu0UhrjoQ
+	 qm1ciIgl9cyTbUOw3+PisXUV7QypXDIGTKQG2rqzKGG/Pfk/eQTRiTSozzh12uKUWsltW
+	 jj1tOj+3eX0SDc8bJ/6zjRrUbYSxMgu06+fr1z2ZqbRPofgb8x4RaaaFqS3wx8W1te6RS
+	 82GvVc+0G9h90yQwvCgJM2IUsaxxZztDgK7eUmDnkQxAEj4eFwWvW+TZYZRbysjNmhw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798162570;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1tNw6XmzLina4mkWhlGgtz1bvAmsLTmSH0FcnWqLUmg=;
-	b=qbOnjgXdPFxC4qJov4E5YcdzZJCSFMO+iwLIYnv88/PmWQlA/CBFRnty6NXhdJ1W8gWS
-	 3w7yWIJ9qQaz7/uKrdo9W5/EoAS+rTwE+uxHpo8ZE6AwfmUypR6FGYWGw87+2Gv16il7q
-	 XKbUv5cQLEzvzgw6nUiTUzUYV25a+a/YMrqOL25JjFWi/qhHoL60a457pP+hRdDhVAq4b
-	 rwsHBR4qU920Vhy/Wrnj604/zAGodU/SiKqVXLWPsU4VOEbEuodC0EEklTVSTa+Og2NrA
-	 hZpj9kpYkEkobgBx4NCnsZSjZPJqWq+zmxJythemTe41RYv6DCMYXSi1+MKdKfHfCmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798162568;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=7uSjRzt8PLl9MFzcV+iOeLE0BUli13MOdyGJ4DwUIM0=;
+	b=VY6z2VRcvwu/7gOa/+Oh/prQSWNRWkS4cNTog7+L/nIdilggag2KMnWCbDlfNuT2qnUY
+	 CQFYahnc7JPIL4ugYHeCl2i1d0NdZMY9fwHebcB76qs2LpwiHh+PFNftvB5y/FUV862OJ
+	 XMDJZrCS3prbNvCkojAFL4iZBf5jkBIzbhGcBz3kDnOn0P99zTLbVlu2E/ZRSEQxlcILs
+	 BVFF0t0UgBJ2EHFIAL1io9fXcnGA+bbSNwaaDV7WVe3x36CGaNuOoLLXNjaAXHeYW3T88
+	 INESfB6ywZnO/81nnLNrJL1v0763ntCFHTlzhAA0yxHx4gKcCcTk2fTSwtn2znXkk0A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a509r3CV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItbzdmSO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BC89606A326;
-	Fri, 25 Dec 2026 01:36:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81684606A31A;
+	Fri, 25 Dec 2026 01:36:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a509r3CV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItbzdmSO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798162569;
-	b=TGFRu5BXl5vEI7IZXno4o/B5y1rKJApxTjEm4Vz/2Z9SdEKzZw7VBngUS6tzEJR0Ai+X
-	 MJePiYjf2a6ifTd6rzSEu8tSRGvhe3rxlRb02XYfoJg52cp+eISx88WVWw8HKXVMI1zFH
-	 OA3da1ewVhli7qgF9dPR2pwYM4ooaEzESjURklIcJ05+A7Ee5ckGpGZq/S53kmZrKnMKH
-	 WLC7iiTXp9JkrioJwHCe4fVizlmuYhgQisOBtN019TvcQ4KQF/uIAGJZ6ErGxSvaUgXxD
-	 iFdW79XUchMUoNOYAl/l4suHGl7+Ei/z9bBA9pVyqF+40zq1aky5WupfetPSOWBRrRA==
+	t=1798162568;
+	b=KpZxZN5rlcYvF2N5dzhwHGYkJ9qC4qJGTMeKqeq8yBdPRcsQicbdFJRtYgTTRsoG53es
+	 OgucbwKizxpbnYJxpVyPA0kZ85OcQT13ZitIn4VshdO3jculUfUC0w+eMGSsylmJGVtLd
+	 14QlGVx78CeRnW0JJIArLQu28AiwV1YWjI9OJnqu7Co00NxTU/2Rio7gwygQT1ZIr/QbH
+	 F18KqUxFsm1dI7r8oPVfARKfebiT4x7lST7uZ9vfT/VAPxEwY66r6541KX3IgVj8pom45
+	 snItmiPkh3H+szRVSxJWWquw3lIDHHan+l5g4Ts5hoy8cu4D7+mQCc5OdKTxr/fnWrw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798162569;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1tNw6XmzLina4mkWhlGgtz1bvAmsLTmSH0FcnWqLUmg=;
-	b=R9sHYdit6RFy555Ft6NcS6GE8aTDEa/BBmPBGtFsqiZn1HqKPapISlf8FOVav/eFs970
-	 rJ9JTn8mx8fcUtALk9LE2STohbXD43l9xpTlbqz9YOjPXqdu+TLYiLXH4lMCwjRQLQfy7
-	 U5zqZ2Y0MUxU/KKeDLPIBNdufTOJLlnBfWrQukoVIdKfwbmAQawBvCCcN3CPgAxUXxC9/
-	 y0UXRh10BQ7FgVfdSixd3P+d4bDAB/I8vzq0lKuh86I7A6FiCfI4IRhJkym/diBnmBFwn
-	 QlPO1q5W0XTcr7X3IoQgdzuFNgpPFKk+UuoQVRg8FNyue4ALEmyuLFl5ospeStjMRUw==
+	c=relaxed/relaxed; t=1798162568;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=7uSjRzt8PLl9MFzcV+iOeLE0BUli13MOdyGJ4DwUIM0=;
+	b=gvEbW7Eqr94ayGZry0f/I+CWW4j3wtx2j2xsKi6fRmy++blF+vliJgdkd+SG8834LrnV
+	 Bi3/BZI2gWL3IwbSL9suRqvPtLvf2I3zC3BozZYGQiOVPjFOlZu+s/XXHNoA8/SaS6So8
+	 cR1JMM9NawkHQpa16Q3OqXAJIT45iQT3SqUmBI0hrhHulsG4J+cVIIsG1izYWlvmgG1WP
+	 DF7rSis1l6ZpDttfIHswy+AQ6CYDojGYuWJHulQO0GkVwqWkpPQxAL1shklZ0JA+MQpy9
+	 Df7MOnfW4I8cVU1PTVzGVPOZtVdM6fUcT5waC0EJJryNiBNULxVQd7JyOZMvuwHYVsg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BC1761F000DA;
-	Fri, 25 Dec 2026 01:36:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 544E41F000DA;
+	Fri, 25 Dec 2026 01:36:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798162569;
-	bh=1tNw6XmzLina4mkWhlGgtz1bvAmsLTmSH0FcnWqLUmg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a509r3CVUploHYuRYaXyM7yaWWpafT553WdSTWdG4qKEtk7lx3fvsD+LnlUZnH1ct
-	 /aTpe9qN2ejSwIuOrChMi6WI8Xqwz7mVMPpdbq9B9FW3a4VNKkueSKbQOAnSmpsfKc
-	 jSvQJ3/HvEazs+UBSHo0719luFWcqb24yUq2Lw6WVN7yIZoE8R2PyZyCy7phh3ZHVG
-	 YCY3xNEiFu0WzqRB8Ey/DxiDJ0JG7TZ0psQZlO1GnAHEEJu2Xr5OLw40J8o0J6p9W7
-	 hA8AAZrdzbF+IwLMaKPTwyoKDisvP6GnYk0O2JJX2CihBIg9I4ghMSZV/codnkgEAV
-	 auq0j2o6IbHTg==
+	s=k20260515; t=1798162568;
+	bh=7uSjRzt8PLl9MFzcV+iOeLE0BUli13MOdyGJ4DwUIM0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ItbzdmSOQPitDO2zbp+uXTkkdzETBXfPw+VKfItdoP42mDuJ+1DAzYFQNnAEvvhJf
+	 ZxyUs8/VORBI+u/1HK8PwaQXaLbpt/VKL+zpBp+y66SYM7vokclK7j/h87GOIocq+G
+	 wPY7L0+AU8uy4rr4/lWZec9uzFK/mGh+zAFeDTDdp3RzapXOTjRBHKbWioKu7ppvuL
+	 RE+j4b3EjLyCnB/QBV4xoX8qH2V2ICJJZ3skiFuGt5EeGhNU4uzSo37n0w89OR90SX
+	 dzTDGm7tQJdhre7F1ZKHYvBwWtoVV/FRfdsjinHlH/6VrqLHRMAxUPz+zsNlK1wO2A
+	 Yx8GtJ7SVMnmQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0CA13577A7;
-	Fri, 25 Dec 2026 01:36:08 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A61A657797;
+	Fri, 25 Dec 2026 01:36:06 +0000 (UTC)
 From: Jing Lin via B4 Relay <devnull+kayano050408.gmail.com@kernel.org>
-Date: Fri, 25 Dec 2026 10:35:40 +0900
-Subject: [PATCH v12 5/5] usb: gadget: gadgetfs: avoid writing through the
- const setup pointer
+Subject: [PATCH v12 0/5] usb: gadget: gadgetfs: fix ep0 request lifetime
+ and control races
+Date: Fri, 25 Dec 2026 10:35:35 +0900
+Message-Id: <20261225-gadgetfs-ep0-v12-0-91590e57938d@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-gadgetfs-ep0-v12-5-91590e57938d@gmail.com>
-References: <20261225-gadgetfs-ep0-v12-0-91590e57938d@gmail.com>
-In-Reply-To: <20261225-gadgetfs-ep0-v12-0-91590e57938d@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGfILWsC/33NTQ6CMBAF4KuQrq3pDLSCK+9hXJR2gBr5CUWiI
+ dxdiguNRpdv8r43E/PUO/JsH02sp9F51zZLANxEzFS6KYk7uxwYClQAqHipbUlD4Tl1ghcGUcp
+ YSL2TbCFdT4W7rXvH0zP7a34mM4SN0KicH9r+vj4cs9D7MT1mXPAU8kQlRpFK4FDW2l22pq1Zm
+ B5B/NMgAtfWKpsZbQi/OLw4An5yWLiOc8gSlQpr5Tuf5/kBjniPNzkBAAA=
+X-Change-ID: 20261126-gadgetfs-ep0-fc2255305a75
 To: Neill Kapron <nkapron@google.com>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org, 
@@ -94,62 +98,136 @@ Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org,
  syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com, 
  stable@vger.kernel.org, Jing Lin <kayano050408@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798162565; l=1664;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798162565; l=6386;
  i=kayano050408@gmail.com; s=20261106-gadgetfs-gmail;
  h=from:subject:message-id;
- bh=+yC3l2BW2GS4Og75/Qag30fai7TdkDV0nxqNGAP9fxA=;
- b=yI2wDRPEAvbafNbb9hcZnMu/6SGPBlsnDX6z7/gb1kO/xxkGlIt5XxGpkzPngeaKmrMo7KNQ2
- rq2f8DVn0TBAR1jd/hXX3fojaLhzJ+WDTsLJsorgY1khN4Iio8LKHJY
+ bh=u2tdrcwZTG8QyFAZswZU0tbOpKSEgFo2pDwvo+BNneM=;
+ b=JYAIS4N22TT+cuLMGjoMbUjnPdZILYkv1qd9/MYruipQ7KBw02SWwcmVwQmDEphyaxSVfJFHD
+ CZVjKdxOBFRAmg8PILQLA/lRtB4eZydmBP3DlF62CRXe8aowjPY8OdH
 X-Developer-Key: i=kayano050408@gmail.com; a=ed25519;
  pk=DtAI52kU3F0sVbAiS4n+5b4UKMnVF398eKHlj3H9KBY=
 X-Endpoint-Received: by B4 Relay for
  kayano050408@gmail.com/20261106-gadgetfs-gmail with auth_id=1433
 X-Original-From: Jing Lin <kayano050408@gmail.com>
 Reply-To: kayano050408@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jing Lin <kayano050408@gmail.com>
+This series fixes the ep0 request lifetime on unbind, setup_abort state
+races, lost completed control-OUT transfers and control-IN copy races,
+event counter underflow, and the const cast in gadgetfs_setup().
 
-gadgetfs_setup() receives the setup packet as const, but clamps an
-oversized control-IN request by casting away the constness and writing
-the truncated length back into the caller's wLength field.
+1/5 tracks active ep0 requests, removes dynamic ep0 request buffer
+    allocation and clean_req(), unlocks dev->lock around
+    usb_ep_set_halt(), protects dev->gadget_registered under dev->lock,
+    and dequeues and waits (with a 1-second timeout) before freeing
+    dev->req in gadgetfs_unbind().
+2/5 fixes setup_abort tracking across ep0_poll(), gadgetfs_disconnect(),
+    gadgetfs_suspend(), ep0_read() waits, and gadgetfs_setup().
+3/5 saves newly arriving SETUP packets in dev->pending_setup while ep0
+    is busy, while ep0_read() or ep0_write() is copying to or from
+    dev->rbuf, or while a completed control-OUT payload has not yet been
+    read, and replays them once ep0 is idle.
+4/5 dequeues ep0 events before dropping dev->lock for copy_to_user() to
+    prevent dev->ev_next underflow.
+5/5 removes the const cast on ctrl->wLength in gadgetfs_setup().
 
-The setup() callback has no business modifying the setup packet, and
-ctrl->wLength is only used afterwards when initializing event->u.setup.
-Store the clamped w_length into event->u.setup.wLength directly instead.
+The setup() callback runs in atomic context and may not sleep, so a
+mutex cannot serialize it against ep0_read() and ep0_write(); shared ep0
+state remains protected by dev->lock.
 
-Suggested-by: Alan Stern <stern@rowland.harvard.edu>
-Signed-off-by: Jing Lin <kayano050408@gmail.com>
 ---
- drivers/usb/gadget/legacy/inode.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Changes in v12:
+- Drop v11 2/6 (per-write memdup_user() in ep0_write()); instead guard
+  ep0_write()'s copy_from_user() on dev->rbuf with dev->ep0_copying and
+  the SETUP deferral/replay path in 3/5, and transition dev->state to
+  STATE_DEV_CONNECTED before copying without holding udc_usage across
+  user copies (1/5, 3/5).
+- Reject len > sizeof(dev->rbuf) in setup_req() and drop clean_req() and
+  dev->ep0_req_buf since gadgetfs_setup() already clamps transfers to
+  RBUF_SIZE (1/5).
+- Avoid leaving dev->ep0_req_queued set for 0-length requests so UDCs
+  that never invoke req->complete() for delayed-status requests do not
+  wedge ep0; track 0-length submissions in dev->ep0_zlp_queued while
+  serializing usb_ep_queue() with dev->ep0_submitting, dequeue a raced
+  0-length request before replaying pending_setup, and add a 1-second
+  timeout to the unbind wait (1/5, 3/5).
+- Protect dev->gadget_registered with dev->lock, release dev->lock
+  around usb_ep_set_halt() via halt_ep0(), only wake dev->wait from
+  ep0_complete() on STATE_DEV_UNBOUND, call setup_req(..., 0) and drop
+  the redundant dev->state != STATE_DEV_SETUP check in gadgetfs_setup(),
+  discard queued GADGETFS_SETUP events on unbind, and keep
+  dev->state = STATE_DEV_CONNECTED before queue_ep0_req() in ep0_read()'s
+  0-length ACK path so disconnect/unbind cannot be clobbered and a fast
+  follow-up SETUP does not falsely trigger setup_abort (1/5).
+- Report EPOLLIN | EPOLLOUT (without clearing setup_abort) in ep0_poll()
+  and EPOLLHUP | EPOLLERR in STATE_DEV_UNBOUND (returning -ESRCH from
+  O_NONBLOCK ep0_read() once events are drained), remove the redundant
+  local state variable in ep0_read(), use wait_event_interruptible_lock_irq(),
+  clarify the ep0_check_abort() comment, and discard GADGETFS_SETUP and
+  record setup_abort on GADGETFS_SUSPEND (1/5, 2/5).
+- Simplify pending-setup replay in 3/5 (remove setup_generation and the
+  extra generation checks), allow STATE_DEV_SETUP in replay, serialize
+  replay and setup with dev->ep0_setup_active, clear dev->setup_pending
+  on disconnect even from STATE_DEV_UNCONNECTED and on suspend/unbind,
+  and abort ep0_write() if suspend/disconnect/unbind happens during
+  copy_from_user() (3/5).
+- Link to v11: https://patch.msgid.link/20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com
 
-diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-index a5178d0f4..7c388b411 100644
---- a/drivers/usb/gadget/legacy/inode.c
-+++ b/drivers/usb/gadget/legacy/inode.c
-@@ -1685,10 +1685,6 @@ gadgetfs_do_setup(struct dev_data *dev, const struct usb_ctrlrequest *ctrl,
- 
- 	if (w_length > RBUF_SIZE) {
- 		if (ctrl->bRequestType & USB_DIR_IN) {
--			/* Cast away the const, we are going to overwrite on purpose. */
--			__le16 *temp = (__le16 *)&ctrl->wLength;
--
--			*temp = cpu_to_le16(RBUF_SIZE);
- 			w_length = RBUF_SIZE;
- 		} else {
- 			return value;
-@@ -1848,6 +1844,8 @@ gadgetfs_do_setup(struct dev_data *dev, const struct usb_ctrlrequest *ctrl,
- 			/* state changes when reader collects event */
- 			event = next_event (dev, GADGETFS_SETUP);
- 			event->u.setup = *ctrl;
-+			/* Report the length we can actually handle */
-+			event->u.setup.wLength = cpu_to_le16(w_length);
- 			ep0_readable (dev);
- 			/*
- 			 * Return USB_GADGET_DELAYED_STATUS as a workaround to
+Changes in v11:
+- Declare ep0_req_queued and the new ep0 state flags as 1-bit bitfields
+  in struct dev_data, and drop unrelated whitespace changes across the
+  series (1/6, 4/6, 5/6).
+- Drop the unused ep parameter from clean_req(), unify ep0 completion
+  handling in ep0_complete() via setup_out_pending instead of adding
+  dev_req_complete(), and simplify the buffer allocation check in
+  setup_req() (1/6, 2/6, 4/6).
+- Avoid returning -EBUSY from gadgetfs_setup() when dev->ep0_req_queued
+  is set so ep0 is NAKed rather than halted, and defer and replay setups
+  arriving while dev->ep0_req_queued is active alongside unread
+  control-OUT payloads (1/6, 4/6).
+- Clear setup_abort unconditionally on generation mismatch in
+  ep0_write(), drop the redundant !dev->setup_in check, and prepare
+  dev->req through setup_req() instead of open-coding the busy checks
+  and request fields (2/6, 4/6).
+- Link to v10: https://patch.msgid.link/20261126-gadgetfs-ep0-v10-0-8add6d9cace2@gmail.com
 
--- 
-Git-155)
+Changes in v10:
+- Re-check setup_abort and dev->state in ep0_read() after waking from
+  the event wait before jumping to scan: (3/6).
+- Track the active control-OUT request with dev->setup_out_generation so
+  ep0_complete() ignores requests superseded before completion, and
+  check setup_generation in the ep0_read() control-OUT wait path (4/6).
+- Recheck dev->state and dev->setup_generation after queue_ep0_req()
+  re-acquires dev->lock in gadgetfs_do_setup(), increment
+  setup_generation on disconnect and unbind, and verify generation and
+  state before calling usb_ep_set_halt() in ep0_process_pending_setup()
+  (4/6).
+- Link to v9: https://patch.msgid.link/20261126-gadgetfs-ep0-v9-0-81b464c6e641@gmail.com
+
+To: Neill Kapron <nkapron@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>
+Cc: linux-usb@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com
+Cc: stable@vger.kernel.org
+Signed-off-by: Jing Lin <kayano050408@gmail.com>
+
+---
+Jing Lin (5):
+      usb: gadget: gadgetfs: fix ep0 request lifetime on unbind
+      usb: gadget: gadgetfs: fix ep0 setup_abort tracking and reporting
+      usb: gadget: gadgetfs: NAK new setups while ep0 buffer is in use
+      usb: gadget: gadgetfs: prevent ep0 event counter underflow
+      usb: gadget: gadgetfs: avoid writing through the const setup pointer
+
+ drivers/usb/gadget/legacy/inode.c | 681 ++++++++++++++++++++++++++++----------
+ 1 file changed, 498 insertions(+), 183 deletions(-)
+---
+base-commit: 90d6263e867be7089b3d3323bef8d2accd327c77
+change-id: 20261126-gadgetfs-ep0-fc2255305a75
+
+Best regards,
+--  
+Jing Lin <kayano050408@gmail.com>
 
 
