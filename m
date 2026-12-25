@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798229606;
-	b=2zZn785pYsaFScodgEl4ZrvRtQBDTuC8LZTKj8PodOAbhwkKR4x07qjdCSIKiialunva
-	 XvpP10NA/vd4gvU3gJGVL89AI4tl50CG0XN7kPk+/mZ9hAyX8tuDjW3NbpGc6QvTJz0eN
-	 saWv+NfjZdsgHjGDQC6ape9Z9OrTOYbW9eN62mkhy0oh2kvKwnra1X8KCOiAoJK905/0A
-	 WKYzU2xPxlUQZrsHL86XF4jjoBhA06k9J8op9PpvFZjYil9CJxbK2QQ74zwOPc55TiwOG
-	 X8WYZ4E77G9egnElu1953Irtx17FyDhzPLxWWsMlgn6rd6k/ufMdb3aqu7vfmy54jCg==
+	t=1798230731;
+	b=ZMN9iDfMUg+6aWui14LYCyXd0JcR7ReFBmAxBeAOdgMqcqjNwxLLGRw1iPFeIYCf4+gS
+	 NVLF8x3Fbh23R46rtN1tSgNU7CNFxA8sATPix/ITLo5/aI6X1qVDNGzk8Fa1vzDpAz88P
+	 PgYre43vuOzFkXFIyHTttkv/DhxyrzwGWhS90K0TtmVWsgbUIwkXiyhNgJigZIl6yHh2V
+	 xk+dk9c+g02/eFM9Hd9a2bfM7xGz8uD4prWlA4x6iCoL1UUeH3uNYZfGDqxQv901XC37k
+	 tFuyp7at9meozH+dvIxtdvLIwiZ01fYZJRbDMIzPYlWB6dBOH7iQTwljzMHDbmr/+Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798229606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798230731;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YUGNKDSHgH/ek95Jze9NF5ZH4QZ5celcq5zOQo9MuTA=;
-	b=bPvmXlttJFKws0L47PLMgqwmeifV0jyO3FP7+fDtYAdh7fspswgAtDTlj1y6jaCc7+4F
-	 gqQWnhdPPbz1z/pD1fUJKACADCpKEpTRbcZDVDPT6C9o1H3UcWGaz4Qbpt2ZkowgcwEwB
-	 7H8iqy7SmVOnBqkhAbw0BAto3c1slId/lc6YzQbRr6hOqOFiXCgL0mn3rlR0s9KDbnyos
-	 XIN4KtKUjLCQUVNEAeI5gXwNQqJlTHF1spk8sYYeSC4y6KbHIb/61xbArXRka380X2QoZ
-	 /AWE4WU6aM0kzwyJADE4vr74LBj+kYDI/azXC4W52Td4q/VmKhhSwkb7pOyaMCeEUoA==
+	bh=nPHB0yj6PwD6lLzy4r/3CirTu6eVGND/+SMMJt5Ow9M=;
+	b=hCK9/O7CO27HBedBZxly127MShO998oz886iuUaMZErQLiIgEC1fVD88Aqj1+c7LgsDC
+	 rsyAGh0dOcakbR0CIl6ceUdyd+IukrFMsnyEXhnmu0zJBmoZV3cF32Yc2sc2qJr2Ss9YB
+	 aheLpcD5EhFqZ3VrHExwHsp+HioqPDKJ62PJ/Wsl3CW8WvG3ooGrtKZ12Q8CymXioCecw
+	 sdOBbMwPRVoC8qzmLkJCDqCZuy0Ynpf2ktZwSlyRwR7VLT3cvr5yOrtW/+SinbTdqsu9X
+	 RH67/gF2u+Hdzn/HuTSouJC5JTz5CCoqO6/PAsi5JDGGYMtEa2ZXUghgxol/e93dQvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NK2o8ppZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcNTHGGU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13077606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 20:13:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A40606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 20:32:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NK2o8ppZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0F31F000D9;
-	Fri, 25 Dec 2026 20:13:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcNTHGGU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8382E1F000D9;
+	Fri, 25 Dec 2026 20:32:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798229605;
-	bh=YUGNKDSHgH/ek95Jze9NF5ZH4QZ5celcq5zOQo9MuTA=;
+	s=k20260515; t=1798230730;
+	bh=nPHB0yj6PwD6lLzy4r/3CirTu6eVGND/+SMMJt5Ow9M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NK2o8ppZmPLqNuI7Mg6BckWT61BZujerHh1CQdiXgt4fu4qr1DN6cZZZ4vTRuzy6i
-	 Cfb60Wuqak89bNSjfdqZRer7bPzj7F6J/LGVAIuUGnx39O4IA23bzCFpBxI5tWpNGY
-	 9deTKyZ/UZrop+gTQMhER4nIInEnV1528f5sOGyJpgOHYCA3PBFKgOUDO1JJQqVUEk
-	 varcqozR7Iv/IMTGAuZYsKNhbqA7+y02Mp2lrr/G32H8uRExghFa7l68w0KupXRGV3
-	 QC+Q0EP1+gDyKV4rtobXSKyZx/FaRyQMuynRkuFrp/r9W17oREpigKVLj8SQaS9irn
-	 KDyCToFYnanow==
-Message-ID: <sashiko-outbox-288431@kernel.org>
+	b=CcNTHGGUtKCuIyjDN6wpxyeTJYA6isW7Gwvg/Qy2UQHAbuN+1IqaHKHwxEY4vpUyE
+	 eLH1tpp9SrXlUPGEfcZaScazLm/fXgW5ZyefnM5bEQsMbpktyP7416z2Sp0ZIiqipn
+	 dekO2Ru/dYNYRd9IyKDvFawgioh5euj6HwGFRCeC43ojIlAnkUS2AVjLn2h4TO9cwX
+	 /Z5AdgkGR5e4wzXIT5w6jzFXcefwlvLT3vf0QReRgThWTQO2zbNpqJtom8pHDFuxI3
+	 2t1fr2yxlMAgABTfyEPbleo3shuhaWIg6P3bPRau7DnIL4rmI8Z2R2TD+YE9tQ7YUS
+	 hiNoQGMV2uB8g==
+Message-ID: <sashiko-outbox-288439@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3] r8152: Initialize the read buffer in
- generic_ocp_read()
+Subject: Re: [PATCH v4 4/4] usb: gadget: f_printer: report the disconnect to
+ pollers
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Weidong Wang" <weidongw@illinois.edu>
+To: "Ibrahim Zein" <zeroxjacks@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261224-kbug-l2877-v3-1-6d078ed478bc@illinois.edu>
-References: <20261224-kbug-l2877-v3-1-6d078ed478bc@illinois.edu>
+In-Reply-To: <1798228699.4490-5-zeroxjacks@gmail.com>
+References: <1798224336.9820-1-zeroxjacks@gmail.com>
+ <1798228699.3530-1-zeroxjacks@gmail.com>
+ <1798228699.4490-5-zeroxjacks@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,86 +62,70 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 20:13:25 +0000
+Date: Fri, 25 Dec 2026 20:32:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] r8152: short-read check in get_registers() bypasses error
-  lockout and reset
-- [Medium] r8152: zeroing buffer in generic_ocp_read() conflicts with
-  0xff error fill
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] usb: gadget: f_printer: commit message and comment misstate poll
+  wakeup path
 --
 
-commit af98ceae2169f1aa89568cee88262b0c31b6d4c3
-Author: Weidong Wang <weidongw@illinois.edu>
+commit 1f226b5895c8c8877c6c63e249572d0e7fc63f3f
+Author: Ibrahim Zein <zeroxjacks@gmail.com>
 
-r8152: Initialize the read buffer in generic_ocp_read()
+usb: gadget: f_printer: report the disconnect to pollers
 
-This commit zeroes the caller's read buffer at the start of
-generic_ocp_read() and fails short USB control reads in get_registers()
-with -EREMOTEIO so they receive the 0xff error fill.
+This commit re-checks dev->interface in printer_poll() after registering
+wait queues with poll_wait(), and switches printer_reset_interface() to
+wake_up_interruptible_all().
 
-> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index d3bb7ee9c9bf3..631350c5bb85f 100644
-> --- a/drivers/net/usb/r8152.c
-> +++ b/drivers/net/usb/r8152.c
-> @@ -1380,10 +1380,13 @@ int get_registers(struct r8152 *tp, u16 value, u1=
-6 index, u16 size, void *data)
->  				RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
->  				value, index, tmp, size, "read");
+> The registration is also
+> what brings a caller that is asleep in poll(2) back to this function
+> when the queue is woken, and printer_reset_interface() now wakes both
+> queues, so the second test is where that caller learns that the
+> interface is gone.
+
+[ ... ]
+
+> diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget=
+/function/f_printer.c
+> index f8735ebcebd0c..02d5560e78215 100644
+> --- a/drivers/usb/gadget/function/f_printer.c
+> +++ b/drivers/usb/gadget/function/f_printer.c
+> @@ -805,12 +805,25 @@ printer_poll(struct file *fd, poll_table *wait)
+>  	poll_wait(fd, &dev->tx_wait, wait);
 > =20
-> +	if (ret >=3D 0 && ret !=3D size)
-> +		ret =3D -EREMOTEIO;
-> +
->  	if (ret < 0)
->  		memset(data, 0xff, size);
->  	else
-> -		memcpy(data, tmp, size);
-> +		memcpy(data, tmp, ret);
+>  	spin_lock_irqsave(&dev->lock, flags);
+> -	if (likely(!list_empty(&dev->tx_reqs)))
+> -		status |=3D EPOLLOUT | EPOLLWRNORM;
 > =20
->  	kfree(tmp);
+> -	if (likely(dev->current_rx_bytes) ||
+> -			likely(!list_empty(&dev->rx_buffers)))
+> -		status |=3D EPOLLIN | EPOLLRDNORM;
+> +	/*
+> +	 * The interface can go away after the check above, with dev->lock
+> +	 * dropped, and printer_reset_interface() wakes both queues to bring
+> +	 * a caller that is asleep in poll(2) back here.  Test dev->interface
+> +	 * again before returning the status, and report the disconnect the
+> +	 * way the check above does instead of the readiness of a device that
+> +	 * can no longer be written to.
+> +	 */
+> +	if (dev->interface < 0) {
+> +		status =3D EPOLLERR | EPOLLHUP;
 
-[Severity: Medium]
-Should the short-transfer check live in r8152_control_msg() instead of
-get_registers()?
+[Severity: Low]
+Are the commit message and this comment accurate about how a woken poll(2)
+caller sees the disconnect?
 
-r8152_control_msg() treats any ret >=3D 0 as success and skips
-rtl_set_inaccessible() and usb_queue_reset_device().  On a short read,
-get_registers() fills data with 0xff while writes remain enabled, so
-helpers like ocp_dword_w0w1() can write garbage back and wedge the adapter.
+printer_reset_interface() sets dev->interface to -1 under dev->lock before
+waking rx_wait and tx_wait.  A woken poller re-enters printer_poll() from
+the top, so the first dev->interface < 0 check already returns
+EPOLLERR | EPOLLHUP before reaching poll_wait() or this second check.
 
-Moving this check into r8152_control_msg() would enforce the lockout and
-reset path for both reads and writes, including short set_registers() calls.
-
-> @@ -1421,6 +1424,9 @@ static int generic_ocp_read(struct r8152 *tp, u16 i=
-ndex, u16 size,
->  	u16 limit =3D 64;
->  	int ret =3D 0;
-> =20
-> +	if (data)
-> +		memset(data, 0, size);
-> +
->  	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
->  		return -ENODEV;
-
-[Severity: Medium]
-Does zeroing data here conflict with the 0xff failure fill from commit
-f53a7ad18959 ("r8152: Set memory to all 0xFFs on failed reg reads")?
-
-When RTL8152_INACCESSIBLE is set or kmalloc() in get_registers() returns
--ENOMEM, callers now receive 0x00 instead of 0xff.  wait_cmd_ready() polls
-!(ocp_read_word(...) & ADV_CMD_BUSY), so 0x0000 makes it return 0 instead
-of -ETIMEDOUT and lets ocp_adv_read()/ocp_adv_write() falsely succeed.
-
-On -ENOMEM from get_registers(), r8153b_hw_phy_cfg() also bypasses its
-data !=3D 0xffff check and writes 0 to OCP_ADC_IOFFSET.  Meanwhile,
-rtl8152_get_ethtool_stats() still ignores the return value, so ethtool -S
-reports all zeroes when inaccessible but all 0xff on USB transfer errors.
-
-Filling data with 0xff on error paths only (and checking the error in
-callers like rtl8152_get_ethtool_stats() that want zeroes) would keep the
-0xff convention consistent and avoid an extra memset() on normal reads.
+This second check is only reached when dev->interface goes negative while
+dev->lock is dropped between the first check and the second lock
+acquisition, preventing stale readiness bits and a missed wakeup.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-kbug-l2877=
--v3-1-6d078ed478bc@illinois.edu?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1798228699.3530-1-z=
+eroxjacks@gmail.com?part=3D4
