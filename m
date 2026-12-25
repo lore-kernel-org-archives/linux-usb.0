@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798188674;
-	b=KxuFSY5mkl3Dq4QwSCZx1Gwzm4YOhehuxHtwKdZlzfHaLhKl5biZT+95ZarUOYqbaOep
-	 n1GThlhSKNdH4K63IqNU2ucZkAG8UACmHZAakq5HP30SzbiI/tkry1VJo2XB2a1Bp9j2q
-	 lfAEiVBXk3afyS+48R6iOCQvjO0RwKlaj34/PUPrablqxMNRB6Nh5xFbK9qYmnSmkcqIv
-	 vzQ4F665oIXd6r8cDXXAUwb3+abgPxoCSbPXRhMZuEdemAbswdSgTX0zBtgKdy7BOXroR
-	 DjtN+QFjLLbEzkD1lgeyEyPQyScCQHcNqV7PKwnFZtEDWXFZXXROvN6DHqX8PyWpIog==
+	t=1798188676;
+	b=jKEGV8cTiQ/tKU2qCqDqVlIhxCBo/dYJLcTbes6D4v38vWppxvF1ayavUya/RkkA0vJd
+	 zwfAOLO0+hR61Go2U0EQIPFD5jfgZptSGcySGx41PKJyeNTxad1OZ+uCZMdeI6hxkB534
+	 Jvc5wNlKWafg6pGSi2Tz6nfqEmXFhpSbyhrithD3rwlvdpVMOnYcppfms68VxfQpw9CG9
+	 nvY5L+KpYY+XkNZe+vLurE9Nn/CpkIHaYYa62t8n+1IS6ItEiNtzfEaUk4H7sIKXxT2oz
+	 tG1zI5BIT8Qy3g2MvQHYhxgwCE5xwZQnx40gneyjSqdJiat4nVAxn39qPiLT0HHMiHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798188674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798188676;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=BdVpCQuj49y3wRSAsVG+QN+iMTIiGdm5L12aj+Mfo8E=;
-	b=06WWO/aOod4AKRUqIU5aQmW0OCIe5dmggQtjZn4Unx6672ggHFdh3NxIbCIM4icByGko
-	 Y8L+X15MrTgypSroXal2EnuzzRPMRXNficxHg5kLL1sZ7e3hzeCaw+ERinswFgdfpkrf3
-	 xAydYKtQ/Kt45eX3FPBZyF3k2sJztoiOmyxCLk5kKtHHhd9Kb2JaCz2yRdMyOiKRdQsfD
-	 c5NH1YAGuUV8VEc8rdOBjSdoFMnkwVq9C/YR5jAjxdSN6wDS4cpqOWgREWgZr21eo87NY
-	 4lUR3cO+IzdroKr1PR+RloigJZyDG2WD19etYT/2d0u4SSHQrwjB9OJy5HYmPyhae/A==
+	bh=r4gP3lbjcq4zMrrNc6H+xiM3k0eYgDwdWHkl6d2EIsk=;
+	b=Z9crVs/gKcroE0tLLTpI0mNPJ3eYLwkFmz1lHvYS/njYozJoUXLWxcM1o4u+U1RaloKO
+	 /Rx160cYs5ee5p5IOZpgSDkhnaTHwIWiOmV1dhRWkMQSWZ/S6w6d6/cS+SWNhU01oBiQS
+	 pLVdQTnqqEbJFj3STDEpbLZ/6usw62CsIEuRyhV/xuK0947owPEa30tbDC/T3FCzQkKbF
+	 HXVUzqszlD0hb0tWRYZMjrURfQFqFwjVAXct4KfR0qLeTNidNzfzwjU1j8FKSc6jzGogl
+	 CCLDFPUO6uh9+hPitb57dthRVRbyrAxkZM4wNg3tyuLwOilZVkWKjGpGxcWkrOXxETA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzRVIKDO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BEjNJQnS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A523606A31A;
-	Fri, 25 Dec 2026 08:51:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B93606A33E;
+	Fri, 25 Dec 2026 08:51:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzRVIKDO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93511F000D9;
-	Fri, 25 Dec 2026 08:51:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BEjNJQnS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F7301F000DC;
+	Fri, 25 Dec 2026 08:51:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798188674;
-	bh=BdVpCQuj49y3wRSAsVG+QN+iMTIiGdm5L12aj+Mfo8E=;
+	s=k20260515; t=1798188675;
+	bh=r4gP3lbjcq4zMrrNc6H+xiM3k0eYgDwdWHkl6d2EIsk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TzRVIKDOOU+E3KmeBImy9xsTRl77fQqpQif/2Bd4/OjBd1T/JUvsQV76i2//frJob
-	 3hzLDa19p0U5GM/r0e4WEUIAfOKA/hgtapia1JDcd740tNZOV9INSzRGwSkQYCEq1g
-	 pJnlCdOIIFSSowpIZ8/0DGGd0gIqyumVYzFARIBSalsTw6sxaBTl2w48VEyvoT+jxq
-	 44Jb+1ePkxwvskY1QfspfbVZbBLpxFL+/PuAQlcGl/34zHd4uLEt4fAgVJcncUgtYM
-	 14s6w2WIYOPhLgClJWnnX4d2MHB6Uj9EDwKTnmvp6I6myihJs28xiTvyuC+yNE605f
-	 WhwC1z2UY29xQ==
-Subject: Re: [PATCH net v3 2/3] net: usb: usbnet: preserve EVENT_UNPLUG across
- usbnet_stop()
+	b=BEjNJQnSubfWOl2tBHTfYXbN0NpkMXBIgGrg/aJcYr00A1ZLph3WicjtFsbnkD9aE
+	 iNLDY9gAJF9BdUpsAvTeBRpBBXCnJDyLyzwtZLHKykEWg4crDT8x7QM17qoYkXLrtH
+	 rRBx2rW2xk2SLz3xYJz7zjlusYsQZOzosNQ+28MzdGQUhsAAvTEOQ6qns+e8LRjHgE
+	 6xdYRT26dmDM/J09iLREbu0Qacw9mouow/7NZ4xUktOYkMaY78Kr3Ir1B+mB+y213D
+	 1DOu+mjubGJbSnZr1he4W20v5BEoanO8N4ImT9JcUMPm5LAGBeMTSuT1D4ioc3ELha
+	 4oKxSN3ghojQQ==
+Subject: Re: [PATCH net v3 3/3] net: usb: usbnet: terminate URBs and drain
+ work before unbind on disconnect
 From: netdev-bot+sashiko@kernel.org
 To: shunsheng1218@gmail.com
 Cc: oneukum@suse.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -49,11 +49,11 @@ Cc: oneukum@suse.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  gregkh@linuxfoundation.org, simon.schippers@tu-dortmund.de,
  netdev@vger.kernel.org, linux-usb@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Fri, 25 Dec 2026 08:51:13 +0000
-Message-ID: <179818867332.179043.5602596081771950133@kernel.org>
-In-Reply-To: <20261222084816.1993819-3-shunsheng1218@gmail.com>
-References: <20261222084816.1993819-3-shunsheng1218@gmail.com>
-X-sashiko-severity: Medium
+Date: Fri, 25 Dec 2026 08:51:14 +0000
+Message-ID: <179818867462.179043.1742656349045314313@kernel.org>
+In-Reply-To: <20261222084816.1993819-4-shunsheng1218@gmail.com>
+References: <20261222084816.1993819-4-shunsheng1218@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -66,231 +66,201 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The concern says the new lockless guards in rx_complete()
-  (usbnet.c:655-658) and tx_complete() (usbnet.c:1364-1367) can be…
-- [Low] The concern says the stable-tagged patch bundles extra hardening
-  beyond the Fixes: target: the -ENODEV return in usbnet_open(), the TX…
-- [Low] The concern says the new `test_bit(EVENT_DEV_OPEN) &&
-  !usbnet_going_away()` check in rx_submit()'s default branch…
-
-Pre-existing issues:
-- [High] At this commit, usbnet_disconnect()
-  (drivers/net/usb/usbnet.c:1702-1741) calls unregister_netdev(), then…
-- [Medium] usbnet_stop() still clears every dev->flags bit except
-  EVENT_UNPLUG (set_mask_bits(&dev->flags, ~BIT(EVENT_UNPLUG), 0) at…
+- [Low] The commit message describes a race that the current code cannot
+  hit.
+- [Low] The commit message gives the wrong mechanism for the new rtnl
+  block in usbnet_disconnect() (lines 1728-1733).
+- [Low] One stable-tagged commit bundles three separate teardown changes,
+  each with its own root cause: - the dev->done kick in…
 
 --
 
-net: usb: usbnet: preserve EVENT_UNPLUG across usbnet_stop()
+net: usb: usbnet: terminate URBs and drain work before unbind on disconnect
 
-The patch keeps EVENT_UNPLUG set when usbnet_stop() clears dev->flags.
-It also adds usbnet_going_away() checks to usbnet_open(),
-usbnet_start_xmit() and intr_complete(). It stops the RX/TX
-error-throttle paths and the rx_submit() error retry from arming
-dev->delay or queueing bh_work once the interface is closing or
-unplugging.
-
-> Note that defer_bh() still queues dev->bh_work for completing URBs and
-> other paths such as usbnet_resume_rx()/usbnet_tx_timeout() can queue
-> bh_work; full teardown synchronization relies on terminating URBs and the
-> work/timer cancellation order in usbnet_stop() and usbnet_disconnect().
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but is
-the usbnet_disconnect() part of this paragraph accurate at this commit?
-
-usbnet_disconnect() only cancels kevent before freeing the netdev:
-
-    unregister_netdev(net);
-
-    cancel_work_sync(&dev->kevent);
-    ...
-    free_netdev(net);
-
-It has no cancel_work_sync(&dev->bh_work) and no
-timer_delete_sync(&dev->delay). Those calls only happen in usbnet_stop(),
-and unregister_netdev() only calls usbnet_stop() if the interface is up.
-
-defer_bh() still queues bh_work unconditionally:
-
-    if (dev->done.qlen == 1)
-        queue_work(system_bh_wq, &dev->bh_work);
-
-Take a FLAG_AVOID_UNLINK_URBS driver such as aqc111 that was brought down
-with a normal ifdown. Its RX/TX URBs stay in flight after usbnet_stop().
-On a later unplug, could a late completion queue bh_work that runs after
-free_netdev()?
-
-The later patch in this series, "net: usb: usbnet: terminate URBs and
-drain work before unbind on disconnect", seems to close this gap. It
-terminates URBs in the down case and adds timer_delete_sync(&dev->delay)
-and cancel_work_sync(&dev->bh_work) before free_netdev().
-
-Could this commit message leave out the usbnet_disconnect() claim, or
-could the two patches be reordered?
+This patch reworks usbnet teardown on disconnect. usbnet_terminate_urbs()
+now kicks bh_work when dev->done is non-empty, and usbnet_stop() terminates
+URBs for FLAG_AVOID_UNLINK_URBS drivers when the device is going away.
+usbnet_disconnect() now detaches and unregisters under RTNL, kills the
+interrupt URB before ->unbind(), and cancels the timer and work items both
+before and after ->unbind().
 
 > diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-> index c5ad05b801983..8b862e991301b 100644
+> index 8b862e991301b..406d873288ad7 100644
 > --- a/drivers/net/usb/usbnet.c
 > +++ b/drivers/net/usb/usbnet.c
 
 [ ... ]
 
-> @@ -193,6 +194,9 @@ static void intr_complete(struct urb *urb)
->  	struct usbnet	*dev = urb->context;
->  	int		status = urb->status;
+> @@ -838,6 +839,8 @@ static void usbnet_terminate_urbs(struct usbnet *dev)
+>  	/* maybe wait for deletions to finish. */
+>  	wait_skb_queue_empty(&dev->rxq);
+>  	wait_skb_queue_empty(&dev->txq);
+> +	if (!skb_queue_empty_lockless(&dev->done))
+> +		queue_work(system_bh_wq, &dev->bh_work);
+>  	wait_skb_queue_empty(&dev->done);
+
+[Severity: Low]
+This isn't a bug, but one stable-tagged commit bundles three separate
+teardown changes, each with its own root cause:
+
+- the dev->done kick here, plus terminating FLAG_AVOID_UNLINK_URBS URBs
+  on disconnect in usbnet_stop() and usbnet_disconnect()
+- moving usb_kill_urb(dev->interrupt) ahead of ->unbind()
+- the extra timer_delete_sync()/cancel_work_sync() passes, including the
+  ones after ->unbind()
+
+The commit has a single tag:
+
+  Fixes: 04e906839a05 ("usbnet: fix cyclical race on disconnect with work queue")
+
+That commit added the EVENT_UNPLUG / usbnet_going_away() machinery and the
+usbnet_mark_going_away() call in usbnet_disconnect(). It is a fair origin
+for the incomplete work cancellation described in gap 3.
+
+The other parts look older. usb_kill_urb(dev->interrupt) after ->unbind()
+comes from 68972efa6570 (2011). The FLAG_AVOID_UNLINK_URBS skip in
+usbnet_stop() also predates 04e906839a05.
+
+The dev->done kick also changes behaviour for the other caller of this
+helper, usbnet_suspend():
+
+usbnet_suspend() {
+	...
+		netif_device_detach(dev->net);
+		usbnet_terminate_urbs(dev);
+		__usbnet_status_stop_force(dev);
+	...
+}
+
+The commit message doesn't mention that.
+
+Would it make sense to split these into separate patches? Each could then
+be bisected and backported on its own, with a Fixes: tag that points at
+its actual origin. Alternatively, the message could say that 04e906839a05
+is only the backport floor because the new code uses usbnet_going_away().
+
+[ ... ]
+
+> @@ -1720,9 +1724,20 @@ void usbnet_disconnect(struct usb_interface *intf)
+>  		   dev->driver_info->description);
 >  
-> +	if (usbnet_going_away(dev))
-> +		return;
+>  	net = dev->net;
+> -	unregister_netdev(net);
+>  
+> +	rtnl_lock();
+> +	netif_device_detach(net);
+> +	if (!netif_running(net))
+> +		usbnet_terminate_urbs(dev);
+> +	unregister_netdevice(net);
+> +	rtnl_unlock();
+
+[Severity: Low]
+The commit message says netif_device_detach() is called here:
+
+  "(clearing __LINK_STATE_PRESENT so concurrent opens fail with -ENODEV
+  and RX refill stops)"
+
+Is that what the detach actually achieves? RTNL is held from
+netif_device_detach() through unregister_netdevice(), so no open can run
+in that window. After unregister, the device can't be opened at all.
+
+usbnet_open() also already fails once usbnet_disconnect() has set
+EVENT_UNPLUG:
+
+usbnet_open() {
+	...
+	if (usbnet_going_away(dev))
+		return -ENODEV;
+	...
+}
+
+rx_submit() and the refill branch in usbnet_bh() already check
+!usbnet_going_away(dev) too.
+
+Gap 1 in the message also says the aqc111 RX/TX URBs left active while
+down "must be terminated" on disconnect. aqc111 binds a single interface
+(aqc111_bind() -> usbnet_get_endpoints(dev, intf)) and doesn't set
+soft_unbind. So its bulk endpoints are already flushed before
+usbnet_disconnect() runs:
+
+usb_unbind_interface() {
+	...
+	if (!driver->soft_unbind || udev->state == USB_STATE_NOTATTACHED)
+		usb_disable_interface(udev, intf, false);
+
+	driver->disconnect(intf);
+	...
+}
+
+The state that seems to need handling here is different:
+
+- completions that are still pending
+- skbs stranded on dev->done after usbnet_stop() cancelled bh_work
+  (defer_bh() only queues it on the 0 to 1 qlen transition)
+- the dev->delay timer
+- bh_work, which the old disconnect path never cancelled before
+  free_netdev()
+
+The drain and cancel steps in this patch do handle those.
+
+Could the commit message describe that mechanism instead of blocking
+concurrent opens and killing in-flight URBs?
+
 > +
+> +	usb_kill_urb(dev->interrupt);
 
 [Severity: Low]
-This isn't a bug, but this patch carries Cc: stable and a Fixes: tag for
-04e906839a05. It also bundles several changes beyond keeping EVENT_UNPLUG
-in usbnet_stop():
+Gap 2 in the commit message says:
 
-  - the -ENODEV return in usbnet_open()
-  - the TX drop under txq.lock in usbnet_start_xmit()
-  - the early returns in intr_complete()
-  - the EVENT_DEV_OPEN gating of the throttle timer
-  - the rx_submit() re-check
+  "In two-interface CDC drivers where the status endpoint lives on the
+  control interface, unbinding the data interface first only disables
+  the data interface's endpoints in usb_unbind_interface(), so
+  dev->interrupt can still deliver ->status() callbacks concurrently
+  with ->unbind()."
 
-The commit message describes each of these. The intr_complete() change
-only applies once usbnet_mark_going_away() has run, either in
-usbnet_disconnect() or in the usbnet_probe() error path.
+Can this overlap happen with the pre-patch code? Only usbnet_status_start()
+and __usbnet_status_start_force() submit dev->interrupt, and only when
+interrupt_count > 0. The only callers of usbnet_status_start() are
+usbnet_open() and sierra_net_probe().
 
-Would the backport be easier to review if the extra hardening went into
-a separate patch from the EVENT_UNPLUG fix?
+If the netdev is down, CDC drivers have interrupt_count == 0, so no status
+URB is in flight.
 
->  	switch (status) {
->  	/* success */
->  	case 0:
+If the netdev is up, the old unregister_netdev() -> dev_close() ->
+usbnet_stop() -> usbnet_status_stop() path already killed the URB
+synchronously before ->unbind():
 
-[ ... ]
+usbnet_status_stop() {
+	...
+		if (dev->interrupt_count && --dev->interrupt_count == 0)
+			usb_kill_urb(dev->interrupt);
+	...
+}
 
-> @@ -553,7 +560,9 @@ static int rx_submit(struct usbnet *dev, struct urb *urb, gfp_t flags)
->  		default:
->  			netif_dbg(dev, rx_err, dev->net,
->  				  "rx submit, %d\n", retval);
-> -			queue_work(system_bh_wq, &dev->bh_work);
-> +			if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-> +			    !usbnet_going_away(dev))
-> +				queue_work(system_bh_wq, &dev->bh_work);
+sierra_net is the only driver that keeps interrupt_count > 0 after stop.
+It binds a single interface and doesn't set soft_unbind, so
+usb_unbind_interface() disables its interrupt endpoint before
+driver->disconnect().
 
-[Severity: Low]
-Is this second test of the same bits needed? The enclosing condition in
-rx_submit() already checks them, under rxq.lock, just before
-usb_submit_urb():
+In addition, intr_complete() returns at entry once usbnet_disconnect() has
+called usbnet_mark_going_away():
 
-    if (netif_running(dev->net) &&
-        netif_device_present(dev->net) &&
-        test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-        ...
-        !usbnet_going_away(dev)) {
+intr_complete() {
+	...
+	if (usbnet_going_away(dev))
+		return;
+	...
+}
 
-rxq.lock does not serialize dev->flags, though. usbnet_stop() calls
-clear_bit(EVENT_DEV_OPEN, ...) without it, and usbnet_mark_going_away()
-sets EVENT_UNPLUG without it. That means the re-read after
-usb_submit_urb() narrows a race window but does not close it.
-
-Would a short comment help explain why the bits are tested twice here?
-
->  			break;
->  		case 0:
->  			__usbnet_queue_skb(&dev->rxq, skb, rx_start);
-> @@ -643,7 +652,9 @@ static void rx_complete(struct urb *urb)
->  	case -ETIME:
->  	case -EILSEQ:
->  		dev->net->stats.rx_errors++;
-> -		if (!timer_pending(&dev->delay)) {
-> +		if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-> +		    !usbnet_going_away(dev) &&
-> +		    !timer_pending(&dev->delay)) {
->  			mod_timer(&dev->delay, jiffies + THROTTLE_JIFFIES);
-
-[Severity: Medium]
-These checks are lockless, here and in the matching tx_complete() hunk.
-Can a completion pass them just before usbnet_stop() clears
-EVENT_DEV_OPEN, and then arm dev->delay after the final
-timer_delete_sync() in usbnet_stop()?
-
-For drivers without FLAG_AVOID_UNLINK_URBS this looks ordered:
-
-    rx_complete()/tx_complete()
-        mod_timer(&dev->delay, ...)
-        defer_bh()                 /* unlinks skb from rxq/txq */
-
-    usbnet_stop()
-        usbnet_terminate_urbs()    /* waits for rxq/txq to empty */
-        timer_delete_sync(&dev->delay)
-
-FLAG_AVOID_UNLINK_URBS drivers are different. After a normal ifdown
-their URBs stay in flight, so a racing completion can still arm the
-timer. At this commit usbnet_disconnect() never calls
-timer_delete_sync(&dev->delay). Could that timer fire after
-free_netdev()?
-
-The later patch "net: usb: usbnet: terminate URBs and drain work before
-unbind on disconnect" adds timer_delete_sync(&dev->delay) and
-cancel_work_sync(&dev->bh_work) to usbnet_disconnect(). With that patch
-applied, the remaining effect would be a usbnet_bh() run on a closed but
-still allocated device.
-
->  			netif_dbg(dev, link, dev->net,
->  				  "rx throttle %d\n", urb_status);
-
-[ ... ]
-
-> @@ -874,7 +885,7 @@ int usbnet_stop(struct net_device *net)
->  	mpn = !test_and_clear_bit(EVENT_NO_RUNTIME_PM, &dev->flags);
->  
->  	/* deferred work (timer, softirq, task) must also stop */
-> -	dev->flags = 0;
-> +	set_mask_bits(&dev->flags, ~BIT(EVENT_UNPLUG), 0);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, since the old dev->flags = 0
-behaved the same way. However, set_mask_bits() still clears
-EVENT_NO_IP_ALIGN here.
-
-smsc95xx sets that bit only once, in smsc95xx_bind():
-
-    set_bit(EVENT_NO_IP_ALIGN, &dev->flags);
-
-smsc95xx_reset() runs on every open and programs the hardware RX data
-offset:
-
-    read_buf |= NET_IP_ALIGN << 9;
-
-After the first ifdown/ifup, rx_submit() would take the aligned
-allocation:
-
-    if (test_bit(EVENT_NO_IP_ALIGN, &dev->flags))
-        skb = __netdev_alloc_skb(dev->net, size, flags);
-    else
-        skb = __netdev_alloc_skb_ip_align(dev->net, size, flags);
-
-Does that leave received IP headers misaligned by 2 bytes on
-architectures where NET_IP_ALIGN is 2? qmi_wwan_netdev_setup() sets the
-same bit for raw-IP mode, and it looks like it loses the bit the same way.
-
-Since this line is changing anyway, could EVENT_NO_IP_ALIGN be kept in
-the mask too?
-
->  	timer_delete_sync(&dev->delay);
->  	cancel_work_sync(&dev->bh_work);
->  	cancel_work_sync(&dev->kevent);
+So the reordering looks like harmless hardening rather than a fix for a
+live race. Since the patch is tagged for stable, could the message say
+that?
 
 [ ... ]
 
