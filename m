@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798294016;
-	b=c1ZeSYWOy+t4PmrQrbm3JnG2/aY57OJIVtgr9LHDoSagxxTNcF02booJamax4PWXk6zK
-	 QaPmyv146/Omb8oJq3BHPtjX/pgyIeaWddXg2+ScM2QjDDggqLa71uFN7GORzuJ+w+HpC
-	 8VnZwMjj1ZaPdUt/NhfcBAD6+HW7+rdepGrv8rt9Dnd8f5ats5W/B6ULlnqw6l3hcOMv1
-	 FYrFcwjTyJFxBqFHyt49qc3Ga+k/AVpnHk2lLdkWDxAwVwCLnYn+I+j+ky+uE/XszANgx
-	 aTsEvYYFPLbBnk/ymas8Gut92im8ah2RXBD/OHeeO0uwgW3XPDRrO4aTj35lIHsjm3Q==
+	t=1798294042;
+	b=hs+wMrsSxqou69nD5t+Gxq71flLG1qDsoIoHYRldvkqL+liFXfkUnoU6lMmaXFF9gK1c
+	 gNDf3f+X+Md1Jeqp9WEQ9adnrMt16mVL9d+B6T+lIxAZtqgucvcCEa8Q6tGtcLF2JRNJr
+	 91493Q7Rs5jcWExOpVOQuoNdccVbcaMJD15D9zHJ/14AG0ErQJwJtJnkmXcjgozIgGk9K
+	 T2aTba5isaiPiOaEziz+swDjeRny6n1HG7Zh7ESW8CijlthX/lxqZH3Gi3McQyEAV5Fi6
+	 IQ20SKWFJDGrjvxcTC/oArjyBnmLNzj3SilowD2SFMUind6cKMG3AwQ4KDeaP7itMlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798294016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798294042;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Cjneae4wkreCaEKY+VMuCUQqhTY72v45TmVx+pEagIk=;
-	b=kN3+LNwT7KiU19mb5yhzK+1sGZJvfKg7XhCkvtanWfW4zWwrJh7531/ycGOmr4q4rwXA
-	 Hh3wBnAKQjw2vLN2sjIs4MICfu9CTpbFlytGHsGMdlaTQ/rHV/DKdIXFJSzBctjvnJuBW
-	 bkfYzqm0azjFq3xoFuCEpnU+5r3hIVDUOjeHpk5+NE+moNeWOrOrmqQQakdvakv7WG/EG
-	 M67nB7ftCUJ4cbBGNfOOtQ5hK2Nf7knK6xeH9K1PHxV2CL2cCk4r+C6sAZrTq7HepRwM4
-	 Rj3hqSkn6+UOnAG6QwFblFRWOKtp2sM/6l83sEAbBMVe/y1xmruc5e+tVWgJCafExMw==
+	bh=tjGYFD7P+ER6G1iYZrhw1Bw57WXRk9iWDbjkqXJuv6s=;
+	b=yV6R9vlAlCEBR0Gm/Q+Wh6P5BmcyEFXPzDEk9dAA04VOH3b1IRVjLLKFwq+aHZes1tgK
+	 jpcLstbyhetCjKFJc703tViTN/FeW/adaxKvTqD+GSafakZxQs0O+x4R3xpQ+wBEeJfvi
+	 UFENjF2FqeguQ83rKdIsIAUBH5BFaNgKq7i2SCJPcwYoY0oTDx9B0i3zhIHagdxwzXZHn
+	 6Endh1bVuVkQQtWmPyn4XlnqAHnbTf5grEYGUbepqBbl1SDmTFSscB4Z1H46oT42W2o2m
+	 /HZP4w8T4ttB59vG/isXLpSqDngFZsSV8IGWo2T/3J0p/vYHfwTQSuy1duK/6E4ENug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiTYeL+5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUQ2sKej;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E390606A31A;
-	Sat, 26 Dec 2026 14:06:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9AA606A31A;
+	Sat, 26 Dec 2026 14:07:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiTYeL+5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60741F000D9;
-	Sat, 26 Dec 2026 14:06:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUQ2sKej
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195811F000D9;
+	Sat, 26 Dec 2026 14:07:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798294016;
-	bh=Cjneae4wkreCaEKY+VMuCUQqhTY72v45TmVx+pEagIk=;
+	s=k20260515; t=1798294042;
+	bh=tjGYFD7P+ER6G1iYZrhw1Bw57WXRk9iWDbjkqXJuv6s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fiTYeL+50cQzaXaZQMDioWaS/qvKCLgkuEoANgW5mC0KKrrDWAm1+FhoLaEXHJqkh
-	 hzHJgqPpgCGd+93R2aLC8D2/ZpHz+Ru71muj4KiNtXJb26GrccsnUL5g/W5eJpwnxO
-	 nNXIthM9tnffo4TCZ1NYubkbzL3U0UPDj/u9sMTxJMEq1nVoxsZRz+kzUfsXTDLuxR
-	 Lpv6h9lcpiV+gp+EbPRnGGrnqFdLC7K1lfS8qe/asuPamqqPrEB6LxALWrOGjaAhTx
-	 z9YiFNxrzseJiFDX1IW4y/UIhkBLefOQjkIdWYBNm+K9ihx+6NeD2/iSlclsXqtPVQ
-	 YkyinLrehdqcQ==
-Message-ID: <sashiko-outbox-289017@kernel.org>
+	b=FUQ2sKej0UomWXOXKBQ4qglPfkzwr1YhSsN34SOp3VFPV3igzh+vQRjYSVlL3O660
+	 h8n5uwNRTpLh8YPr/KJx16hf+27HGyt+vGRo/Vw/gSuPHAKt4km5Fg07SnKP/Qw5/H
+	 YMkcsrxofcl0Q/b/TzgL6gdSt0mUYACbsggLrEUM9j6L672ARhktuM8N3IH8/YaeWr
+	 d59UX8CMAPFy4mPC1y7bpatnND9/ApAqff8V3jTKnLC3Fko1FGMFW8dgmvY5mMyKwk
+	 Nx0dOLKTxo/6/Ogp/TLpbxL+QgKFc/6aIdvDUkkajm+3HAsMWlwwMhVh/Zf2kMrUao
+	 TyqW+jkfkx9ww==
+Message-ID: <sashiko-outbox-289018@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 31/35] usb: typec: ucsi: add ucsi_registered()
- callback
+Subject: Re: [PATCH v2 35/35] soc: qcom: pmic-glink: drop separate altmode
+ driver support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261226-ucsi-glink-altmode-v2-31-1f61ceb72f8f@oss.qualcomm.com>
+In-Reply-To: <20261226-ucsi-glink-altmode-v2-35-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
- <20261226-ucsi-glink-altmode-v2-31-1f61ceb72f8f@oss.qualcomm.com>
+ <20261226-ucsi-glink-altmode-v2-35-1f61ceb72f8f@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,49 +61,55 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 14:06:55 +0000
+Date: Sat, 26 Dec 2026 14:07:21 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ucsi: ucsi_registered() skipped when read_cci() fails in
-  ucsi_init()
+- [Low] soc: qcom: pmic-glink: stale TYPEC/DRM Kconfig deps after
+  altmode removal
 --
 
-commit 8e60a3cf230115ad54751c692ed6459bb0507843
+commit 755e22b649c58dc7fad16e9d5386a5a05988737c
 Author: Dmitry Baryshkov <lumag@kernel.org>
 
-usb: typec: ucsi: add ucsi_registered() callback
+soc: qcom: pmic-glink: drop separate altmode driver support
 
-This commit adds a ucsi_registered() callback to struct ucsi_operations and
-invokes it at the end of ucsi_init() so glue drivers are notified once the
-UCSI interface is registered.
+This commit removes the separate altmode auxiliary device and client mask
+bit from the Qualcomm PMIC GLINK driver now that altmode handling lives in
+the UCSI glue driver.
 
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index e939ff9973519..73c36766114f8 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -2406,6 +2406,9 @@ static int ucsi_init(struct ucsi *ucsi)
->  	if (UCSI_CCI_CONNECTOR(cci))
->  		ucsi_connector_change(ucsi, UCSI_CCI_CONNECTOR(cci));
+> diff --git a/drivers/soc/qcom/pmic_glink.c b/drivers/soc/qcom/pmic_glink.c
+> index 0e354fcd87c9f..797931a2d0cdf 100644
+> --- a/drivers/soc/qcom/pmic_glink.c
+> +++ b/drivers/soc/qcom/pmic_glink.c
+> @@ -19,7 +19,6 @@
 > =20
-> +	if (ucsi->ops->ucsi_registered)
-> +		ucsi->ops->ucsi_registered(ucsi);
+>  enum {
+>  	PMIC_GLINK_CLIENT_BATT =3D 0,
+> -	PMIC_GLINK_CLIENT_ALTMODE,
+>  	PMIC_GLINK_CLIENT_UCSI,
+>  };
 
-[Severity: Medium]
-Can ucsi->ops->ucsi_registered() be skipped when ucsi->ops->read_cci() fails
-in ucsi_init()?
+[Severity: Low]
+Should QCOM_PMIC_GLINK in drivers/soc/qcom/Kconfig also drop its TYPEC, DRM,
+and DRM_AUX_HPD_BRIDGE entries now that pmic_glink_altmode is gone?
 
-Just above this hunk, ucsi_init() registers all connectors, publishes
-ucsi->connector and ucsi->ntfy, and calls ucsi->ops->read_cci().  If
-read_cci() fails (e.g. -ETIMEDOUT from pmic_glink_ucsi_read()), ucsi_init()
-returns directly without unregistering connectors or disabling notification=
-s.
+CONFIG_QCOM_PMIC_GLINK now builds only pmic_glink.o, which uses no Type-C or
+DRM APIs. Keeping depends on TYPEC, depends on DRM, and select
+DRM_AUX_HPD_BRIDGE prevents enabling QCOM_PMIC_GLINK and BATTERY_QCOM_BATTM=
+GR
+on headless or non-Type-C configurations.
 
-The connectors stay registered and active while ucsi_registered() is never
-called, leaving early alternate mode notifications unhandled in ucsi_glink.
-Moving the ucsi_registered() call before read_cci() would ensure the glue
-driver is notified whenever the connectors remain registered.
+At the same time, UCSI_PMIC_GLINK in drivers/usb/typec/ucsi/Kconfig now cal=
+ls
+devm_drm_dp_hpd_bridge_alloc() in pmic_glink_ucsi_probe() without declaring
+its own depends on DRM || !DRM and select DRM_AUX_HPD_BRIDGE if DRM_BRIDGE =
+&&
+OF, so it relies on QCOM_PMIC_GLINK to keep DisplayPort HPD working.
+
+Moving the DRM_AUX_HPD_BRIDGE dependency to UCSI_PMIC_GLINK and dropping
+those entries from QCOM_PMIC_GLINK would complete the cleanup.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-ucsi-glink=
--altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D31
+-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D35
