@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798293970;
-	b=5AsEBggmmZw/1anUD2nGIDwPPDPcWCKK92O9m+7bFFDF4sD46HKgNCPUyd+41zddjcOx
-	 tVJZfTHumcf3GkVqhsVRqDOjxRXZKqnBbqQsHNS+ikb5V/KF5KVURQuAOToQDpmHQRFw1
-	 zEhOS2JUiFG1loIFbaojDVU6ZUlSoDk8gckjco3OyPX8KqaZxD5KCedhgL3yDlYe5YHBJ
-	 XhW2wJQ4aky77Rb4WlBHRBK/Is9z1yiaIzNAQYNAPegm02FUTkm97CBee1FpiIpQQH6eQ
-	 KLgh3kUfaKR6MeNsft6FqlToqvBNQIBSletOa7+hNPB//hxLxyiqJcbeY/NR8wbI+Jg==
+	t=1798293990;
+	b=RrdXuc0rkr1T+4k2/KKW1XlewWBzwSwg7YYch413kYjuJSbZOo7RGULNSU3VgIESlMZt
+	 VBPIY/93Mlexm26YM9fgX/5rWXDcphdeTzcFNtA6G878fA6u1k/5HSfVR6zxKPhAV6c4F
+	 HvmI30LNNUmB7A9Rg7jZi7Uw9nPEe4qtbOqS3nimv/CD/AmWO/rV6avvJi4CB7qmzwfUC
+	 cNB5qsGaKpycx5twwXsTLLXOqLDcJqW6bGzT/Im1W/PKQF6RAebKlyZAZsl3rKBTxP93O
+	 JdhmRiR56LFybvgt+kjiJB8wIfyQe8LJk9lmdpv9tpPrCBFhUoQL1F8f+6ihUooPajg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798293970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798293990;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=J+2S4SYqy+JOGwkJ0DrMPOTxn3D85UaPTD++Tr1YZL8=;
-	b=ZXO1DziEYxmG0JHhNnQ0xFd/RrhOgJlLOkenJjod2lTwTwy/jhvoFneaPxN50HirfvkU
-	 OKB1Onh0hLyVW3hb3O4T4cLcjQaNXWHqre3zTVaqR8Y20ijvkqQqwT73bkOwg9WGiv8y0
-	 VagnVofaijP1DIiqWMSeybze1xyn9zXVyPNxdfOWZItUDNKpu6TNWAEfsePEMO9nZd23d
-	 M16kdsd+hUt97WRO9BDGtnNCmrtM22NftzUAIy93CvKfpQt2kTW+KVbWwEZlmBT+XAzx0
-	 WD1CHcgIFAPiIb3i8WuCNvgkgX4B1ocMdd0sx1jlSu9ZuiCP31rjuQ8lkqI7WS95ccQ==
+	bh=MXI9I+3wsP0jdxq6kERQH8R4edBi7kL7+BKAOQd2oD0=;
+	b=atJvasBaAxcEw1RV2umoEmYFhlm+eS+7gE2fibDv641CHWsJpg2LmxFOn6KY/gOPJe4n
+	 Q5RSOFWuqSzlBHtwNaonMFrzTs+a1c0cakLeeom1yrXMfo1LEaQlQ9n0Z6aTKmk1AUVdp
+	 MSdf2c8e74OLoRdpAAA8E+V+LlIqlSWMY4Fky7vKGIlRpo6uhI0SJvub1MjcW2bze9vq2
+	 FeaK4M9YCiZptUgu6m277s1dBX5AbXZ0x7XRUUDcLzvA53bW5Rgnfz/X7VfvLvzm/K1/f
+	 lJSw3DbswsUSfk3o8iTQIXAlg0USiBupF2om4oJNOc4JtTQsEThXen5Fk2R2YCE3ifQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1bRpAU0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N05RpySf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E2A606A31A;
-	Sat, 26 Dec 2026 14:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB99606A31A;
+	Sat, 26 Dec 2026 14:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1bRpAU0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A933C1F000D9;
-	Sat, 26 Dec 2026 14:06:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N05RpySf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B771F000D9;
+	Sat, 26 Dec 2026 14:06:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798293969;
-	bh=J+2S4SYqy+JOGwkJ0DrMPOTxn3D85UaPTD++Tr1YZL8=;
+	s=k20260515; t=1798293990;
+	bh=MXI9I+3wsP0jdxq6kERQH8R4edBi7kL7+BKAOQd2oD0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M1bRpAU0UwNeQhrZhuTnM0DMBZQipPyGq/lPs8IKX/2k4kXUQ/19jhwSrUhQwhMVB
-	 /DCDDb58Xt3Wgu6lIdEZNIkeRHDd/ScM7Wo9pcEjfGNYT/FSMqEp862o1Ac3LkRr6o
-	 JAKqGTePblF4VhCMX7ag2mJr7hwTp/aJF8p1MEWYrETBxghyDgg3FCoDJ7JIQNQalM
-	 kCOw/EeebPJDSOqYOSz9OOH1Ltqs9V/xcnElanAHaKu1S5QjBCcetDoj08U0sr4/AT
-	 C0epoh+vdzB2QUraXeYsTVEQFZfH8/Mr9MYPqbSrKpKlwAwCGJOPKb1kDrcLhyxIzh
-	 SDMpFXMkkCBcQ==
-Message-ID: <sashiko-outbox-289015@kernel.org>
+	b=N05RpySf6ZH5QGfFsecrw7lRDs4hZgSlDEt0Jucjz0QCwFcD8JUTW5xfx29jfKocK
+	 b7uqLaordUUjNJCYO9kJro6Z46nIrUQeoHjHsHoH/HMKBBrauDEm+mzs+tvDa31fwj
+	 aKM+D7dkdUUi1sg0tcMCiwv5ysa6JfiEnDyobq3Izchs1XIsv14Wv1GB895jbeQ6OV
+	 j0o59f3wcLyyFqHON8RI5UBob76bXXdDjb8r2jpxKU21bCQicmr8o9EtX08uSEvJNS
+	 jnaUuQcdw7pM8BLg05lG7FGkQpKpMrd34PZzmx1krmXh9iJebWZ3NuLADPiCaclili
+	 j0u3NNs99fKkw==
+Message-ID: <sashiko-outbox-289016@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 04/35] usb: typec: altmodes/thunderbolt: set the mux
- for a mode that is already active
+Subject: Re: [PATCH v2 02/35] usb: typec: altmodes/displayport: don't enter
+ a mode that is already active
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261226-ucsi-glink-altmode-v2-4-1f61ceb72f8f@oss.qualcomm.com>
+In-Reply-To: <20261226-ucsi-glink-altmode-v2-2-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
- <20261226-ucsi-glink-altmode-v2-4-1f61ceb72f8f@oss.qualcomm.com>
+ <20261226-ucsi-glink-altmode-v2-2-1f61ceb72f8f@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,159 +61,164 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 14:06:07 +0000
+Date: Sat, 26 Dec 2026 14:06:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] usb: typec: thunderbolt: ignored tbt_ready() failure sends
-  zeroed VDOs
-- [Medium] usb: typec: thunderbolt: ops published before unlocked init
-  in probe
-- [Medium] usb: typec: thunderbolt: exit in tbt_altmode_activate() races
-  TBT_STATE_ENTERED
-- [Medium] usb: typec: thunderbolt: TOCTOU race on alt->active in
-  tbt_altmode_work()
+- [Medium] usb: typec: displayport: DP_STATE_UPDATE regresses
+  cros_ec_typec and anx7411
+- [Medium] usb: typec: displayport: alt->active check bypasses
+  alt->mode_selection
+- [Medium] usb: typec: displayport: skipping DP_STATE_ENTER_PRIME leaves
+  plug_prime raw
+- [Medium] usb: typec: displayport: unlocked TOCTOU race on alt->active
+  in probe/work
+- [Medium] usb: typec: displayport: unlocked dp->state write after
+  typec_altmode_set_ops
+- [Medium] usb: typec: dp_altmode_probe() disrupts active UCSI DP
+  configuration
 --
 
-commit ca372ac7dedf2961b05603e95de107f2cb89b93e
+commit e8b79b8284f9f9b7388c69f7fcddb971ff80d8e8
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-usb: typec: altmodes/thunderbolt: set the mux for a mode that is already ac=
-tive
+usb: typec: altmodes/displayport: don't enter a mode that is already active
 
-This commit adds a TBT_STATE_ENTERED state so that tbt_altmode_probe()
-configures the mux and retimer when a Thunderbolt alternate mode is
-already active at probe time.
+This commit changes dp_altmode_probe() so that when the partner DisplayPort
+alternate mode is already active, it starts the state machine in
+DP_STATE_UPDATE instead of entering the mode again.
 
-> diff --git a/drivers/usb/typec/altmodes/thunderbolt.c b/drivers/usb/typec=
-/altmodes/thunderbolt.c
-> index 0fb21c6fac589..2926024a31f17 100644
-> --- a/drivers/usb/typec/altmodes/thunderbolt.c
-> +++ b/drivers/usb/typec/altmodes/thunderbolt.c
-
-[ ... ]
-
-> @@ -72,6 +86,10 @@ static void tbt_altmode_work(struct work_struct *work)
->  			dev_dbg(&tbt->alt->dev, "failed to enter mode (%d)\n",
->  				ret);
->  		break;
-> +	case TBT_STATE_ENTERED:
-> +		if (tbt->alt->active)
-> +			tbt_altmode_entered(tbt);
-> +		break;
->  	case TBT_STATE_EXIT:
->  		typec_altmode_exit(tbt->alt);
->  		break;
-
-[Severity: Medium]
-Can tbt_altmode_activate() starting a mode exit race with
-TBT_STATE_ENTERED and have the mux reprogrammed back to Thunderbolt?
-
-When tbt_altmode_activate(alt, 0) runs before tbt_altmode_work(), it
-calls typec_altmode_exit() without clearing tbt->state.  Port drivers
-such as ucsi_thunderbolt_exit() perform the exit asynchronously, so
-alt->active stays true after typec_altmode_exit() switches the port to
-TYPEC_STATE_SAFE:
-
-CPU0                              CPU1
-tbt_altmode_probe()
-  tbt->state =3D TBT_STATE_ENTERED
-  schedule_work(&tbt->work)
-tbt_altmode_activate(alt, 0)
-  mutex_lock(&tbt->lock)
-  typec_altmode_exit(alt)
-    set state TYPEC_STATE_SAFE
-    ucsi_thunderbolt_exit()
-  mutex_unlock(&tbt->lock)
-                                  tbt_altmode_work()
-                                    mutex_lock(&tbt->lock)
-                                    if (tbt->alt->active)
-                                      tbt_altmode_entered()
-                                        <-- sets TYPEC_STATE_MODAL
-
-In addition, if the asynchronous CMD_EXIT_MODE ACK reaches
-tbt_altmode_vdm() before tbt_altmode_work() resets tbt->state to
-TBT_STATE_IDLE, tbt_altmode_vdm() returns -EBUSY and drops the ACK,
-skipping cable plug exit.
-
-[Severity: Medium]
-Is checking tbt->alt->active here sufficient to prevent clobbering the
-mux after a concurrent mode exit by the port driver?
-
-typec_altmode_update_active() and port drivers do not hold tbt->lock.
-For example, cros_typec_configure_mux() switches the retimer and mux to
-USB, DisplayPort, or SAFE mode before clearing active:
-
-CPU0                              CPU1
-tbt_altmode_work()                cros_typec_configure_mux()
-  mutex_lock(&tbt->lock)
-  if (tbt->alt->active)             cros_typec_retimer_set(USB)
-                                    typec_mux_set(USB)
-                                    typec_altmode_update_active(false)
-    tbt_altmode_entered()
-      typec_altmode_notify()  <-- overwrites mux back to Thunderbolt
-
-This can leave the retimer and mux stuck in Thunderbolt mode after the
-port has already switched away.
-
-[ ... ]
-
-> @@ -290,7 +300,11 @@ static int tbt_altmode_probe(struct typec_altmode *a=
-lt)
+> diff --git a/drivers/usb/typec/altmodes/displayport.c b/drivers/usb/typec=
+/altmodes/displayport.c
+> index 7708a3dddd289..0e05df9424ecc 100644
+> --- a/drivers/usb/typec/altmodes/displayport.c
+> +++ b/drivers/usb/typec/altmodes/displayport.c
+> @@ -844,7 +844,10 @@ int dp_altmode_probe(struct typec_altmode *alt)
+>  		return 0;
 > =20
->  	typec_altmode_set_ops(alt, &tbt_altmode_ops);
-> =20
-> -	if (!alt->mode_selection && tbt_ready(alt)) {
+>  	typec_altmode_set_ops(alt, &dp_altmode_ops);
+> -	if (!alt->mode_selection) {
 > +	if (alt->active) {
-> +		tbt_ready(alt);
-> +		tbt->state =3D TBT_STATE_ENTERED;
-> +		schedule_work(&tbt->work);
-> +	} else if (!alt->mode_selection && tbt_ready(alt)) {
->  		if (tbt->plug[TYPEC_PLUG_SOP_P])
->  			tbt->state =3D TBT_STATE_SOP_P_ENTER;
->  		else if (tbt->plug[TYPEC_PLUG_SOP_PP])
+> +		dp->state =3D DP_STATE_UPDATE;
+> +		schedule_work(&dp->work);
+> +	} else if (!alt->mode_selection) {
+>  		dp->state =3D plug ? DP_STATE_ENTER_PRIME : DP_STATE_ENTER;
+>  		schedule_work(&dp->work);
+>  	}
 
 [Severity: Medium]
-Does publishing ops with typec_altmode_set_ops() before calling
-tbt_ready() and setting tbt->state race with concurrent altmode callers?
+Can scheduling DP_STATE_UPDATE unconditionally for active modes regress
+cros_ec_typec and anx7411?
 
-Callers such as mode selection's activate_altmode() and
-typec_altmode_vdm() do not hold device_lock(&alt->dev).  Because the new
-alt->active branch runs tbt_ready() and writes tbt->state without
-tbt->lock even when alt->mode_selection is set, probe can interleave
-with them:
+On cros_ec_typec when the EC manages alternate modes autonomously,
+cros_typec_configure_mux() marks the partner mode active while
+adata->ap_mode_entry is false.  cros_typec_altmode_vdm() then rejects
+DP_CMD_STATUS_UPDATE with -EOPNOTSUPP, causing dp_altmode_work() to log a
+spurious "unable to send Status Update command (-95)" error instead of
+returning silently as typec_altmode_enter() did before.
+
+Even when ap_driven_altmode is enabled on cros_ec_typec,
+cros_typec_displayport_vdm() only sets pending_status_update and waits for a
+later EC mux event that has already occurred before probe.  anx7411 also
+marks the partner mode active on port altmodes with NULL ops, hitting the
+same -EOPNOTSUPP error log in typec_altmode_vdm().
+
+[Severity: Medium]
+Does checking alt->active outside !alt->mode_selection break the
+mode_selection contract from commit be727d400066 ("usb: typec: Introduce
+mode_selection bit")?
+
+On cros_ec_ucsi, ucsi_register_altmodes() sets mode_selection while
+ucsi_check_altmodes() still marks a firmware-entered mode active.
+
+When a partner also supports a higher-priority mode such as Thunderbolt,
+mode_selection_work_fn() tries to exit DisplayPort while dp_altmode_probe()
+concurrently drives DP_STATE_UPDATE and DP_STATE_CONFIGURE, racing mux and
+HPD updates against mode exit.
+
+[Severity: Medium]
+What happens to dp->plug_prime when DP_STATE_ENTER_PRIME is skipped for an
+already-active mode?
+
+On UCSI with an active cable, ucsi_check_cable() registers the SOP' plug
+altmode before ucsi_check_altmodes() marks the partner mode active, leaving
+dp->plug_prime non-NULL without cable_ops.  Normally DP_STATE_ENTER_PRIME
+fails with -EOPNOTSUPP and clears dp->plug_prime via disable_prime.
+
+With that step skipped, dp_altmode_configure() masks pin assignments against
+dp->plug_prime->vdo (and can fail with -EINVAL), and
+dp_altmode_status_update() transitions to DP_STATE_CONFIGURE_PRIME, logging
+"unable to send Configure command (-95)".
+
+On cable_ops-capable drivers such as tcpm, this also sends DP_CMD_CONFIGURE
+over SOP' without first entering SOP' altmode.
+
+[Severity: Medium]
+Can an unlocked read of alt->active race with typec_altmode_update_active()
+between dp_altmode_probe() and dp_altmode_work()?
 
 CPU0                              CPU1
-tbt_altmode_probe()
-  typec_altmode_set_ops()
-  if (alt->active)
-    tbt_ready()
-      if (tbt->cable) /* NULL */
-                                  activate_altmode()
-                                    tbt_altmode_activate()
-                                      mutex_lock(&tbt->lock)
-                                      tbt_ready()
-                                        tbt->cable =3D typec_cable_get()
-                                        tbt->plug[...] =3D ...
-      tbt->cable =3D typec_cable_get()  <-- leaks previous cable/plug refs
+dp_altmode_probe()
+  if (alt->active) // true
+  dp->state =3D DP_STATE_UPDATE
+  schedule_work(&dp->work)
+                                  typec_altmode_update_active(alt, false)
+                                    adev->active =3D false
+dp_altmode_work()
+  case DP_STATE_UPDATE:
+    typec_altmode_vdm(...)  <-- sent on inactive mode
 
-A concurrent tbt_altmode_activate() can also observe tbt->cable set
-before tbt->plug[] and tbt->enter_vdo are populated, or a CMD_EXIT_MODE
-ACK in tbt_altmode_vdm() can have its plug-exit state overwritten with
-TBT_STATE_ENTERED.  Running tbt_ready() and setting the initial state
-under tbt->lock (or before typec_altmode_set_ops()) avoids this.
+Because DP_STATE_UPDATE does not re-check dp->alt->active, a concurrent mode
+exit leaves dp_altmode_work() sending DP_CMD_STATUS_UPDATE on an inactive
+mode.  On UCSI, ucsi_displayport_vdm() still synthesizes an ACK and drives
+DP_STATE_CONFIGURE, setting up the mux and HPD for an exited mode.
+
+Conversely, if alt->active flips from false to true between probe and work,
+DP_STATE_ENTER hits the early return in typec_altmode_enter() and drops the
+Status Update and mux configuration.
 
 [Severity: Medium]
-Should this check the return value of tbt_ready(alt) before scheduling
-TBT_STATE_ENTERED?
+Is writing dp->state without dp->lock after typec_altmode_set_ops() a data
+race on an already-active mode?
 
-If no typec_cable is registered for the port (for example on a UCSI PPM
-without UCSI_CAP_CABLE_DETAILS), tbt_ready() returns false before
-populating tbt->plug[] and tbt->enter_vdo.  tbt_altmode_entered() then
-notifies mux and retimer drivers with enter_vdo and cable_mode both 0,
-misconfiguring hardware such as intel_pmc_mux (which programs cable
-speed 0 and clears cable capability flags).
+CPU0                              CPU1
+dp_altmode_probe()
+  typec_altmode_set_ops(...)
+    alt->ops =3D &dp_altmode_ops
+    sysfs_update_group(...)
+                                  dp_altmode_attention()
+                                    mutex_lock(&dp->lock)
+                                    dp->state =3D DP_STATE_CONFIGURE
+                                    schedule_work(&dp->work)
+                                    mutex_unlock(&dp->lock)
+  dp->state =3D DP_STATE_UPDATE  <-- clobbers state without dp->lock
+
+Once alt->ops is published on an active mode, concurrent Attention or VDM
+callbacks can mutate dp->state under dp->lock while sysfs_update_group() is
+running.  The unlocked write in probe can clobber DP_STATE_CONFIGURE or
+DP_STATE_EXIT, or be overwritten with DP_STATE_IDLE by dp_altmode_work().
+
+Initializing dp->state under dp->lock (or before typec_altmode_set_ops())
+would avoid the race.
+
+[Severity: Medium]
+Can sending DP_STATE_UPDATE on an already-active UCSI mode disrupt a live
+DisplayPort link when UCSI_CAP_ALT_MODE_OVERRIDE is set?
+
+When dp->override is true, ucsi_displayport_status_update() synthesizes
+DP_STATUS_PREFER_MULTI_FUNC because ucsi_register_displayport() always
+advertises Pin D.  dp_altmode_configure() then picks 2-lane Pin D even if
+firmware negotiated 4-lane Pin C.
+
+dp_altmode_configure_vdm() then transitions any OS-managed mux and retimer
+to TYPEC_STATE_SAFE, and ucsi_displayport_configure() issues
+UCSI_CMD_SET_NEW_CAM with enter=3D1 on the active CAM.
+
+If the PPM accepts, the live link is reconfigured to the guessed pin
+assignment.  If the PPM rejects it with NAK, dp_altmode_vdm() zeroes
+dp->data.conf and switches the mux to TYPEC_STATE_USB while hardware remains
+in DisplayPort mode.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-ucsi-glink=
--altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D4
+-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D2
