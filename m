@@ -1,89 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798246582;
-	b=mkCipqwYwM5Ao1BNYi8FVEUtBpwvJB06/Ese690d1e2bs9YcHSFlaLf1PFWHS26rQiPm
-	 ZS+mq0q4fc2/x3M/vxdXUEe3X7gixX0ZvC0B2+RilW+CR3vcbeQ0LUMpoR4VlU8r+q5cy
-	 XNIc0rTreHYbH/N1Nv1Vfw/LngC+7hUZnspFG0Ku63a8voNJFluCdkfbyagqNHW2//Wfv
-	 zjVNPQMD8VC820hJqAH8l3CLfOyKV6ttEOtGqPesEp0mhiTLTuDNvKYXLg7ZP1TnaV79l
-	 pDtGwOLBvvR1E81Kv+ge1q6S0FqMdeK3sY55l7rl5ZA+lMtGm+CYhcOTZSR1s8m1GZQ==
+	t=1798246585;
+	b=UoidGfbAkC3Jn/az/ESWKpaMVKd9a7zjTqm98WzJEHLjaz5t2UaQawV+qxOLX78VrKsk
+	 avtUQokQFphWFSdHcalSvXrWqesb8Ubl3zkkbL1qiNOpuvI8bB2K6NxCK+qJd/LS2iTVW
+	 5Giwg7o/5jO3EzhosS8VMpxq6UWDQAudFo0E/CLEYWknR4/2pGljRuf3D59kJwTxbLkLh
+	 LH9/IgohOVbg2Pbe4bebVjBR3zVHKxJpm67qvkxJQxmhTnjde72tguWIsgb5zzOqgN66T
+	 cqtXcesM4bqJYFs7atAjzGJuV+WHu0CkC07aiOpuxvCaCuAbrPNsG+rhFkKuC4KjYfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798246582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798246585;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5Sr5KPWEGYYkRkfb5Z31KHDP/GgI+CeOkJbeKaTFYKo=;
-	b=UZqwEzZU4ruvMuu6TpLmYDnW1WL/5PN5vjD1wBsPj96s/XuKM7fgFpOLuhy/TetGjo5b
-	 5Zdt5RxCtjcD6njFn0tGZsYxCp5nJb71cxIDnJhIpqxxKVdmo9geQq32+WBfXKcwL/g5j
-	 FS6J97CR+tOhXlqtXjslljuXCVbWAf7xjFHELAUE75MTz8KwZioDooRwTWq/8ngbA+7DI
-	 t9at46eIt/wTyWX7tB9SRVXeQXnZP1acvOW8pG4VWDOTSk2XyRqYhQXkHMter7J35B5rr
-	 muxO5d78ghxaWvrkKIJlo1XgqIu9/NBLz6QhErijiPnx11gD7jen9o5lC+2MlFyg92A==
+	bh=x+gNNitVOOD5mwabJMppsihJvsvQoCU5Mp01Xz1zZLs=;
+	b=5B+RlfEc2vRDmoCCKkPfU388VhuT6cqEgougKnY+/iD96p8zTdCM2m0Lluy+9a611O+I
+	 p+hf9FDvmQKWnHeTk2on6UfDLL4awkYiX7VuXCeXf+5lUUphjJJBA3agPAMRzyuISdD/x
+	 xpCyGG5RNcsUmZPkWK5jJw7SAaX09goJ9zouCs7PwHGfHHxnGoHnEBnVrQoCog5lW6Cpb
+	 0mBaSbzHKj41Wahrb6v4ojBorY0SBS/LWShqXMGVMgaJvGuQq7qxA3UQDcgCl2bGi7h5R
+	 uquFqrrdqBOR3ch9zhT+a2FU+21aVs6y/IHApGLnOx98hzt/EYMNMiW1I1Ou481LSlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y4eggEcG;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fdWFJEEr;
 	arc=none smtp.remote-ip=74.125.82.171
 Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE326606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 00:56:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE326606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2EB606A31F
+	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 00:56:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D2EB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y4eggEcG
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a3a7cb097so7328148eec.0
-        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 16:56:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fdWFJEEr
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5973030eec.0
+        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 16:56:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798246581; x=1798851381; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798246584; x=1798851384; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=5Sr5KPWEGYYkRkfb5Z31KHDP/GgI+CeOkJbeKaTFYKo=;
-        b=y4eggEcGFh5OXiSNwCna1b3K9BlZ4kFzUuRnMigEmL5ZN6yl0jELQuqeJ3xPDWmqQA
-         8FtVZ7Sn/FoHt4yMN/ENC8N0YQn8DHKSaYCis2yU69lFj3nBRMqf8kBI3gqLRzI+Bef3
-         TznWCxwxGMbZ49V2KQ9j3J8fp8idzxBKO4H2jtN/pOGN9e3uwrMKiPRyFPxtiqdnzJyC
-         tGkl7kuPc3sl8GY2cgvI3ptxRbL5YJFoGbZTamjJM42VykpfuxsZK7WF2YLsVvzzYmwU
-         M2Pd00mdR7UITJnfe6i25s9Q84/kQPaN/uiTp7vMD3rLyoEBmLFq7Ds0wpk1BT7s9tRX
-         1rRA==
+        bh=x+gNNitVOOD5mwabJMppsihJvsvQoCU5Mp01Xz1zZLs=;
+        b=fdWFJEErtCaD5lEwRd8pDZPeR6N2mpsl4GsyQakmjrUl0xE/OJ2v/qsMb3ZPTbPy/s
+         /tdr9+t3p5SkTDp5FXqxZq6RvvXGKB807UyskjqeI1/FOb3zDTy1/xv4xhGd4nMHyxYG
+         nubGhfzIsEg31ZXvehh6vM/kCeIXecthnxfSssdiPysDThx4y6jipmpvDtZTIQQ9qW1z
+         ljJN5j8w8DIBbN0fHXxtvNabnm+NZFT7lok8+oKUhV5zo4y6FA8607lf8IL/8h93CHu7
+         Zlws3chxnh7hb++f47qXopHmeApE4eHv7m8EugGaLJ5S0uxDMj8L6dufKa9QEZOkvT4O
+         nzRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798246581; x=1798851381;
+        d=1e100.net; s=20260707; t=1798246584; x=1798851384;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5Sr5KPWEGYYkRkfb5Z31KHDP/GgI+CeOkJbeKaTFYKo=;
-        b=LlLN2hV1MGWHmqCkV0U3S97Di9SzxmWvaleJbVC4tKh+UJ0R6/jUkKhxqNumHA7z1Y
-         wYrvl3Lo1x4/opVsUaaSvF8qb2JMZ+gAYb4ztsV7p98DF9ZgFz/LcaGCaJ4GKsAOcwtJ
-         qSlxyUnMz3pi/9wOG/KZkOulSphpJ+pWmFxySd45SnI+422wrO9OP6eEzX3YY9UBMRht
-         c5slqW6ZnSGL/GbG3f9VRz8REAHqXiwOSpYSYJuVTG89PfwnBAdmMijtiaqdHM+BLMl9
-         AQnBdeGKniIFB4OSmeXBDmQTtuByAitrMlNe/zNifsUvIpr4IK5j6C8l2OL5NiSgDN69
-         3u+w==
-X-Gm-Message-State: AB4q+uHwuWO5/CLggOqxTMq0r6T52WkPpe6zc2f191aBQzTeihUq+Jxz
-	/eISTkNtW0UqMZOR4WLXa9Hq/AGCHh1zzMOulFf6KnF6tHtiRH9ySHo=
-X-Gm-Gg: AZFdTZcFsgtQmluHstA0NLz5STE4vBebOyr+oUdaBgmW7o8ih4VdDJxJ3POQejnh1y8
-	HT6b9pS3qPeScz6D6VV4Y5sXU1MOPyE4J5SeRROqrohfDE/FgIkEc9q9598WaJXCcq0LSAR/vUo
-	MzDk3yhQusEElFUnIfJcNPcKpw1ThQ6DKqysQ3mjYUeJ5x+yMlpQL8MewCKtISAlpfh9w4XlEvz
-	ADGNIBghMmpC+UkKUCUyFRaBMoVro9cOkMt8p35t1MOupODILw63BMrnCZLdNeayPQ0n/H21MNu
-	fI4+bko6L6oC6CnTHkDKnaRr7ZXkv3Drgf0pl/L9wFPh2TwMGYsMB5bFMWff10gQxcGYyMT3pXR
-	vxUGa2S6B7Zzaxw746GycfCmFsfReB7VEuUailnt6V4az6dd8bPS0Y6p7Nq+lbDGkaJImFpIzQT
-	5AZaOOyWT1QUJMGSL96gdkxOMRUw8xqYaPPvvdijXCyfIm9Qht1DpGRnmagT8n1JXFKaubYuoC+
-	AAksUYVWkradQWy6uJgFFzU5dCF8hVGyeftYGzvYpBvi050cCT8Eg1HHf4O5M4UXTbm2qNvEn16
-	DAXV5jPOEO2XPTV/tPVzEXXxUBh3r85HueX4+qM7ON2SFw==
-X-Received: by 2002:a05:7301:685:b0:387:4ec4:82ab with SMTP id 5a478bee46e88-38b181e792emr19476523eec.3.1798246580742;
-        Fri, 25 Dec 2026 16:56:20 -0800 (PST)
+        bh=x+gNNitVOOD5mwabJMppsihJvsvQoCU5Mp01Xz1zZLs=;
+        b=w6/FIQSuS4YoeAPNAczlSBiioJ9T9OLR5aAlh4A2VvDGHL86awAIgIOlNsUFHmMObY
+         J5hRFCMrY3xAxWeI2hmiazWMnJICdxJ6420RKgY9qpH5E18db6tRiKXHPdm3Rr2iJeO+
+         QAGBjUjzf1qThktP6r2DZ23I5wy1GFN+tFXoAOGF9X9dZ9cfpaaGwBfGLawF3n50CEMJ
+         qRNqtAkeQOszO5/LOhMyjjh8qpRWdpgg761TBG2s9lC2MTVDj296NxCgnd2QaqPGiR/D
+         rQj6a1w0ny1WNi61ZXztMibojJgwOwbfZMRer/epxVi1AUr1K1KOYuuN25LXWOP8g2vn
+         HZMA==
+X-Gm-Message-State: AB4q+uG0kPmoWtAYwWiaeslDobXpGFgkIWkeWqP4qgK+SE3nQgEM8fj1
+	wm/BIuZZQKFgNU0+psSS8MN1CCYZRhmsXbEoNeq79LjMjG0LiTZiqnc=
+X-Gm-Gg: AZFdTZc6jay7Wa2TdQYjsULItKzpDRvKPs3pmnqdssQna5gJmL87YOWtdmy+irUmjo/
+	aDvRbYu39WnckLzmyXEZ3dbJQKilCEDHwfpqjrxpRAF637X1cJNcwf4Y4bK0hGQtfdkblAsLXu+
+	jezsM4Hq2he/bIyI3gErRJLC1GMjfqrm3tTrBp6GW0B6gu6PG04nwAc8D7ad+MFENH85VRnSW6R
+	v24aSKZa7JS/sFWSoPPFBqUbP5B8RRiNPtVgi033yy7Zp/h5gg/UtanpCoS4n8r3S/j3p78kVRU
+	oiA0f9xGsKl38AKmpvrAx3axCNDQjmt4OneWuqH536dPPmWFshBCWnT1sXgx/pJWx/vUB46xZa7
+	6Vom1lJsVJiu89h6Xnjuz0K22cwwuBRKjoFaxEE5OnZ2Boxl5+5IcdN5RQqCowwh3fsEse58JyU
+	JpffK9VnAqk6RfYiwtWyKoFxtaWu2q9D48KU2oDu16G+PJPQtzzfzfMVt+x9bpPubqKDL9cuksb
+	sQ7jsUJDDoSCJ25A5oyKlXy0NehiJiNWPtQQTGN3PKFPgzeakS60tXgRLxJVmQWAoxZHNAhTVOy
+	pLY8fYNHKcJUHhOTEsf/IBeTcitflyo6yZ15D53+LoPY02OkJ0QFiWoIgdyPqsb11aY=
+X-Received: by 2002:a05:693c:37ca:b0:38a:91d3:194d with SMTP id 5a478bee46e88-38b2785a78dmr19261444eec.9.1798246583627;
+        Fri, 25 Dec 2026 16:56:23 -0800 (PST)
 Received: from [127.0.0.1] ([144.90.86.40])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm79575493eec.24.2026.12.25.16.56.20
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm41495833eec.3.2026.12.25.16.56.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 16:56:20 -0800 (PST)
+        Fri, 25 Dec 2026 16:56:23 -0800 (PST)
 From: Ibrahim Zein <zeroxjacks@gmail.com>
 To: gregkh@linuxfoundation.org
 Cc: linux-usb@vger.kernel.org, Neill Kapron <nkapron@google.com>, stable@vger.kernel.org, Rohith Kollalsi <rohithkollalsi@google.com>
-Subject: [PATCH v6 1/4] usb: gadget: f_printer: keep the io requests reachable across disable
+Subject: [PATCH v6 2/4] usb: gadget: f_printer: return the read request to the free list on disable
 Date: Sat, 26 Dec 2026 02:56:16 +0200
-Message-ID: <1798246576.7008-2-zeroxjacks@gmail.com>
+Message-ID: <1798246576.2017-3-zeroxjacks@gmail.com>
 In-Reply-To: <1798246576.2665-1-zeroxjacks@gmail.com>
 References: <1798246576.2665-1-zeroxjacks@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -98,183 +98,41 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-printer_write() takes a request off tx_reqs, drops dev->lock and copies
-the data into it.  If the interface goes away during that copy,
-printer_reset_interface() sets dev->interface to -1, and the writer
-returns -ENODEV with the request on neither tx_reqs nor tx_reqs_active.
-tx_complete() only returns requests that were queued, and
-printer_func_unbind() frees only the requests it finds on a list, so the
-request and its buffer are lost.  After q_len of them tx_reqs stays
-empty and a blocking write sleeps in tx_wait with nothing left to wake
-it.
+printer_read() holds a request that is on no list while it copies to
+userspace: it takes dev->current_rx_req into a local and clears the
+device pointer, or takes a request off rx_buffers.  If the interface
+goes away during the copy, the reader leaves through out_disabled with
+that request still in the local, and printer_func_unbind() frees only
+the requests it finds on a list.  The request and its buffer are lost,
+and after q_len of them rx_reqs stays empty: setup_rx_reqs() has
+nothing to queue, rx_complete() has nothing to complete, and reads stop
+returning data.
 
-Put the request back on tx_reqs before returning, and wake tx_wait so a
-poller that saw the free list empty is not left asleep.
+Put the request back on rx_reqs where the copy loop can leave with it
+held.  The wait before the loop cannot leave with a request in the
+local: it is entered only when current_rx_bytes is zero, and
+current_rx_req is only non-NULL while current_rx_bytes is not.
 
-That alone is not enough.  printer_func_unbind() walks and frees tx_reqs
-without taking any lock, so the requeue can land inside the drain and
-write through a request the drain has already freed.  If it lands after
-the drain, the request stays on the list of a printer_dev that configfs
-keeps across an unbind, and the next bind to another UDC adds its own
-requests around it; the old UDC's usb_request is then passed to the new
-UDC's endpoint.  Take lock_printer_io in printer_func_unbind() for the
-whole teardown.  That is the mutex printer_write(), printer_read() and
-printer_poll() already hold while they use these lists, and
-printer_write() takes it before dev->lock, so the lock order does not
-change.  Unbind can then wait for a writer or a reader that is inside a
-copy; such a copy is a single chunk of at most USB_BUFSIZE bytes, so the
-wait is short unless the user page being copied to or from never faults
-in, and a page like that already stops every other operation on the
-device, because they all take the same mutex.
+printer_func_unbind() does free dev->current_rx_req; what it misses is
+the local, because printer_read() cleared the device's pointer when it
+took the request over.
 
-Taking that mutex means the file operations have to be able to leave
-their waits while the teardown runs, so take the interface down at the
-top of printer_func_unbind(), before the mutex.  printer_read() and
-printer_write() sleep on rx_wait and tx_wait with lock_printer_io held,
-and what ends that sleep is the interface going away.
-composite_disconnect() runs reset_config(), which disables the function,
-before the function is unbound, but that is not the only path: a UDC
-that does not implement ->pullup is unbound without a disconnect, so
-printer_func_disable() never runs and nothing else would end the wait.
-With the reset in place the wait is over before the mutex is taken, and
-a write that starts after the drain returns -ENODEV at its first check
-instead of taking a request.  The disable also returns the requests that
-are still queued on the endpoints to the free lists, so the drain frees
-them.  The free list is empty when the next bind allocates from it.
-
-printer_poll() does not hold lock_printer_io while it reads the lists
-after poll_wait(), so move the lists out under dev->lock instead of
-draining them entry by entry, and the two paths stop racing.
-
-The waits themselves have to end when the interface goes away, or the
-teardown waits forever: rx_complete() sees -ESHUTDOWN on the disable,
-returns the request to rx_reqs and wakes rx_wait, the reader finds its
-condition still false and sleeps again.  End both waits when
-dev->interface is negative, and wake both queues from
-printer_reset_interface() at that point.
-
-A live SET_INTERFACE sets dev->interface to -1 for the duration of
-set_interface() as well, so a wait that ends there also ends on a device
-that never went away, and the read or the write returns -ENODEV.  That
-is the behaviour this series chooses.  On a two-CPU guest with the
-window widened, a blocking read that was asleep returned -ENODEV inside
-that window, and the descriptor was usable again afterwards; on the same
-guest without the series the same read never returned, and a second open
-got -EBUSY because the first descriptor stayed wedged in it.  An error
-the caller can retry is better than a descriptor that hangs, and the
-alternative, a second state variable that the waits and set_interface()
-both have to order, costs more than the case is worth.  The tests in the
-file operations that are not wait conditions still test dev->interface,
-so a live SET_INTERFACE can still be reported there.  That is older than
-this series and is left for a separate change.
-
-printer_reset_interface() used to return early when dev->interface was
-already negative.  A SET_INTERFACE that cannot bring the interface back
-calls it a second time with the interface already down, and the waiter
-the first call woke has to leave before a later unbind can take
-lock_printer_io, so wake both queues on every call.
-
-dev->interface is written by set_interface() and read by
-printer_reset_interface() and by the wait conditions, so store it with
-dev->lock held in set_interface() and read it with READ_ONCE() in the
-conditions.
-
-A host write that lands right after a reconfiguration is still lost:
-set_printer_interface() enables the endpoints without queueing the
-receive requests again, so nothing is there to receive it.  On both
-trees, with the window widened, a host write of 64 bytes after the
-reconfiguration succeeded and the next non-blocking read returned
--EAGAIN.  That is older than this series and is left for a separate
-change.
-
-The same window exists on the read side: printer_read() drops a request
-that it took off rx_buffers when it sees dev->interface < 0.  That loses
-the request, and enough of them drain the receive pool the same way; it
-corrupts no list, and it is left for a separate change.
+This is a separate defect from the one fixed by the previous commit and
+not a regression from it; both are the same pattern, a request held in
+a local while dev->lock is dropped.
 
 Fixes: e587a7633dfe ("usb: gadget: printer: fix races against disable")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ibrahim Zein <zeroxjacks@gmail.com>
 ---
- drivers/usb/gadget/function/f_printer.c | 141 ++++++++++++++++++------
- 1 file changed, 107 insertions(+), 34 deletions(-)
-
-Test note: the runs below are on 7.4 plus the four patches and on the same
-kernel without them, with dummy_hcd, SMP, NR_CPUS=2 and KASAN.  The
-patchset applies to the same tree both ways.
-
-Run 1, a stalled copy: userfaultfd on the destination page, with the read
-issued from a clone(CLONE_VM) thread.  Gadget bound, pool primed, host
-writes 64 bytes, the read goes into the missing page so printer_read()
-blocks inside copy_to_user(), unbind is started from another process,
-then the fault is resolved.  With the series the unbind was still blocked
-after 3 s, waiting for the copy, and completed 10 ms after the fault was
-resolved; the reader returned -ENODEV.  Without the series the unbind
-returned in 100 ms with the copy still stalled, and the reader returned
--ENODEV only when the fault was resolved.  Neither tree reported KASAN
-here, and that is expected rather than a gap: printer_read() takes the
-request off rx_buffers into a local before it copies, so the unbind does
-not free that request, it leaks it while the copy is still writing into
-it.  The run measures the serialisation, not the use-after-free.
-
-Run 3, unbind with a reader asleep: with the series the reader returns
--ENODEV immediately and the unbind completes; without it the reader is
-still asleep holding lock_printer_io with the gadget gone.  dummy_hcd
-cannot produce a UDC without ->pullup, and the host enumerated normally,
-so printer_func_disable() ran before the unbind on both trees.  The run
-shows the consequence on each tree; it does not exercise the pullup-less
-path, where nothing disables the function and the reset at the top of
-printer_func_unbind() is what ends the wait.
-
-Run 4, a live SET_INTERFACE: SMP, with the window widened by a test-only
-mdelay(50) in set_interface(), so this is instrumentation and not a
-timing.  With the series the reader returned -ENODEV inside the window
-and a second open of the device succeeded, so the descriptor is free.
-Without the series the same read never returned and a second open got
--EBUSY, because the first descriptor stayed wedged in it.  The receive
-pool was empty after the window on both trees.
-
+ drivers/usb/gadget/function/f_printer.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index 0fa632d..4dabd29 100644
+index 4dabd29..f24b132 100644
 --- a/drivers/usb/gadget/function/f_printer.c
 +++ b/drivers/usb/gadget/function/f_printer.c
-@@ -490,9 +490,16 @@ printer_read(struct file *fd, char __user *buf, size_t len, loff_t *ptr)
- 			return -EAGAIN;
- 		}
- 
--		/* Sleep until data is available */
-+		/*
-+		 * Sleep until data is available or the interface goes away.
-+		 * printer_func_unbind() takes lock_printer_io, which this call
-+		 * holds for its whole duration, and it takes the interface down
-+		 * before it does, so a wait that only data could end would
-+		 * deadlock the teardown.
-+		 */
- 		wait_event_interruptible(dev->rx_wait,
--				(likely(!list_empty(&dev->rx_buffers))));
-+				(likely(!list_empty(&dev->rx_buffers)) ||
-+				 unlikely(READ_ONCE(dev->interface) < 0)));
- 		spin_lock_irqsave(&dev->lock, flags);
- 		if (dev->interface < 0)
- 			goto out_disabled;
-@@ -629,9 +636,13 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
- 			return -EAGAIN;
- 		}
- 
--		/* Sleep until a write buffer is available */
-+		/*
-+		 * Sleep until a write buffer is available or the interface goes
-+		 * away, for the same reason as the read side above.
-+		 */
- 		wait_event_interruptible(dev->tx_wait,
--				(likely(!list_empty(&dev->tx_reqs))));
-+				(likely(!list_empty(&dev->tx_reqs)) ||
-+				 unlikely(READ_ONCE(dev->interface) < 0)));
- 		spin_lock_irqsave(&dev->lock, flags);
- 		if (dev->interface < 0)
- 			goto out_disabled;
-@@ -685,8 +696,20 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
+@@ -548,8 +548,17 @@ printer_read(struct file *fd, char __user *buf, size_t len, loff_t *ptr)
  			return -EAGAIN;
  		}
  
@@ -282,178 +140,18 @@ index 0fa632d..4dabd29 100644
 -			goto out_disabled;
 +		/*
 +		 * The interface went away while the lock was dropped for the
-+		 * copy, so the request is on no list.  Hand it back before
-+		 * leaving: printer_func_unbind() frees what it finds on the
-+		 * free list, and it waits for lock_printer_io, which this
-+		 * call holds, so the requeue cannot land inside the drain.
++		 * copy, so current_rx_req is on no list.  Hand it back for
++		 * unbind to free, the way printer_write() does.
 +		 */
 +		if (dev->interface < 0) {
-+			list_add(&req->list, &dev->tx_reqs);
++			list_add(&current_rx_req->list, &dev->rx_reqs);
 +			spin_unlock_irqrestore(&dev->lock, flags);
-+			wake_up_interruptible(&dev->tx_wait);
 +			mutex_unlock(&dev->lock_printer_io);
 +			return -ENODEV;
 +		}
  
- 		list_add(&req->list, &dev->tx_reqs_active);
- 
-@@ -880,35 +903,55 @@ static void printer_reset_interface(struct printer_dev *dev)
- {
- 	unsigned long	flags;
- 
--	if (dev->interface < 0)
--		return;
-+	if (READ_ONCE(dev->interface) >= 0) {
-+		if (dev->in_ep->desc)
-+			usb_ep_disable(dev->in_ep);
- 
--	if (dev->in_ep->desc)
--		usb_ep_disable(dev->in_ep);
-+		if (dev->out_ep->desc)
-+			usb_ep_disable(dev->out_ep);
- 
--	if (dev->out_ep->desc)
--		usb_ep_disable(dev->out_ep);
-+		spin_lock_irqsave(&dev->lock, flags);
-+		dev->in_ep->desc = NULL;
-+		dev->out_ep->desc = NULL;
-+		WRITE_ONCE(dev->interface, -1);
-+		spin_unlock_irqrestore(&dev->lock, flags);
-+	}
- 
--	spin_lock_irqsave(&dev->lock, flags);
--	dev->in_ep->desc = NULL;
--	dev->out_ep->desc = NULL;
--	dev->interface = -1;
--	spin_unlock_irqrestore(&dev->lock, flags);
-+	/*
-+	 * printer_read() and printer_write() sleep on these queues with
-+	 * lock_printer_io held, and printer_func_unbind() takes that mutex,
-+	 * so both have to see the interface go away before the teardown can
-+	 * run.  Wake them even when the interface was already down: a
-+	 * SET_INTERFACE that could not bring it back leaves it down with a
-+	 * waiter asleep, and that waiter still has to leave.
-+	 */
-+	wake_up_interruptible(&dev->rx_wait);
-+	wake_up_interruptible(&dev->tx_wait);
- }
- 
- /* Change our operational Interface. */
- static int set_interface(struct printer_dev *dev, unsigned number)
- {
- 	int			result = 0;
-+	unsigned long		flags;
- 
- 	/* Free the current interface */
- 	printer_reset_interface(dev);
- 
- 	result = set_printer_interface(dev);
--	if (result)
-+	if (result) {
- 		printer_reset_interface(dev);
--	else
--		dev->interface = number;
-+	} else {
-+		/*
-+		 * Publish the new number with dev->lock held, so that a file
-+		 * operation that takes the lock sees it after the endpoints
-+		 * are enabled, and so that the store does not race with the
-+		 * reads of dev->interface in the file operations.
-+		 */
-+		spin_lock_irqsave(&dev->lock, flags);
-+		WRITE_ONCE(dev->interface, number);
-+		spin_unlock_irqrestore(&dev->lock, flags);
-+	}
- 
- 	if (!result)
- 		INFO(dev, "Using interface %x\n", number);
-@@ -1448,10 +1491,38 @@ static void printer_func_unbind(struct usb_configuration *c,
- 		struct usb_function *f)
- {
- 	struct printer_dev	*dev;
--	struct usb_request	*req;
-+	struct usb_request	*req, *next;
-+	unsigned long		flags;
-+	LIST_HEAD(tx_reqs);
-+	LIST_HEAD(rx_reqs);
- 
- 	dev = func_to_printer(f);
- 
-+	/*
-+	 * printer_write() and printer_read() can hold one of these requests
-+	 * off its list, with dev->lock dropped, for as long as
-+	 * copy_from_user() or copy_to_user() takes.  Both take
-+	 * lock_printer_io for the whole file operation and put the request
-+	 * back before they drop it, so this waits for them and keeps new
-+	 * ones out.  The wait is on a copy that the caller of the file
-+	 * operation controls: a page that never faults in stalls this
-+	 * teardown as well.  That is the price of not freeing a request that
-+	 * is still being written to, and such a page already stalls every
-+	 * other operation on the device, because they all take the same
-+	 * mutex.
-+	 *
-+	 * Take the interface down before taking the mutex.  A file operation
-+	 * that is asleep on rx_wait or tx_wait holds lock_printer_io, and
-+	 * what ends that sleep is the interface going away.  A UDC that does
-+	 * not implement ->pullup is unbound without the function being
-+	 * disabled first, so nothing else would end it here, and this call
-+	 * would wait for a waiter that has no reason to leave.  The disable
-+	 * also returns the requests that are still queued on the endpoints to
-+	 * the free lists, so the drain below frees them.
-+	 */
-+	printer_reset_interface(dev);
-+	mutex_lock(&dev->lock_printer_io);
-+
- 	device_destroy(&usb_gadget_class, MKDEV(major, dev->minor));
- 
- 	/* Remove Character Device */
-@@ -1461,10 +1532,18 @@ static void printer_func_unbind(struct usb_configuration *c,
- 	WARN_ON(!list_empty(&dev->tx_reqs_active));
- 	WARN_ON(!list_empty(&dev->rx_reqs_active));
- 
--	/* Free all memory for this driver. */
--	while (!list_empty(&dev->tx_reqs)) {
--		req = container_of(dev->tx_reqs.next, struct usb_request,
--				list);
-+	/*
-+	 * Move the lists out under dev->lock, so that printer_poll(), which
-+	 * reads them under that lock, cannot see a list that is being
-+	 * drained entry by entry, then free them with the lock dropped.
-+	 */
-+	spin_lock_irqsave(&dev->lock, flags);
-+	list_splice_init(&dev->tx_reqs, &tx_reqs);
-+	list_splice_init(&dev->rx_reqs, &rx_reqs);
-+	list_splice_init(&dev->rx_buffers, &rx_reqs);
-+	spin_unlock_irqrestore(&dev->lock, flags);
-+
-+	list_for_each_entry_safe(req, next, &tx_reqs, list) {
- 		list_del(&req->list);
- 		printer_req_free(dev->in_ep, req);
- 	}
-@@ -1472,20 +1551,14 @@ static void printer_func_unbind(struct usb_configuration *c,
- 	if (dev->current_rx_req != NULL)
- 		printer_req_free(dev->out_ep, dev->current_rx_req);
- 
--	while (!list_empty(&dev->rx_reqs)) {
--		req = container_of(dev->rx_reqs.next,
--				struct usb_request, list);
-+	list_for_each_entry_safe(req, next, &rx_reqs, list) {
- 		list_del(&req->list);
- 		printer_req_free(dev->out_ep, req);
- 	}
- 
--	while (!list_empty(&dev->rx_buffers)) {
--		req = container_of(dev->rx_buffers.next,
--				struct usb_request, list);
--		list_del(&req->list);
--		printer_req_free(dev->out_ep, req);
--	}
- 	usb_free_all_descriptors(f);
-+
-+	mutex_unlock(&dev->lock_printer_io);
- }
- 
- static struct usb_function *gprinter_alloc(struct usb_function_instance *fi)
+ 		if (!copied) {
+ 			dev->current_rx_req = current_rx_req;
 -- 
 2.34.1
 
