@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798243436;
-	b=0xAycRtiTlGTFiRc2mtMIc2StvAMoV9QLUgalwlfTRi98AFGqIao6JUvSyaSzoOsys/R
-	 u2reUl1kB5czo+IWL6Cf+PdgjO5oq9H6qt//3cyHK5IXUK3v5p9ua1JQOurmTuVVpbyUp
-	 mnEePITKbbVvLffcxQozZgHpYbD0r0kXVl7Xd206+MJQnSYRqwcYVizQzj0FI+0jzCfgU
-	 k5Li+NeZHM0Af/o1V711Q1YcHC3h0OnrMt58NcpF8ZzL0A5XjXdVtekh5eutD5rcJ1iA9
-	 wQzqLlk3DhLE2fsN76VRNaDOYQBTZZYDli1ZoKOX9yqSpRUOCNbe4he96Vmu5dF1ojA==
+	t=1798243843;
+	b=Xef/w3LjSZkzx0a5k8zeWWcjFts7v+HwgJwjdWtEo7wJFcPTl1QmC3oIRRJR8wK/oy7b
+	 yFTcfBGkFXv3VVAJD3qaRMWl7Ova+3LaUmME+rIQEDun7MK7DBZRes7KjcTHMPU4Aetli
+	 e+30TnnYeSsIm4wPtGQOUkAI90GcKvq5Dz2xSz3wDg80XH22+IWIUv4M4vEYJ9wD8xh/c
+	 70fNBNMHedL8LciZMqMB+mKSpkk0ErVwVOrJShHY47T9jD7cLaYVyw3BFqOjkXrkfdoOy
+	 La5fJa9z5CH6XbNLl+VqIEBIP950wVmoLO88JoGqx7gO5c/r7atGfVAQKVByHL/Bl7g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798243436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798243843;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Lpz9YMOjHYgdAPlxQKKbK9mAPfPmw+IL6y0JVANB+y0=;
-	b=3nppQ+OhJVvCPB7FJeYQmEEZ8syiHfuI3dWHlS8kWO8ZsUVFhlgM5pbAOzfgrTATYUXd
-	 NOYYT/g4BlfxS0ax0GmhLmxMlByxRrvPeZDlxPnMd5kR16Lf9J2m722FBWH81erV/M2Fm
-	 FXlmzzHMMfZkIIh2nA2tBYi/Vr5zrx4JNDqRRGaLZF4+wRt8pWfss+TSk14nGCYKfzNEx
-	 PJByhTLA45VZPYkPt/7liikDUVrX3VjyeNQ1Nkrpk6oxoSrDMZF5Kp7q9E4kBsnhZ5lUt
-	 TnEqBO82+/O3YGtWFA7ehroJoE3ZcRJl9naTHPtdmWB9SmRORpmFr54FRBORVufZL4g==
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=mC1XET9A3xWSe6WXhqxjzROffpxqb8KqA+qANT6GTB4=;
+	b=bPmlnHtUijTFEeN3Ywu3XNNvAHIxOWJjvg1mM0WsI3uOKBA/FnxoLqzfcZHz9bBk6WEX
+	 1Y8J169s85SQKVYWQNikm0ddaR11a9vepirUoFpB7urHRyZAi357J+GYulkGBkW9+Zndw
+	 nE+NzQYmlrQs04Q4pQsObQ5wLYsyYKDxmW7Q9V16kLHGkFf67mPs5L1Ubh50Cv3W3FeeQ
+	 NI8oVKw3G1mYgpAQr/Yeue37ypblmcUkziEN/XPvZw4q2haE963JboqRp2duYjnom/oRl
+	 ctUgbLHo3Gm56KnpvOEZu0NA2kMcTGyKdlZBKFv+LNv8WaNPPDriiNHndY3mtgExjZw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRxeRiqr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fp1w1B8I;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1791D606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 00:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1791D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A97F606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 00:10:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A97F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRxeRiqr
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1766492b3a.2
-        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 16:03:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798243435; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fp1w1B8I
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5601f4d41eeso41804271cf.1
+        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 16:10:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798243842; cv=none;
         d=google.com; s=arc-20260327;
-        b=H1Zhy7HJUAFGg0ZvtqNnuRpO5NvwHPpIqEFpWFxtnDz9K4bMI0Dx2hfXfUlH4E5Wqe
-         J5Ej46xIF8xSf9yqitgLiWD3a0O+yIqmPKD0X0hNrhFIanMCMxVVIO+j4jPPYEnAyXM5
-         idYteR7aPUvoK5GrOIFYseBhCDLZQIsmlxSgkbfjWd87cyimUmwNRlpnZQsWyQra/sVW
-         jpYtGL5c5rZrzlsK+KArcrQSWxzO09L26JjcIPKq5/uCTeTfHYjpHDQEYsmhe8nDWjEu
-         ZiNhqMsrtCIhOpxYl0bP8vHUyMJKzZc4ftkoqaA92NT7JD9jBgkFAXl/4GarP/vEnHyK
-         rX0g==
+        b=YEIjnkT8kR/gvgWSuSC4AhYA5KPfVHaM7HGMtvza0ffuvxaQBcSF76FOf4mNyu1A8s
+         sIBZ9e+NeigSIgOZj7B5vd8AzOh9h+1qiMNAvYtg32h6VDocmjmj+o1jf2QuoPowGBs/
+         P0eLRhdG9XPD/spbfb+LU3h1IKJGFZQ7ndq5wjR15L4e782ce0jNaxwREp6GKCQhqPQ4
+         4DEmFH1fhZlZlqgaHzpZk6KjacX70TM9NvZo1KZSgNjFav9lNUK4bqcSESZ6M1SjpWFV
+         4pLMyfJa9mAP2mYAUrjtcgRk5/SXhs8PR1sPfGbINJZNebwFVabu4YvdNhW8KBgOaW6F
+         PL9g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=Lpz9YMOjHYgdAPlxQKKbK9mAPfPmw+IL6y0JVANB+y0=;
-        fh=lTUH+rSZaTLeKntnEPGWhQ/58Bz+D9+gxQGXC3opQUc=;
-        b=iufrZymnnKmENXJg6BFhuFIhDU4An/xhSWwebftrXNDSbk9QIEFA2XVhIAl0zH92wH
-         Kolo2BYEC+3Z5qhCS1w+ktmu7OBSXLWXRq78YOd05wcgELmVKbmZPqtQ4Ke62InRRWk5
-         xwnZHhhsc5HO0ZMmi8JQZoYj6SucYCnp8g7qHxOS1KV0zws64f/FnQ22Ozq+ESibOZRq
-         ufm7+VmWfXDT3Yha6LsTUDqeKWpky9znrs2xEApNqeq0+CNMcMkib5cCGUQWQZfgTYSi
-         L3lwS6rob1q+dn5uhdlzqbdAG1rz6g0zxAOuOvxjM1sm8ueywJ3L0rrHrHamRyuU7MS7
-         sbng==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=mC1XET9A3xWSe6WXhqxjzROffpxqb8KqA+qANT6GTB4=;
+        fh=AcfeOQDoewbdfvqDRPHUnvGNxlMTAC70hDcv3JyGA2E=;
+        b=gknWTSxuPtw5P5VsvEtgOLaPUj6xfIgDhHcc2qR2nlDqoUOpcS+gwpmjI4QzBPLQyG
+         TBT1daTV55JLR2ZC9ubri3XEo+9XZLw+HSIPnTz93dZ9VN4eqj6Tldg/JcEAWr9Z5HCm
+         Cr2m4IyjPqq2zrxWL3DGh3ADLCGT8VLQp8H0tWl+of7NEOfhNJgwPu+lmPuYR9xkSSMM
+         Qg9jiSnAO8ZnPtdWuIPq5nYrN7tHpI3+Agpm2t/A2lkc96cswlaV4T+jgQnmmn/JRO5D
+         O2hu66nVRGWJTIilBQ2xxF/NQ6tQAg13/cgyd/Q4PDznmVIFIy8muoU/SDteP7SfBnu8
+         pDhw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798243435; x=1798848235; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Lpz9YMOjHYgdAPlxQKKbK9mAPfPmw+IL6y0JVANB+y0=;
-        b=GRxeRiqr0Vt1fZBfsv1ibtRPuAhmYxxn9EIKGWEvW0twrQe+By2W0LoqtC/6xhzd3N
-         a4UVNlz1DuDXC+ZwYUMHzwIQMeLGgJ3lx4h2zSXF5Ndk0UlVZNwi6DOM6mJMNUtoiwZu
-         /vqjeKRXRABBFjDWVhlWRkmT3ww//lnvrEl43V7DmBNRVcVPmjCjPjkLFEvZ6jup1X8j
-         3rD+Ns7CvTJlgLfreAk5f5b7vPrZaqF2hOwMG4aaGR3OqC+7U7+egY1WGnv0jI2ECjtw
-         SATUeBkWWsLAAVUaYZ5zTURIljdRJXt7uzXB3tfHxmob6Abv6crkAN5VuBnji4i+buyy
-         dopA==
+        d=gmail.com; s=20260707; t=1798243842; x=1798848642; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mC1XET9A3xWSe6WXhqxjzROffpxqb8KqA+qANT6GTB4=;
+        b=fp1w1B8ITwgPN3E/CsYpS32MPaAFKrvqHbKffnlYdRwbbYEUsmktdhZLfZXnRv6NTD
+         onvJIXgxMKWElDGHIoy8fKfWjbH5VsP0+PBE4iycXHizATvaP0lZfHGLqZGtQijEYMdP
+         XyyqVTUXD3WC0bfJw0T4yfOCQJjGuiXGwFaTcJU2iTGLStPPfw4WXp3SEAOhj0gIFpXw
+         5XFQFCKAKrHnWEJBM13Z+lxtjGBcexE8yCpivW2+/TZm8/XiYZlEBzzWhbh3bArWX0AZ
+         uOJjU8c1YWb7mufmRVtb7F/kgg+gUT+TbQjgix5xMusddpKcPLUwXGo+qPToiPIjchCj
+         XfyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798243435; x=1798848235;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Lpz9YMOjHYgdAPlxQKKbK9mAPfPmw+IL6y0JVANB+y0=;
-        b=mqikSLptn/wF4l/31F5ncj/72wEZzxiB6PKZHsifHzn8SB7mNHsn/4JPLgSylyL3z0
-         UbjQiO5FJoDjtkIO/wyytVbBLs+FAv1tGjb6u1JVH9zCGCuN1/4sVwMqfVn+Ey8HRkSC
-         PWQb8KDh5vT38qM/hT3EZ4lCxqjCYjtdYHPCUa+BSLyYeEPEV/j+SVC+K018TstvYYpZ
-         ATEA1hn5bd1niw7/3mLiaMFE8tX+Yc6zzV3C/Gt7611/JEMJBDgcRaCeVK/JfyMQmvel
-         w4pojbWUQonJf4v7NhnA6zXsfaD2g3KyP+4AJ4IJgJXSTDB+8CxpmBlaYR+7fIXF+CCy
-         sMzw==
-X-Forwarded-Encrypted: i=1; AL+hErH0p+NbmBjUBbe/6009lIYe+FeJ9H0qgHdyw5XFAjpZYQ7UTLiPEGMQVlwO9ICc7DIJT0GnW8XQhO8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJLI2YuPRW+cLAElWL368a9FOv7IHJtXXmwpyPBkgL/SErC/ur
-	D+/XgeIpanViDwPaIv/dh68CqIm1YWWSR5Ho4IRopH6agHtHsWuKV2/LPl6eGDtf7aXbdK8tho9
-	DqRMbJwLikp+3H2jsEN3eosuAsundvYfnGJwe25k=
-X-Gm-Gg: AZFdTZfXhRPRmaYRdydMkr67OBIMSnM2/H5KjYQFN+sM6P6juWjTuPA5wuAQGvafEzf
-	NDcMJ9mmNhy3uh2b7+SMRYYn4xQGIC39IzCd1P/0v97wi5mta8AnrtEOQqucKMHDSwGa3xxSKB8
-	AoqR24gZRIIAIHEL3Jh/5V/Q4fRxGDgvj6/6Oeq86HS8s1Qs2PK3MKUa7CUkETVAGUi90j41ttR
-	OhDV1X7TI3vpcBXiqCKCZpo7DIsPaZdzcUa/UInbPVdeHjjuTwG2Q5g92SPIrnbBQV7F54s4V28
-	1jcCo7NYrrpUGo/WDQEa7lcFGqYgI/u+57n1G65lVGmT2/ZlWBxAbUbNz5WylP47eBWZcwh1tuV
-	9ELZhPqExi1DOtutZV+/2gYMB+VMzygWyzq/KIu1NqWuwSKj0UsvChUBlAbguSj1GoY6myl/m/4
-	dfSXDJZ3itzx9LiOHL
-X-Received: by 2002:a05:6a00:1c84:b0:8f1:5f8e:3dc3 with SMTP id
- d2e1a72fcca58-8f274dc8560mr9963761b3a.28.1798243435383; Fri, 25 Dec 2026
- 16:03:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798243842; x=1798848642;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mC1XET9A3xWSe6WXhqxjzROffpxqb8KqA+qANT6GTB4=;
+        b=HoXHYsHJpkt0qmzTbnX1FvgjhKyFl/H4TJ8WgpXoaUwHXvdKMJ4l3yqr0GLza2gbkX
+         sF3vT2MspJtHk/XoyUBR254Rqlb4DzUeb09YnsmQyUVtoGnzpqOm93E+6h8tu07o6Rc9
+         ZhXc9NSM68z/tV6M5nq4lKsbCFGAAQXkrNbF+w743vVQoOlIVETnjrmGFO77gSWwe5lC
+         jR1O4GVAoYJmc9xC4g3d2C+/6XTf2TK542ONBOK9Xqg5kyyB9ioXHS4cnP4/rpuTrPYg
+         QYQNK0iLzdkXlQGU+QXnjJjujFxg55bVWwlM75ogCQMdlgQHyU3UH1PpjE2luOU1ApPB
+         q8Mw==
+X-Forwarded-Encrypted: i=1; AL+hErGRhvo0Nct5cviUFZ2raE54FbzdxXbIirPygFsrzXE00pG2svGE1UwZFanX5fdEHyrifEkNTs63USo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAtg1wRKUpFWfriLxh7CQWEOy0iVmzteiWfnERcRKYrKfMctfZ
+	Y6ymyVMFtmxqOnNbmx+dij+5h7E2K5R6xaH97IOlrGYhtdbyCB6ZEf4DB3D5LdaXLPiK/W7Uo5m
+	llVnAOO17649Ixwc20U3BS0PGHwotkM4=
+X-Gm-Gg: AZFdTZcOv93dWY7GzfQAImDaSA8JUptznHSe0xRSuJ1Uj5+TOqqXjuj03EwGBbFXNQE
+	iDt07xp1VPXJwI91NxPeAcmy9gQogahEJKsf5tcTjxI/+3IIrRo7bF5fPeU3I+LtGKIRfiz31oF
+	JdoE1kQzEcNfjMWvxNDQdKrgZ1WqjJlndXS3PoEbhYjcyMo7HXrPJlBj3smnQj4/qKmi3R49Og+
+	xo7f5MqKdOnskkd2tDkAKUXV44C5S3AUwTxx+9B92w5qsEQWZbcwdP+9BPFEfvjduuoH5BK5Iu1
+	aVkijBzz3egDAEU7H3h4dXzjoA0YCfQYmTbYuHWf7zKuMN3Gbh9888xEmNvcQVcgzmZSaCfrFsH
+	LaNRRE2elBip2auOQHB8/c8z8/i0H8nhQ3EgNX1dYAVEE4on4KjMI/ut82K5MXKyAWuVrGtIX2j
+	8LtdDuWpzbt/2a
+X-Received: by 2002:a05:622a:4c9:b0:560:780b:d746 with SMTP id
+ d75a77b69052e-5608f479084mr201335131cf.24.1798243842387; Fri, 25 Dec 2026
+ 16:10:42 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,95 +104,81 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Igor Borzyszkowski <igorborzysz@gmail.com>
-Date: Sat, 26 Dec 2026 01:03:44 +0100
-X-Gm-Features: Aa3M54oOpa4m46ebmE2Rr1S3wIgHOrMtcW6jCaEnGrPJPC2OEmSmcyL8G6cvSVw
-Message-ID: <CANcQY01CnAkafmRevkSqGVDfmTa=gaC7wjk0bgz+6n15uHuDpA@mail.gmail.com>
-Subject: [BUG] xhci: AMD 1022:1639 loses host after full-speed EP0 timeout
-To: mathias.nyman@intel.com
-Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org
+References: <20261221104316.7654-1-j5musyaf@gmail.com> <e542c5bb-e5fb-4246-9075-62b26cfc15d5@rowland.harvard.edu>
+ <CAExbPXh30Vo7BG+DhE4pmufj5QAOA6-eNkuzbXSMVx5B-UUbxA@mail.gmail.com>
+ <295df510-29c2-4021-a302-3985d14fcf63@rowland.harvard.edu>
+ <CAExbPXgwYe60GOZkK4-X7yhOLa_P4yG3-04VzV2aRJS3aF=x6g@mail.gmail.com> <a98d0e9a-544f-4d8a-8f7f-143619be2241@rowland.harvard.edu>
+In-Reply-To: <a98d0e9a-544f-4d8a-8f7f-143619be2241@rowland.harvard.edu>
+From: Hafidh Musyafa <j5musyaf@gmail.com>
+Date: Sat, 26 Dec 2026 07:10:30 +0700
+X-Gm-Features: Aa3M54pjx_wP_ilK6wgTWovxNHrd1drV3SBaXoOOQLWzFLuC895qOtqO_pe1pxg
+Message-ID: <CAExbPXjzoSbSjwm8tkJKa-_xj73kMOq9AXHRsM=yjp=7TPOmZQ@mail.gmail.com>
+Subject: Re: [usb-storage] [PATCH v2] usb: storage: Ignore UAS for Initio
+ INIC-3639 (13fd:3961)
+To: Alan Stern <stern@rowland.harvard.edu>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
+	usb-storage@lists.one-eyed-alien.net
 Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+> I don't see anything especially suspicious in the usbmon trace.  It
+> could be that the problem is related to something the computer's
+> firmware does before booting into Linux.
 
-During enumeration of a directly connected Novox NC-1, the initial
-GET_DESCRIPTOR request yields no data to usbcore. The Stop Endpoint
-command issued on cancellation then times out. All devices on the
-affected xHCI function disappear. The other PCI function stays usable.
+Thanks for taking a look. That fits what I see, since the stall only
+happens when the enclosure is attached at power-on. I'll keep using
+the usb-storage.quirks setting locally and won't pursue a kernel
+change for this.
 
-Is there a known Renoir/Cezanne issue with Stop Endpoint on EP0 at
-address zero? Which controller state would distinguish a pending
-USB transaction from a stalled command engine before teardown?
+Thanks,
+Hafidh
 
-Environment
-
-  HP Victus 16-e0xxx, Ryzen 7 5800H, firmware F.18
-  AMD Renoir/Cezanne xHCI 1022:1639 rev 00, subsystem 103c:88ee
-  PCI functions 0000:06:00.3 and 0000:06:00.4, xHCI 1.10
-  Ubuntu x86_64 7.0.0-56-generic, also seen on 7.0.0-44-generic
-  and 7.3.0-23-generic. No runtime test on vanilla mainline.
-  Taint 12288 on the -56 test system (out-of-tree, unsigned module).
-  NVIDIA module verification warning present.
-  Previously enumerated as 3212:1a01 bcdDevice 1.00, full speed.
-  The failed attempts are attributed by the physical connection.
-  They do not provide a fresh VID:PID.
-
-Observed sequence and reproduction conditions
-
-1. On the same -56 boot the microphone enumerated twice on 3-1,
-   taking about 140 ms from the full-speed message to identification.
-   A Keychron receiver on 3-2 stayed connected. A later connection
-   on 3-1 in that boot killed 06:00.4. No known good/bad kernel
-   boundary. The owner previously reported success on Windows.
-2. With the microphone on 1-2, enabling that port reproduces the
-   failure on 06:00.3. Its internal camera and Bluetooth adapter
-   disappear. Both receivers on 06:00.4 stay enumerated. The fault
-   also occurred with the microphone enumerating first after host
-   registration, before either internal device received an address.
-3. Expect either successful enumeration or an error confined to the
-   device. Instead, the host stops serving its other devices. Testing
-   may disconnect storage or input devices on the affected function.
-
-Selected kernel messages, relative to full-speed detection on -56
-
-  +0.000 usb 1-2: new full-speed USB device number 4 using xhci_hcd
- +10.648 xhci_hcd 0000:06:00.3: xHCI host not responding to stop
-endpoint command
- +10.648 xhci_hcd 0000:06:00.3: xHCI host controller not responding, assume dead
- +10.648 xhci_hcd 0000:06:00.3: HC died; cleaning up
-
-Separate -56 trace with USB_PORT_QUIRK_FAST_ENUM only, times relative
-to the first EP0 enqueue. This is a condensed timeline, not a raw dump.
-
-  -73.022 ms  Enable Slot completed successfully (slot 3)
-   -0.044 ms  Address Device completed successfully with BSR set
-    0.000 ms  xhci_urb_enqueue, 1-2, slot 3, 0/64, flags 00110200
- +5017.436 ms  xhci_urb_dequeue, 0/64
- +5017.445 ms  Stop Ring queued for slot 3, endpoint ID 1 (USB EP0)
-+10152.870 ms  xhci_urb_giveback, 0/64 during teardown
-
-BSR did not assign a bus address. The trace printed ep0out-control
-despite URB_DIR_IN. A separate usbmon run on -44 showed setup bytes
-80 06 00 01 00 00 40 00, followed by cancellation with no payload.
-Increasing initial_descriptor_timeout from 5 to 15 seconds shifted
-host loss from roughly 10 to 20 seconds. This does not establish
-whether the device responded on the wire.
-
-At about 2 and 7 seconds on -56, MFINDEX advanced but ERDP and the
-IRQ count did not. USBSTS was 0, IMAN 2, CRCR 8. A separate run
-verified INTx instead of MSI-X and reproduced the failure. No matching
-AMD-Vi fault was found. Runtime PM off, alternate enumeration order
-and paired USB2/USB3 port disable/enable did not restore enumeration.
-Port status bits do not establish whether VBUS actually dropped.
-
-The old scheme produced setup command timeouts, -ETIME (-62) and
-occasionally an Evaluate Context warning. The warning also addressed
-by e214556a001a is absent in the initial failing normal-scheme trace.
-On upstream a79543c10b20, xhci_handle_command_timeout() tears down
-the host on a Stop Endpoint timeout. I have no evidence that simply
-skipping that teardown would leave the DMA rings safe to reuse.
-
-A local change to the URB trace direction only corrects reporting.
-The initial transfer failure and subsequent command timeout remain
-unexplained. This is a request for driver triage, not a regression
-claim. OpenAI Codex helped analyze the traces and draft this report.
+Pada Sab, 26 Des 2026 pukul 03.48 Alan Stern
+<stern@rowland.harvard.edu> menulis:
+>
+> On Tue, Dec 22, 2026 at 08:19:34PM +0700, Hafidh Musyafa wrote:
+> > > Sure, you can go ahead and do that.  I'm not very hopeful that it will
+> > > show anything useful -- but you never know.
+> >
+> > Thanks. I did some more testing, and the picture is a bit different
+> > from what I first reported.
+> >
+> > The stall only happens when the enclosure is already plugged in when
+> > the computer powers on. If I plug it in after the system is up, UAS
+> > works fine: the partition table is read right away, and a 4 GB
+> > sequential read runs at about 400 MB/s with no errors. I see the same
+> > behavior on two laptops, one with an AMD xHCI controller and one with
+> > an Intel xHCI controller, and also when booting a Fedora live USB, so
+> > it is not tied to the drive being the boot disk. With a PNY SSD in
+> > the same enclosure, booting with it attached worked without any
+> > stalls.
+> >
+> > In the power-on case the first commands work, then a READ(10) of LBA 0
+> > gets no data and no status until the 30 s abort. After the first
+> > reset, a READ(10) of 8 blocks at LBA 0 returns only 512 bytes with
+> > GOOD status, and the follow-up READ(10) for the remaining 7 blocks
+> > stalls again. After the second reset everything works normally.
+> >
+> > Attached is a gzipped usbmon text trace of bus 2 from the Intel machine
+> > (kernel 7.2.11). To capture the start, I booted with
+> > usbcore.authorized_default=0 and authorized the device after usbmon
+> > was running, so UAS binds at 8.35 s. Points of interest:
+> >
+> >    8.369 s  READ(10) LBA 0, 1 block: OK
+> >    8.371 s  REPORT SUPPORTED OPERATION CODES (a3 0c 01 12), sent 4
+> >             times: CHECK CONDITION, sense 05/20/00
+> >    8.412 s  READ(10) LBA 0, 1 block: command accepted, no data or
+> >             status
+> >   38.51 s   abort, device reset
+> >   38.672 s  READ(10) LBA 0, 8 blocks: 512 bytes, status GOOD
+> >   38.673 s  READ(10) LBA 1, 7 blocks: stalls until the next reset at
+> >             68.8 s
+> >
+> > The same four REPORT SUPPORTED OPERATION CODES commands are also sent
+> > and rejected in the hot-plug case, where everything works, so they do
+> > not seem to be the trigger.
+>
+> I don't see anything especially suspicious in the usbmon trace.  It
+> could be that the problem is related to something the computer's
+> firmware does before booting into Linux.
+>
+> Alan Stern
