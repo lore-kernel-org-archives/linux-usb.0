@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798284792;
-	b=5a/0b3bQDQFShTOKybynTyGsbrS4BZm0Ur1JhIzDOtM4si/aVX+GjopM9/nJy021plZC
-	 ofpDrMl7las1bH56U8na2MboCeJgyKVBpTSkk5YDWUfwPVx0DeoHQd7kxV9O+DrfaZPww
-	 hAUpK7AzuqbnbkzpI3FVHMVeU9c122NCH8B9zpEm7HoDHlkQG4r4UP25FYzZPy28znNRz
-	 88jmXBOWXU6iXTAMBMETPWHo2QJJY2elE5+FPDG/EzcTCn69DiYnkRtzS8Vn/xQk0/Iaw
-	 BnvwmQGPOwwXZt01qP7Btq8zJW2Wzh9UttqvR8+dbRoBwjdRNIgA+PegsyPRr2bV9uA==
+	t=1798284822;
+	b=Fj3G5eVGhiHenf0A1n1QLlj1N0CxwyI+k+Ka7J13WmaFmGg9AziyiGJk3uBiXAn7a6G4
+	 5nia7jD+wIgYPJMS/0iBR4bjUgJbvsMKNl26aVD2Frw6II6fdUpDeKJ1cJ62w9TmMpawh
+	 CYogVY+SWpiJyobbRaW67Ymyz9+1x+vll2C1PIFFcBP9LtljgKWiorX699huDlUdEPmK+
+	 2NhV13ltG3rlKOKylug5GxkSzoFcBL8tRyk7OpRCn+AvXBQRqm/cDmP3S/3Sf1YSGVEqd
+	 knJ7WTYKvRwWfv/+TiVMJgsJ6L03VxMhQ4EOR1INf4vv1loU/kuP96DLH4AIFFJvzSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798284822;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IQEgneIBJ3qCa8k3AxqxM2yIZG1lbaGO+WhHIc78zt4=;
-	b=MaWJY9W/l4oAaewlv99us8PyU7mONq2ATGFwPkMT4jrF0cVKiVAU/Q4x7BB5ARhhLv/V
-	 Ll9uVpa/rtTfLPojwpQmHQDtPwsrESqh8pk0EAcZn0l/vu1dLX4IGaHC59eCzy70SqgrP
-	 OWV/z7RqkGwuykrEsjj7+Fs261y+E3OB3t6ZUUxZROORMFty8to+99qxtIQy1xRNQKh5L
-	 yJYn4KJ1W85QqDZ8O5I/fXiUXMtyvHARimOcRPvaVd+conSlbItX5eGayc9zbVP9zs27t
-	 lQn1zmd2NSrwE5cv2ny9smFHGaUG8hnSluLsyA96jgYW5chg9zydWgIdb7YNjjZCYyA==
+	bh=YnJpVQ8r3trci9T1/n6DzvA3H59JEXQIxcBEH8z3ZpA=;
+	b=Kxv5uItNw7IPNZLgNSMzgAxya7BDzJojca/+F9FxJ+FaMGpuZKYifULY5/+7CV/ty5xO
+	 EpUEI5blKM/xQsxWfA6OPWjSLnl0S7apo63n7a9EKgt2GOIs+gCfqKJ2JmNLeaP5f1b92
+	 Fuyg4VxDtw+C71+rvTLX9/zVhRHe6lg5blV/UCJZUK52WM0vjyrGjjsrSrzYnj1xi8kAI
+	 8CbCS8eY2IGhitCpu1/PMVHFfHhsAfxllEeadY9KNHSYr4/FnT9SAxOffb+LPwSI2fLti
+	 z5UDkHOIs4foHTYBjDCm1iR++dSZJp+j3gc/U2OE+WqgEksw+DqM0hluZv6NX98BbOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW2QCVfB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9eyZjGc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CD9606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 11:33:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84569606A321
+	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 11:33:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW2QCVfB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7259B1F000D9;
-	Sat, 26 Dec 2026 11:33:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9eyZjGc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1648E1F000D9;
+	Sat, 26 Dec 2026 11:33:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798284791;
-	bh=IQEgneIBJ3qCa8k3AxqxM2yIZG1lbaGO+WhHIc78zt4=;
+	s=k20260515; t=1798284822;
+	bh=YnJpVQ8r3trci9T1/n6DzvA3H59JEXQIxcBEH8z3ZpA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RW2QCVfB7GocIwsIljII+LcjzfynYrRTgTak/a2ueKbtsSQv9wPmXlqmRdWAYwmiS
-	 oSdsaSRSe1aUXQSPiSi7j/PZ8XEPLAMFd7DpmueAikjbKL5ayY4ns22YCy0h850HDv
-	 dfWSCvzbtqaaIrAD2O4JDDtMv82Vpi43CzoxTXfWxmC4s3lyjay+9qpanjqnFMNjQn
-	 ZD6gKmN9C51bDQsflIoWb457Qw7EQVisN8DvROoGnVFh0bpApUe/mVGAW8jYb6g6qY
-	 Y41bhkmizq+/0WFiFHWowEo8Ir7u1XLg+5pK5NfJ62YB1yfS5630SETy0D4WX3F3Sy
-	 zjFw2T+GrJbXg==
-Message-ID: <sashiko-outbox-288843@kernel.org>
+	b=b9eyZjGcBvaXt5JmPsJ6QLBARBz2E1SPyYCgxnqqF0j3KWhKl8qIZi3bo+7qKKeAK
+	 KkXZpgBBnApRtIeMQaNftgu8Ben+dVeNGJGvARQwDcZbbi5GoVDGBkbSDNdQCsaGaS
+	 LjUNrByqRVBAcSEVVpFcbON5Oq7rXtgx3ID4a0n59FKf7V1nsN0zGRXl8SDvaqjz5t
+	 DcEpDu5spQzqmU8mnINIMXAWYtVcxJJaqF+DBfYQA5rOqA1cVKqikeYLCDhHm/MJuA
+	 tpOMMe4G2M72yYIBGzVnuQ1IKRywI81tM1888xxy12ZN8Wvv0g2dDDjxV4P0CixvHI
+	 cQrINHD+t5PlQ==
+Message-ID: <sashiko-outbox-288844@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 3/4] usb: gadget: f_printer: clear the receive
- request that unbind frees
+Subject: Re: [PATCH v8 4/4] usb: gadget: f_printer: report the disconnect to
+ pollers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ibrahim Zein" <zeroxjacks@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <1798284044.7463-4-zeroxjacks@gmail.com>
+In-Reply-To: <1798284044.6424-5-zeroxjacks@gmail.com>
 References: <1798284044.7704-1-zeroxjacks@gmail.com>
- <1798284044.7463-4-zeroxjacks@gmail.com>
+ <1798284044.6424-5-zeroxjacks@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,81 +61,145 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 11:33:11 +0000
+Date: Sat, 26 Dec 2026 11:33:41 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
 - [High] usb: gadget: f_printer: build failure in set_interface()
-- [High] usb: gadget: f_printer: signal livelock in printer_read() and
+- [High] usb: gadget: f_printer: signal busy-loop in printer_read() and
   printer_write()
-- [High] usb: gadget: f_printer: missing printer_reset_interface() in
-  unbind
-- [Medium] usb: gadget: f_printer: set_interface() races with
-  printer_reset_interface()
+- [High] usb: gadget: f_printer: missing interface reset in
+  printer_func_unbind()
+- [High] usb: gadget: f_printer: RX list race from setup_rx_reqs() in
+  set_interface()
 --
 
-commit 9172ea7e6509cb3ef9c303efd17198627977c8a0
+commit c237f3e5958fee2f34ab6c12ad4c97ccd6f88615
 Author: Ibrahim Zein <zeroxjacks@gmail.com>
 
-usb: gadget: f_printer: clear the receive request that unbind frees
+usb: gadget: f_printer: report the disconnect to pollers
 
-This patch clears dev->current_rx_req, dev->current_rx_bytes, and
-dev->current_rx_buf under dev->lock in printer_func_unbind() before freeing
-the saved receive request.
+This commit rechecks dev->interface under dev->lock in printer_poll()
+before building the readiness mask so a concurrent disconnect reports
+EPOLLERR | EPOLLHUP.  It also switches printer_reset_interface() to
+wake_up_interruptible_all() so every EPOLLEXCLUSIVE waiter is woken.
 
 > diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget=
 /function/f_printer.c
-> index 8febe73c09ebf..5278cc59ed76a 100644
+> index 5278cc59ed76a..302f84639b3e2 100644
 > --- a/drivers/usb/gadget/function/f_printer.c
 > +++ b/drivers/usb/gadget/function/f_printer.c
-> @@ -1541,7 +1541,7 @@ static void printer_func_unbind(struct usb_configur=
-ation *c,
->  		struct usb_function *f)
->  {
->  	struct printer_dev	*dev;
-> -	struct usb_request	*req, *next;
-> +	struct usb_request	*cur, *req, *next;
->  	unsigned long		flags;
->  	LIST_HEAD(tx_reqs);
->  	LIST_HEAD(rx_reqs);
-> @@ -1581,6 +1581,10 @@ static void printer_func_unbind(struct usb_configu=
-ration *c,
->  	list_splice_init(&dev->tx_reqs, &tx_reqs);
->  	list_splice_init(&dev->rx_reqs, &rx_reqs);
->  	list_splice_init(&dev->rx_buffers, &rx_reqs);
-> +	cur =3D dev->current_rx_req;
-> +	dev->current_rx_req =3D NULL;
-> +	dev->current_rx_bytes =3D 0;
-> +	dev->current_rx_buf =3D NULL;
+> @@ -827,12 +827,23 @@ printer_poll(struct file *fd, poll_table *wait)
+>  	poll_wait(fd, &dev->tx_wait, wait);
+> =20
+>  	spin_lock_irqsave(&dev->lock, flags);
+> -	if (likely(!list_empty(&dev->tx_reqs)))
+> -		status |=3D EPOLLOUT | EPOLLWRNORM;
+> =20
+> -	if (likely(dev->current_rx_bytes) ||
+> -			likely(!list_empty(&dev->rx_buffers)))
+> -		status |=3D EPOLLIN | EPOLLRDNORM;
+> +	/*
+> +	 * The interface can go away between the check above and this point,
+> +	 * with dev->lock dropped, so the status built here can describe a
+> +	 * device that is gone.  Test dev->interface again before returning
+> +	 * it, and report the disconnect the way the check above does.
+> +	 */
+> +	if (READ_ONCE(dev->interface) < 0) {
+> +		status =3D EPOLLERR | EPOLLHUP;
+> +	} else {
+> +		if (likely(!list_empty(&dev->tx_reqs)))
+> +			status |=3D EPOLLOUT | EPOLLWRNORM;
+> +
+> +		if (likely(dev->current_rx_bytes) ||
+> +				likely(!list_empty(&dev->rx_buffers)))
+> +			status |=3D EPOLLIN | EPOLLRDNORM;
+> +	}
+> =20
 >  	spin_unlock_irqrestore(&dev->lock, flags);
 
 [Severity: High]
-Does printer_func_unbind() still need to call printer_reset_interface(dev)
-before taking dev->lock_printer_io?
+Does printer_func_unbind() ever reset dev->interface before taking
+dev->lock_printer_io?
 
-Commit "usb: gadget: f_printer: keep the io requests reachable across
-disable" added mutex_lock(&dev->lock_printer_io) to printer_func_unbind()
-and relied on unbind taking the interface down first, but never added the
-printer_reset_interface(dev) call.  In gadget_unbind_driver(),
-usb_gadget_disconnect_locked() returns early without calling
-printer_func_disable() when !gadget->ops->pullup, !gadget->connected, or
-gadget->deactivated, and configfs purge_configs_funcs() calls f->unbind()
-directly.
+Earlier commit "usb: gadget: f_printer: keep the io requests reachable
+across disable" added mutex_lock(&dev->lock_printer_io) to
+printer_func_unbind(), and the comments in printer_read() and
+printer_reset_interface() assume unbind takes the interface down first,
+but printer_func_unbind() never calls printer_reset_interface(dev).
 
-When a blocking printer_read() or printer_write() is sleeping on rx_wait or
-tx_wait with dev->lock_printer_io held, nothing sets dev->interface =3D -1 =
-or
-wakes the waiter, deadlocking printer_func_unbind() permanently.  Even
-without a sleeping caller, active requests stay on tx_reqs_active and
-rx_reqs_active, hitting the WARN_ON checks and leaking those requests and
-buffers.
+On a UDC without ops->pullup, usb_gadget_disconnect_locked() returns
+-EOPNOTSUPP without invoking driver->disconnect(), and configfs
+purge_configs_funcs() calls f->unbind() directly without f->disable().
+In that path dev->interface stays non-negative, so printer_poll() does
+not report EPOLLERR | EPOLLHUP and a blocked printer_read() or
+printer_write() holding dev->lock_printer_io deadlocks
+printer_func_unbind() permanently.
+
+Without a blocked reader or writer, the endpoints stay enabled, hitting
+the WARN_ON checks on tx_reqs_active and rx_reqs_active, leaking
+in-flight requests, and risking a use-after-free when they complete.
+Calling printer_reset_interface(dev) at the start of
+printer_func_unbind() before locking dev->lock_printer_io would close
+this gap.
+
+[ ... ]
+
+> @@ -971,9 +982,13 @@ static void printer_reset_interface(struct printer_d=
+ev *dev)
+>  	 * run.  Wake them even when the interface was already down: a
+>  	 * SET_INTERFACE that could not bring it back leaves it down with a
+>  	 * waiter asleep, and that waiter still has to leave.
+> +	 *
+> +	 * The fd can be in more than one epoll instance registered with
+> +	 * EPOLLEXCLUSIVE, and a plain wake_up_interruptible() stops after the
+> +	 * first exclusive waiter, so wake every waiter.
+>  	 */
+> -	wake_up_interruptible(&dev->rx_wait);
+> -	wake_up_interruptible(&dev->tx_wait);
+> +	wake_up_interruptible_all(&dev->rx_wait);
+> +	wake_up_interruptible_all(&dev->tx_wait);
 
 [Severity: High]
-Does drivers/usb/gadget/function/f_printer.c fail to compile with
-CONFIG_USB_F_PRINTER enabled?
+Can a pending signal put printer_read() and printer_write() into an
+unkillable busy-loop?
 
-Commit "usb: gadget: f_printer: keep the io requests reachable across
-disable" left two build errors in set_interface():
+Earlier commit "usb: gadget: f_printer: keep the io requests reachable
+across disable" added retry loops after wait_event_interruptible() in
+both functions without checking its return value:
+
+drivers/usb/gadget/function/f_printer.c:printer_read() {
+	...
+		wait_event_interruptible(dev->rx_wait,
+				(likely(!list_empty(&dev->rx_buffers)) ||
+				 unlikely(READ_ONCE(dev->interface) < 0)));
+		spin_lock_irqsave(&dev->lock, flags);
+		if (dev->interface < 0)
+			goto out_disabled;
+		...
+		if (list_empty(&dev->rx_buffers))
+			goto retry;
+}
+
+When any signal (even SIGKILL) arrives while dev->rx_buffers is empty
+and dev->interface >=3D 0, wait_event_interruptible() immediately returns
+-ERESTARTSYS without sleeping and the code jumps back to retry forever
+while holding dev->lock_printer_io, which also blocks printer_poll()
+and printer_func_unbind().  printer_write() has the same loop on
+dev->tx_wait and dev->tx_reqs; checking for -ERESTARTSYS before
+retrying would fix both.
+
+>  }
+> =20
+>  /* Change our operational Interface. */
+
+[Severity: High]
+Does set_interface() still compile with CONFIG_USB_F_PRINTER enabled?
+
+Earlier commit "usb: gadget: f_printer: keep the io requests reachable
+across disable" left calls to a two-argument printer_reset_interface()
+and a write to a nonexistent dev->interface_gone field in
+set_interface():
 
 drivers/usb/gadget/function/f_printer.c:set_interface() {
 	...
@@ -150,75 +214,49 @@ drivers/usb/gadget/function/f_printer.c:set_interface() {
 	...
 }
 
-printer_reset_interface() takes only a single struct printer_dev *
-argument, and struct printer_dev has no interface_gone member.
+printer_reset_interface() takes only struct printer_dev *dev and
+struct printer_dev has no interface_gone member, so building
+f_printer.c fails unconditionally.
 
 [Severity: High]
-Can a pending signal cause an infinite loop in printer_read() and
-printer_write() while holding dev->lock_printer_io?
+Can calling setup_rx_reqs() from set_interface() without
+dev->lock_printer_io corrupt dev->rx_reqs_active and dev->rx_reqs?
 
-Commit "usb: gadget: f_printer: keep the io requests reachable across
-disable" added retry loops after wait_event_interruptible() in both
-functions without checking its return value:
+Earlier commit "usb: gadget: f_printer: keep the io requests reachable
+across disable" added setup_rx_reqs(dev) to set_interface() after
+exposing dev->interface >=3D 0.  Because setup_rx_reqs() drops dev->lock
+across usb_ep_queue() and relies on list_empty(&req->list) afterward to
+decide whether the request already completed, a concurrent
+printer_read() can dequeue the completed request before setup_rx_reqs()
+re-acquires dev->lock:
 
-drivers/usb/gadget/function/f_printer.c:printer_read() {
-	...
-	wait_event_interruptible(dev->rx_wait,
-			(likely(!list_empty(&dev->rx_buffers)) ||
-			 unlikely(READ_ONCE(dev->interface) < 0)));
-	spin_lock_irqsave(&dev->lock, flags);
-	if (dev->interface < 0)
-		goto out_disabled;
+CPU0 (set_interface)            CPU1 (printer_read)
+setup_rx_reqs()
+  list_del_init(&req->list)
+  spin_unlock(&dev->lock)
+  usb_ep_queue(dev->out_ep, ...)
+  <rx_complete -> rx_buffers>
+                                spin_lock_irqsave(&dev->lock)
+                                pop req from rx_buffers
+                                list_del_init(&req->list)
+                                current_rx_req =3D req
+                                spin_unlock_irqrestore(&dev->lock)
+  spin_lock(&dev->lock)
+  list_empty(&req->list) true
+  list_add(&req->list,
+           &dev->rx_reqs_active)
+                                copy_to_user(...)
+                                spin_lock_irqsave(&dev->lock)
+                                list_add(&req->list,
+                                         &dev->rx_reqs) <-- corrupts lists
 
-	if (list_empty(&dev->rx_buffers))
-		goto retry;
-	...
-}
-
-When a signal arrives while a reader is blocked with rx_buffers empty and
-dev->interface >=3D 0, wait_event_interruptible() immediately returns
--ERESTARTSYS without sleeping.  Because signal_pending(current) remains
-true, every retry returns immediately, spinning the CPU forever with
-dev->lock_printer_io held, making the task unkillable even by SIGKILL, and
-stalling printer_func_unbind().  The retry loop in printer_write() has the
-same problem.
-
-[Severity: Medium]
-Can set_interface() race with printer_reset_interface() during unbind?
-
-Commit "usb: gadget: f_printer: keep the io requests reachable across
-disable" writes dev->interface outside dev->lock in set_interface() and
-calls setup_rx_reqs(dev) without checking whether dev->interface is still
-active.  On a legacy gadget unbind, usb_remove_function() invokes
-printer_func_disable() without cdev->lock while composite_setup() can run
-set_interface():
-
-CPU0                              CPU1
-----                              ----
-set_interface()                   usb_remove_function()
-  set_printer_interface(dev)        printer_func_disable()
-                                      printer_reset_interface(dev)
-                                        lock(&dev->lock)
-                                        if (dev->interface < 0)
-                                          goto out;  <-- skips disable
-                                        unlock(&dev->lock)
-  WRITE_ONCE(dev->interface, n)
-  lock(&dev->lock)
-  setup_rx_reqs(dev)  <-- queues RX
-  unlock(&dev->lock)
-                                    printer_func_unbind()
-                                      WARN_ON(!list_empty(...))
-
-In this interleaving, endpoints remain enabled and newly queued receive
-requests are left on rx_reqs_active across unbind, leaking them.  If
-printer_reset_interface() runs after WRITE_ONCE(dev->interface, n) instead,
-it sets dev->interface =3D -1 and disables out_ep while set_interface() sti=
-ll
-calls setup_rx_reqs(dev) and submits requests concurrently with
-usb_ep_disable(dev->out_ep) and out_ep->desc =3D NULL.  Updating
-dev->interface under dev->lock and checking it before setup_rx_reqs(dev)
-would avoid the race.
+When printer_read() returns current_rx_req to dev->rx_reqs without
+unlinking it from dev->rx_reqs_active, the double list_add corrupts
+both lists and can lead to a use-after-free when printer_func_unbind()
+frees the requests.  A concurrent setup_rx_reqs() from printer_read()
+or printer_poll() can similarly re-pop a zero-length or failed request
+from dev->rx_reqs and submit it a second time.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1798284044.7704-1-z=
-eroxjacks@gmail.com?part=3D3
+eroxjacks@gmail.com?part=3D4
