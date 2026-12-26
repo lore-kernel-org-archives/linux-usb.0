@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798294042;
-	b=hs+wMrsSxqou69nD5t+Gxq71flLG1qDsoIoHYRldvkqL+liFXfkUnoU6lMmaXFF9gK1c
-	 gNDf3f+X+Md1Jeqp9WEQ9adnrMt16mVL9d+B6T+lIxAZtqgucvcCEa8Q6tGtcLF2JRNJr
-	 91493Q7Rs5jcWExOpVOQuoNdccVbcaMJD15D9zHJ/14AG0ErQJwJtJnkmXcjgozIgGk9K
-	 T2aTba5isaiPiOaEziz+swDjeRny6n1HG7Zh7ESW8CijlthX/lxqZH3Gi3McQyEAV5Fi6
-	 IQ20SKWFJDGrjvxcTC/oArjyBnmLNzj3SilowD2SFMUind6cKMG3AwQ4KDeaP7itMlw==
+	t=1798294176;
+	b=KJRD4oLfqxZmaO4lNgV9H1HPddJJu1fEegZC9FVEA9cmGmgkT20Lm0IHveD1/NwlvWoL
+	 HMFzTb9IlojJ7TEVhm8JhMpaiGQNPUZc49Wst8gk9gtrr0kOZKp2UEnCuGlBp6JZsicxa
+	 xAfRGKCM4gKxrqoFuZdmqs9GrUdD8byjFNuaLr7d1mb4VuMvo9XwOmcCcB3FMVnNdKXNs
+	 +24vPmrOBjx7R+WOjzB7gY8bq8vkrm7emF2eLI8rl2x3tGPj1y3cDLGcSMrcMH4H0fJMd
+	 zSwV1O0lguy9J8OfcmPYmgySLZmZqsnTZA9RCV8nvM8lv2xZC8yLP3z9ElR2VoDCQsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798294042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798294176;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tjGYFD7P+ER6G1iYZrhw1Bw57WXRk9iWDbjkqXJuv6s=;
-	b=yV6R9vlAlCEBR0Gm/Q+Wh6P5BmcyEFXPzDEk9dAA04VOH3b1IRVjLLKFwq+aHZes1tgK
-	 jpcLstbyhetCjKFJc703tViTN/FeW/adaxKvTqD+GSafakZxQs0O+x4R3xpQ+wBEeJfvi
-	 UFENjF2FqeguQ83rKdIsIAUBH5BFaNgKq7i2SCJPcwYoY0oTDx9B0i3zhIHagdxwzXZHn
-	 6Endh1bVuVkQQtWmPyn4XlnqAHnbTf5grEYGUbepqBbl1SDmTFSscB4Z1H46oT42W2o2m
-	 /HZP4w8T4ttB59vG/isXLpSqDngFZsSV8IGWo2T/3J0p/vYHfwTQSuy1duK/6E4ENug==
+	bh=xujqYPnr4Qba1QuuPwWBUklEE4yxqkVnn08Ywn3VOGI=;
+	b=B57Rui6C1FP4A6sj+AEVcct/vmlyO1QmHFqjceAAyEO/LNb/IwiwxDHooIE9eGjBMAVG
+	 hIbv2T61fgWbya1cn2skRTaoqIfEVeypsupZh6zGlaq3RuveDNnrEGIzi0bWg4Fm/BKsT
+	 wXaAxz4abhAFowXFTv64hq3U7qLHiQ1zN87dzZF2c6jhZRcTxJVBU5EFODRzYxq05Tl+o
+	 SDJ1CyOgP7/XIIj63xih9fVf/S+9jNCA2+XXe66+smYImXxoFFeQd6XuwH9qLxv6rmg2w
+	 C7blXARG38JW4gy30jmYjwI2HcerEXFhu+lDQfMMgdp834cqqEOdgVysRo6X6sjS0oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUQ2sKej;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDWgROJ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9AA606A31A;
-	Sat, 26 Dec 2026 14:07:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD179606A31A;
+	Sat, 26 Dec 2026 14:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUQ2sKej
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195811F000D9;
-	Sat, 26 Dec 2026 14:07:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDWgROJ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D981F000D9;
+	Sat, 26 Dec 2026 14:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798294042;
-	bh=tjGYFD7P+ER6G1iYZrhw1Bw57WXRk9iWDbjkqXJuv6s=;
+	s=k20260515; t=1798294176;
+	bh=xujqYPnr4Qba1QuuPwWBUklEE4yxqkVnn08Ywn3VOGI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FUQ2sKej0UomWXOXKBQ4qglPfkzwr1YhSsN34SOp3VFPV3igzh+vQRjYSVlL3O660
-	 h8n5uwNRTpLh8YPr/KJx16hf+27HGyt+vGRo/Vw/gSuPHAKt4km5Fg07SnKP/Qw5/H
-	 YMkcsrxofcl0Q/b/TzgL6gdSt0mUYACbsggLrEUM9j6L672ARhktuM8N3IH8/YaeWr
-	 d59UX8CMAPFy4mPC1y7bpatnND9/ApAqff8V3jTKnLC3Fko1FGMFW8dgmvY5mMyKwk
-	 Nx0dOLKTxo/6/Ogp/TLpbxL+QgKFc/6aIdvDUkkajm+3HAsMWlwwMhVh/Zf2kMrUao
-	 TyqW+jkfkx9ww==
-Message-ID: <sashiko-outbox-289018@kernel.org>
+	b=gDWgROJ5kXMRQogOQA1HOwvbP0LShchJiCxWhyqtyFpZtofC5MG2PtgPTe7N7H5KE
+	 I5ohZjhQHbnoaRWyqGvLThvml4gPYaH5HgWWl43x4E+568FTuDQtKNOwxyjpbogFVI
+	 I1XRhG588nV/r6ltNzXFSgntP6rDrIz0YoqGx97wsbimUW2bmCUopVswcI91zBDv42
+	 Wqy76igJgOefWzO/YCjJQyouIAcLPfW8o6su8yL0BbCNxaOcSMe9ohUOXaQVunSjKY
+	 uAIKDDaPU2PlQbcnGWErtTw9Q21TRl81MMNc+te+H8PrYdo5cjq2R3JvrLMbHWbUo3
+	 YsbURB8G3/HaA==
+Message-ID: <sashiko-outbox-289020@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 35/35] soc: qcom: pmic-glink: drop separate altmode
- driver support
+Subject: Re: [PATCH v2 32/35] usb: typec: ucsi: add a quirk for the
+ alternate mode status below UCSI 2.0
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261226-ucsi-glink-altmode-v2-35-1f61ceb72f8f@oss.qualcomm.com>
+In-Reply-To: <20261226-ucsi-glink-altmode-v2-32-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
- <20261226-ucsi-glink-altmode-v2-35-1f61ceb72f8f@oss.qualcomm.com>
+ <20261226-ucsi-glink-altmode-v2-32-1f61ceb72f8f@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,55 +61,105 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 14:07:21 +0000
+Date: Sat, 26 Dec 2026 14:09:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] soc: qcom: pmic-glink: stale TYPEC/DRM Kconfig deps after
-  altmode removal
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] usb: typec: ucsi: wrong SVID check causes deadlock in
+  ucsi_handle_attention()
+- [Medium] usb: typec: ucsi: non-atomic alt->vdo update in
+  ucsi_displayport_follow_ppm()
 --
 
-commit 755e22b649c58dc7fad16e9d5386a5a05988737c
-Author: Dmitry Baryshkov <lumag@kernel.org>
+commit abf0fd076fa4d3229ba52a5b46f426b9fa4c83a6
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-soc: qcom: pmic-glink: drop separate altmode driver support
+usb: typec: ucsi: add a quirk for the alternate mode status below UCSI 2.0
 
-This commit removes the separate altmode auxiliary device and client mask
-bit from the Qualcomm PMIC GLINK driver now that altmode handling lives in
-the UCSI glue driver.
+This commit adds the UCSI_ALTMODE_STATUS quirk so ucsi_cam_cs_supported()
+and ucsi_attention_supported() can enable GET_CAM_CS and GET_ATTENTION_VDO
+on PPMs reporting a version below UCSI 2.0.
 
-> diff --git a/drivers/soc/qcom/pmic_glink.c b/drivers/soc/qcom/pmic_glink.c
-> index 0e354fcd87c9f..797931a2d0cdf 100644
-> --- a/drivers/soc/qcom/pmic_glink.c
-> +++ b/drivers/soc/qcom/pmic_glink.c
-> @@ -19,7 +19,6 @@
+> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> index 73c36766114f8..2b92258756691 100644
+> --- a/drivers/usb/typec/ucsi/ucsi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi.c
+> @@ -1632,7 +1632,7 @@ bool ucsi_cam_cs_supported(struct ucsi *ucsi)
+>  	if (!(ucsi->cap.features & UCSI_CAP_ALT_MODE_DETAILS))
+>  		return false;
 > =20
->  enum {
->  	PMIC_GLINK_CLIENT_BATT =3D 0,
-> -	PMIC_GLINK_CLIENT_ALTMODE,
->  	PMIC_GLINK_CLIENT_UCSI,
->  };
+> -	return ucsi->version >=3D UCSI_VERSION_2_0;
+> +	return ucsi->version >=3D UCSI_VERSION_2_0 || (ucsi->quirks & UCSI_ALTM=
+ODE_STATUS);
+>  }
 
-[Severity: Low]
-Should QCOM_PMIC_GLINK in drivers/soc/qcom/Kconfig also drop its TYPEC, DRM,
-and DRM_AUX_HPD_BRIDGE entries now that pmic_glink_altmode is gone?
+[Severity: Medium]
+Can enabling GET_CAM_CS expose a data race on dp->alt->vdo in
+ucsi_displayport_follow_ppm()?
 
-CONFIG_QCOM_PMIC_GLINK now builds only pmic_glink.o, which uses no Type-C or
-DRM APIs. Keeping depends on TYPEC, depends on DRM, and select
-DRM_AUX_HPD_BRIDGE prevents enabling QCOM_PMIC_GLINK and BATTERY_QCOM_BATTM=
-GR
-on headless or non-Type-C configurations.
+ucsi_displayport_follow_ppm() runs under con->lock only (and
+ucsi_displayport_remove_partner() does the same), updating dp->alt->vdo in
+two separate non-atomic read-modify-write statements that first clear bits
+23:8 and then OR in the pin assignments.  Concurrent readers in
+drivers/usb/typec/altmodes/displayport.c read port->vdo without con->lock:
 
-At the same time, UCSI_PMIC_GLINK in drivers/usb/typec/ucsi/Kconfig now cal=
-ls
-devm_drm_dp_hpd_bridge_alloc() in pmic_glink_ucsi_probe() without declaring
-its own depends on DRM || !DRM and select DRM_AUX_HPD_BRIDGE if DRM_BRIDGE =
-&&
-OF, so it relies on QCOM_PMIC_GLINK to keep DisplayPort HPD working.
+CPU0                                  CPU1
+ucsi_displayport_follow_ppm()
+  dp->alt->vdo &=3D ~GENMASK(23, 8);
+                                      dp_altmode_probe()
+                                        reads port->vdo  <-- bits 23:8 are 0
+                                        returns -ENODEV
+  dp->alt->vdo |=3D FIELD_PREP(...);
 
-Moving the DRM_AUX_HPD_BRIDGE dependency to UCSI_PMIC_GLINK and dropping
-those entries from QCOM_PMIC_GLINK would complete the cleanup.
+A concurrent dp_altmode_pin_assignments() call can similarly observe zeroed
+pin-assignment bits and fail configuration with -EINVAL.  Computing the new
+VDO in a local variable and publishing it with WRITE_ONCE() paired with
+READ_ONCE() in the readers avoids the intermediate zero-pin state and the
+data race.
+
+>  static bool ucsi_attention_supported(struct ucsi *ucsi)
+> @@ -1640,7 +1640,7 @@ static bool ucsi_attention_supported(struct ucsi *u=
+csi)
+>  	if (!(ucsi->cap.features & UCSI_CAP_GET_ATTENTION_VDO))
+>  		return false;
+> =20
+> -	return ucsi->version >=3D UCSI_VERSION_2_0;
+> +	return ucsi->version >=3D UCSI_VERSION_2_0 || (ucsi->quirks & UCSI_ALTM=
+ODE_STATUS);
+>  }
+
+[Severity: High]
+Can enabling GET_ATTENTION_VDO trigger an ABBA deadlock for NVIDIA
+VirtualLink altmodes in ucsi_handle_attention()?
+
+ucsi_register_altmode() registers non-debug USB_TYPEC_NVIDIA_VLINK_SID
+altmodes through ucsi_register_displayport(), and nvidia_altmode_probe()
+binds the partner altmode to dp_altmode_ops.  Because
+ucsi_handle_attention() checks alt->svid =3D=3D USB_TYPEC_DP_SID instead of
+ucsi_altmode_is_displayport(alt), a VirtualLink Attention VDO calls
+typec_altmode_attention() directly while con->lock is held:
+
+CPU0                                  CPU1
+----                                  ----
+lock(&con->lock)
+                                      lock(&dp->lock)
+lock(&dp->lock)
+                                      lock(&con->lock)
+
+ *** DEADLOCK ***
+
+CPU0: ucsi_handle_connector_change() -> ucsi_handle_attention()
+      -> typec_altmode_attention() -> dp_altmode_attention()
+CPU1: dp_altmode_work() -> typec_altmode_enter()
+      -> ucsi_displayport_enter() -> ucsi_con_mutex_lock()
+
+Because ucsi_con_mutex_lock() spins on con->lock while UCSI_CONSTAT_CONNECT=
+ED
+is set, both threads wedge permanently, blocking connector event handling a=
+nd
+port unregistration.  Bypassing ucsi_displayport_attention() also skips
+DisplayPort status and deferred-enter tracking for those altmodes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-ucsi-glink=
--altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D35
+-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D32
