@@ -1,92 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798304367;
-	b=p+S6HxH/pjx5RlgR9vbnTLx6KMmPtKgUVkQXoQPpDL4F1H1+9FMyAi5u7kGGbMp1LQkb
-	 MITTKblcfB4OpLxaMHLt9NFmlLkIRB0XtHdjE4jn2zWptFz/B9TS5AGb73orxhhp2Q/5C
-	 SVuDXVEgXp9M5BH32KBd3yaZrYcpPnQ15qBQRiW35BN9ECyZuLxYJF09F51rXMfQecd8P
-	 hImgrgF09SVI4TEEsnYdH8tgSKoKNjjO/rQ34IqP+SZ9D3F2/GluwGXGvMdHyg8TDY0uh
-	 WByOP2hjq4s2lNdh/wV5m8LZI4d2+c1SheCKrJdn6LvY0GMXRT7aABRUS7QpzxnZbAA==
+	t=1798304797;
+	b=OfQn4NB+k+h8ZZh8SQcFOnH7WRTHoCgg552eiUKoKU08epwo91AEmVuezKO/CEwsDqIR
+	 tfdgT6jp9YAajoKOC0wlnp5kidNVn1Di1pk8BOBwmQ/DqqLtCCQCpALqlUxLtx8KX1E4s
+	 6oAuXy4Om0LQ54R4EOgXp+9XexNpkYtgCSQ79mX8ZoHebU4EpumxXwgfpsPm3BNNQ+SbF
+	 ua+R3lg+Vw0QDSt3N3M7/CJ0j5eJSOWgqSreFVhZRnT/N1CLJB1byqUNT75eOrpjwiudK
+	 btIzMbCsL36GDy7I9bQJ5TcekplLk8v4zDfJt/cJ2i5mGZbI6fQuOazESeJRe1BdbTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798304367;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Dmw3fr76LEO+sadKyAbaipgyHxIVb0Bnp+cLHUvy1XY=;
-	b=ulonkDbVYZ18snq6gZ60kEFy6wLpVh8M5DQewfgMrASr2/7ziaUbFOpNT4FQ8U++HKA6
-	 3MAC4ELufanjRxmVxgKSsq81ti2mXZ8xf0f3N56ozvDSMFlWKH31b76f2IZ4FSn4Sn7p5
-	 T4x0hmxMhkAMeKHoQ+Lm+S7VDJFxEFyI2tBTiQLZLypPqms+nsRVNbYdUzaxUxiUMIS3c
-	 J/unmpa+W1tDPMosgqzn8uvVWuOB8/9QL2FFeAs9lH9s+g1H0igV5/mCZM9/vqoHLXeCD
-	 KlG5GnVxE3e6MV9is5H7bybga7JTH6TcweFpXHili0b5xc8SYacu08mGXgmC/GaVvqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798304797;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kD//KPa8NZEZVXVxvCFvhS29GXcBySFA8TZ6saiMEUw=;
+	b=s/j/yABMpe2u6D6UuYw+ezGl9YVxIlBZ8DoUecu9qHXNXsMTpfNKp9th0jdxg2YoQ8+L
+	 HSGI4Vv5FiqnYoKmvnLlCEDU5pyB1HDLExvmZ4fZLhhrbjvU0nynosBVb6mO8gFImb34d
+	 ZRRZcLtZ8Ie1vBIhtP2sotBAi6jkd910g2VlLWnLnXVuz2uJG+feZiW2WcjN58mLa7piW
+	 gl4CJtOX1UYEXh9hm3LguNnhf6pdkIjAbm4srsZ4SOPBFWgWlJQ9T2CkInxh6cprSHus6
+	 j3osFEJbYargifWPb4P45ICf3nXv7IIrE9LqqcD4QOCNnxCt1l+6wkAKi+VoWJDdXBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2t0vbb2;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSVkoOl4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A4A606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 16:59:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A4A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFC1606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 17:06:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2t0vbb2
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2473167c88.1
-        for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 08:59:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798304366; x=1798909166; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Dmw3fr76LEO+sadKyAbaipgyHxIVb0Bnp+cLHUvy1XY=;
-        b=U2t0vbb220tPTBPQjlOsw41WQ27D2m8vHVxf7LHrFSwMD4k5d9S8gtUzcfdQGaovjN
-         A45bXltRq81CpNnTd2bmEDoQpTvyZ1/29BS1iXAIA7EV8VX7C8rJa3263L9myJySrebQ
-         qo+dlhnj3NaErxfHxP7/rKXJqKSpX8WDvaO39swuwMOZatqBPQFUi97w4mvMObcFCiS3
-         8A27Yjj+ghBZwv6NxjOxmTeHnU1rQXxpW8MAKUREUYYFTkpxTayTsykx5SL78OPjcclV
-         7xfvpYwfTbPJP7eYAXEGb/M9zmVopB6tM0MjPxY4BbgQM4RuBiwl3BkDyK/Ah7/Kr7qB
-         NlpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798304366; x=1798909166;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Dmw3fr76LEO+sadKyAbaipgyHxIVb0Bnp+cLHUvy1XY=;
-        b=2VBVwVVEKq+PYUe4DjCTKAQZ/XHoaR3sljkI8EUP+ridbbGDnXrBXCILARLQb7K+38
-         6aI0Hr/fHRKAz8yUATVfMOD+597uSD71erZmb5t9Aw78TXBZRXP8KG4OmJ2qhv4L2G+e
-         kbAbvP3mimR/XHgB3QxZ9mohIZPjvmKQlmBk+QjOopj2PkOB9uakkoUN4yeVOMO4vwX+
-         idQx7AWoRvWVhYLnHnhapHyuXKTfC0LBXk1Z+Gz9CTzDp4d0FrM2T0GQKfprEYIYDoR4
-         eFA2Dv00/vKPv1cYGPyVaIMgK9ISYavPyDN15g0JFq3rwID02N2qOl5XDuPjeggQlry8
-         NGgw==
-X-Gm-Message-State: AB4q+uEaVkboUY6qnrEjK8tFj/Nl1Fw97HZSVOsOd6WdtkbCqO4Ajh3f
-	UCOcY4/wv8IN+i1AzACq4HwKuZZYSKNICeQTAA3OPzHxBUI6f0H8fNdVXmmrMw==
-X-Gm-Gg: AZFdTZfmPVt1vlW+5bHDAVvHsLhj2eVVnasas8jgQJgwXatJySOKPS8RC9Ov3aXWvZj
-	FhK9SOT3gcsSkkG8sjDFE3o4+Wv2hQ+mVkCj3V4rSsEAVTvH5uENCO86Gi9KRi4baNt7wg6W5kn
-	MvOOkNYAlHD1laWRhCuiivDfPAt/+h9EdrvcrSVLNpxK0IYny/118CRXit3G9JC3BHbLrqIfC1m
-	v/PELcUoC+m2e9eKoij90IbxdMSP+BDu0X2+6dhGnEyE4f7Yb01YBHDp2tKsWR+94Vqi4/KjWcA
-	lEQdLXHfYX72BEYlXQDquDSKY1NejqBTUjBtjKJsuTCp0zVHjU5PzlhzpWayb7/7/IR5yPhxIpu
-	KhYM+0x/qMkoJUm+EzM5NuhhcwMb+TsrobCbK4+xpIM/1JCJRTWY1fMFIB3IsXtCepZhjoSaO8M
-	RC6BgtwYOsQKgC7mcB26DIBfaX34r9OG6F2r8qq3TWMnWmQkt49D27WGG4KnB+wfL4CE0jjjEXk
-	Hm0sTk17pJVs0QGjTVNlgsx90UqeXPDugs4MPgH47rTTizKL8C0SrNL75Q89l6ZWzotuM5ABwGK
-	E2+7SuxjBG/5TOyeNDRpkzFyvGON+twhn/J3MRnLp0NjIUo4ehnr0DdbpiaMTcxw+1eS7sQvtmN
-	o6lNa8WRBMR0xyFOmBaTpDPMZtb5LjzD9CRzt/xxLOB7RN0dRmrFzqzdYwKWKY0rgae/j8Q==
-X-Received: by 2002:a05:7022:b151:20b0:1c1:56af:d37a with SMTP id a92af1059eb24-1c9b75ff024mr12959126c88.11.1798304366326;
-        Sat, 26 Dec 2026 08:59:26 -0800 (PST)
-Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm69912860c88.5.2026.12.26.08.59.23
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 08:59:25 -0800 (PST)
-From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: linux-usb@vger.kernel.org
-Cc: Aryan Sinha <sinha.aryan03@gmail.com>,
-	Chunfeng Yun <chunfeng.yun@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] usb: mtu3: Fix unterminated strings in debugfs writes
-Date: Sat, 26 Dec 2026 22:27:09 +0530
-Message-ID: <20261226165919.2901-1-sinha.aryan03@gmail.com>
-X-Mailer: git-send-email 2.46.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSVkoOl4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A1E61F000DA;
+	Sat, 26 Dec 2026 17:06:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798304797;
+	bh=kD//KPa8NZEZVXVxvCFvhS29GXcBySFA8TZ6saiMEUw=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=TSVkoOl4HpWdfM3Ad0icw0IBZZrkJosEYsU2XfmBK2RImUEmSoPmPyY/WP1E9gLr3
+	 x+1tEEWyf98mN78YNCepFw7Lgp2R+G8BR7ACTmPAZu63xdkYux1QGgM0j/nR6Nsoum
+	 8xX7L1bEy37vRocWVPamJTnIIIRnG0Q8PNAblQahXaJ+M6TIHZVr4PZmrosh/k8uQy
+	 z8tQaEOEwyelkMtoopFrCaw7wxI3AvJZwn6rjgy57uwmC96bDq5XTxxqkuiOE0Hwds
+	 oXmAkvyTJKySIuB+O0Wce/piwpSlkOUfYjF4luZNw08zEcy8T/OdcQhF3usbtawZ4w
+	 mZBfn43xsRS9Q==
+Message-ID: <sashiko-outbox-289110@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: mtu3: Fix unterminated strings in debugfs writes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aryan Sinha" <sinha.aryan03@gmail.com>, linux-usb@vger.kernel.org
+In-Reply-To: <20261226165919.2901-1-sinha.aryan03@gmail.com>
+References: <20261226165919.2901-1-sinha.aryan03@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -96,44 +58,78 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 17:06:36 +0000
 
-mtu3_probe_write() and ssusb_vbus_write() funnctions copy the user data to a buffer
-on the stack and then parses it as an string, but nothing adds the NUL
-terminator. Depending on what is it on the stack, a valid value can get
-rejected or read wrong.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] usb: mtu3: open-coded user buffer parsing instead of
+  kstrto*_from_user()
+- [Low] usb: mtu3: Fixes trailer for ssusb_vbus_write() cites file-move
+  commit
+--
 
-hence to fix this issue, lets zero the buffers, the copy already leaves the last byte alone.
+commit b46071a616bccd21d504b1d1bebc5f6708225ab3
+Author: Aryan Sinha <sinha.aryan03@gmail.com>
 
-Fixes: ae07809255d3 ("usb: mtu3: add debugfs interface files")
-Fixes: 4aab6ad24a10 ("usb: mtu3: move vbus and mode debugfs interfaces into mtu3_debugfs.c")
-Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
----
- drivers/usb/mtu3/mtu3_debugfs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> usb: mtu3: Fix unterminated strings in debugfs writes
+>
+> mtu3_probe_write() and ssusb_vbus_write() funnctions copy the user data t=
+o a buffer
+> on the stack and then parses it as an string, but nothing adds the NUL
+> terminator. Depending on what is it on the stack, a valid value can get
+> rejected or read wrong.
+>
+> hence to fix this issue, lets zero the buffers, the copy already leaves t=
+he last byte alone.
+>
+> Fixes: ae07809255d3 ("usb: mtu3: add debugfs interface files")
+> Fixes: 4aab6ad24a10 ("usb: mtu3: move vbus and mode debugfs interfaces in=
+to mtu3_debugfs.c")
+> Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
 
-diff --git a/drivers/usb/mtu3/mtu3_debugfs.c b/drivers/usb/mtu3/mtu3_debugfs.c
-index 165161423..def1b7dc6 100644
---- a/drivers/usb/mtu3/mtu3_debugfs.c
-+++ b/drivers/usb/mtu3/mtu3_debugfs.c
-@@ -300,7 +300,7 @@ static ssize_t mtu3_probe_write(struct file *file, const char __user *ubuf,
- 	struct seq_file *sf = file->private_data;
- 	struct mtu3 *mtu = sf->private;
- 	const struct debugfs_reg32 *regs = debugfs_get_aux(file);
--	char buf[32];
-+	char buf[32] = {};
- 	u32 val;
- 
- 	if (copy_from_user(&buf, ubuf, min_t(size_t, sizeof(buf) - 1, count)))
-@@ -470,7 +470,7 @@ static ssize_t ssusb_vbus_write(struct file *file, const char __user *ubuf,
- 	struct seq_file *sf = file->private_data;
- 	struct ssusb_mtk *ssusb = sf->private;
- 	struct otg_switch_mtk *otg_sx = &ssusb->otg_switch;
--	char buf[16];
-+	char buf[16] = {};
- 	bool enable;
- 
- 	if (copy_from_user(&buf, ubuf, min_t(size_t, sizeof(buf) - 1, count)))
--- 
-2.46.0
+[Severity: Low]
+Commit 4aab6ad24a10 ("usb: mtu3: move vbus and mode debugfs interfaces into
+mtu3_debugfs.c") only moved ssusb_vbus_write() verbatim from mtu3_dr.c.
+Should the second Fixes tag cite the commit that originally introduced it?
 
+  Fixes: e97d2a396860 ("usb: mtu3: add a vbus debugfs interface")
+
+> diff --git a/drivers/usb/mtu3/mtu3_debugfs.c b/drivers/usb/mtu3/mtu3_debu=
+gfs.c
+> index 1651614231c72..def1b7dc60025 100644
+> --- a/drivers/usb/mtu3/mtu3_debugfs.c
+> +++ b/drivers/usb/mtu3/mtu3_debugfs.c
+> @@ -300,7 +300,7 @@ static ssize_t mtu3_probe_write(struct file *file, co=
+nst char __user *ubuf,
+>  	struct seq_file *sf =3D file->private_data;
+>  	struct mtu3 *mtu =3D sf->private;
+>  	const struct debugfs_reg32 *regs =3D debugfs_get_aux(file);
+> -	char buf[32];
+> +	char buf[32] =3D {};
+>  	u32 val;
+> =20
+>  	if (copy_from_user(&buf, ubuf, min_t(size_t, sizeof(buf) - 1, count)))
+> @@ -470,7 +470,7 @@ static ssize_t ssusb_vbus_write(struct file *file, co=
+nst char __user *ubuf,
+>  	struct seq_file *sf =3D file->private_data;
+>  	struct ssusb_mtk *ssusb =3D sf->private;
+>  	struct otg_switch_mtk *otg_sx =3D &ssusb->otg_switch;
+> -	char buf[16];
+> +	char buf[16] =3D {};
+>  	bool enable;
+> =20
+>  	if (copy_from_user(&buf, ubuf, min_t(size_t, sizeof(buf) - 1, count)))
+
+[Severity: Low]
+Can mtu3_probe_write() and ssusb_vbus_write() use kstrtou32_from_user() and
+kstrtobool_from_user() instead of open-coding the stack buffers and
+copy_from_user() calls?
+
+Those helpers already handle the bounded copy and NUL termination directly,
+and using kstrtou32_from_user() would also avoid turning -ERANGE into -EINV=
+AL
+in mtu3_probe_write().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226165919.2901=
+-1-sinha.aryan03@gmail.com?part=3D1
