@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798292658;
-	b=5AZzgbJlaB0FXAsAvjKs7mlDox8LOMnPr8f1rOTiE0Zb+RzgQBvZMe+NzhwqbXLR4VuL
-	 G1HQPzScycKgy/ZynK0ncXd5AiB7VGnZr+hBK7oxElsK2Evo18ngnjbQMRlLRYInA/MJE
-	 +VrMeV9QUTrg1xKdsJ2UJ9ElFJKac0TAXDNt+MgkasSFcgluGCbr09bGb4qdPd/v9fYzP
-	 AkrQfC5h4DHzKmUUJTFy+y8bMp6+5m1tjot3pxfQu9DQOq++yDMJl9rJ14hh97BqfFKP1
-	 ytxp+sCnScCguAK1J/Kl30kuTvx2PJhM4FqTxpGFEEvyo1J1GxvQb8/0JoPYHPq0GEA==
+	t=1798292653;
+	b=HrD8MBXK3mu2IXvtvvmsHKEK6UqfH5dGLifvl1MBOTIG5w7hAtBZBmhVpq9UBDwC4YKg
+	 E+kCyFmQrzmI8CB7BJuSYTzL398hcQMLAzlVXGzvDVPUHdqkbWx6maC1nJ2L3bAPYLQS6
+	 5v0iUKbFeosCNnhjsRXzInIFIk0Ly92W33hTx7NaOXa3TW+grKsN/eSBNMYz7CNfGA6mP
+	 91mLrJ7pj6lv1ZZYuKivjL10bOdUzrG2KjzMM5G0g+ttWopH13yxeyxZzdCUcsuSu64Vl
+	 qds2uHTte4ZZ7rEcRtBqmGbc7gnZsT3MjmNPIlh0YLIBYCniv2RQ8zNaWyI0VkiIrxg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292653;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uvLY8FZgttQr5VCJRJtosq0na2y7U+Ti6G7xw2WLG/M=;
-	b=1tj/ZemQImYk6DecTWhayKMmDULq3/5m8n/xCtoCVQ4R/hGPM4yuqHG/GOwI4baFPgGq
-	 9g9LtF6IFKgux9bWYiuG/UZQukejFcw7PR+5G1PCM0nF0QUdNs6bDrRmMBD7UvsfrvbLD
-	 gmvDT5FLhimVWY5h6HOyIUXdSAz+Vkjqu8D8RyjZyo+x4r2YT4wLziYGODK3EgAwjG7Q1
-	 l5DzU8K8VZgm0AHJ6z2+S8vwcO78ExeGhx1mmxbFo/Jt+CvL3UVKJ435piSPaco/w5SIE
-	 eQ0hU0Q5vjnTamD83JCOMlLuoCoq4ksnjRloTICnQ2CATP/yZV/UaVR0kVUiPgEdg+A==
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=5vMpYEfMnbuMLj9P/rsGpGNGLvomn2Z6S5PPBZnXDWI=;
+	b=Y2Em6ZWjEeJB20E0WumyvEn3Om7hL7ISPbFHKYHnGafxUmrPN4RRLkhV/J+r22ePcr7B
+	 gX8k1aegQtx+0XVFDaWhnjwHinOMxIS7vVI4i3yhFOn/ahp7VECd/IA1RYqHH/wZfcK1X
+	 omSs+pIuQWWyXD9J786Oc/jnjqZdtTcCP7vJdz1vPN5JNX3OdmAFuW1SOthVwfQNV71Db
+	 uQNLmDhRKPr4Y2kmqgCLBtoivOuz5VtqSOXJr2NwshisDnMxU05+mWtG2OH+8gP2rwBm3
+	 /z1kx5NP68F2lfdvlzNYssO42q1+L8SwlAmxhkRVvGW2LzpajNBYMJp0epuYbXHNx5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqBPqjj+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnK5qOl2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9589E60A3831;
-	Sat, 26 Dec 2026 13:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C43860A2602;
+	Sat, 26 Dec 2026 13:44:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqBPqjj+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnK5qOl2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798292658;
-	b=lvfi4JskyyBScHiMcE7MqMAKdvB8ZfjvzcA9NYycG+StzUce2JCGiLkqzWRMBjLUX48e
-	 k8/jtY6zrLF2i2gDi7RyQNM6Jg24B+TU5gv+dg3QHgjDUgCM3G6iqQUL55diMfF8n6ZWZ
-	 w2jg5K2tX4NZULN9fVxI4PDMJjxHERq2sL0iaWd9/8iUOMsezOKEdThatAYEshYvyf/Lf
-	 L1YLPYQ8vK7wWinUoCBMsd1SI/a5WjDJrDB/VDQphSPvlsyF4VQBI/IITRt01vSANIV3r
-	 Och9Gk50psKvtsFcEmY7m/pTvgS8CpKLhvR8KJx/W8oAvNX/NrHx872EasQSOlcxqfw==
+	t=1798292653;
+	b=bVjHlVcFyOL7aJnGz11KHrOJKSsFb/YxZjf5mLy4H2s1aG+VLn0XKpl6FasCQM0jraD5
+	 BEMSc5ExrPgA1UdE0PcXLxDkWRXtnfH+nBX30dDnB1lRkgfVY0ZhijwH9ud4qsr8vpv4n
+	 IIwFUtYmyqRNfsHhgd5rnOH3trtbqAATIg3igWz3iI3crqOFp8FuAlREbSA6vmV6QHgAx
+	 0tSahLLYrFOl0QeYOcAfmrUkCjZfbvQw17pIVQd4LPXy2qYoQ5RB/Wc9QNDp3E3Sco4m7
+	 lSlRMaLsT4HaBPWlCh9hNqXIaM2Kh6IKofsYb5Oh0QDFg5yCxeOIq7HpDScUnKp00CA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798292658;
+	c=relaxed/relaxed; t=1798292653;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uvLY8FZgttQr5VCJRJtosq0na2y7U+Ti6G7xw2WLG/M=;
-	b=O00VOG/b3wlypIDBkPISpdSs+/8WowsXp8IX+jp8PpdNh/l9zY7GIiUmmnn75zykGuOO
-	 dM5Q+9ynuIODsRG87LurRfXavmpKv/2LdGc1I7WR35i6J9gdnaZQzCjnaBfetKK+mWIM1
-	 MpJBMyvGNBd7APZLDiyfeZ7RPleRw8LtnBrZdy6+xeTTLYKI3iVX/EbO2Jp0tjx3oP714
-	 rjC+fDROr9p5nZttChrFl58dJpDiPyA37WgKBI8Sf8CpgJbyJz+RXoDrOhK5t18MXJCUf
-	 cQ9Psl9g3XTY3zrid0hGiJZ4kaA1/KorlkbLdWwnxB81+p0pvPgqhWxptNQ+oDRbbPg==
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=5vMpYEfMnbuMLj9P/rsGpGNGLvomn2Z6S5PPBZnXDWI=;
+	b=KsgcEYAbm19vfilYnE+nq+Hl+ZJmPO+bbnsJ9PmH9GAfqSpNg8zAHWTB2Dfx1FjUlJEB
+	 xcllx44lwc00ImXtlgAWT2TO5eP0VpyBUlutOprrg/Bq3zuJ1UfRZqcLx+Iv1n3gsfegi
+	 NsdnXu4K5AfdCPlBZ7DOULBCRO0eZ9+n3TChbhMmJvfE/G3HOliVWj7EAYqaelpn8pH8k
+	 HPzYVV2reshG8Z3T8W4IHcOgyo1fjYdr+ayvdRmXYXUBMSZGT2367/94wT0dHqvAyWkfV
+	 b8ohA/edWwVSQy4278S0AGt59acW7TsdJUpVFJivcQ7AK+n6iuvt52W/Iq2pzggChCw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D8B0B1F00AEA;
-	Sat, 26 Dec 2026 13:44:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4B1271F000DC;
+	Sat, 26 Dec 2026 13:44:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292658;
-	bh=uvLY8FZgttQr5VCJRJtosq0na2y7U+Ti6G7xw2WLG/M=;
+	s=k20260515; t=1798292653;
+	bh=5vMpYEfMnbuMLj9P/rsGpGNGLvomn2Z6S5PPBZnXDWI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FqBPqjj+j6GbIhyLbtyUi7DMs0RmFmyGumfGv8khkI47efLpOC6wdH5iKu7KZBUTK
-	 Q/L1zu26F4yvs9aL1kgt5Ez/wUd/OIv7D+bWMbZ2aYKLbTvpjeeM3VHdLfqP9r84on
-	 B9iktTrXs1yUcDWcLr+b9zRkICwbt+CdCt0RKVo1PSaC71FXeZnNyREiTqFLqcKRKs
-	 GAqeRsBuFFoH+c7Rwmb/qMYcTa7ompMn1Z23euLc2wYncUPrrCzA2Y+zA//+0k/u1R
-	 cx6F3PFK8owr0JrfFDNoRo5yfC7Y1ol4m/ZSiHWolRFMv0jWWG6vx3g9RjXwhl2tgo
-	 5TbWVqOvIXaMw==
+	b=QnK5qOl2iL6xymgaLPNSy3LsA7nX4wJ4/xQVbIY75EYPv7G3R4NWj6YnxtIs5jmnw
+	 iu79w7ToBIpDIQlLC/QNTjkQFCLh5P0e6E4pE/T4CVjcixHP1Mq22/OA33jsdq30MT
+	 MwY/DCNnUnuc4szDdscvDfZZ0McVtz1g+bbHptTtH0WN57rFAe9ZktX5x0GjlIYr3h
+	 1/Y5eQnqGAMPrn6T/3oAtYFQ+bZBBq8nCTGDnD1QqrKOzluBSsOWTvm0+IB3JmUYqE
+	 5kRcmAb4rirB86aD/TqJcQy4lgGq3d3r/ucxGsBtDf+wfqdVjSuxOkpUpTE9LvXN1o
+	 t7Jhd84Mkt9rw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6386057D32;
-	Sat, 26 Dec 2026 13:44:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id AC38D57D03;
+	Sat, 26 Dec 2026 13:44:11 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:43:59 +0200
-Subject: [PATCH v2 27/35] usb: typec: add the Active Cable VDO 2 field
- accessors
+Date: Sat, 26 Dec 2026 15:43:45 +0200
+Subject: [PATCH v2 13/35] usb: typec: Handle retimers in typec_set_mode()
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -84,7 +83,8 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-ucsi-glink-altmode-v2-27-1f61ceb72f8f@oss.qualcomm.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261226-ucsi-glink-altmode-v2-13-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
@@ -99,53 +99,68 @@ To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
  Guenter Roeck <groeck@chromium.org>, Konrad Dybcio <konradybcio@kernel.org>, 
  Abel Vesa <abelvesa@kernel.org>
 Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Dmitry Baryshkov <lumag@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=886;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1455;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=atWAF5xA3ih3/2R94Y1UJ3wiazoNr7YFVruwOCugIKc=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SgROttRn4oKpHzWiWcdyOm7HVLd1AVEsM95
- SzDse7cx4GJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EoAAKCRCLPIo+Aiko
- 1eucCACTb486mAFkL2RJVLbLR2wmFpSMzOhI32OMYjzKQVxnGtvroTkgLHyz5jllb0zm5m60TEA
- YmiOHscKRMZ4bPwW/OpFrmuXk9a/PNLqbnFZWv7fyoltHcGeEAgpDPMjFxarN6NoCSnjw+WbVNk
- nO/1iMeL5RFnl7S3HFUIe9jCBIIlX3LXB0TvbI7/ADyt4ty7nYrxDTJYz0qh01G7D5C05cS5xgq
- 6Wmw4gZGJBjUvpocvb+Jk7nxWl4X88O7aot2h4UkavUPL5UFnO2NvMUBfuWOFgttL4/FOHaJC+u
- ByVzBf94saxWVSYH53/GlSvl5DUq3VH+uC92UCxNMUkundcX
+ bh=9e400buSQcyycc1NLXnpWiVXm+FoMPDrNAZZclbrxXY=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SXmz/Nlk3cXRST/Dii2H58a8jG/nVxpFEZk
+ SQc9La/oxKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/ElwAKCRCLPIo+Aiko
+ 1ZQMB/9yVZqTR5h+Fpw57jCE3ND8UhiPGkBE+3Eg2TL6jiLFkdZ1RuMKILoLkrklGGAzJTPQQnq
+ A6wMZGIzKjzS5mq2Pj8/PpVA5T9oJ7YQv8XaqgG//DQvfJM2r8tZM4fiKi5AHOYXeobChxQWF0H
+ /2o6B5uTtJ0yCaopJdD7oLyDIzQvVx+aq4Z2ZeOLlGtHwqD8TSbKo9+YABhFOBXEaKHBcS1K/p8
+ onMG6+4c+KOK4Wirs/U+/lpT7oAAgijhacnvds20LI5bJfHMie/lS1NV4yNKvu99oItlRSkSAXc
+ yzFORWON0uiDAJN9b6U6LnomdC8/5ilmZEf4e7wP3sWPwyFq
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
  dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
 X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Reply-To: dmitry.baryshkov@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
 
-There are macros to build the Active Cable VDO 2, but none to read its
-fields back, so a port manager describing the cable from its identity
-has to open-code the bit positions.
+Make typec_set_mode() also handle retimers in addition to muxes. Setting
+the USB mode requires retimers to be configured in addition to just
+switching the mux configuration.
 
-Add accessors for the physical connection and the active element fields.
-
+Reviewed-by: Konrad Dybcio <konrad.dybcio@linaro.org>
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- include/linux/usb/pd_vdo.h | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/typec/class.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/usb/pd_vdo.h b/include/linux/usb/pd_vdo.h
-index 5c48e8a81403..b0c2f65407ff 100644
---- a/include/linux/usb/pd_vdo.h
-+++ b/include/linux/usb/pd_vdo.h
-@@ -440,6 +440,9 @@
- 	 | ((hops) & 0x3) << 6 | (u2) << 5 | (u32) << 4 | (lane) << 3		\
- 	 | (iso) << 2 | (gen))
+diff --git a/drivers/usb/typec/class.c b/drivers/usb/typec/class.c
+index f95418d020b5..ee7eca8a1a5a 100644
+--- a/drivers/usb/typec/class.c
++++ b/drivers/usb/typec/class.c
+@@ -2500,14 +2500,21 @@ EXPORT_SYMBOL_GPL(typec_get_orientation);
+  * @mode: Accessory Mode, USB Operation or Safe State
+  *
+  * Configure @port for Accessory Mode @mode. This function will configure the
+- * muxes needed for @mode.
++ * muxes and retimers needed for @mode.
+  */
+ int typec_set_mode(struct typec_port *port, int mode)
+ {
++	struct typec_retimer_state retimer_state = { };
+ 	struct typec_mux_state state = { };
++	int ret;
  
-+#define VDO_ACABLE2_PHY(vdo)		FIELD_GET(BIT(10), vdo)
-+#define VDO_ACABLE2_ACTIVE_ELEMENT(vdo)	FIELD_GET(BIT(9), vdo)
++	retimer_state.mode = mode;
+ 	state.mode = mode;
+ 
++	ret = typec_retimer_set(port->retimer, &retimer_state);
++	if (ret)
++		return ret;
 +
- /*
-  * AMA VDO (PD Rev2.0)
-  * ---------
+ 	return typec_mux_set(port->mux, &state);
+ }
+ EXPORT_SYMBOL_GPL(typec_set_mode);
 
 -- 
 2.47.3
