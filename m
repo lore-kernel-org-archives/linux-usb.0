@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798246590;
-	b=V00Ya4b7gFIQlpceGW36jUCq3CP6vHiwt8yZCuGLMSWlLOF8rOlI2SGa9ja+xAV3iN4o
-	 +86WANTGS9FIm0JthqZqmvv6vXU00iGCx4jHHfpMRW84JJc0Q/8AW58/xoUGXw4ggdIpo
-	 i7ul4CgwLJNdZlNJ6+eieIow3/kzJz0izzGd384tuJqTdsP0duTzPbT7k7dT/wpzwYWr6
-	 ChHkKWLMTqEzCAyK0TiKhvltQjMuDiltZKlu+smfTGrPr7tf8M+wdCCYW6klq6Hbsa7cd
-	 ZIMx5Nd2IFQT1ap6wvXHQpbIGDG+hfSkPcpT/tZJolQT+68VjKJ+dxsiiZLJLgE24qg==
+	t=1798247201;
+	b=4+nZI1Fg3XH7VNObSG1Ndy1EFSzblyR+gURxWOc+7jA10UVIv3lighlA3laruXCCutr9
+	 MYB/gLq8a/2SId5y2uUigD4us3Q2c/KAAPfv7pQyLPstf+Z2C5uAgT0+BMPnkzfKNAGc0
+	 8t1weEf31M23XbLq7M5y5UfZeoVZylSU0Sb41dZz1Ep+KuClQGz67xitbT3X2cIMOfWF5
+	 GQlaXZ9fCb4Le9vkp/PsCbcDWX54wh9I/rFwaajZUpjcgM3fPPslVoy/Wg1HTP4usqyJU
+	 8KCQnAmIqjdF736dCuLMc561lNhMKNy6d+UTIGT82LQidkOybhJshADPGlF0G8cgyfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798246590;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lr23LLofbenJv3dGmmymCZB3DKeXXBpvIbDVhxDArQw=;
-	b=B1QIHLuOOuPzEQPX7SiUGfp3uDeOWjiy1mBv2lm3Zsm8SUCF0CSqSvj1IEmWJ24yrsTp
-	 f1lHOee8toatYMjMA4z+KXJZNQEnqWeRvhW7/UaAr2j9ZandANKh3cSQnmvQlSghcv1T6
-	 1vmrq/CEeYJEADCxYvV7CaOcooNVBF4NXX4VsBmDNreF/2O3THPeRMpx/g0PK4y3ctI22
-	 5cl6Io47+6R122XU+nAfaPs6b8fZz52rS3QXe9njuOeqNensZjN69Bdhxd5Jvj3Hq8F93
-	 zpynzLYQzgAY/cCeW1vs2PO8ZytrEJl12HZX1cmIMlEtQGAouiWWtDmJMdVkeIUxfaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798247201;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=etk7TzT7FvG7nHQ7BUnQGutrtoyTlNpPJRRIiKdrjLM=;
+	b=lMe3LgKgPxMqvD2+mMpmwRzdYoo8jYRkHsDo/5knzcdx7YtHdAIvfo7voXPp1ByWEOW6
+	 WqBWiat4e4T3mahbsYjcFrEoCCRZfzWONF3LKtWnZiJo2/hjIRkgVPgyV0XIoaymeTrGE
+	 UEGxJgxFtTr1H92raT00QIWs+aZPJzKejwIcg3LNxwt6JOG3iSWMh/PAphIQG2MbQQUzn
+	 pU806vuQxbMaRIWM44fntmUUG7FXnZxlmX2hpO1Klmt4Im88MIsQrA7mP+h+t4xeww6+S
+	 VJWDbBgvQCTsode047icY7yq67Gx3mYYUz+mIG/vbLrd35FaRxcUGolb0FyP54eqyBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XZbqLZZE;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E69vwvaJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76767606A31F
-	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 00:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76767606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA819606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 01:06:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XZbqLZZE
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1a2761c69fbso7266416c88.0
-        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 16:56:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798246589; x=1798851389; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lr23LLofbenJv3dGmmymCZB3DKeXXBpvIbDVhxDArQw=;
-        b=XZbqLZZEfcsJwjncQrimT6NrWrvxdcd9msqCOA/UQThHAHGr8lTnYst4dy6zMpdYWl
-         VLx9jR2wFLOVJcPnLME0jALPB8B38GcswvvpK3oqw0uLIxh/kB1K+OM7cdVW0Twqs3ci
-         Qai6LgEhbvXPD4OH1PICuQT3ePDjFi9fNTfqLZAI+Btv0lGEEUf+WsLqdu8DAbD25/PU
-         hy1jgOFcfXxnb5LFSH3UN8VpOuVKIKa/zVbu6oNaNZ8rH6xuEBa7jYpA0eQY1IFDUxRF
-         JdA2BpjODmhYgsm9TBR/3pHVLTdg1vu2CCWPvdBz3MMPzkatHPVJrVwUCvRvR5X60tOd
-         S0bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798246589; x=1798851389;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lr23LLofbenJv3dGmmymCZB3DKeXXBpvIbDVhxDArQw=;
-        b=YczQ9EcN6t3VQr9a5PMAst27aCtUP5tBihMP8AQ9sPq7YCnoD2ZR5bPSowluLawuv1
-         GEdjSx+f+gZ9V9KAeGg5DhK/FDVrNt02bZMIXaeVyKeA/h8Wm0wV7NZy3asQviogQ9Ja
-         eW9k+c/Xr2s4dPE8ulaQaHa7mr06qIWHyvX6X5KoITsF1CQAZom5xTlA59dVc1HkTrvm
-         zEGNblZPF3VshIWay9SlzOUd0wpzCmE4KIJgNRkgo7i1+7ImHuoiO8gAlf4RkPQOt9C5
-         xHUUTttX4J/pls2sS2opCUFiAo4blAc3H8rMYdado/cRdxbTwrkHUBLHRQaja+XYOLyo
-         YlSg==
-X-Gm-Message-State: AB4q+uEUfwaSfJ8iQZyIAnH/ORscz8LlpbLlh7MFmhBd0loQT6MIQ4xU
-	7V9CE7UdN05F6FQlnhtsI1k0k85cjeWLRURwmBkrx7AYLQYQkW2be6o=
-X-Gm-Gg: AZFdTZdj7cxlcpJdDiyr5nCQPT9bFgE3ySg+M2oRZSazCwHS5cUzuXK23pTZGAhnW8P
-	6ri1f5FKyD7zfQcLnnjKwkT3ljzh7M7/oz4NlBT/D1/Ii752IE6q3gWbd3tizl8u2b0kgGG2dSg
-	WI8DRlwp5snUwVBzhYnlsnIqlyJermtaA9uvlHHDiv89EBTED0M+moQ6OyFMuxq7yoJQBo7hzKB
-	1pVrCbtSNcBg7vb512TwNcHqIJMRO+Bh7jQsHr/OdcXs8jOK0fpTQUx57gwSsnayuHwz0mgFNsf
-	LrbFN+nS+yYXCEZjB77dze7ueGIuxmxNQeQY1js3sYdVK/3hBGKM2tB390HVTKf6h892J6MbQiR
-	J9o4+crtM9v4ZXCB7nH4RWULWfOSpyGkOzU/ubauzLLqCGDX6Pq839hrYniRWor1PcMM4wZSx0Q
-	N71Fd8s7b8tK+NRpHcN/iimnU+Pzmk5AZfAfBj8ZeIexmeW4GXtmkgeuWJ7Llpd+ddh7mrxvQ7F
-	Gf/J+prZ8RXAtP+2231H0OXn0Nn+LEmK01eQcqa4lOefr8eAVmTuLlT8x46xXwNiQBie66aI0Wk
-	WkJPt0PDHkGbmXZQBL6rcuoGLOrd7+6mpzKdJlcoqJ9IyB0=
-X-Received: by 2002:a05:701a:cc01:10b0:1b7:7f2d:b84f with SMTP id a92af1059eb24-1c9b6883c9dmr14323240c88.8.1798246589502;
-        Fri, 25 Dec 2026 16:56:29 -0800 (PST)
-Received: from [127.0.0.1] ([144.90.86.40])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm60557138c88.9.2026.12.25.16.56.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 16:56:29 -0800 (PST)
-From: Ibrahim Zein <zeroxjacks@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, Neill Kapron <nkapron@google.com>, stable@vger.kernel.org, Rohith Kollalsi <rohithkollalsi@google.com>
-Subject: [PATCH v6 4/4] usb: gadget: f_printer: report the disconnect to pollers
-Date: Sat, 26 Dec 2026 02:56:16 +0200
-Message-ID: <1798246576.3258-5-zeroxjacks@gmail.com>
-In-Reply-To: <1798246576.2665-1-zeroxjacks@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E69vwvaJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3BF71F000D9;
+	Sat, 26 Dec 2026 01:06:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798247200;
+	bh=etk7TzT7FvG7nHQ7BUnQGutrtoyTlNpPJRRIiKdrjLM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E69vwvaJAdwWEFrjIz6wUwRMQXTfcCPx8zKsU5RqlOxwPWYqF5yFlcy5w9QjuzBxY
+	 zAfCQ+VWCiWpFrz397vNt5xWelnW2ApGif7QgUsUmg4lWf/TMZtYhH3Q9RCtCHK6co
+	 ZDU1jG7aHbOvkisRMA8+n8N2oyHG8iRANZyjlZRsKJosWGSsFPoDYwMp+nkWVcEtM6
+	 DrSvYB0RtzNMS+7qGsXiH430TfqctuznbIJwgdjn60PIkNgg3NSk9UknB4/w4zc+Df
+	 KAcTaxgQihWaXujDkjoEuv0QaYRhI8FNokVdLIFPf2+GaUHCmKKezjN2kvqkGvTZ6Q
+	 AuvlpKUYuZvmQ==
+Message-ID: <sashiko-outbox-288578@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 4/4] usb: gadget: f_printer: report the disconnect to
+ pollers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ibrahim Zein" <zeroxjacks@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <1798246576.3258-5-zeroxjacks@gmail.com>
 References: <1798246576.2665-1-zeroxjacks@gmail.com>
+ <1798246576.3258-5-zeroxjacks@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -95,86 +61,91 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 01:06:40 +0000
 
-printer_poll() tests dev->interface before it registers with poll_wait(),
-and the status it returns after that is built from the lists alone.  If
-the interface goes away in between, with dev->lock dropped, this call
-returns EPOLLOUT or EPOLLIN for a device that is gone, and the write or
-read that follows fails with -ENODEV.  Test dev->interface again under
-dev->lock before returning the status, so that this call reports the
-disconnect the way the first test does.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: gadget: f_printer: endpoints disabled before
+  dev->interface =3D -1
+--
 
-This does not change what a caller that is already asleep in poll(2)
-sees.  The endpoint disable completes the queued requests with
--ESHUTDOWN, rx_complete() wakes the queue, and the next call to
-printer_poll() catches the disconnect at its first test.  What changes
-is the status of the call that was running when the interface went away.
+commit 03e6a2edb9bd3e6fb5478a3d14e30622050747a9
+Author: Ibrahim Zein <zeroxjacks@gmail.com>
 
-Use wake_up_interruptible_all() for the two wakes as well.  The fd can
-be duplicated and added to more than one epoll instance with
-EPOLLEXCLUSIVE, and wake_up_interruptible() passes nr_exclusive = 1, so
-__wake_up_common() stops after the first exclusive waiter and leaves the
-other epoll instances asleep on a device that is gone.
+usb: gadget: f_printer: report the disconnect to pollers
 
-Fixes: 7f2ca14d2f9b ("usb: gadget: function: printer: Interface is disabled and returns error")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ibrahim Zein <zeroxjacks@gmail.com>
----
- drivers/usb/gadget/function/f_printer.c | 29 +++++++++++++++++++------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+This commit re-checks dev->interface under dev->lock after poll_wait() in
+printer_poll() to report EPOLLERR | EPOLLHUP on disconnect, and switches
+printer_reset_interface() to wake_up_interruptible_all().
 
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index b0f4a0b..54aa8d5 100644
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -806,12 +806,23 @@ printer_poll(struct file *fd, poll_table *wait)
- 	poll_wait(fd, &dev->tx_wait, wait);
- 
- 	spin_lock_irqsave(&dev->lock, flags);
--	if (likely(!list_empty(&dev->tx_reqs)))
--		status |= EPOLLOUT | EPOLLWRNORM;
- 
--	if (likely(dev->current_rx_bytes) ||
--			likely(!list_empty(&dev->rx_buffers)))
--		status |= EPOLLIN | EPOLLRDNORM;
-+	/*
-+	 * The interface can go away between the check above and this point,
-+	 * with dev->lock dropped, so the status built here can describe a
-+	 * device that is gone.  Test dev->interface again before returning
-+	 * it, and report the disconnect the way the check above does.
-+	 */
-+	if (READ_ONCE(dev->interface) < 0) {
-+		status = EPOLLERR | EPOLLHUP;
-+	} else {
-+		if (likely(!list_empty(&dev->tx_reqs)))
-+			status |= EPOLLOUT | EPOLLWRNORM;
-+
-+		if (likely(dev->current_rx_bytes) ||
-+				likely(!list_empty(&dev->rx_buffers)))
-+			status |= EPOLLIN | EPOLLRDNORM;
-+	}
- 
- 	spin_unlock_irqrestore(&dev->lock, flags);
- 
-@@ -933,9 +944,13 @@ static void printer_reset_interface(struct printer_dev *dev)
- 	 * run.  Wake them even when the interface was already down: a
- 	 * SET_INTERFACE that could not bring it back leaves it down with a
- 	 * waiter asleep, and that waiter still has to leave.
-+	 *
-+	 * The fd can be in more than one epoll instance registered with
-+	 * EPOLLEXCLUSIVE, and a plain wake_up_interruptible() stops after the
-+	 * first exclusive waiter, so wake every waiter.
- 	 */
--	wake_up_interruptible(&dev->rx_wait);
--	wake_up_interruptible(&dev->tx_wait);
-+	wake_up_interruptible_all(&dev->rx_wait);
-+	wake_up_interruptible_all(&dev->tx_wait);
- }
- 
- /* Change our operational Interface. */
--- 
-2.34.1
+> diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget=
+/function/f_printer.c
+> index b0f4a0baab34e..54aa8d5173a09 100644
+> --- a/drivers/usb/gadget/function/f_printer.c
+> +++ b/drivers/usb/gadget/function/f_printer.c
+> @@ -806,12 +806,23 @@ printer_poll(struct file *fd, poll_table *wait)
+>  	poll_wait(fd, &dev->tx_wait, wait);
+> =20
+>  	spin_lock_irqsave(&dev->lock, flags);
+> -	if (likely(!list_empty(&dev->tx_reqs)))
+> -		status |=3D EPOLLOUT | EPOLLWRNORM;
+> =20
+> -	if (likely(dev->current_rx_bytes) ||
+> -			likely(!list_empty(&dev->rx_buffers)))
+> -		status |=3D EPOLLIN | EPOLLRDNORM;
+> +	/*
+> +	 * The interface can go away between the check above and this point,
+> +	 * with dev->lock dropped, so the status built here can describe a
+> +	 * device that is gone.  Test dev->interface again before returning
+> +	 * it, and report the disconnect the way the check above does.
+> +	 */
+> +	if (READ_ONCE(dev->interface) < 0) {
+> +		status =3D EPOLLERR | EPOLLHUP;
+> +	} else {
+> +		if (likely(!list_empty(&dev->tx_reqs)))
+> +			status |=3D EPOLLOUT | EPOLLWRNORM;
+> +
+> +		if (likely(dev->current_rx_bytes) ||
+> +				likely(!list_empty(&dev->rx_buffers)))
+> +			status |=3D EPOLLIN | EPOLLRDNORM;
+> +	}
+> =20
+>  	spin_unlock_irqrestore(&dev->lock, flags);
 
+[Severity: Medium]
+Can printer_poll() still miss a disconnect and return spurious EPOLLOUT
+while printer_reset_interface() is disabling the endpoints?
 
+In printer_reset_interface(), usb_ep_disable() runs before dev->interface
+is set to -1.  Disabling the endpoints synchronously completes active
+requests with -ESHUTDOWN, so tx_complete() and rx_complete() wake pollers
+while dev->interface is still >=3D 0:
+
+CPU0                            CPU1
+printer_reset_interface()
+  usb_ep_disable(dev->in_ep)
+    tx_complete()
+      list_add(..., &dev->tx_reqs)
+      wake_up_interruptible(&dev->tx_wait)
+                                printer_poll()
+                                  dev->interface < 0 (false)
+                                  setup_rx_reqs(dev)
+                                  READ_ONCE(dev->interface) < 0 (false)
+                                  return EPOLLOUT | EPOLLWRNORM
+                                    <-- spurious readiness
+  WRITE_ONCE(dev->interface, -1)
+  wake_up_interruptible_all(...)
+
+Both dev->interface < 0 checks still evaluate to false, so the woken
+poller calls setup_rx_reqs() during endpoint teardown and returns
+EPOLLOUT | EPOLLWRNORM.  With EPOLLONESHOT this disarms the watch, so the
+later wake_up_interruptible_all() is ignored and the disconnect is lost.
+
+This also contradicts the commit message claim that a woken poller catches
+the disconnect at its first test in printer_poll().  Setting
+WRITE_ONCE(dev->interface, -1) under dev->lock before calling
+usb_ep_disable() would close this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1798246576.2665-1-z=
+eroxjacks@gmail.com?part=3D4
