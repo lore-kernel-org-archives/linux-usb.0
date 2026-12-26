@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798293928;
-	b=yhlIzXdeNtei7Jd2NW9AGKJuVtbOjwCJlqUCNIqDNH03PGYYRkk8+BewOCPEQZbZYDph
-	 ZEFyqN+FbQ5Ok7Uo9sZ1SM0QVnB2klTQ36XmpX0Ql4zyQONKtWKxrt6iBODYAmxAe+jJW
-	 72vnGRRb7QpT9fhMQ66inS/KFsN4CCkDIDQq/mypjO7sHtiYkLajl/tl4WW8kslQ5jJW2
-	 Jrp/Yj8pFC7NGTqihlxD1DR8KgrkMYHwYYpYCDm7tvGamXTijc0yQnhC/KYRGpybD37RC
-	 kYoXd5d5lHD4z/XCRvmFpZKe8zMY9hnbxAX6O9XertPst1mDTV+t5B8Qe1Otaaisdjw==
+	t=1798293970;
+	b=5AsEBggmmZw/1anUD2nGIDwPPDPcWCKK92O9m+7bFFDF4sD46HKgNCPUyd+41zddjcOx
+	 tVJZfTHumcf3GkVqhsVRqDOjxRXZKqnBbqQsHNS+ikb5V/KF5KVURQuAOToQDpmHQRFw1
+	 zEhOS2JUiFG1loIFbaojDVU6ZUlSoDk8gckjco3OyPX8KqaZxD5KCedhgL3yDlYe5YHBJ
+	 XhW2wJQ4aky77Rb4WlBHRBK/Is9z1yiaIzNAQYNAPegm02FUTkm97CBee1FpiIpQQH6eQ
+	 KLgh3kUfaKR6MeNsft6FqlToqvBNQIBSletOa7+hNPB//hxLxyiqJcbeY/NR8wbI+Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798293928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798293970;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kmGNHH5zu9mcY/XF1rgtcbmLGL3ixpvR2q/pIs+cGmU=;
-	b=yedjeu9+UKORyfuIGiH/eeNGin1PbGu0XcBvAYxSxUmcB/RL5VKlCFyq0lDHM5bnAMMv
-	 qcXmJ3CWOyEaVT8WnrTijj7aHf84EyHzhi4cdi8SSrZzy0vqCa15h1V6HomtDPKHzjs9O
-	 06IE3pMJmYQ0r0Hbas9PiZOlST/u6WYLncrE7El6s072INlgjNwuXQAZfS0twwfx7s3n1
-	 6rE0kmibPzp7trYGBZS9dDhTKJ1QDtPd8JIXolAEKDRgaSC8dGeCZBixr2x9CwaGB2vOw
-	 fcYhrFG3CYwbsPkGrfgWD8IWiKE4VCfc4h5HtdDnL9ycLY2k258YurTAh6/xBYzYAiQ==
+	bh=J+2S4SYqy+JOGwkJ0DrMPOTxn3D85UaPTD++Tr1YZL8=;
+	b=ZXO1DziEYxmG0JHhNnQ0xFd/RrhOgJlLOkenJjod2lTwTwy/jhvoFneaPxN50HirfvkU
+	 OKB1Onh0hLyVW3hb3O4T4cLcjQaNXWHqre3zTVaqR8Y20ijvkqQqwT73bkOwg9WGiv8y0
+	 VagnVofaijP1DIiqWMSeybze1xyn9zXVyPNxdfOWZItUDNKpu6TNWAEfsePEMO9nZd23d
+	 M16kdsd+hUt97WRO9BDGtnNCmrtM22NftzUAIy93CvKfpQt2kTW+KVbWwEZlmBT+XAzx0
+	 WD1CHcgIFAPiIb3i8WuCNvgkgX4B1ocMdd0sx1jlSu9ZuiCP31rjuQ8lkqI7WS95ccQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMc6EGJd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1bRpAU0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9AD0606A31F;
-	Sat, 26 Dec 2026 14:05:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E2A606A31A;
+	Sat, 26 Dec 2026 14:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMc6EGJd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90BA1F000D9;
-	Sat, 26 Dec 2026 14:05:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1bRpAU0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A933C1F000D9;
+	Sat, 26 Dec 2026 14:06:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798293927;
-	bh=kmGNHH5zu9mcY/XF1rgtcbmLGL3ixpvR2q/pIs+cGmU=;
+	s=k20260515; t=1798293969;
+	bh=J+2S4SYqy+JOGwkJ0DrMPOTxn3D85UaPTD++Tr1YZL8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KMc6EGJdADNJbKbGQE/yNglvEhflxSd0kTwKVtgjf4yRJsueywrgpjfTJTfdUW/6Y
-	 loPSxsligBGoa7lByl7q929fqVEC+UKUH3vaPc374DZ4TtOkdoT17r/HmXbKnCPq/z
-	 aze+ZGqFT8+j8xeSgV9Lv01XBdoAvLTZGfidF6wKwyO+sdU58rGbDRH5eNH9BK4KG2
-	 NCuIky+nD3vFLeauKYdnkr/QixZ9doAFs37BPRmXmlb5bFYZ168FUF/R/8oVG0oXUP
-	 95jrbG0XIxelHEo07MS5xewgwRcZ0IzP0W1w3y5v9anWrGZJstFyVTQHcthpMheGeM
-	 4MmWTJ3zpURJQ==
-Message-ID: <sashiko-outbox-289014@kernel.org>
+	b=M1bRpAU0UwNeQhrZhuTnM0DMBZQipPyGq/lPs8IKX/2k4kXUQ/19jhwSrUhQwhMVB
+	 /DCDDb58Xt3Wgu6lIdEZNIkeRHDd/ScM7Wo9pcEjfGNYT/FSMqEp862o1Ac3LkRr6o
+	 JAKqGTePblF4VhCMX7ag2mJr7hwTp/aJF8p1MEWYrETBxghyDgg3FCoDJ7JIQNQalM
+	 kCOw/EeebPJDSOqYOSz9OOH1Ltqs9V/xcnElanAHaKu1S5QjBCcetDoj08U0sr4/AT
+	 C0epoh+vdzB2QUraXeYsTVEQFZfH8/Mr9MYPqbSrKpKlwAwCGJOPKb1kDrcLhyxIzh
+	 SDMpFXMkkCBcQ==
+Message-ID: <sashiko-outbox-289015@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 23/35] usb: typec: ucsi: thunderbolt: follow the PPM
- entering and exiting the mode
+Subject: Re: [PATCH v2 04/35] usb: typec: altmodes/thunderbolt: set the mux
+ for a mode that is already active
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261226-ucsi-glink-altmode-v2-23-1f61ceb72f8f@oss.qualcomm.com>
+In-Reply-To: <20261226-ucsi-glink-altmode-v2-4-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
- <20261226-ucsi-glink-altmode-v2-23-1f61ceb72f8f@oss.qualcomm.com>
+ <20261226-ucsi-glink-altmode-v2-4-1f61ceb72f8f@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,207 +61,159 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 14:05:27 +0000
+Date: Sat, 26 Dec 2026 14:06:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] usb: typec: ucsi: thunderbolt: rapid exit-reenter skips
-  CMD_ENTER_MODE ACK
-- [Medium] usb: typec: ucsi: thunderbolt: unsolicited enter ACK uses
-  zeroed cable VDOs
-- [Medium] usb: typec: ucsi: stale ppm_work and tbt->entered desync in
-  thunderbolt enter
-- [Medium] usb: typec: ucsi: unsynchronized tbt->ppm_cmd and
-  cancel_delayed_work() race
-- [Low] usb: typec: ucsi: thunderbolt: CMD_EXIT_MODE ACK from PPM update
-  is a no-op
+- [Medium] usb: typec: thunderbolt: ignored tbt_ready() failure sends
+  zeroed VDOs
+- [Medium] usb: typec: thunderbolt: ops published before unlocked init
+  in probe
+- [Medium] usb: typec: thunderbolt: exit in tbt_altmode_activate() races
+  TBT_STATE_ENTERED
+- [Medium] usb: typec: thunderbolt: TOCTOU race on alt->active in
+  tbt_altmode_work()
 --
 
-commit a955e1446fdbbd305ed47cc49a0cd7af2739998a
+commit ca372ac7dedf2961b05603e95de107f2cb89b93e
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-usb: typec: ucsi: thunderbolt: follow the PPM entering and exiting the mode
+usb: typec: altmodes/thunderbolt: set the mux for a mode that is already ac=
+tive
 
-This commit tracks whether Thunderbolt alternate mode entry has been
-acknowledged to the alternate mode driver and schedules delayed work to
-send Enter Mode or Exit Mode ACKs when the PPM enters or exits the mode
-on its own.
+This commit adds a TBT_STATE_ENTERED state so that tbt_altmode_probe()
+configures the mux and retimer when a Thunderbolt alternate mode is
+already active at probe time.
 
-> diff --git a/drivers/usb/typec/ucsi/thunderbolt.c b/drivers/usb/typec/ucs=
-i/thunderbolt.c
-> index 470e210c86b21..3976f651929f6 100644
-> --- a/drivers/usb/typec/ucsi/thunderbolt.c
-> +++ b/drivers/usb/typec/ucsi/thunderbolt.c
-
-[ ... ]
-
-> @@ -120,6 +126,7 @@ static int ucsi_thunderbolt_enter(struct typec_altmod=
-e *alt, u32 *vdo)
->  		}
-> =20
->  		ret =3D ucsi_thunderbolt_ack(tbt, CMD_ENTER_MODE);
-> +		tbt->entered =3D !ret;
->  		ucsi_altmode_update_active(con);
->  		goto err_unlock;
->  	}
-
-[Severity: Medium]
-Can setting tbt->entered before ucsi_altmode_update_active() leave a stale
-tbt->ppm_work pending?
-
-Because tbt->entered is already true when ucsi_altmode_update_active() calls
-ucsi_thunderbolt_ppm_update(), the early tbt->entered =3D=3D active check s=
-kips
-cancel_delayed_work(&tbt->ppm_work).  If a prior CMD_EXIT_MODE work item is
-still queued or retrying on -EBUSY, it later runs while alt->active is true
-and causes tbt_altmode_vdm() to trigger spurious cable plug exits.
-
-Similarly, if tbt_altmode_work() races into ucsi_thunderbolt_enter() right
-after ucsi_check_altmodes() queues CMD_ENTER_MODE in tbt->ppm_work, both
-tbt->work and tbt->ppm_work deliver CMD_ENTER_MODE ACKs.  Also, if
-ucsi_altmode_update_active() fails UCSI_GET_CURRENT_CAM or sees the mode
-exited, alt->active stays false while tbt->entered stays true, permanently
-suppressing future PPM entry notifications.
+> diff --git a/drivers/usb/typec/altmodes/thunderbolt.c b/drivers/usb/typec=
+/altmodes/thunderbolt.c
+> index 0fb21c6fac589..2926024a31f17 100644
+> --- a/drivers/usb/typec/altmodes/thunderbolt.c
+> +++ b/drivers/usb/typec/altmodes/thunderbolt.c
 
 [ ... ]
 
-> @@ -195,6 +202,51 @@ static int ucsi_thunderbolt_vdm(struct typec_altmode=
- *alt,
->  	return 0;
->  }
+> @@ -72,6 +86,10 @@ static void tbt_altmode_work(struct work_struct *work)
+>  			dev_dbg(&tbt->alt->dev, "failed to enter mode (%d)\n",
+>  				ret);
+>  		break;
+> +	case TBT_STATE_ENTERED:
+> +		if (tbt->alt->active)
+> +			tbt_altmode_entered(tbt);
+> +		break;
+>  	case TBT_STATE_EXIT:
+>  		typec_altmode_exit(tbt->alt);
+>  		break;
+
+[Severity: Medium]
+Can tbt_altmode_activate() starting a mode exit race with
+TBT_STATE_ENTERED and have the mux reprogrammed back to Thunderbolt?
+
+When tbt_altmode_activate(alt, 0) runs before tbt_altmode_work(), it
+calls typec_altmode_exit() without clearing tbt->state.  Port drivers
+such as ucsi_thunderbolt_exit() perform the exit asynchronously, so
+alt->active stays true after typec_altmode_exit() switches the port to
+TYPEC_STATE_SAFE:
+
+CPU0                              CPU1
+tbt_altmode_probe()
+  tbt->state =3D TBT_STATE_ENTERED
+  schedule_work(&tbt->work)
+tbt_altmode_activate(alt, 0)
+  mutex_lock(&tbt->lock)
+  typec_altmode_exit(alt)
+    set state TYPEC_STATE_SAFE
+    ucsi_thunderbolt_exit()
+  mutex_unlock(&tbt->lock)
+                                  tbt_altmode_work()
+                                    mutex_lock(&tbt->lock)
+                                    if (tbt->alt->active)
+                                      tbt_altmode_entered()
+                                        <-- sets TYPEC_STATE_MODAL
+
+In addition, if the asynchronous CMD_EXIT_MODE ACK reaches
+tbt_altmode_vdm() before tbt_altmode_work() resets tbt->state to
+TBT_STATE_IDLE, tbt_altmode_vdm() returns -EBUSY and drops the ACK,
+skipping cable plug exit.
+
+[Severity: Medium]
+Is checking tbt->alt->active here sufficient to prevent clobbering the
+mux after a concurrent mode exit by the port driver?
+
+typec_altmode_update_active() and port drivers do not hold tbt->lock.
+For example, cros_typec_configure_mux() switches the retimer and mux to
+USB, DisplayPort, or SAFE mode before clearing active:
+
+CPU0                              CPU1
+tbt_altmode_work()                cros_typec_configure_mux()
+  mutex_lock(&tbt->lock)
+  if (tbt->alt->active)             cros_typec_retimer_set(USB)
+                                    typec_mux_set(USB)
+                                    typec_altmode_update_active(false)
+    tbt_altmode_entered()
+      typec_altmode_notify()  <-- overwrites mux back to Thunderbolt
+
+This can leave the retimer and mux stuck in Thunderbolt mode after the
+port has already switched away.
+
+[ ... ]
+
+> @@ -290,7 +300,11 @@ static int tbt_altmode_probe(struct typec_altmode *a=
+lt)
 > =20
-> +static void ucsi_thunderbolt_ppm_work(struct work_struct *work)
-> +{
-> +	struct ucsi_tbt *tbt =3D container_of(work, struct ucsi_tbt, ppm_work.w=
-ork);
-> +	int svdm_version;
-> +	u32 header;
-> +	int ret;
-> +
-> +	svdm_version =3D typec_altmode_get_svdm_version(tbt->alt);
-> +	if (svdm_version < 0)
-> +		return;
-> +
-> +	header =3D VDO(USB_TYPEC_TBT_SID, 1, svdm_version, tbt->ppm_cmd);
-> +	header |=3D VDO_OPOS(TYPEC_TBT_MODE);
-> +	header |=3D VDO_CMDT(CMDT_RSP_ACK);
-> +
-> +	ret =3D typec_altmode_vdm(tbt->alt, header, NULL, 0);
+>  	typec_altmode_set_ops(alt, &tbt_altmode_ops);
+> =20
+> -	if (!alt->mode_selection && tbt_ready(alt)) {
+> +	if (alt->active) {
+> +		tbt_ready(alt);
+> +		tbt->state =3D TBT_STATE_ENTERED;
+> +		schedule_work(&tbt->work);
+> +	} else if (!alt->mode_selection && tbt_ready(alt)) {
+>  		if (tbt->plug[TYPEC_PLUG_SOP_P])
+>  			tbt->state =3D TBT_STATE_SOP_P_ENTER;
+>  		else if (tbt->plug[TYPEC_PLUG_SOP_PP])
 
 [Severity: Medium]
-Can delivering an unsolicited CMD_ENTER_MODE ACK here leave the Thunderbolt
-driver with zeroed enter_vdo and cable_mode?
+Does publishing ops with typec_altmode_set_ops() before calling
+tbt_ready() and setting tbt->state race with concurrent altmode callers?
 
-In ucsi_check_altmodes(), ucsi_register_altmodes() probes tbt_altmode_probe=
-()
-while alt->active is still false.  If con->cable has not been registered yet
-(for example, ucsi_check_cable() failed transiently or cable details are
-unsupported), tbt_ready() returns false and leaves tbt->enter_vdo and
-tbt->plug[] unset.
+Callers such as mode selection's activate_altmode() and
+typec_altmode_vdm() do not hold device_lock(&alt->dev).  Because the new
+alt->active branch runs tbt_ready() and writes tbt->state without
+tbt->lock even when alt->mode_selection is set, probe can interleave
+with them:
 
-When ucsi_thunderbolt_ppm_work() later injects CMD_ENTER_MODE,
-tbt_altmode_vdm() calls tbt_altmode_entered() directly without calling
-tbt_ready(), so mux and retimer drivers such as ps883x_set() and
-pmc_usb_mux_tbt() receive zeroed enter_vdo and cable_mode and misconfigure
-active cable and link-training settings.  The later commit "usb: typec: ucs=
-i:
-read the cable again on a Supported CAM change" calls ucsi_check_cable()
-before ucsi_register_altmodes(), but ignores its return value and does not
-make tbt_altmode_vdm() call tbt_ready(), so this remains reachable.
+CPU0                              CPU1
+tbt_altmode_probe()
+  typec_altmode_set_ops()
+  if (alt->active)
+    tbt_ready()
+      if (tbt->cable) /* NULL */
+                                  activate_altmode()
+                                    tbt_altmode_activate()
+                                      mutex_lock(&tbt->lock)
+                                      tbt_ready()
+                                        tbt->cable =3D typec_cable_get()
+                                        tbt->plug[...] =3D ...
+      tbt->cable =3D typec_cable_get()  <-- leaks previous cable/plug refs
 
-> +	/* The driver is in the middle of its own mode transition */
-> +	if (ret =3D=3D -EBUSY)
-> +		schedule_delayed_work(&tbt->ppm_work, msecs_to_jiffies(10));
-> +	/* Without a driver there is nobody to tell, it checks the mode once bo=
-und */
-> +	else if (ret && ret !=3D -EOPNOTSUPP)
-> +		dev_err(&tbt->alt->dev, "VDM 0x%x failed\n", header);
-> +}
-
-[Severity: Medium]
-Do tbt->ppm_cmd and this -EBUSY retry race with
-ucsi_thunderbolt_ppm_update()?
-
-ucsi_thunderbolt_ppm_update() writes tbt->ppm_cmd under con->lock, while
-ucsi_thunderbolt_ppm_work() reads it without any lock.  Because
-cancel_delayed_work() does not wait for a running worker, an in-flight
-CMD_ENTER_MODE retry can re-arm itself after an exit and re-entry and
-deliver an inverted CMD_EXIT_MODE ACK:
-
-CPU0                                CPU1
-                                    ucsi_thunderbolt_ppm_work()
-                                      typec_altmode_vdm(..., ENTER) -> -EBU=
-SY
-ucsi_thunderbolt_ppm_update(false)
-  cancel_delayed_work() -> false
-  tbt->ppm_cmd =3D CMD_EXIT_MODE
-  schedule_delayed_work(..., 0)
-ucsi_thunderbolt_ppm_update(true)
-  tbt->entered =3D true
-  cancel_delayed_work() -> true
-  return
-                                      schedule_delayed_work(..., 10ms)
-                                    ...
-                                    ucsi_thunderbolt_ppm_work()
-                                      reads CMD_EXIT_MODE  <-- wrong ACK
-
-The driver then receives a CMD_EXIT_MODE ACK while tbt->entered is true and
-the PPM is in Thunderbolt mode.  A concurrent write to tbt->ppm_cmd before
-typec_altmode_vdm() is also a data race and can deliver duplicate exit ACKs
-while dropping the enter ACK.
-
-> +
-> +/*
-> + * The driver never enters a mode entered by the PPM, acknowledge the en=
-try and
-> + * the exit to it instead. Called with the connector lock held.
-> + */
-> +void ucsi_thunderbolt_ppm_update(struct typec_altmode *alt, bool active)
-> +{
-> +	struct ucsi_tbt *tbt =3D typec_altmode_get_drvdata(alt);
-> +
-> +	if (!tbt || tbt->override || tbt->entered =3D=3D active)
-> +		return;
-> +
-> +	tbt->entered =3D active;
-> +
-> +	/* The driver hasn't seen the opposite transition yet */
-> +	if (cancel_delayed_work(&tbt->ppm_work))
-> +		return;
+A concurrent tbt_altmode_activate() can also observe tbt->cable set
+before tbt->plug[] and tbt->enter_vdo are populated, or a CMD_EXIT_MODE
+ACK in tbt_altmode_vdm() can have its plug-exit state overwritten with
+TBT_STATE_ENTERED.  Running tbt_ready() and setting the initial state
+under tbt->lock (or before typec_altmode_set_ops()) avoids this.
 
 [Severity: Medium]
-Can returning early here drop CMD_ENTER_MODE after the port mux was already
-reset to USB mode?
+Should this check the return value of tbt_ready(alt) before scheduling
+TBT_STATE_ENTERED?
 
-When the PPM exits Thunderbolt mode, ucsi_altmode_update_active() calls
-ucsi_thunderbolt_ppm_update(port, false) to queue CMD_EXIT_MODE and then
-immediately switches the port back to TYPEC_STATE_USB via typec_set_mode().
-
-If the PPM re-enters Thunderbolt mode before tbt->ppm_work runs,
-cancel_delayed_work(&tbt->ppm_work) returns true and suppresses
-CMD_ENTER_MODE.  Because tbt_altmode_vdm() only calls tbt_altmode_entered()
-on a CMD_ENTER_MODE ACK, the mux and retimer stay stuck in USB mode while
-the PPM is in Thunderbolt mode.
-
-> +
-> +	tbt->ppm_cmd =3D active ? CMD_ENTER_MODE : CMD_EXIT_MODE;
-> +	schedule_delayed_work(&tbt->ppm_work, 0);
-> +}
-
-[Severity: Low]
-Does queueing a CMD_EXIT_MODE ACK have any effect in the Thunderbolt
-alternate mode driver?
-
-ucsi_altmode_update_active() calls typec_altmode_update_active(alt, false)
-before ucsi_altmode_ppm_update(), so alt->active is already false when
-tbt->ppm_work runs.  In drivers/usb/typec/altmodes/thunderbolt.c,
-tbt_altmode_vdm() handles CMD_EXIT_MODE only by scheduling
-typec_cable_altmode_exit(), which returns early when !adev->active.
-
-Dropping the CMD_EXIT_MODE path and simply clearing tbt->entered and
-cancelling pending enter work on exit would avoid the no-op work and remove
-tbt->ppm_cmd.
+If no typec_cable is registered for the port (for example on a UCSI PPM
+without UCSI_CAP_CABLE_DETAILS), tbt_ready() returns false before
+populating tbt->plug[] and tbt->enter_vdo.  tbt_altmode_entered() then
+notifies mux and retimer drivers with enter_vdo and cable_mode both 0,
+misconfiguring hardware such as intel_pmc_mux (which programs cable
+speed 0 and clears cable capability flags).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-ucsi-glink=
--altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D23
+-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D4
