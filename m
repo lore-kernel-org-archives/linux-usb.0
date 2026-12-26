@@ -1,91 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798245857;
-	b=ABeJj9RuhM4a8DhdqaWuiHfrmbhMpfPiU5UcM854aWFFCNuOrES7O6gj21KQhnYAnRhA
-	 0tGSZrOLGmZIyZD7+M9WwfFGLnfWJLB5Wnp/P3iObTJR1QHKfs/pR8O6wGqkZV8OrBKq6
-	 mRnzXQl7dO+Z+xcyAg7j1ZLk+5g+43nS6rMqIaladKrMS8eglJ2oH250lQiVa/A0/P810
-	 l3u1rOuIv/VeR1pEbWh+3kjb9T5oWiMaGwwGurJUYMa8IJVdzj7SvWrtapXDL1QP2T6RQ
-	 urNtDPrtZnzm1Dr4gMxnIGuN08F6PcJNV5QgBQXYy4xLxs+OOxpPrmeeH+HqnL3CkJg==
+	t=1798246579;
+	b=HNpx7ek26cTgvzSMFUKDavBOcH5KJrFBTAoVv8sqSfkyZV8QRhsjHtvJrC7khuFntImP
+	 6saSFCu1B0kv7f6Y4Dvjot9PwCesQV33oh8nldT4xpNqoIClEPZrC0ZOYsuGxV2M0JDYR
+	 gPw1p6RuquHr5X3f1U+MW5Ub7WkdKT4g/85CSwmbOkBlB0MlUUy02jSZRPwWjoPTGGaac
+	 gRVoBJY9yFcT1fFhewemc2Ch2xZNc4EOkL0hiHvgnC27eEaW6+7LLIjjPKTs+ivcW/4P8
+	 mgA7fnuxzLmNxsqgzNXqa6rrJtxFUDRJyh5v/IRAKlI+mb3j07XuMg04oVOKmkokjVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798245857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798246579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=n39E9kfJjTAafYrDVPjub0glSsCpDlK0aQghjUpqsZo=;
-	b=gbwyxwIaZc79JEyTBf6fdeVsboahqZEBap/PxLTCiocD6RPCdjtKI7N/9Wj7d/sV3e4B
-	 8tTIE3wdR3ru54pgeOcTm1E01NkvLP0oZGnJkYzLXzb4w4mrnZPAhV20duXS2E4fn38bF
-	 P3HqeitTQyaX7xBwD4MK2nn9IuSOsBZV+BLcVQStmjGBSqjEOpm02szlVI7sMgTI0dJJi
-	 6Ou2tsho4khBaApBsVKva+8ItUQ9hj0qXuxLwZjHwbhC6KjzHIAif7EeLNvd/fyaxypAz
-	 9Pvo2CdiMeIA4TIqHBohtzwdavmLcl14NJtIPdY3ti010in+2BssfMeVh+c+x5gUVMA==
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=2ikydv7A/I8CFWRkxJ4DfHMIYOqe/vNnYgnanwJqLMI=;
+	b=kUFT9RG1Lpjqtd4j93RPJgofR1a/SJubiMiypw4F/JQ4AvBgIl+QT4Nwzju7o0Dkxf20
+	 mR/q36Kf9lWqHoeuXbysI3LdvaEDSONafUM9aHfP0/rWHHsiLyOqsUCiKUSqZ7Gg32OFs
+	 e6+6LRuan73p9PicJxgAv9d/+zR44D4sIQQpyNpW/FPAkW8a0Ky4lOuefztD2OlOIcAYx
+	 ulUc2ExfyX2lJXQCyv4xOj0TxUaVXjfFGAa4k2xGMSDEnUIWXsZldWKjSKAttxuXcRYG5
+	 2t24yAdpJCTyTzpKLq6MtD49qobS3KyY9zuLoEPlc6HMwpVx6V6sQORO5vWt733uy2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lve0c3LY;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AyTJGvqe;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32090606A31F
-	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 00:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32090606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99C5606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 00:56:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D99C5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lve0c3LY
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ab8092b33so5979073eec.1
-        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 16:44:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AyTJGvqe
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38adbe81e8dso4747546eec.1
+        for <linux-usb@vger.kernel.org>; Fri, 25 Dec 2026 16:56:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798245856; x=1798850656; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=n39E9kfJjTAafYrDVPjub0glSsCpDlK0aQghjUpqsZo=;
-        b=Lve0c3LYS9cpfvd7CxDAHc3ptSpAMez0gCtGzxumI2QeVX1883UrhnKqF1cqC4ztRJ
-         odL4WnGiN+0LtQor+9XAaNfdBE4ev/Tlu8Y76wKrVDRM4CWKCzXgtBzd2afFGh9R13Me
-         2rZmNe8JzZCOU8I+hB7/DlCPFY3016fw35t/7Bj7CDYSCKox+itb1bZvjN9q/wta+AiD
-         q1LvycFbzbL3MQkvohZp7CW19CGpwwAKBupj4o7Wnf4GArWxP+Dq/YvJo/X05Cew7U9B
-         9vCVsDc5HtuhoW95eLQM1cb1RgQKTG4fYH41VNDY+4Zh75wI051aKbUpHVnzI0cOk13W
-         2MJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798245856; x=1798850656;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798246578; x=1798851378; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=n39E9kfJjTAafYrDVPjub0glSsCpDlK0aQghjUpqsZo=;
-        b=jWNCKZ1yRbPSNFpfLzZJBtmOaF2i5tVpxq4Oht/SxuXZ6AYGUFEapFA81FA9Lcyxze
-         W+6Ub6xmXpuNf95iSLksdrND7XBiz+LlqjWiYm+z32xePa5YnaqYeU+1kD5C/+qlX5eb
-         3Yo9LMNgXprXMmA48PUVbH7GHMNmlMXh/AW/VsuiO9mS2iBduBlTSBPG3n9WunXTLO31
-         yxbKu96V1y4+GnwmbNYO7NFHNfeSiQZV5fY89eSolb4H+JWnR9+//jYMtokmIS7Sog6y
-         dypJIpnD9nDT8DSF3GnUmwKhSY9Emt+q4GNBy6Bv/+8ETeeMfVq5mTZ30bLDDi1Rkc8K
-         EPKA==
-X-Gm-Message-State: AB4q+uHQ7033eBi3h9re/LiPxBB84vjBxre0LeOG67HQeMDIXSJmLG3l
-	0UYL1uegdiD0Ms5h3mpRc/jcwij8bZGG1oOW5JZ+tSQRgNIBLwIuLUY=
-X-Gm-Gg: AZFdTZcgtHy4RRC0rYFjrhz6p/HWQmWP/b4Qjy2V5asl/Il/Ja/FLffHrf5blKqx44b
-	VA546FYPnUk4mt4ZP0YDml48bjuHRj48No6BsxPtiOKBhhkzZRVML8sIcWfORrKp8BUs355ofW5
-	vIS7WshWHggB6e0n2bRXXWybvt51QMJ0tAbVHB7xcP+wW5aa+fZUucFNeSL/c9Ij+SwN8DJDBW7
-	MefqkPjYLWfNjipihoGHjfEcB1EITC9Rhyzxen52WOESAMee3hfbsall5lR0tyAt6lTpQXvpIBU
-	BjlPEMEB/ZXwj+LJph/Cp4v9FEXUGhTO8Y/4Bh0gHxPNh10Cf0gk5cBKD76MxBx5AnMC9ywZUKg
-	k7FRgY5Fh+XEOpxS7vK7qwUIpkT/7WW6CE1aFoU/PIQznxSTwnWCIImoH5DZohO6P0oBrXf+eZh
-	NXmBJ2jgIOUSbYHvr/4d3kpc08jLM+O2w09NB08LsEQegUCfWEHFTi4bLEQVqQY3+jNrQtnzCMi
-	O9QX1J/rtvkH7DCgtVExd+6rbM7maxPy8hR0/BsEHXJNhXwGtitrVccvjQ0Mx9YuW8u9l+ruR70
-	xWhm4TKtDFH/F26QMenMJMMuHFpN+vyw7vNX1NxCJVY4Bw==
-X-Received: by 2002:a05:7300:6901:b0:38d:5a8:66eb with SMTP id 5a478bee46e88-38d05a86bb0mr16260657eec.27.1798245856160;
-        Fri, 25 Dec 2026 16:44:16 -0800 (PST)
+        bh=2ikydv7A/I8CFWRkxJ4DfHMIYOqe/vNnYgnanwJqLMI=;
+        b=AyTJGvqez5RiT/A3SpmxbBSwGN/tdzTEpexV3Hz+KoKJy4bqcgEDLguE9AWcgOP02b
+         RIUpCBPTuQH6K9fuZOyOTiUOZ+fzdtb01kCnrGPKBVBVgVl6IY/0N182XIphGkn88v73
+         rRhq9cm2bs3y1ixMf4IlbZZhU0UlYj9k7XL/3Rqh9u7u0n+xKMciBspSrfh4KaObcV29
+         wZUR4hlE56jXzoErwfJoPEIVAvj8/+Mj19gtqRLDpMR9eAiE7QK7BVWO+k9b1FDdjCiD
+         EBVB60ZBZljK3/IDlsukgWkM86fcqm8vXgu5WdbtFPTIwRrmW0JtERc5DMszzG+MMQAT
+         0VTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798246578; x=1798851378;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2ikydv7A/I8CFWRkxJ4DfHMIYOqe/vNnYgnanwJqLMI=;
+        b=tVXnTKLOHnnRZWSw6h5a4RYN+x01gfW8i1imK7xZBztulPTbViOKdGnpC3F3j1dCBZ
+         o/haXMGtO3hKx4YQmuVFuGFSfIIUT3hkcHcMGAPBdRaw4TQ9JHLIgZmVEcgI1Mi/J1Xl
+         Uq65zRFBe7ynPc41vYozAxsUpnyQiBar2EdTgAS/puU8uXIEhVaVkHCSXzWEb74/pDUI
+         SCAXdEYNa64nplya0B2xfDfeacbOkcax3dWIrqYMWfbuVYtSu44F2TjNX9ll7i7yIa03
+         v4Sxqgy3RXXq92cAzDXkCHd1JuXiRecGuAAVs4+qOg9vrrrOl5ao9b3nzNbmmzQAqjIj
+         H/dA==
+X-Gm-Message-State: AB4q+uE3h+bhoxuwhEFLfPJm5jQYcOK6HjiGNBv5fEAofGkaOkUuajeI
+	thpS9UUwuQ2FYXvJozIk6WpOvazo6QzmD3c9Ah/nnIMMlMTtd5NcXRU=
+X-Gm-Gg: AZFdTZfj922k4mObTKcKWc3r0LlaCegKKUvOAvItQFIuRbbbsUan4v0fGIGj5APmBC+
+	gUyb2daF8YNG6YxC3ac5O5az5W0gIMovpwwxy/mXgc3ZmK8idkNjPOPgQEdmN41Fryn7SNdUUaY
+	CGtuLV/4BWio1NrUUiNsmKTgK0TuT6r3k82MrUIJqq/YsDiLjzH34yCdm19D/RV/gHWChkIkl/s
+	bj5v+iUBMOtAEc/pbHg1CMDNmB/g7EnHCJMGU3Ud+Krnu1aOb9jG7BwhZN3qwdy4ns8PBuY0iYH
+	M55aIjFsuBdymDajgqVwE46EjEIjjACh7arAjrHp8emACF5qtSkEzbpByfBfCj8Le58Phtfhv1u
+	ZlLXG/50M5I85GiIf99mZArwYi9fx/hH19yzeXE2p9VYvnQ5ThR0dAbyN5KRyuCylKQoA8FvZV3
+	0rn8+KhVE1ocSzQxJ4y2iHhGYzZ4Z246KSrZZlQ6zXgKbj5E3kSinRicd8WEWnkdCb2hOHyWnfQ
+	gAkXl5QXpKE99+xtlX+kMmXIKrdNSh8qthCLRdua0u96+yYSLIiwUHoY18UXbWiDe82jMQds8By
+	5GppEzaxbiK4lcKZxi3olgGzK8G7VfwqOJnNMkoQ1eZnMg==
+X-Received: by 2002:a05:7300:8b2c:b0:38a:b5cc:97f7 with SMTP id 5a478bee46e88-38b2787bab6mr17810876eec.28.1798246577794;
+        Fri, 25 Dec 2026 16:56:17 -0800 (PST)
 Received: from [127.0.0.1] ([144.90.86.40])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm1764383eec.19.2026.12.25.16.44.15
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm34369143eec.16.2026.12.25.16.56.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 16:44:15 -0800 (PST)
+        Fri, 25 Dec 2026 16:56:17 -0800 (PST)
 From: Ibrahim Zein <zeroxjacks@gmail.com>
 To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, Neill Kapron <nkapron@google.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] usb: gadget: f_printer: return the request to the free list on disable
-Date: Sat, 26 Dec 2026 02:44:14 +0200
-Message-ID: <1798245854.9348-1-zeroxjacks@gmail.com>
-In-Reply-To: <sashiko-outbox-287452@kernel.org>
-References: <20261224144037.1312-1-zeroxjacks@gmail.com> <sashiko-outbox-287452@kernel.org>
+Cc: linux-usb@vger.kernel.org, Neill Kapron <nkapron@google.com>, stable@vger.kernel.org, Rohith Kollalsi <rohithkollalsi@google.com>
+Subject: [PATCH v6 0/4] usb: gadget: f_printer: fix the requests lost when the interface goes away
+Date: Sat, 26 Dec 2026 02:56:16 +0200
+Message-ID: <1798246576.2665-1-zeroxjacks@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,19 +94,173 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A four-patch series supersedes this patch: usb: gadget: f_printer: fix
-the requests lost when the interface goes away.
+This replaces v5.  It is smaller.  The interface_gone flag and the
+set_interface() requeue are gone, and what is left is the two defects the
+series is about: the requests that are lost when the interface goes away
+during a file operation, and the receive request that unbind frees and
+leaves behind in the printer_dev.
 
-Its first patch carries the same requeue.  Two things in it are not in
-this patch: the wake of tx_wait after the requeue, and a teardown that
-takes lock_printer_io and splices the lists out under dev->lock before
-it frees them.
+Changes in v6:
+- 1/4: the waits end when dev->interface goes negative again, so a live
+  SET_INTERFACE ends a blocked read or write with -ENODEV.  The base
+  wedges the descriptor in that case instead; both were measured, and
+  the note below 1/4's diffstat has the sequence and the results.
+- 1/4: the requeue in set_interface() is gone.  The receive requests are
+  still not queued again after set_printer_interface() re-enables the
+  endpoints, so a host write that lands in that window is lost.  That is
+  older than this series and is left for a separate change.
+- 1/4: printer_func_unbind() takes the interface down before it takes
+  lock_printer_io, for the UDC that is unbound without the function
+  being disabled first.
+- 1/4: printer_reset_interface() wakes both queues even when the
+  interface was already down, so a SET_INTERFACE that cannot bring it
+  back does not leave a waiter asleep under lock_printer_io.
+- 1/4: set_interface() publishes the interface number with dev->lock
+  held, and the wait conditions read it with READ_ONCE().
+- 4/4: printer_poll() reads dev->interface with READ_ONCE() at the
+  second test as well, and the comment there no longer says that a
+  caller asleep in poll(2) comes back to it.
 
-Both come from the review of this patch.  The High is why the teardown
-changed, and Rohith's follow-up, which says his Tested-by does not cover
-that interleaving, is why it is not deferred to a later change.
+The review of v5 found ten issues.  Both Highs were in what v5 added
+around the teardown fix: the requeue in set_interface() is where the RX
+list race came from, and the flag is what kept a waiter asleep on the
+path where the function is unbound without being disabled first.  The
+requeue is gone, and that path is handled by taking the interface down at
+the top of printer_func_unbind(), before it takes lock_printer_io.  The
+Mediums that came with the flag are gone with it, or fixed by the last
+three items above.  Two are left, and both are written into 1/4's
+message: unbind can still wait for a copy that a user page stalls, and a
+live SET_INTERFACE still fails a blocked read or write with -ENODEV
+instead of hanging it.  The second is a change from the base and it is
+the one this series chooses; the first is the price of not freeing a
+request that a copy is still writing to.
 
-This patch should not be merged on its own.
+The review of 1/2 said the new lock in printer_func_unbind() does not
+serialise against printer_poll(), which drops lock_printer_io before
+poll_wait() and then reads the lists under dev->lock only.  That is
+correct, and the commit message of v2 1/2 was wrong to say otherwise.
+Unbind now moves the lists out under dev->lock before it frees them, so a
+poller cannot see a list that is being drained entry by entry, and
+printer_poll() tests dev->interface again after it registers with
+poll_wait(), so that a call that was running when the interface went away
+returns the error instead of the readiness of a device that is gone.  A
+caller that is already asleep already gets the error on its next call,
+which is why this is the smaller half of that patch.
 
-Ibrahim Zein
+The review also said the new wakes should be wake_up_interruptible_all():
+with a duplicated fd in more than one epoll instance registered
+EPOLLEXCLUSIVE, wake_up_interruptible() stops after the first exclusive
+waiter.  Correct, and fixed.
+
+The review said dev->interface is read in the new wait conditions without
+READ_ONCE() and written by set_interface() without WRITE_ONCE().  Correct,
+and fixed: the store is made with dev->lock held and the conditions read
+it with READ_ONCE().
+
+The review of 2/2 said the requeue after the wait on rx_wait is dead code.
+Correct: that wait is entered only when current_rx_bytes is zero, and
+current_rx_req is only non-NULL while current_rx_bytes is not, so there is
+never a request in the local at that point.  It is gone.  The commit
+message also no longer claims that unbind misses dev->current_rx_req,
+which it does free.
+
+The user fault is the one point I have not fixed.  The wait is real:
+printer_write() and printer_read() hold lock_printer_io across
+copy_from_user() and copy_to_user(), and teardown cannot free a request
+that a copy is still writing to, so either the teardown waits for the copy
+or the copy stops touching the request.  The second one means copying
+through a bounce buffer, which changes the data path of the driver and the
+size of a single write, and I do not think that belongs in a fix that is
+marked for stable; I would rather send it as its own series if you want
+it.  Where the wait lands: on the configfs path printer_func_unbind() runs
+with gi->lock held, from gadget_dev_desc_UDC_store() through
+unregister_gadget(), and on the driver-core path it runs under
+device_lock(&gadget->dev), so a stalled copy holds up that gadget's
+configfs operations and that UDC's driver binding, not only the open file,
+and both are released as soon as the faulting copy returns.  What bounds
+the wait is that the faulting page belongs to the process that holds the
+fd, and the same page already stalls every other operation on the device,
+because they all take that mutex.  That is written into the comment above
+the lock now instead of being left implicit.
+
+While doing the receive side I found a defect the review does not mention
+and that is older than this series: printer_func_unbind() frees
+dev->current_rx_req but leaves the pointer and dev->current_rx_bytes in
+the printer_dev, which configfs keeps for the next bind, so the first read
+after a rebind copies from and requeues a freed request.  It is the third
+patch.
+
+Rohith Kollalsi's Tested-by was given for v1 and he has since narrowed it
+to the test he describes; his follow-up names the unbind race, which is
+what the first patch is about.  I have not carried the tag forward.
+
+This is against usb-next 190437dbf86e.  The four patches apply to it with
+line offsets only.
+
+Built as 7.4 plus the four patches: gcc 11.4.0, x86_64, KASAN kernel,
+USB_CONFIGFS_F_PRINTER=y USB_F_PRINTER=y USB_PRINTER=y USB_DUMMY_HCD=y
+TARGET_CORE=y SMP=y NR_CPUS=2.  0 warnings and 0 errors at the default
+flags, and 0 warnings at W=1 on f_printer.o.
+
+Four runs on that kernel, on both trees, with dummy_hcd.  The sequences
+and the results are below the diffstat of the first and third patches.
+
+1. A stalled copy, to measure the serialisation.  userfaultfd on the
+   destination page, with the read issued from a clone(CLONE_VM) thread:
+   gadget bound, pool primed, host writes 64 bytes, the read goes into
+   the missing page so printer_read() blocks inside copy_to_user(),
+   unbind is started from another process, then the fault is resolved.
+   With this series the unbind was still blocked after 3 s, waiting for
+   the copy, and completed 10 ms after the fault was resolved, and the
+   reader returned -ENODEV.  On the base the unbind returned in 100 ms
+   with the copy still stalled, and the reader returned -ENODEV only when
+   the fault was resolved.  That is the cost of the patch as well as its
+   point: the teardown waits as long as the page stalls.  It does not
+   show the use-after-free, and neither tree reported KASAN in this
+   shape, because printer_read() takes the request off rx_buffers into a
+   local before it copies: the base's unbind does not free that request,
+   it leaks it while the copy is still writing into it.
+
+2. The dangling receive request.  With this series the run is clean, with
+   no KASAN, no BUG and no WARNING, and the read after the rebind returns
+   -EAGAIN.  On the base it gives a KASAN slab-use-after-free in
+   _copy_to_user() from printer_read+0x387, allocated by
+   printer_req_alloc() from printer_func_bind() and freed by kfree() from
+   printer_func_unbind().  This is where the use-after-free is shown, and
+   it is what 3/4 is for.
+
+3. Unbind with a reader asleep.  Both unbinds complete.  With this series
+   the reader returns -ENODEV immediately; on the base it is still asleep
+   holding lock_printer_io with the gadget gone.  The limit: dummy_hcd
+   cannot produce a UDC without ->pullup and the host enumerated
+   normally, so printer_func_disable() ran first on both trees.  The run
+   shows the consequence on each tree, not that this series avoids the
+   hang on the pullup-less path.  That path is argued from the code, and
+   the reset at the top of printer_func_unbind() is what ends the wait
+   there.
+
+4. A live SET_INTERFACE, SMP, with the window widened by a test-only
+   mdelay(50) in set_interface(): that is instrumentation, not a timing.
+   With this series the reader returned -ENODEV inside the window and a
+   second open of the device succeeded, so the descriptor is free.  On
+   the base the same read never returned and a second open got -EBUSY,
+   because the first descriptor stayed wedged in it.  The receive pool
+   was empty after the window on both trees.
+
+I do not have printer hardware.
+
+
+Ibrahim Zein (4):
+  usb: gadget: f_printer: keep the io requests reachable across disable
+  usb: gadget: f_printer: return the read request to the free list on
+    disable
+  usb: gadget: f_printer: clear the receive request that unbind frees
+  usb: gadget: f_printer: report the disconnect to pollers
+
+ drivers/usb/gadget/function/f_printer.c | 187 ++++++++++++++++++------
+ 1 file changed, 144 insertions(+), 43 deletions(-)
+
+-- 
+2.34.1
+
 
