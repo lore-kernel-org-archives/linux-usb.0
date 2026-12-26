@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798293870;
-	b=k9GoeXZ7m306O9z205TP+WkkapNBNqTNsghYmLB0sb0Fn3M/CbcVE8iEoE6CqwDse4Yy
-	 dxhFrTGIgtdP3kuidDtezL1GIhCnDbyo5n+I4CuuJ8dbGls9WeRhDS4E2TgVxO937j28h
-	 PVInS6kX9x8ld1RbWuuinOu6jDhLW0Yxyr93UgPb6X0TDS7ZjRCfd9dD0YaJFk9jfiJnB
-	 5WN0j4kRH+1FOurPpNQj3lipP4MoHqWGwFi6jeC6ph+tkV4ZorvzgHNUXPNHqR2h2/OHF
-	 ERqInBRw350R9TxTh3EZZRX28f9/z3qqxSVl+bdmhjQIGSEk+J4Gf8o4zwy4eHAxrRQ==
+	t=1798293902;
+	b=4Nnuml7V70Ch1i4B3NVrwoHOmHNirbuRcu+eB15dSwtEuU1Cli9FNkUnvD3vTZh7S4i5
+	 zKpF84+Hwmj2JiNmdejJlpnLPbdU2f+jAuyRn3fr2i78DyfNd1tj0EGPXNloMIAZzjU8r
+	 dPKg3ljDiLcGESilowY3CIk+RIdsKraimWP9w+ODv+VhBzTwUlEKyRUigXa/6xjq84/oZ
+	 rEeYLNOUGY8xXzROWx5fHhTBhDM2N/mfjvByWqRNWN7twlk8g6nAlGcquS821+1xaDZBg
+	 yJXyN8Imivzxe84hBEj9ccp7P9hBdfijNIY8q2AZ4nlePYo6QUT2DEXEr80biZPWpUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798293870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798293902;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=owVdYTK+XxVQ+1I+fPjUzxja4nAQu5VfZh3BmDuNX98=;
-	b=IQxxVMkeACTWTH36ZS2VYF8iYjKr6kg8Luhgic7snRXAstZsqoZ963jJiCR6MczvSeKj
-	 hCquuomVKVfBzRgLEInalpVvB28dhFXmI+5j1b7nnBW/CRwG32wJ4OAlYKWSXtpmE+lPA
-	 SFrRrXK/y4LJiji5oGvE7iGk+ExDcxmvNwzfOed89oHLOo/Hu10Ulawymh4kYJ1lI5BRk
-	 ZIcLvPUr9MQqN9ApknOOK8xVuIaJ+/T7pr2jatGhy+d2ycRMn281XC2n0UrsaOylvn8wD
-	 Cssr/UBbgiO7byVmRHL7mHNQEsiEDz6rk1HN0V8rgzXeuNQOhjAQiNUDnNKT5z0JYpQ==
+	bh=Td4TR1MalF5jRXF3vhiVPXUErXN/11Rea3/huqtuY20=;
+	b=sMBY6VEJ6d3bHshKHFSysGAjJNedMh3Kju7mtFaRYZ/CzMzaATkXo2bWfqzGTjViIPfN
+	 C74qr5U+8qXzw2v3L8r1130g5UpKKH2FTLz8vWH0FP7+TXE8mvtTAItFCoUDFQ9U5nhpU
+	 ZUqCPNg943WH9A5tLl0tcTNxaWgLR9ogvu4l4SJKUhDuFIE09GdWmkyjv34S9iUwoSJha
+	 lcApXKUyxDny1yQtHh/mQx8DyH4eWbc32Sqr31O460hqwJtXn6F4wStSMdosvjKGJfb9t
+	 r+NDgkB0shKHDv3KySPc4F1eJHwxRmHAIa3XQAksAxKRmO3aLWGDnUMuA0UhqiTFX5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4HTGyBC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5phNMTD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C20D3606A31A;
-	Sat, 26 Dec 2026 14:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5453C606A31F;
+	Sat, 26 Dec 2026 14:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4HTGyBC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828FF1F000DA;
-	Sat, 26 Dec 2026 14:04:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5phNMTD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14F971F000D9;
+	Sat, 26 Dec 2026 14:05:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798293870;
-	bh=owVdYTK+XxVQ+1I+fPjUzxja4nAQu5VfZh3BmDuNX98=;
+	s=k20260515; t=1798293902;
+	bh=Td4TR1MalF5jRXF3vhiVPXUErXN/11Rea3/huqtuY20=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z4HTGyBCdcPk3ba0xcl8nVXd3lB/87nTMV4+hCu1Meuirxye28u/JNH1hpPB+yx3n
-	 +rYgtG5w9yPDf8tBMDgO7VLWbCcqLfTg9mg6zwkmD10iHnGivQzc87nEW985xaJKnj
-	 idD5dSdYteygSZk0bcyov1FTtikVSljYVpJVeUfp4talsxXVSGt0RNEb5sifN5EDca
-	 IHkuZcnNptWE7VCoW0fcaTZemrgvm97s2seJOYndwBmbmybeUK8+cgIvHwCvE5Lj+v
-	 iEUpeVbAOdRpZ0LXVrOjoLFI43bQVt4Vr7GhMM2Ajuk0Wh7Z00yLeON73MPe/ZY99y
-	 RF/VVvzRRsCIA==
-Message-ID: <sashiko-outbox-289012@kernel.org>
+	b=M5phNMTDeaV8GsTzzxVZZbwlRlnsKK9QbLlQGTOZQ/z3qeS6+WB+/YnLqH4vnXv3H
+	 eIDx3axF6ItiSbrhOaAICMiWqpwcyL8rAep8R0Fz9J/x6uXdNw466eSFsurX6L5uuV
+	 aD0iFN03E3c/uNiPdbiE0EuamYObMrEiUHIjk3Fj1AygaX+f152R/Xg+jmI5MDocvp
+	 JDN5d+pMqWtM2BsBmSKuiEKKQx6OxbAte9vFdjoNR5lJsrYd9+h5cZspuDsnUFewzq
+	 Rri7wSwMxkTo+roUBHrBwVmQZUUviZo2b9Ix4jSomQcM6BcKEWeSJOKwROvfJ3aOPh
+	 +JdioMcu8OVbA==
+Message-ID: <sashiko-outbox-289013@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 25/35] usb: typec: tipd: use typec_enter_usb() for
- USB4
+Subject: Re: [PATCH v2 21/35] usb: typec: ucsi: thunderbolt: acknowledge the
+ cable plug modes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261226-ucsi-glink-altmode-v2-25-1f61ceb72f8f@oss.qualcomm.com>
+In-Reply-To: <20261226-ucsi-glink-altmode-v2-21-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
- <20261226-ucsi-glink-altmode-v2-25-1f61ceb72f8f@oss.qualcomm.com>
+ <20261226-ucsi-glink-altmode-v2-21-1f61ceb72f8f@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,84 +61,123 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 14:04:30 +0000
+Date: Sat, 26 Dec 2026 14:05:01 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] usb: typec: tipd: typec_enter_usb() breaks Apple ATCPHY and
-  caches failed mode
-- [Medium] usb: typec: tipd: asymmetric retimer updates in
-  cd321x_typec_update_mode()
+- [High] usb: typec: data race on header and sop in
+  ucsi_thunderbolt_work()
+- [Low] usb: typec: ucsi: thunderbolt: missing Fixes trailer for
+  da87d45b1951
 --
 
-commit ef4bf6c414f1e02876ec2b3c2c3ae53abb6cc6bf
+commit decf454668d339de9e1ea9216d297b5d1bc85bc3
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-usb: typec: tipd: use typec_enter_usb() for USB4
+> usb: typec: ucsi: thunderbolt: acknowledge the cable plug modes
+>
+> The Thunderbolt alternate mode driver enters the cable plug modes before
+> the partner mode. With UCSI this fails with -EOPNOTSUPP, so the driver
+> drops the cable plugs and doesn't pass the cable mode VDO, which tells
+> an active cable apart from a passive one, to the mux and the retimer.
+>
+> The PPM handles the cable plugs together with the port, so acknowledge
+> Enter Mode and Exit Mode for them.
+>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-This commit switches the CD321x USB4 path in cd321x_typec_update_mode()
-from calling typec_mux_set() directly to calling typec_enter_usb() so
-that both the mux and port retimers are configured.
+[Severity: Low]
+This fixes missing cable plug mode support in UCSI Thunderbolt alternate
+mode.  Should this include:
 
-> diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-> index c9a8f28fc4b82..f4becf7af7435 100644
-> --- a/drivers/usb/typec/tipd/core.c
-> +++ b/drivers/usb/typec/tipd/core.c
-> @@ -758,9 +758,8 @@ static void cd321x_typec_update_mode(struct tps6598x =
-*tps, struct cd321x_status
->  			!!(st->data_status & TPS_DATA_STATUS_ACTIVE_LINK_TRAIN);
+  Fixes: da87d45b1951 ("usb: typec: ucsi: Add Thunderbolt alternate mode su=
+pport")
+
+> diff --git a/drivers/usb/typec/ucsi/thunderbolt.c b/drivers/usb/typec/ucs=
+i/thunderbolt.c
+> index a419a9a4b640e..212ed421dc133 100644
+> --- a/drivers/usb/typec/ucsi/thunderbolt.c
+> +++ b/drivers/usb/typec/ucsi/thunderbolt.c
+
+[ ... ]
+
+> @@ -31,19 +32,25 @@ struct ucsi_tbt {
+>  	struct work_struct work;
+>  	int cam;
+>  	u32 header;
+> +	int sop;
+>  };
 > =20
->  		cd321x->state.alt =3D NULL;
-> -		cd321x->state.data =3D &eusb_data;
->  		cd321x->state.mode =3D TYPEC_MODE_USB4;
-> -		typec_mux_set(cd321x->mux, &cd321x->state);
-> +		typec_enter_usb(cd321x->tps.port, &eusb_data);
+>  static void ucsi_thunderbolt_work(struct work_struct *work)
+>  {
+>  	struct ucsi_tbt *tbt =3D container_of(work, struct ucsi_tbt, work);
+> +	int ret;
+> =20
+> -	if (typec_altmode_vdm(tbt->alt, tbt->header, NULL, 0))
+> +	if (tbt->sop >=3D 0)
+> +		ret =3D typec_cable_altmode_vdm(tbt->alt, tbt->sop, tbt->header, NULL,=
+ 0);
+> +	else
+> +		ret =3D typec_altmode_vdm(tbt->alt, tbt->header, NULL, 0);
+> +	if (ret)
+>  		dev_err(&tbt->alt->dev, "VDM 0x%x failed\n", tbt->header);
+> =20
+>  	tbt->header =3D 0;
+>  }
+> =20
+> -static int ucsi_thunderbolt_ack(struct ucsi_tbt *tbt, int cmd)
+> +static int ucsi_thunderbolt_ack_sop(struct ucsi_tbt *tbt, int sop, int c=
+md)
+>  {
+>  	int svdm_version;
+> =20
+> @@ -54,12 +61,18 @@ static int ucsi_thunderbolt_ack(struct ucsi_tbt *tbt,=
+ int cmd)
+>  	tbt->header =3D VDO(USB_TYPEC_TBT_SID, 1, svdm_version, cmd);
+>  	tbt->header |=3D VDO_OPOS(TYPEC_TBT_MODE);
+>  	tbt->header |=3D VDO_CMDT(CMDT_RSP_ACK);
+> +	tbt->sop =3D sop;
+> =20
+>  	schedule_work(&tbt->work);
+> =20
+>  	return 0;
+>  }
 
 [Severity: High]
-Does switching to typec_enter_usb() break USB2 and USB3 connections
-negotiated via Enter_USB on Apple Silicon?
+Can ucsi_thunderbolt_work() race with ucsi_thunderbolt_ack_sop() and
+ucsi_thunderbolt_vdm() on tbt->header and tbt->sop?
 
-typec_enter_usb() maps EUDO_USB_MODE_USB2 and EUDO_USB_MODE_USB3 to
-TYPEC_MODE_USB2 and TYPEC_MODE_USB3 before calling typec_mux_set().
-However, atcphy_mux_set() in drivers/phy/apple/atc.c only decodes
-EUDO_USB_MODE_* under TYPEC_MODE_USB4:
+The writers update both fields under tbt->con->lock, while
+ucsi_thunderbolt_work() reads them and clears tbt->header locklessly.
+During Thunderbolt mode entry, acknowledging a cable plug makes the
+altmode driver immediately schedule the next plug or partner enter:
 
-drivers/phy/apple/atc.c:atcphy_mux_set() {
-	...
-	} else if (!state->alt && state->mode =3D=3D TYPEC_MODE_USB4) {
-		struct enter_usb_data *data =3D state->data;
-		u32 eudo_usb_mode =3D FIELD_GET(EUDO_USB_MODE_MASK, data->eudo);
-	...
-	} else {
-		dev_err(atcphy->dev, "Unknown mode: 0x%lx, your connected device will not=
- work.\n",
-			state->mode);
-		target_mode =3D APPLE_ATCPHY_MODE_OFF;
-	}
+CPU0                              CPU1
+----                              ----
+ucsi_thunderbolt_work()
+  typec_cable_altmode_vdm(...)
+    tbt_cable_altmode_vdm()
+      queue tbt_altmode_work
+                                  tbt_altmode_work()
+                                    ucsi_thunderbolt_cable_enter()
+                                      ucsi_thunderbolt_ack_sop()
+                                        tbt->header =3D ...
+                                        tbt->sop =3D ...
+                                        schedule_work(&tbt->work)
+  tbt->header =3D 0  <-- clobbers next ACK
 
-Because TYPEC_MODE_USB2 and TYPEC_MODE_USB3 are not handled there,
-atcphy_mux_set() falls into the unknown-mode branch and powers off the
-PHY.
+The re-queued ucsi_thunderbolt_work() then sends header 0, which the
+Thunderbolt altmode driver ignores, stalling mode entry or exit.
 
-Also, cd321x_typec_update_mode() caches TYPEC_MODE_USB4 and ignores the
-return value of typec_enter_usb().  If eusb_data.eudo has an unsupported
-mode or typec_enter_usb() fails, the mux stays in its previous state and
-later USB4 updates return early without retrying.
+In addition, ucsi_thunderbolt_work() reads tbt->sop twice without a lock.
+If a concurrent partner exit via sysfs active_store() writes tbt->sop =3D -1
+between the check and the call, typec_cable_altmode_vdm() indexes
+altmode->plug[-1] out of bounds (aliasing altmode->partner).
 
-[Severity: Medium]
-Will port->retimer stay stuck in USB4 mode if CD321x transitions to
-another mode without a full disconnect?
-
-Only the USB4 branch calls typec_enter_usb(), which updates port->retimer
-via typec_set_mode_data() -> typec_retimer_set().  The SAFE, DP, TBT, and
-USB branches in cd321x_typec_update_mode() still call typec_mux_set()
-directly and bypass port->retimer.
-
-When CD321x firmware switches from USB4 to SAFE, USB, DP, or TBT while
-the cable stays attached, only the mux changes while port->retimer stays
-in USB4 mode.  If typec_retimer_set() fails inside typec_set_mode_data(),
-typec_mux_set() is also skipped and the error is ignored.
+Snapshotting tbt->header and tbt->sop (and clearing tbt->header) under a
+dedicated lock before calling the VDM callbacks, or queuing ACKs, would
+avoid both races without holding tbt->con->lock across the callbacks.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-ucsi-glink=
--altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D25
+-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D21
