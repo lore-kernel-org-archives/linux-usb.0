@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798294176;
-	b=KJRD4oLfqxZmaO4lNgV9H1HPddJJu1fEegZC9FVEA9cmGmgkT20Lm0IHveD1/NwlvWoL
-	 HMFzTb9IlojJ7TEVhm8JhMpaiGQNPUZc49Wst8gk9gtrr0kOZKp2UEnCuGlBp6JZsicxa
-	 xAfRGKCM4gKxrqoFuZdmqs9GrUdD8byjFNuaLr7d1mb4VuMvo9XwOmcCcB3FMVnNdKXNs
-	 +24vPmrOBjx7R+WOjzB7gY8bq8vkrm7emF2eLI8rl2x3tGPj1y3cDLGcSMrcMH4H0fJMd
-	 zSwV1O0lguy9J8OfcmPYmgySLZmZqsnTZA9RCV8nvM8lv2xZC8yLP3z9ElR2VoDCQsw==
+	t=1798294177;
+	b=kMKpkdQQlpQ1nOTPF35QEQeKIV0Tdp0pOvIjZqxGz9Ij1WD6Q8e3SapQ6MVCQt72stA6
+	 bPsgO9QjznLvYVn1KK56pXRoSWn3Ua4V3FxsUtaZFJiZOi6mJIEJ/4ilYRPXtWcygKf6z
+	 mPiKoewPim0zUCemLVQ6UrOwfA10kap/dZXBUZO3GsO6/WF8Y8fAy7JIkOfOwpYbuHB8Q
+	 KefGqlYrYMXfnyjISqGSx8nZf8GzH6LGzQ8Iyyxa37+VKbNBNfHe2MY1J0ZqP7ZY7KlwX
+	 5LqTXKRwI5jfNUsGXWOmhw5H5IBQjjjLaIcejgSOrsNZ/3Eb81py9X0VwJsPi9MbDgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798294176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798294177;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xujqYPnr4Qba1QuuPwWBUklEE4yxqkVnn08Ywn3VOGI=;
-	b=B57Rui6C1FP4A6sj+AEVcct/vmlyO1QmHFqjceAAyEO/LNb/IwiwxDHooIE9eGjBMAVG
-	 hIbv2T61fgWbya1cn2skRTaoqIfEVeypsupZh6zGlaq3RuveDNnrEGIzi0bWg4Fm/BKsT
-	 wXaAxz4abhAFowXFTv64hq3U7qLHiQ1zN87dzZF2c6jhZRcTxJVBU5EFODRzYxq05Tl+o
-	 SDJ1CyOgP7/XIIj63xih9fVf/S+9jNCA2+XXe66+smYImXxoFFeQd6XuwH9qLxv6rmg2w
-	 C7blXARG38JW4gy30jmYjwI2HcerEXFhu+lDQfMMgdp834cqqEOdgVysRo6X6sjS0oQ==
+	bh=BFm+h172eY/VzvPUGRMfKuOHuJ+DtiFqFHbRFEupt+c=;
+	b=BtCYAACCgrpH+3sVuOnOw3ZCBLB8HFB2mJ0aAIp7RfiztsWuD1ckVKNvFfdHYn1dVv1r
+	 k4A8B93Pj1gOGXZ8xbA98zJBjZRQJmqDjcKMchO5wlBO5yVw17MLW8EPTQ823KXOgaz9x
+	 OgZ497UI4I4gO/vBgpSGH3e+d3L8xDGUE0kdOWylbP5MQjpdON7bUZVHMAoDEXsm7Cbha
+	 /vYKbvNqyjOCqx13q81iHlFW0HYjzeiGKdLpJwJgCkU8x6vEXdNWKj/KJItNjRerevu9M
+	 F576fcCSGq+g8jN2GdXAOhgaJGDOwnx1nk7vlgRl//vhDIt8BBI8BBACSwBQT3PCwig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDWgROJ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neyrzRN0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD179606A31A;
-	Sat, 26 Dec 2026 14:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F93606A321;
+	Sat, 26 Dec 2026 14:09:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDWgROJ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D981F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neyrzRN0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA9C71F000DA;
 	Sat, 26 Dec 2026 14:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798294176;
-	bh=xujqYPnr4Qba1QuuPwWBUklEE4yxqkVnn08Ywn3VOGI=;
+	bh=BFm+h172eY/VzvPUGRMfKuOHuJ+DtiFqFHbRFEupt+c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gDWgROJ5kXMRQogOQA1HOwvbP0LShchJiCxWhyqtyFpZtofC5MG2PtgPTe7N7H5KE
-	 I5ohZjhQHbnoaRWyqGvLThvml4gPYaH5HgWWl43x4E+568FTuDQtKNOwxyjpbogFVI
-	 I1XRhG588nV/r6ltNzXFSgntP6rDrIz0YoqGx97wsbimUW2bmCUopVswcI91zBDv42
-	 Wqy76igJgOefWzO/YCjJQyouIAcLPfW8o6su8yL0BbCNxaOcSMe9ohUOXaQVunSjKY
-	 uAIKDDaPU2PlQbcnGWErtTw9Q21TRl81MMNc+te+H8PrYdo5cjq2R3JvrLMbHWbUo3
-	 YsbURB8G3/HaA==
-Message-ID: <sashiko-outbox-289020@kernel.org>
+	b=neyrzRN0+/tAufb5n0l3todhx58LcfPRGEX4zo3U0Z77fzIAVRbmIOJ0+CJ9gHKie
+	 WekOa/y64vgL1l8ptZmN8VyGsPGxgE4JTECnZD83dAqGawzYIALODJCYMAh6kyeSci
+	 ECw8hA5LZ5gnKd10fAR+Tv8NdE7dlX3WyC1uCaqitD2D4xNQU8k1m0Z1lmF36E9T1n
+	 dko08FZ8xi2JzB4sJrvHd6cDoxmviNxY35/+dVoEwZnMdLQuwXZxVDUqKgOXKphJo2
+	 O5RTUesekGyRxmy+ynXI8v79ipDSQQb/tYhkVl5Vo5j3UGe8gccACLr9UxgvkSV/go
+	 ZIEAuP7Ke2xCg==
+Message-ID: <sashiko-outbox-289021@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 32/35] usb: typec: ucsi: add a quirk for the
- alternate mode status below UCSI 2.0
+Subject: Re: [PATCH v2 22/35] usb: typec: ucsi: thunderbolt: support PPMs
+ without alternate mode override
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261226-ucsi-glink-altmode-v2-32-1f61ceb72f8f@oss.qualcomm.com>
+In-Reply-To: <20261226-ucsi-glink-altmode-v2-22-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
- <20261226-ucsi-glink-altmode-v2-32-1f61ceb72f8f@oss.qualcomm.com>
+ <20261226-ucsi-glink-altmode-v2-22-1f61ceb72f8f@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,105 +61,142 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 14:09:35 +0000
+Date: Sat, 26 Dec 2026 14:09:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] usb: typec: ucsi: wrong SVID check causes deadlock in
-  ucsi_handle_attention()
-- [Medium] usb: typec: ucsi: non-atomic alt->vdo update in
-  ucsi_displayport_follow_ppm()
+- [High] usb: typec: ucsi: thunderbolt enter/exit switches to SAFE
+  before failing
+- [High] usb: typec: ucsi: race on tbt->header and tbt->sop in
+  ucsi_thunderbolt_work()
 --
 
-commit abf0fd076fa4d3229ba52a5b46f426b9fa4c83a6
+commit de2eefef6b0cdc63e5d4c505cc7cde0d024c241a
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-usb: typec: ucsi: add a quirk for the alternate mode status below UCSI 2.0
+usb: typec: ucsi: thunderbolt: support PPMs without alternate mode override
 
-This commit adds the UCSI_ALTMODE_STATUS quirk so ucsi_cam_cs_supported()
-and ucsi_attention_supported() can enable GET_CAM_CS and GET_ATTENTION_VDO
-on PPMs reporting a version below UCSI 2.0.
+This commit registers ucsi_thunderbolt_ops and ucsi_thunderbolt_cable_ops
+even when the PPM does not support alternate mode override, while rejecting
+OS-initiated enter and exit requests with -EOPNOTSUPP.
 
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index 73c36766114f8..2b92258756691 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -1632,7 +1632,7 @@ bool ucsi_cam_cs_supported(struct ucsi *ucsi)
->  	if (!(ucsi->cap.features & UCSI_CAP_ALT_MODE_DETAILS))
->  		return false;
-> =20
-> -	return ucsi->version >=3D UCSI_VERSION_2_0;
-> +	return ucsi->version >=3D UCSI_VERSION_2_0 || (ucsi->quirks & UCSI_ALTM=
-ODE_STATUS);
->  }
+> diff --git a/drivers/usb/typec/ucsi/thunderbolt.c b/drivers/usb/typec/ucs=
+i/thunderbolt.c
+> index 212ed421dc133..470e210c86b21 100644
+> --- a/drivers/usb/typec/ucsi/thunderbolt.c
+> +++ b/drivers/usb/typec/ucsi/thunderbolt.c
 
-[Severity: Medium]
-Can enabling GET_CAM_CS expose a data race on dp->alt->vdo in
-ucsi_displayport_follow_ppm()?
+[ ... ]
 
-ucsi_displayport_follow_ppm() runs under con->lock only (and
-ucsi_displayport_remove_partner() does the same), updating dp->alt->vdo in
-two separate non-atomic read-modify-write statements that first clear bits
-23:8 and then OR in the pin assignments.  Concurrent readers in
-drivers/usb/typec/altmodes/displayport.c read port->vdo without con->lock:
-
-CPU0                                  CPU1
-ucsi_displayport_follow_ppm()
-  dp->alt->vdo &=3D ~GENMASK(23, 8);
-                                      dp_altmode_probe()
-                                        reads port->vdo  <-- bits 23:8 are 0
-                                        returns -ENODEV
-  dp->alt->vdo |=3D FIELD_PREP(...);
-
-A concurrent dp_altmode_pin_assignments() call can similarly observe zeroed
-pin-assignment bits and fail configuration with -EINVAL.  Computing the new
-VDO in a local variable and publishing it with WRITE_ONCE() paired with
-READ_ONCE() in the readers avoids the intermediate zero-pin state and the
-data race.
-
->  static bool ucsi_attention_supported(struct ucsi *ucsi)
-> @@ -1640,7 +1640,7 @@ static bool ucsi_attention_supported(struct ucsi *u=
-csi)
->  	if (!(ucsi->cap.features & UCSI_CAP_GET_ATTENTION_VDO))
->  		return false;
-> =20
-> -	return ucsi->version >=3D UCSI_VERSION_2_0;
-> +	return ucsi->version >=3D UCSI_VERSION_2_0 || (ucsi->quirks & UCSI_ALTM=
-ODE_STATUS);
->  }
+> @@ -30,6 +31,7 @@ struct ucsi_tbt {
+>  	struct ucsi_connector *con;
+>  	struct typec_altmode *alt;
+>  	struct work_struct work;
+> +	bool override;
+>  	int cam;
+>  	u32 header;
+>  	int sop;
 
 [Severity: High]
-Can enabling GET_ATTENTION_VDO trigger an ABBA deadlock for NVIDIA
-VirtualLink altmodes in ucsi_handle_attention()?
+Can ucsi_thunderbolt_work() race with ucsi_thunderbolt_ack_sop() and
+ucsi_thunderbolt_vdm() on tbt->header and tbt->sop?
 
-ucsi_register_altmode() registers non-debug USB_TYPEC_NVIDIA_VLINK_SID
-altmodes through ucsi_register_displayport(), and nvidia_altmode_probe()
-binds the partner altmode to dp_altmode_ops.  Because
-ucsi_handle_attention() checks alt->svid =3D=3D USB_TYPEC_DP_SID instead of
-ucsi_altmode_is_displayport(alt), a VirtualLink Attention VDO calls
-typec_altmode_attention() directly while con->lock is held:
+ucsi_thunderbolt_ack_sop() and ucsi_thunderbolt_vdm() write tbt->header and
+tbt->sop under con->lock and schedule tbt->work, while ucsi_thunderbolt_wor=
+k()
+reads both fields and clears tbt->header =3D 0 without any lock.  During no=
+rmal
+hotplug with an eMarked cable, the cable plug ACK and partner Enter Mode ACK
+can interleave:
 
-CPU0                                  CPU1
-----                                  ----
-lock(&con->lock)
-                                      lock(&dp->lock)
-lock(&dp->lock)
-                                      lock(&con->lock)
+CPU0                              CPU1
+tbt_altmode_work()
+  ucsi_thunderbolt_cable_enter()
+    tbt->header =3D ...; tbt->sop =3D 0
+    schedule_work(&tbt->work)
+                                  ucsi_thunderbolt_work()
+                                    typec_cable_altmode_vdm(...)
+                                      /* queues TBT_STATE_ENTER */
+tbt_altmode_work()
+  ucsi_thunderbolt_enter()
+    tbt->header =3D ...; tbt->sop =3D -1
+    schedule_work(&tbt->work)
+                                    tbt->header =3D 0;  <-- clobbers ACK
 
- *** DEADLOCK ***
+The re-queued work item then sends header 0, so tbt_altmode_entered() is ne=
+ver
+called and the Thunderbolt mux and retimer stay unconfigured.
 
-CPU0: ucsi_handle_connector_change() -> ucsi_handle_attention()
-      -> typec_altmode_attention() -> dp_altmode_attention()
-CPU1: dp_altmode_work() -> typec_altmode_enter()
-      -> ucsi_displayport_enter() -> ucsi_con_mutex_lock()
+Also, ucsi_thunderbolt_work() checks tbt->sop >=3D 0 and reloads tbt->sop w=
+hen
+calling typec_cable_altmode_vdm(); if a concurrent callback sets tbt->sop =
+=3D -1
+in between, typec_cable_altmode_vdm() indexes altmode->plug[sop] out of
+bounds.
 
-Because ucsi_con_mutex_lock() spins on con->lock while UCSI_CONSTAT_CONNECT=
-ED
-is set, both threads wedge permanently, blocking connector event handling a=
-nd
-port unregistration.  Bypassing ucsi_displayport_attention() also skips
-DisplayPort status and deferred-enter tracking for those altmodes.
+Snapshotting tbt->header and tbt->sop under a lock before calling the VDM
+helpers would avoid both races.
+
+[ ... ]
+
+> @@ -122,6 +124,11 @@ static int ucsi_thunderbolt_enter(struct typec_altmo=
+de *alt, u32 *vdo)
+>  		goto err_unlock;
+>  	}
+> =20
+> +	if (!tbt->override) {
+> +		ret =3D -EOPNOTSUPP;
+> +		goto err_unlock;
+> +	}
+> +
+>  	ret =3D ucsi_thunderbolt_set_altmode(tbt, true, *vdo);
+>  	ucsi_altmode_update_active(tbt->con);
+> =20
+> @@ -136,6 +143,9 @@ static int ucsi_thunderbolt_exit(struct typec_altmode=
+ *alt)
+>  	struct ucsi_tbt *tbt =3D typec_altmode_get_drvdata(alt);
+>  	int ret;
+> =20
+> +	if (!tbt->override)
+> +		return -EOPNOTSUPP;
+> +
+>  	if (!ucsi_con_mutex_lock(tbt->con))
+>  		return -ENOTCONN;
+
+[Severity: High]
+Does installing ucsi_thunderbolt_ops without override leave the port mux and
+retimer stuck in TYPEC_STATE_SAFE when enter or exit fails?
+
+Before this change, alt->ops was NULL when !override, so typec_altmode_ente=
+r()
+and typec_altmode_exit() returned -EOPNOTSUPP before touching hardware.  Wi=
+th
+ops installed, both helpers switch the port to TYPEC_STATE_SAFE first with =
+no
+rollback on error:
+
+drivers/usb/typec/bus.c:typec_altmode_enter() {
+    ...
+	/* Moving to USB Safe State */
+	ret =3D typec_altmode_set_state(adev, TYPEC_STATE_SAFE, NULL);
+	if (ret)
+		return ret;
+
+	/* Enter Mode */
+	return pdev->ops->enter(pdev, vdo);
+}
+
+On a non-override PPM, mode_selection is false, so tbt_altmode_probe()
+automatically runs typec_altmode_enter() whenever a Thunderbolt-capable
+partner connects.  If the PPM stays in USB mode or enters DisplayPort inste=
+ad,
+ucsi_thunderbolt_enter() returns -EOPNOTSUPP or -EBUSY after active USB3 or
+DisplayPort lanes have already been torn down into TYPEC_STATE_SAFE.
+
+Likewise, writing 0 to the port altmode active sysfs attribute while
+Thunderbolt is active runs typec_altmode_exit(), which moves the port to
+TYPEC_STATE_SAFE before ucsi_thunderbolt_exit() returns -EOPNOTSUPP.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-ucsi-glink=
--altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D32
+-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D22
