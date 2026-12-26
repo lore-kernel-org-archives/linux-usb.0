@@ -1,59 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.129.254.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798288923;
-	b=SX02dOfDKhcZvMwfxvdY9H2rHxIDanIsJjnOthie8j5/GK73zT7NeX53V+27s7xFV3Bf
-	 b4JBmVp2Ih8q0VxvIfmelS16qP8XIxtKusBOnW2t2jlwArvcTy+vv5RYuIKRKJp88YEIa
-	 e2/6SrsyMmaUaM/DuKvQGEFsyG9THz6KFlNme3d1SwBqa75UhWl1NBhX0oqjqUwisJnPD
-	 nqVrxnJarNF2kc7Ftxryl0hvVA4QtJzcuJi73+vZsQt4ID66u+/zal2cojRQ9V2b0n+4/
-	 RxLYLlQVHjHyBAuZlfWaCuOJWBbZ1tklF01yamOpiiNeXpIANdIOPOJCX0J0K+fWZlw==
+	t=1798290110;
+	b=ZmmOkdDBxWFU4J6dZeOJ/isY5dvfKcR2aZ9HHwbIyhtnhYNwrIsRiWAl5nsHk6J9LTfm
+	 uKuf6E/DOUz8GoN25KZ8oCDOq3LXGCh6R7P/sBjUhfRgEM17vvshM4qrYN60Mdl+XWHrT
+	 CL9yVpG9lD/6dDirLmY/ZrbqY9184hDkLREPEUJ3lUiAD4u1QYTNvASB5f6Vj74RMn6bF
+	 3jGS1pj9Bk8zfmy50KHrR7mz0Viqt1/3eijvbT9wlcxpJ1ZmQtv3r3bAhZ8ure7uNnLsu
+	 zM7bF3eot5vJtM21s/gFHB6eYXC6SiC1asExwv9v1FdZhz+b+U6KEaIi3tCjwYkX3Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798288923;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/jkIKbgx2qpZtMw4Y3DiKc0azwz+M3XUHyUrpdu1ZAs=;
-	b=vCJ7RDsEIKj0/O5bt7gzFwTh932vFElju09dbY7ItGw4u57zhI+FTXPMFhQh3UHXCP6V
-	 yqrfL/CP6h44DaXReUwx9qKFuLkvbwQpWzMLfaXSqhi+xMe0OmpJjZRQMHPoItMo2NvdW
-	 nhnmgnamxygdSWULcSLvuC2Cwf9ThBG+DBYQrYHaLYxC48A/J6qbGOMtcBeWFnlJzJKHe
-	 utkTYbVaGNhUwvnjkGneJYaLd2Pg+JvOF/V9yER3eLE01kPKg9+TF5kdNY6rZpM4ufjiu
-	 T8om1qZnF8FYfA2Hs4t2Gr/5A21UKzKcBKlrll1puNyOTpYP2jQHZ1nBMAgK0GGtUyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290110;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status;
+	bh=VCbpsd2Bc08opF2p+hTuxKgImXBkuIxTKIPGH5aUKx8=;
+	b=XIgJm4wDgjngDz0i9XnCUHDOjWujmGWbbEQ9o1lri0i/1bcDyPg7ostYI1vo3sSy/ULs
+	 WzhiZoPz1maxXSxUbih1vbIOzSn/M4eKcA/jjJuxmx+VI6pbhH2BQFKMu0w0rYhedPUUh
+	 UggGhuM+AE0rBsnV+710UMgblkxolpGz5etfyGW8K8fd3L87qibRKr5MXskFHZqMx26kd
+	 zDOgtVFNcmJeIqk6Pz6o6kC2JsrGFREYnLZo/QItxyaslT8GfS2lHv8u/TT9lfWzw1rvf
+	 gwyv0RSVkjcjukKZEDYCLoUblD7s8Gp6G0w6O472q4vx7FA4gnhOqySss6ca82HTx4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.95.204
-Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+	dmarc=pass header.from=autochips.com;
+	spf=pass smtp.mailfrom=autochips.com;
+	arc=none smtp.remote-ip=103.129.254.126
+Received: from mail-m254126.xmail.netease.com (mail-m254126.xmail.netease.com [103.129.254.126])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EE2606A31A;
-	Sat, 26 Dec 2026 12:42:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59EE2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout1.hostsharing.net (Postfix) with ESMTPS id D4805365;
-	Sat, 26 Dec 2026 13:41:52 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id BBF2F6033ECA; Sat, 26 Dec 2026 13:41:52 +0100 (CET)
-Date: Sat, 26 Dec 2026 13:41:52 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Freeman Z <SHD-ISAC@outlook.com>, Aico <igotmysoul@gmail.com>,
-	Marco Sousa <marcomsousa@gmail.com>,
-	Joe Curzone <jcurzone@gmail.com>
-Subject: Re: [PATCH 0/2] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root
- Ports
-Message-ID: <ay-2EMZER3XrMPGh@wunner.de>
-References: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7973606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 26 Dec 2026 13:01:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7973606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=autochips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=autochips.com
+Received: from H20F120008.autochips.inc (unknown [223.244.89.246])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 725201208;
+	Sat, 26 Dec 2026 21:01:38 +0800 (GMT+08:00)
+From: Yongchao Wu <yongchao.wu@autochips.com>
+To: Pawel Laszczak <pawell@cadence.com>,
+	Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	Yongchao Wu <yongchao.wu@autochips.com>
+Subject: [PATCH] usb: cdns2: use 32-bit write to disable ep_ien in cdns2_quiesce()
+Date: Sat, 26 Dec 2026 21:01:32 +0800
+Message-ID: <20261226130132.1271043-1-yongchao.wu@autochips.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -63,31 +52,40 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2b271494203a8kunme0953cf34f6ca1
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGkJPVh1PSx9NS0pLSx8ZHlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSU9PVUNCVUlPTVlXWRYaDxIVHRRZQVlPS0hVSk
+	tISkxNTVVKS0tVSkJLS1kG
 
-On Wed, Dec 23, 2026 at 07:53:02AM -0600, Mario Limonciello (AMD) wrote:
-> On some AMD platforms, a runtime-suspended Root Port used for USB4 PCIe
-> tunneling cannot deliver its own PME as an MSI: the platform returns
-> Unsupported Request for the MSI write while the Root Port is in D3hot.  The
-> UR triggers DPC, which disables the tunneled link, so a device hot-plugged
-> in this state never enumerates.
+ep_ien is a 32-bit register where bits 0-15 control OUT endpoints and
+bits 16-31 control IN endpoints. A 16-bit writew() in cdns2_quiesce()
+leaves IN endpoint interrupts enabled on disconnect or UDC stop.
 
-Huh?  Why does the UR trigger DPC?
+Use writel() to clear the full 32-bit register, matching the rest of
+the driver.
 
-Unsupported Request Error Severity defaults to 0 (Non-Fatal) per PCIe r7.1
-sec 7.8.4.4.  The DPC port service driver configures DPC to trigger only
-on Fatal Errors, see dpc_enable():
+Fixes: 3eb1f1efe204 ("usb: cdns2: Add main part of Cadence USBHS driver")
+Cc: stable@vger.kernel.org
+---
+ drivers/usb/gadget/udc/cdns2/cdns2-gadget.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-	pci_read_config_word(pdev, dpc + PCI_EXP_DPC_CTL, &ctl);
-	ctl &= ~PCI_EXP_DPC_CTL_EN_MASK;
-	ctl |= PCI_EXP_DPC_CTL_EN_FATAL | PCI_EXP_DPC_CTL_INT_EN;   <---
-	pci_write_config_word(pdev, dpc + PCI_EXP_DPC_CTL, ctl);
+diff --git a/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c b/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
+index 8719f1f86..94de83304 100644
+--- a/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
++++ b/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
+@@ -2036,7 +2036,7 @@ static void cdns2_quiesce(struct cdns2_device *pdev)
+ 	/* Disable interrupt. */
+ 	writeb(0, &pdev->interrupt_regs->extien);
+ 	writeb(0, &pdev->interrupt_regs->usbien);
+-	writew(0, &pdev->adma_regs->ep_ien);
++	writel(0, &pdev->adma_regs->ep_ien);
+ 
+ 	/* Clear interrupt line. */
+ 	writeb(0x0, &pdev->interrupt_regs->usbirq);
+-- 
+2.43.0
 
-So the narrative above doesn't look right, DPC should not trigger
-in this situation.
-
-Thanks,
-
-Lukas
