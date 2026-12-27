@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798373966;
-	b=XjGMGkS0dxJKRJYZqom57NyXmvLJbdfPYjy844oUc9ClR35qEEvfutLVrakyBN/Mrgsg
-	 eP2Nc6rjYqbgzYymJxJt0V8hjfm6mqlUXyinOZlfjud8kr5Yigzpr0qFANwBzcZme7SJh
-	 SCqGW4YT0shYQWLQAxxBO4KwuhpgczKoC1Q5c/zAlsPjTtVhaGC2x7zQctaU8CQcnSnd+
-	 va6yfvr8ma3oq/LB5nJzSZLs0A0tuSskx4/Fmhdfe8WstsYV/f7A4m3D9cAyUJRJn2gud
-	 nhjHrNhoeq0PGgLXl/WozbpH1mRJrF3dxCHhc2Vfhk8fUoFGE/0UAP2fiYunpeSx7DQ==
+	t=1798375566;
+	b=13ZOOol4SIn0052szCTxfV2hc5wJ80iMa+Dh7wulnedVqnZ6D4YRHWXQCiJG1UtdMlev
+	 nhZA6G0MawZyZ/mboSExn2cm9DKNUHgsw62BAhRt41ZZCHEh/H9vJgv0eWTnHzyLnZlHE
+	 xhvwsWEUQHdeZxJmV8w/227HPJWWyz1rmcaIDD3nBELc2t/sGkRFWvpFbtDppIXb1cIXX
+	 r6lKPYi6myDN5YKnz9GZN0+eoC4zYWwtmARX+cIR2SfF5LmXlCY3bBQe4Osujpg/Pj5EN
+	 hKfqf7OHNq3TYcfvBtkOrINf6l1pAX1/Wj7vqwwmQk2WxO+Mx20Up6/B/n3Mneb4FZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798373966;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=PpvKSMpHCT8H3Djob9H5pW3a8roEYlkY4KDsg/o6Xho=;
-	b=HgN4BdXyqxE7szKmyVbJ7xbvAOz0By7RlhQ9yhhZycspMmJnY1Yyoi2ZEYN7dp+ahfhB
-	 RWFy8YwFPOVyAB+gePoCplE7QBFdUGJ7jKlzHOYer3laj6Kvt2zsPuzGePpgfvUJnXx7u
-	 ICy3K920HHETZmxMgASoBBwBpwVD+abLiZ8deMdXWi5ePIu8+zc0BldxYumtOTtJeC59p
-	 8ZFtJ8zV0WTDUqSorEOTWi0dT2HJ9tSLVuMuvrtQbc29sZp4g3AaxiNOmnYt3hb5lEGZ+
-	 fT70/5EGmOTlmTD/WYgCsgo1Q8YpmFaZuIsNXx6ScxSfmgPqWcZg6dp32cjY9Y7SUbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798375566;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=iaSpZ7TE0kQwtNzFGdQ8LVCzuPE+hl+M8etR3mXGxZI=;
+	b=PNm9iGE6UAmF/vHM13Yuk8YNt7tTxYEeHyP1JEbl785NgiIigHnXRduKe28ZynCKFGEx
+	 rfZtAjqDcaJT5vlLrJRLWr1Tj+u+oBQtlYOa6EfQdMO/w6xJzdL5F6vv8vzGKpXVkhHYB
+	 nzrenZG7AXJBVkENnFA0Avz5DvSZ+cN75k8ogh9lNNwnybKxO8Qor8rlCpw7U+vi+1pGQ
+	 Q1Q5BpNjDXZplRH4NTRwNTxhnqgdO0zPuyVmzqqQOoxYC71T7/4/SnVcpxB7LDhwKXC3M
+	 kc7/UgNpvB1OUA5ICBLfngNOLi7beXkg/C3rgXkvI5DVVBjDmr8WPzpDCgLRcA7gVTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HRhTSvdw;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD7F606A31F
-	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 12:19:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BD7F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-586686806a8so5508233b6e.3
-        for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 04:19:26 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43F2606A31A
+	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 12:46:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C43F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HRhTSvdw
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso2415564a12.0
+        for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 04:46:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798375565; x=1798980365; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iaSpZ7TE0kQwtNzFGdQ8LVCzuPE+hl+M8etR3mXGxZI=;
+        b=HRhTSvdwuVecQlO5DM656BcISm5XQVXhEnXlHd4zmhWgX/YvsGX2IlUelhlvHjUrhF
+         97hUwiNjddOCov7xQvNZdOPPknmGUFJTiI3pLITb4CXiIcq/v/6ZGa/TdfDV6smMQ/Kn
+         bLo7JuSXQVX6497IrC7b3+5ob3x488FuhGBqmX10krhoOmgtKvTbzhAKCParCWRZXqqt
+         oasClNn4IbbmfULxmGaBpxQRPNvJoDEQzzpWZFr9BVquqYMSTA+tI2xkFaxqPtDh1Eu4
+         a0g+D12rMef/3EAq0i3UYloUYw9uAZWJnkYy7Eh1pSverFzwrTtQbfwC0AYx1EVDmjCb
+         KCSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798373965; x=1798978765;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PpvKSMpHCT8H3Djob9H5pW3a8roEYlkY4KDsg/o6Xho=;
-        b=tsRZiBz5QRpfOfC4l/mnO9ytruJzjDT6iKzxqEIQH1yIeVtrr+FLVaGw0bCiVnd5gz
-         y9d7XXKysEhFVmYnVwv8kN55JWZ/igqpn761QZqWb1iDnXpq57beIE0PqMsJnnEH4RPF
-         +eitKH8XBCMcR9EVY3qS1juELiDP6xS54W1GgnwaeOf4uvMZg++g8KA647rTiWkvLqnI
-         01T2JGm7wHaoADOqrOKMgjt0363pwDvVjq4sXpmXDGY7tZeu/MlU/UoP72lFGI0bgggh
-         YbK7OvlvhrQY3aKOExWwNsupbKlpCi+0/5fkdvasIspQKSmOFjrxWqpQ+X0KUb2YIqVm
-         wqpQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSGXYWUvNjmFz/rFUN7GrIQiBhap19w2razUHAdY0PxtY5meU9bpZYlxBIraNL6CRVTWigDy2Vxrk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyF4x7rM03XuYC+MGIg5ZP5vl/b4pyLlM5XzJUZEWwYySWIBwa
-	WYp/FRT4/C7EHPVpjvlXtEDpfCs/4k9vCvNeCEgJuKN8ygiL7HvJmuTAFjZ7Ed8sMfiUBZvK/7I
-	/SC/UFikMFXVCJ+GTqKDiojUyJwxhRzlScdGPOiOjEjOTNJHnZUUc7PmGAVQ=
+        d=1e100.net; s=20260707; t=1798375565; x=1798980365;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iaSpZ7TE0kQwtNzFGdQ8LVCzuPE+hl+M8etR3mXGxZI=;
+        b=ZvLTdgIKPMRXqSlPtliWvYpCfbNGSEZ/3i9lyNpbHrcw0FZ5X2oDSzCC6Kfyt6R9gC
+         zilKsdLeeqChMede46BnYUBhPobG8X2Q2MSX+9LkWOnZ0yJaESNUPcVNlGrrSLMy8UEJ
+         4egmwOOjcNdRfARMXWSlwEqCqKdQhUMgCk0yLCXA7i+1R4mikbsZiQLHdsMw6m9MTh3d
+         meLSY9GQqhKgGfQDiuj5JnlSUziCaoXuLHKAqxJ3+rv2SI5a/Zg0Qx4rJrSXIoMP1c5O
+         vTxZuAFDglXPO2uW+wpiiSAzAg6ykFk22Gf204q4ncRbCiCfquWPO6KYzpS65/nn4uIL
+         Fexg==
+X-Gm-Message-State: AB4q+uHkgyx15lAw9kPenVrBjpnLxetJoQPi22FhfZu60cZaKrcSBbS9
+	SF5TlDuaqNFZOf+znxolfTdDmznXYGisjEPxmY1dhZDXbxHOHF8e1D13
+X-Gm-Gg: AZFdTZc87cf/0BoMrV8swO1vxrwMSkjOm6WmVh9JkV9e1LfrBNyqhTb3GzRisw3n6t1
+	ugnwwNaOVo3XlO+uD5MaTDZWM4J//VSAewSCBN+vQNnEexq2XpYxvzxYPXyIuX5YIgvlA/mtzCZ
+	Qthyk+2gEXgWvgsjP78NzUGAB9DAZdoEVHcfNgpq4xGuv9IXyN6OUAYN7CHCHCNhrOFR/aGwCgT
+	5Y2GZsXAbwMYMr4awloP1boM34xIDuDEulbX6sGDzgTyOm+Coud6bcvE8KONcqpJ6iqdUmbIMnY
+	0tBMWpfuRPbp5fQ3G9ZJdCUW4a5Sv/PGlL1VY/Ad2gEI3NG3fsKLiTW9EDe/U+TtCDMgrtaB6H4
+	nxYND7dxpgIqh09QaRKF4oJ7B4tndnEDWxDtprzP+jTc9jj+SB/8CIkO0QnEkJ/qvd7hTLc3uO4
+	WcyiInI9N6eaWKgxxqMFnyieSaApBWK9VSDomvmuR/xwJuGMwEldyKiWNimbPbV2n2RNV7tpouf
+	E5ramnEm9zr/Hd7Fqvs7Xz8xx90SzdPFPFeUfMmLjHmk2sv2KQA2n3M4/p31CXmglJb0o+KPciP
+	ca88c1hkMubQmAe2lZ/y1NkbXJlxjyhO3YQE74BlikDRmmMSuS1onDk2xNU8MU8NGZ8TJq+ogIF
+	xdQw8Yuj2uOmMkVItWNXmMHPZ/67t5pHyaZHiQh9QrPnf25dZh5mYS4IyLC+2i8zVUA==
+X-Received: by 2002:a05:6a20:7f8f:b0:41c:35da:cd4 with SMTP id adf61e73a8af0-430dda1962bmr14917390637.60.1798375564961;
+        Sun, 27 Dec 2026 04:46:04 -0800 (PST)
+Received: from fedora ([187.120.159.107])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm74642218c88.7.2026.12.27.04.46.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 04:46:04 -0800 (PST)
+From: Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>
+To: nkapron@google.com,
+	gregkh@linuxfoundation.org,
+	tiwai@suse.de,
+	trintaeoitogc@gmail.com,
+	joshua.crofts1@gmail.com,
+	skunkolee@gmail.com,
+	aichao@kylinos.cn,
+	nogikh@google.com,
+	x-professor@outlook.com
+Cc: linux-usb@vger.kernel.org
+Subject: [PATCH] usb: gadget: f_midi2: add state flag to avoid use-after-free races
+Date: Sun, 27 Dec 2026 09:45:52 -0300
+Message-ID: <20261227124552.21337-1-trintaeoitogc@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,128 +100,234 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c121:b0:4a1:296:adec with SMTP id
- 5614622812f47-5899c4c0214mr15253612b6e.15.1798373965291; Sun, 27 Dec 2026
- 04:19:25 -0800 (PST)
-Date: Sun, 27 Dec 2026 04:19:25 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b31024d.be6d0952.1f44bd.000d.GAE@google.com>
-Subject: [syzbot] [usb?] WARNING in kobil_write/usb_submit_urb
-From: syzbot <syzbot+63c3cbd608ca52f1909d@syzkaller.appspotmail.com>
-To: gregkh@linuxfoundation.org, johan@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-usb@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+f_midi2 has no state indicating that it is in a transition (such as
+unbind or set/change mode), which leads to multiple possible
+use-after-free bugs.
 
-syzbot found the following issue on:
+Add a state indicator to struct f_midi2. Set it to the temporary state
+during unbind, disable and set/change mode, and check it in the
+functions that can hit a use-after-free due to a race, so they know
+whether the function is active.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=17203a87580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e5f22949337dd194
-dashboard link: https://syzkaller.appspot.com/bug?extid=63c3cbd608ca52f1909d
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1761ea87580000
-
-AI-generated root cause summary:
-In drivers/usb/serial/kobil_sct.c, kobil_write() repeatedly reuses and
-asynchronously submits a single port->interrupt_out_urb (and
-port->interrupt_out_buffer) without any completion tracking, busy flag, or wait
-synchronization, while kobil_write_int_callback() is an empty stub. It only
-sleeps for a fixed msleep(24) between multi-packet chunks and returns
-immediately after submitting the final chunk, ignoring usb_submit_urb() return
-values. If the previous URB is still active (e.g., due to a slow/NAKing USB
-device, bInterval > 24 ms, consecutive write() calls, or a wMaxPacketSize == 0
-endpoint causing an infinite loop), kobil_write() overwrites the active transfer
-buffer and transfer_buffer_length and resubmits port->interrupt_out_urb,
-triggering the WARN_ONCE at drivers/usb/core/urb.c:387 or racing with
-__usb_hcd_giveback_urb().
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=63c3cbd608ca52f1909d
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+63c3cbd608ca52f1909d@syzkaller.appspotmail.com
-
-------------[ cut here ]------------
-URB ffff888053327800 submitted while active
-WARNING: drivers/usb/core/urb.c:387 at usb_submit_urb+0x79/0x18b0 drivers/usb/core/urb.c:387, CPU#0: syz-executor915/5673
-Modules linked in:
-CPU: 0 UID: 0 PID: 5673 Comm: syz-executor915 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:usb_submit_urb+0x7c/0x18b0 drivers/usb/core/urb.c:387
-Code: 4c 89 f0 48 c1 e8 03 80 3c 28 00 74 08 4c 89 f7 e8 89 69 ae fa 49 83 3e 00 74 40 e8 2e 80 21 fa 48 8d 3d 07 51 45 0a 48 89 de <67> 48 0f b9 3a b8 f0 ff ff ff eb 11 e8 13 80 21 fa eb 05 e8 0c 80
-RSP: 0018:ffffc9000cbb78e8 EFLAGS: 00010293
-RAX: ffff88801d5b4b80 RBX: ffff888053327800 RCX: 0000000000000000
-RDX: 0000000000000002 RSI: ffff888053327800 RDI: ffffffff91ee7610
-RBP: dffffc0000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed1001fe9e85 R12: ffff88804e192400
-R13: dffffc0000000000 R14: ffff888053327808 R15: 0000000000000820
-FS:  000055557db20400(0000) GS:ffff88808a724000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007ffff1812ff8 CR3: 00000000507ae000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- kobil_write+0x547/0xbe0 drivers/usb/serial/kobil_sct.c:314
- serial_write+0x117/0x220 drivers/usb/serial/usb-serial.c:371
- n_tty_write+0x5dc/0x1230 drivers/tty/n_tty.c:2388
- iterate_tty_write drivers/tty/tty_io.c:1008 [inline]
- file_tty_write+0x50d/0xa20 drivers/tty/tty_io.c:1056
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f51521efcde
-Code: 08 0f 85 f5 e2 ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 90 41 57 41 56 4d 89 c6 41 55 4d 89 cd 41 54 55 53 48 83 ec 08
-RSP: 002b:00007fffceb58408 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557db20400 RCX: 00007f51521efcde
-RDX: 0000000000000003 RSI: 00007fffceb58485 RDI: 0000000000000004
-RBP: 0000000000000004 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007fffceb58485
-R13: 0000000000000063 R14: 00007f5152236948 R15: 0000000000000003
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	4c 89 f0             	mov    %r14,%rax
-   3:	48 c1 e8 03          	shr    $0x3,%rax
-   7:	80 3c 28 00          	cmpb   $0x0,(%rax,%rbp,1)
-   b:	74 08                	je     0x15
-   d:	4c 89 f7             	mov    %r14,%rdi
-  10:	e8 89 69 ae fa       	call   0xfaae699e
-  15:	49 83 3e 00          	cmpq   $0x0,(%r14)
-  19:	74 40                	je     0x5b
-  1b:	e8 2e 80 21 fa       	call   0xfa21804e
-  20:	48 8d 3d 07 51 45 0a 	lea    0xa455107(%rip),%rdi        # 0xa45512e
-  27:	48 89 de             	mov    %rbx,%rsi
-* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
-  2f:	b8 f0 ff ff ff       	mov    $0xfffffff0,%eax
-  34:	eb 11                	jmp    0x47
-  36:	e8 13 80 21 fa       	call   0xfa21804e
-  3b:	eb 05                	jmp    0x42
-  3d:	e8                   	.byte 0xe8
-  3e:	0c 80                	or     $0x80,%al
-
-
+Fixes: 8b645922b223 ("usb: gadget: Add support for USB MIDI 2.0 function driver")
+Signed-off-by: Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ drivers/usb/gadget/function/f_midi2.c | 83 +++++++++++++++++++++++----
+ 1 file changed, 73 insertions(+), 10 deletions(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/function/f_midi2.c
+index 295f8cb5c012..b53ccaf57323 100644
+--- a/drivers/usb/gadget/function/f_midi2.c
++++ b/drivers/usb/gadget/function/f_midi2.c
+@@ -3,8 +3,10 @@
+  * f_midi2.c -- USB MIDI 2.0 class function driver
+  */
+ 
++#include <linux/atomic.h>
+ #include <linux/device.h>
+ #include <linux/kernel.h>
++#include <linux/processor.h>
+ #include <linux/module.h>
+ #include <linux/slab.h>
+ 
+@@ -111,6 +113,16 @@ enum {
+ 	MIDI_OP_MODE_MIDI2,	/* MIDI 2.0 (altset 1) is used */
+ };
+ 
++/* Function lifecycle state used to synchronize ALSA triggers with teardown */
++enum f_midi2_state {
++	F_MIDI2_STATE_UNSET,		/* not configured */
++	F_MIDI2_STATE_ACTIVE,		/* idle, operations may start */
++	F_MIDI2_STATE_SET_ALT,		/* set_alt() in progress */
++	F_MIDI2_STATE_DISABLE,		/* disable() in progress */
++	F_MIDI2_STATE_UNBIND,		/* unbind() in progress */
++	F_MIDI2_STATE_TRANSMIT,		/* transmit callback in progress */
++};
++
+ /* Resources for MIDI 2.0 Device */
+ struct f_midi2 {
+ 	struct usb_function func;
+@@ -135,6 +147,7 @@ struct f_midi2 {
+ 
+ 	int midi_if;			/* USB MIDI interface number */
+ 	int operation_mode;		/* current operation mode */
++	enum f_midi2_state state;	/* function lifecycle state */
+ 
+ 	spinlock_t queue_lock;
+ 
+@@ -150,6 +163,31 @@ struct f_midi2 {
+ 
+ #define func_to_midi2(f)	container_of(f, struct f_midi2, func)
+ 
++static void f_midi2_release_busy_state(struct f_midi2 *midi2,
++				       enum f_midi2_state old_state)
++{
++	enum f_midi2_state old = old_state;
++
++	WARN_ON_ONCE(!try_cmpxchg(&midi2->state, &old,
++				  F_MIDI2_STATE_ACTIVE));
++}
++
++static bool f_midi2_claim_state(struct f_midi2 *midi2, enum f_midi2_state new_state)
++{
++	if (midi2->state == F_MIDI2_STATE_TRANSMIT)
++		if (midi2->state == new_state)
++			return false;
++
++	for (;;) {
++		enum f_midi2_state old = F_MIDI2_STATE_ACTIVE;
++
++		if (try_cmpxchg(&midi2->state, &old, new_state))
++			return true;
++
++		cpu_relax();
++	}
++}
++
+ /* convert from MIDI protocol number (1 or 2) to SNDRV_UMP_EP_INFO_PROTO_* */
+ #define to_ump_protocol(v)	(((v) & 3) << 8)
+ 
+@@ -747,9 +785,12 @@ static void process_ump_transmit(struct f_midi2_ep *ep)
+ 	struct usb_request *req;
+ 	int len;
+ 
+-	if (!usb_ep->usb_ep->enabled)
++	if (!f_midi2_claim_state(midi2, F_MIDI2_STATE_TRANSMIT))
+ 		return;
+ 
++	if (!usb_ep->usb_ep->enabled)
++		goto fail;
++
+ 	for (;;) {
+ 		req = get_empty_request(usb_ep);
+ 		if (!req)
+@@ -765,6 +806,9 @@ static void process_ump_transmit(struct f_midi2_ep *ep)
+ 		if (queue_request_ep_in(req) < 0)
+ 			break;
+ 	}
++
++fail:
++	f_midi2_release_busy_state(midi2, F_MIDI2_STATE_TRANSMIT);
+ }
+ 
+ /* Complete handler for UMP EP-in requests */
+@@ -1015,9 +1059,12 @@ static void process_midi1_transmit(struct f_midi2 *midi2)
+ 	int len, size;
+ 	u32 ump;
+ 
+-	if (!usb_ep->usb_ep || !usb_ep->usb_ep->enabled)
++	if (!f_midi2_claim_state(midi2, F_MIDI2_STATE_TRANSMIT))
+ 		return;
+ 
++	if (!usb_ep->usb_ep || !usb_ep->usb_ep->enabled)
++		goto fail;
++
+ 	for (;;) {
+ 		if (!req) {
+ 			req = get_empty_request(usb_ep);
+@@ -1050,6 +1097,9 @@ static void process_midi1_transmit(struct f_midi2 *midi2)
+ 		else
+ 			put_empty_request(req);
+ 	}
++
++fail:
++	f_midi2_release_busy_state(midi2, F_MIDI2_STATE_TRANSMIT);
+ }
+ 
+ /* complete handler for MIDI1 EP-in requests */
+@@ -1314,6 +1364,9 @@ static int f_midi2_set_alt(struct usb_function *fn, unsigned int intf,
+ 	if (midi2->operation_mode == op_mode)
+ 		return 0;
+ 
++	if (!f_midi2_claim_state(midi2, F_MIDI2_STATE_SET_ALT))
++		return -EBUSY;
++
+ 	midi2->operation_mode = op_mode;
+ 
+ 	if (op_mode != MIDI_OP_MODE_MIDI1)
+@@ -1327,20 +1380,19 @@ static int f_midi2_set_alt(struct usb_function *fn, unsigned int intf,
+ 	}
+ 
+ 	if (op_mode == MIDI_OP_MODE_MIDI1)
+-		return f_midi2_start_eps(&midi2->midi1_ep_in,
+-					 &midi2->midi1_ep_out, fn);
+-
+-	if (op_mode == MIDI_OP_MODE_MIDI2) {
++		err = f_midi2_start_eps(&midi2->midi1_ep_in,
++					&midi2->midi1_ep_out, fn);
++	else
+ 		for (i = 0; i < midi2->num_eps; i++) {
+ 			ep = &midi2->midi2_eps[i];
+ 
+ 			err = f_midi2_start_eps(&ep->ep_in, &ep->ep_out, fn);
+ 			if (err)
+-				return err;
++				break;
+ 		}
+-	}
+ 
+-	return 0;
++	f_midi2_release_busy_state(midi2, F_MIDI2_STATE_SET_ALT);
++	return err;
+ }
+ 
+ /* gadget function get_alt callback */
+@@ -1467,12 +1519,17 @@ static void f_midi2_disable(struct usb_function *fn)
+ 
+ 	midi2->operation_mode = MIDI_OP_MODE_UNSET;
+ 
++	if (!f_midi2_claim_state(midi2, F_MIDI2_STATE_DISABLE))
++		return;
++
+ 	f_midi2_usb_ep_disable(&midi2->midi1_ep_in);
+ 	f_midi2_usb_ep_disable(&midi2->midi1_ep_out);
+ 	for (i = 0; i < midi2->num_eps; i++) {
+ 		f_midi2_usb_ep_disable(&midi2->midi2_eps[i].ep_in);
+ 		f_midi2_usb_ep_disable(&midi2->midi2_eps[i].ep_out);
+ 	}
++
++	f_midi2_release_busy_state(midi2, F_MIDI2_STATE_DISABLE);
+ }
+ 
+ /*
+@@ -1982,7 +2039,8 @@ static int f_midi2_bind(struct usb_configuration *c, struct usb_function *f)
+ 
+ 	midi2->gadget = cdev->gadget;
+ 	midi2->operation_mode = MIDI_OP_MODE_UNSET;
+-
++	/* until this moment, midi2 don't have any state */
++	WRITE_ONCE(midi2->state, F_MIDI2_STATE_UNSET);
+ 	status = f_midi2_create_card(midi2);
+ 	if (status < 0)
+ 		goto fail_register;
+@@ -2078,6 +2136,7 @@ static int f_midi2_bind(struct usb_configuration *c, struct usb_function *f)
+ 	}
+ 	f_midi2_free_usb_configs(&config);
+ 
++	f_midi2_release_busy_state(midi2, F_MIDI2_STATE_UNSET);
+ 	mutex_unlock(&f_midi2_desc_mutex);
+ 	return 0;
+ 
+@@ -2098,6 +2157,9 @@ static void f_midi2_unbind(struct usb_configuration *c, struct usb_function *f)
+ 	struct f_midi2 *midi2 = func_to_midi2(f);
+ 	int i;
+ 
++	if (!f_midi2_claim_state(midi2, F_MIDI2_STATE_UNBIND))
++		return;
++
+ 	f_midi2_free_card(midi2);
+ 
+ 	f_midi2_free_ep(&midi2->midi1_ep_in);
+@@ -2108,6 +2170,7 @@ static void f_midi2_unbind(struct usb_configuration *c, struct usb_function *f)
+ 	}
+ 
+ 	usb_free_all_descriptors(f);
++	f_midi2_release_busy_state(midi2, F_MIDI2_STATE_UNBIND);
+ }
+ 
+ /*
+-- 
+2.54.0
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
