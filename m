@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798364829;
-	b=PMAyfdQfZ3+u0wmhdSXJu0yTHqODzkBuui4UpdU13FXnXX6Pqw2Sy0vaf7W5UzjAQYYX
-	 RR68n39x/YD8wiZpsaVTrdmirSbh1T6rFBIEBAlBnif1ZVbYhKrAcAK8weVEVWTqqjdL7
-	 rVuebwbVYMl/ZwyUTD0tECP8YVviF4embz4BTIPr21PHHNo0c1IT6Oq/WKX7d8tiXo+eb
-	 wThlEbfaR/Dx0YP5BIOd+w6CbPhmPIZNLXbHsc3mZ+b6ZBt5CFWQD5nGeGMzmD4tMH4H5
-	 PpsXNcr69wjfVagai/PGh5BgSQr0Yaee2xurF2fgtgA49VA6Ax9jTk51tKyvfrNMPSQ==
+	t=1798373966;
+	b=XjGMGkS0dxJKRJYZqom57NyXmvLJbdfPYjy844oUc9ClR35qEEvfutLVrakyBN/Mrgsg
+	 eP2Nc6rjYqbgzYymJxJt0V8hjfm6mqlUXyinOZlfjud8kr5Yigzpr0qFANwBzcZme7SJh
+	 SCqGW4YT0shYQWLQAxxBO4KwuhpgczKoC1Q5c/zAlsPjTtVhaGC2x7zQctaU8CQcnSnd+
+	 va6yfvr8ma3oq/LB5nJzSZLs0A0tuSskx4/Fmhdfe8WstsYV/f7A4m3D9cAyUJRJn2gud
+	 nhjHrNhoeq0PGgLXl/WozbpH1mRJrF3dxCHhc2Vfhk8fUoFGE/0UAP2fiYunpeSx7DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798364829;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=O1AmGL8F3bLSTpd+/BaOzpM3OcaJVvRvS/KioUSjtuo=;
-	b=SQ/l/XqsUaWdYGXnFBKfm9PZwDsyISkF5x0rAw4UTbZkbot+nsXlMV4lrTN4iq7tW4Sf
-	 Jl1Skbj+//mGdH3aSoYH1uD4wXE8/xaSPzd6gquFitRJ2JfoQLFauv7r1JACtOCIGBrkj
-	 vMi66uU4WEurA9nj9P1cXspoK8pht0foUPnTj+vLvI4iJEmK49zWHeo6TAIli0LVLLOXO
-	 FOaSYZq+/5sc/qpy6Cz9MBxjoUqdumPjtvzs82curPqbpq7kGiWeA9wvgayO9gYf8ygMP
-	 dvWtnOFFQoNjexpL1jegKgZttsSjsyTeZ1OMdLnFb0CWk+VEd4+bixpPVl60sYAIHrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798373966;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=PpvKSMpHCT8H3Djob9H5pW3a8roEYlkY4KDsg/o6Xho=;
+	b=HgN4BdXyqxE7szKmyVbJ7xbvAOz0By7RlhQ9yhhZycspMmJnY1Yyoi2ZEYN7dp+ahfhB
+	 RWFy8YwFPOVyAB+gePoCplE7QBFdUGJ7jKlzHOYer3laj6Kvt2zsPuzGePpgfvUJnXx7u
+	 ICy3K920HHETZmxMgASoBBwBpwVD+abLiZ8deMdXWi5ePIu8+zc0BldxYumtOTtJeC59p
+	 8ZFtJ8zV0WTDUqSorEOTWi0dT2HJ9tSLVuMuvrtQbc29sZp4g3AaxiNOmnYt3hb5lEGZ+
+	 fT70/5EGmOTlmTD/WYgCsgo1Q8YpmFaZuIsNXx6ScxSfmgPqWcZg6dp32cjY9Y7SUbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKDFQkT+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34469606A31A
-	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 09:47:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKDFQkT+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D1411F000D9;
-	Sun, 27 Dec 2026 09:47:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798364828;
-	bh=O1AmGL8F3bLSTpd+/BaOzpM3OcaJVvRvS/KioUSjtuo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eKDFQkT+Rf7zKZ5qJouMxyaf1ZQ+ku98UiXj4pGjMiJyQ7HhcSMDx03DISNWITIbH
-	 lL0yWVxUG5SiSxkK81oUtwmeiaTHwYQIfv4GjQ4HW+I5roolv7NtjG1tYvkq7bfx4S
-	 j6zQJBsh4/K7NcHZq+W96CvYuRemmUp+XpbtaHIjR7Na40uP61CNZJwfHocjh04gxa
-	 FN2p9X4Mm9VUhO2FnQHRnBeFYQ+Vd+VOGFQMePJppaCjfhyF5OVritIn0HcxsjoiIg
-	 kK445kzBDzdmY2M8agyDvh2XTazOG5/G6kr3hig0cOy5nkuSqL8mq8hWhh4ROHP9iZ
-	 YP/2r8Hsb2cGA==
-Message-ID: <sashiko-outbox-289512@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: serial: kobil_sct: wait for write URB completion
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Taiqi Ding" <yinshibai114@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179836402887.4604.10131501095307658037@gmail.com>
-References: <179836402887.4604.10131501095307658037@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD7F606A31F
+	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 12:19:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BD7F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-586686806a8so5508233b6e.3
+        for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 04:19:26 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798373965; x=1798978765;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PpvKSMpHCT8H3Djob9H5pW3a8roEYlkY4KDsg/o6Xho=;
+        b=tsRZiBz5QRpfOfC4l/mnO9ytruJzjDT6iKzxqEIQH1yIeVtrr+FLVaGw0bCiVnd5gz
+         y9d7XXKysEhFVmYnVwv8kN55JWZ/igqpn761QZqWb1iDnXpq57beIE0PqMsJnnEH4RPF
+         +eitKH8XBCMcR9EVY3qS1juELiDP6xS54W1GgnwaeOf4uvMZg++g8KA647rTiWkvLqnI
+         01T2JGm7wHaoADOqrOKMgjt0363pwDvVjq4sXpmXDGY7tZeu/MlU/UoP72lFGI0bgggh
+         YbK7OvlvhrQY3aKOExWwNsupbKlpCi+0/5fkdvasIspQKSmOFjrxWqpQ+X0KUb2YIqVm
+         wqpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSGXYWUvNjmFz/rFUN7GrIQiBhap19w2razUHAdY0PxtY5meU9bpZYlxBIraNL6CRVTWigDy2Vxrk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyF4x7rM03XuYC+MGIg5ZP5vl/b4pyLlM5XzJUZEWwYySWIBwa
+	WYp/FRT4/C7EHPVpjvlXtEDpfCs/4k9vCvNeCEgJuKN8ygiL7HvJmuTAFjZ7Ed8sMfiUBZvK/7I
+	/SC/UFikMFXVCJ+GTqKDiojUyJwxhRzlScdGPOiOjEjOTNJHnZUUc7PmGAVQ=
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,198 +58,128 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 09:47:08 +0000
+X-Received: by 2002:a05:6808:c121:b0:4a1:296:adec with SMTP id
+ 5614622812f47-5899c4c0214mr15253612b6e.15.1798373965291; Sun, 27 Dec 2026
+ 04:19:25 -0800 (PST)
+Date: Sun, 27 Dec 2026 04:19:25 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b31024d.be6d0952.1f44bd.000d.GAE@google.com>
+Subject: [syzbot] [usb?] WARNING in kobil_write/usb_submit_urb
+From: syzbot <syzbot+63c3cbd608ca52f1909d@syzkaller.appspotmail.com>
+To: gregkh@linuxfoundation.org, johan@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-usb@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] USB: serial: kobil_sct: unconditional sleeping in kobil_write()
-- [High] USB: serial: kobil_sct: UAF and active mutex_destroy() in
-  kobil_port_remove()
-- [Medium] USB: serial: kobil_sct: close race and incomplete error
-  filter restart URBs
-- [Medium] USB: serial: kobil_sct: per-chunk uninterruptible timeout
-  stalls kobil_write()
---
+Hello,
 
-commit e70e362cdd92c90778562b695d7b992a58631b48
-Author: Taiqi Ding <yinshibai114@gmail.com>
+syzbot found the following issue on:
 
-USB: serial: kobil_sct: wait for write URB completion
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=17203a87580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=e5f22949337dd194
+dashboard link: https://syzkaller.appspot.com/bug?extid=63c3cbd608ca52f1909d
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1761ea87580000
 
-This patch serializes kobil_write() with a per-port mutex and waits for
-each interrupt OUT URB to complete via a completion signaled from
-kobil_write_int_callback().
+AI-generated root cause summary:
+In drivers/usb/serial/kobil_sct.c, kobil_write() repeatedly reuses and
+asynchronously submits a single port->interrupt_out_urb (and
+port->interrupt_out_buffer) without any completion tracking, busy flag, or wait
+synchronization, while kobil_write_int_callback() is an empty stub. It only
+sleeps for a fixed msleep(24) between multi-packet chunks and returns
+immediately after submitting the final chunk, ignoring usb_submit_urb() return
+values. If the previous URB is still active (e.g., due to a slow/NAKing USB
+device, bInterval > 24 ms, consecutive write() calls, or a wMaxPacketSize == 0
+endpoint causing an infinite loop), kobil_write() overwrites the active transfer
+buffer and transfer_buffer_length and resubmits port->interrupt_out_urb,
+triggering the WARN_ONCE at drivers/usb/core/urb.c:387 or racing with
+__usb_hcd_giveback_urb().
 
-> diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sc=
-t.c
-> index 4a622cf8e6aed..568039571b382 100644
-> --- a/drivers/usb/serial/kobil_sct.c
-> +++ b/drivers/usb/serial/kobil_sct.c
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=63c3cbd608ca52f1909d
 
-[ ... ]
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+63c3cbd608ca52f1909d@syzkaller.appspotmail.com
 
-> @@ -161,6 +168,7 @@ static void kobil_port_remove(struct usb_serial_port =
-*port)
->  	struct kobil_private *priv;
-> =20
->  	priv =3D usb_get_serial_port_data(port);
-> +	mutex_destroy(&priv->write_lock);
->  	kfree(priv);
->  }
+------------[ cut here ]------------
+URB ffff888053327800 submitted while active
+WARNING: drivers/usb/core/urb.c:387 at usb_submit_urb+0x79/0x18b0 drivers/usb/core/urb.c:387, CPU#0: syz-executor915/5673
+Modules linked in:
+CPU: 0 UID: 0 PID: 5673 Comm: syz-executor915 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:usb_submit_urb+0x7c/0x18b0 drivers/usb/core/urb.c:387
+Code: 4c 89 f0 48 c1 e8 03 80 3c 28 00 74 08 4c 89 f7 e8 89 69 ae fa 49 83 3e 00 74 40 e8 2e 80 21 fa 48 8d 3d 07 51 45 0a 48 89 de <67> 48 0f b9 3a b8 f0 ff ff ff eb 11 e8 13 80 21 fa eb 05 e8 0c 80
+RSP: 0018:ffffc9000cbb78e8 EFLAGS: 00010293
+RAX: ffff88801d5b4b80 RBX: ffff888053327800 RCX: 0000000000000000
+RDX: 0000000000000002 RSI: ffff888053327800 RDI: ffffffff91ee7610
+RBP: dffffc0000000000 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed1001fe9e85 R12: ffff88804e192400
+R13: dffffc0000000000 R14: ffff888053327808 R15: 0000000000000820
+FS:  000055557db20400(0000) GS:ffff88808a724000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ffff1812ff8 CR3: 00000000507ae000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ kobil_write+0x547/0xbe0 drivers/usb/serial/kobil_sct.c:314
+ serial_write+0x117/0x220 drivers/usb/serial/usb-serial.c:371
+ n_tty_write+0x5dc/0x1230 drivers/tty/n_tty.c:2388
+ iterate_tty_write drivers/tty/tty_io.c:1008 [inline]
+ file_tty_write+0x50d/0xa20 drivers/tty/tty_io.c:1056
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x612/0xba0 fs/read_write.c:672
+ ksys_write+0x150/0x270 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f51521efcde
+Code: 08 0f 85 f5 e2 ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 90 41 57 41 56 4d 89 c6 41 55 4d 89 cd 41 54 55 53 48 83 ec 08
+RSP: 002b:00007fffceb58408 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 000055557db20400 RCX: 00007f51521efcde
+RDX: 0000000000000003 RSI: 00007fffceb58485 RDI: 0000000000000004
+RBP: 0000000000000004 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007fffceb58485
+R13: 0000000000000063 R14: 00007f5152236948 R15: 0000000000000003
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	4c 89 f0             	mov    %r14,%rax
+   3:	48 c1 e8 03          	shr    $0x3,%rax
+   7:	80 3c 28 00          	cmpb   $0x0,(%rax,%rbp,1)
+   b:	74 08                	je     0x15
+   d:	4c 89 f7             	mov    %r14,%rdi
+  10:	e8 89 69 ae fa       	call   0xfaae699e
+  15:	49 83 3e 00          	cmpq   $0x0,(%r14)
+  19:	74 40                	je     0x5b
+  1b:	e8 2e 80 21 fa       	call   0xfa21804e
+  20:	48 8d 3d 07 51 45 0a 	lea    0xa455107(%rip),%rdi        # 0xa45512e
+  27:	48 89 de             	mov    %rbx,%rsi
+* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
+  2f:	b8 f0 ff ff ff       	mov    $0xfffffff0,%eax
+  34:	eb 11                	jmp    0x47
+  36:	e8 13 80 21 fa       	call   0xfa21804e
+  3b:	eb 05                	jmp    0x42
+  3d:	e8                   	.byte 0xe8
+  3e:	0c 80                	or     $0x80,%al
 
-[Severity: High]
-Can kobil_port_remove() destroy priv->write_lock and free priv while
-kobil_write() is still running?
 
-During tty_release(), tty_port_close() clears port->tty via
-tty_port_tty_set(port, NULL) before tty_ldisc_release() detaches the
-line discipline.  If an ldisc writer such as flush_to_ldisc() is inside
-kobil_write() during that window, usb_serial_disconnect() sees
-port->tty =3D=3D NULL in tty_port_tty_vhangup() and proceeds directly to
-port removal without draining kobil_write():
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-CPU0                                CPU1
-flush_to_ldisc()
-  ... -> kobil_write()
-    mutex_lock(&priv->write_lock)
-    wait_for_completion_timeout(...)
-                                    usb_serial_disconnect()
-                                      tty_port_tty_vhangup()
-                                      usb_serial_port_poison_urbs()
-                                      device_del(&port->dev)
-                                        kobil_port_remove()
-                                          mutex_destroy(&priv->write_lock)
-                                          kfree(priv)
-    priv->filled =3D 0;  <-- use-after-free
-    mutex_unlock(&priv->write_lock)
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
-This destroys an actively held mutex and causes a use-after-free on priv
-when kobil_write() wakes up and unlocks priv->write_lock.
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-[ ... ]
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-> @@ -280,9 +293,12 @@ static int kobil_write(struct tty_struct *tty, struc=
-t usb_serial_port *port,
-> =20
->  	priv =3D usb_get_serial_port_data(port);
-> =20
-> +	mutex_lock(&priv->write_lock);
-> +
->  	if (count > (KOBIL_BUF_LENGTH - priv->filled)) {
->  		dev_dbg(&port->dev, "%s - Error: write request bigger than buffer size=
-\n", __func__);
-> -		return -ENOMEM;
-> +		result =3D -ENOMEM;
-> +		goto out_unlock;
->  	}
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-[Severity: High]
-Can kobil_write() safely take a mutex and sleep unconditionally?
-
-tty_operations->write is documented in include/linux/tty_driver.h as not
-allowed to sleep, and in-tree callers invoke it in atomic context (for
-example gsmld_write() under spin_lock_irqsave() and ppp_async_push()
-under spin_lock_bh()).  Although kobil_write() already had conditional
-usb_kill_urb() and msleep(24) calls, taking priv->write_lock here (and
-waiting in wait_for_completion_timeout() below) makes every non-zero
-write sleep across all device models, triggering scheduling-while-atomic
-warnings and lockdep wait-type violations.
-
-When the port is used as a USB serial console via usb_console_write(),
-any printk or dev_dbg() firing while priv->write_lock is held also
-re-enters kobil_write() on the same CPU and self-deadlocks.
-
-[ ... ]
-
-> @@ -311,9 +327,27 @@ static int kobil_write(struct tty_struct *tty, struc=
-t usb_serial_port *port,
->  			port->interrupt_out_urb->transfer_buffer_length =3D length;
-> =20
->  			priv->cur_pos =3D priv->cur_pos + length;
-> +			reinit_completion(&priv->write_done);
->  			result =3D usb_submit_urb(port->interrupt_out_urb,
->  					GFP_ATOMIC);
->  			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, re=
-sult);
-> +			if (result) {
-> +				err =3D result;
-> +				break;
-> +			}
-> +			if (!wait_for_completion_timeout(&priv->write_done,
-> +							 msecs_to_jiffies(KOBIL_TIMEOUT))) {
-> +				usb_kill_urb(port->interrupt_out_urb);
-> +				dev_dbg(&port->dev, "%s - Write URB timed out\n", __func__);
-> +				err =3D -ETIMEDOUT;
-> +				break;
-> +			}
-
-[Severity: Medium]
-Should the timeout bound the entire APDU transfer rather than each chunk?
-
-setup_port_interrupt_out() sets port->interrupt_out_size directly from
-usb_endpoint_maxp() with no minimum size check.  With wMaxPacketSize of
-1 and a full 300-byte APDU, applying KOBIL_TIMEOUT (500 ms) per chunk in
-uninterruptible wait_for_completion_timeout() lets a slow device stall a
-single kobil_write() for up to ~157 s while holding priv->write_lock and
-tty->atomic_write_lock.  Any concurrent writer blocked on
-priv->write_lock (such as flush_to_ldisc()) then sleeps continuously
-past the 120 s hung-task threshold.
-
-On normal 8-byte endpoints, waiting for URB completion before msleep(24)
-also serializes the bInterval polling period with the 24 ms delay on
-every chunk instead of overlapping them.
-
-[ ... ]
-
-> @@ -324,14 +358,19 @@ static int kobil_write(struct tty_struct *tty, stru=
-ct usb_serial_port *port,
->  		priv->cur_pos =3D 0;
-> =20
->  		/* start reading (except TWIN and KAAN SIM) */
-> -		if (priv->device_type =3D=3D KOBIL_ADAPTER_B_PRODUCT_ID ||
-> -				priv->device_type =3D=3D KOBIL_ADAPTER_K_PRODUCT_ID) {
-> +		if ((priv->device_type =3D=3D KOBIL_ADAPTER_B_PRODUCT_ID ||
-> +		     priv->device_type =3D=3D KOBIL_ADAPTER_K_PRODUCT_ID) &&
-> +		    err !=3D -ENOENT && err !=3D -ECONNRESET && err !=3D -ESHUTDOWN) {
->  			result =3D usb_submit_urb(port->interrupt_in_urb,
->  					GFP_ATOMIC);
->  			dev_dbg(&port->dev, "%s - Send read URB returns: %i\n", __func__, res=
-ult);
->  		}
->  	}
-
-[Severity: Medium]
-Can port->interrupt_in_urb still be restarted after kobil_close() or
-disconnect?
-
-This filter misses -EPERM (returned by usb_submit_urb() while
-urb->reject is set during usb_kill_urb() or after
-usb_serial_port_poison_urbs()), -ENODEV, -EHOSTUNREACH, and -ETIMEDOUT
-when a timeout races with unlink.  In addition, kobil_close() does not
-synchronize with priv->write_lock or track closed state, so an ldisc
-writer running during tty_release() before tty_ldisc_release() can race
-with close:
-
-CPU0                                CPU1
-tty_release()
-  serial_close() -> kobil_close()
-    usb_kill_urb(interrupt_out_urb)
-                                    kobil_write()
-                                      usb_submit_urb(interrupt_out_urb)
-                                        /* fails with -EPERM */
-    usb_kill_urb(interrupt_in_urb)
-  usb_autopm_put_interface(...)
-                                      /* err =3D=3D -EPERM passes filter */
-                                      usb_submit_urb(interrupt_in_urb)
-                                        <-- active URB on closed port
-
-The same post-close submission happens when a writer finishes with
-err =3D=3D 0 or is queued on priv->write_lock while kobil_close() returns.
-Because kobil_read_int_callback() continuously resubmits
-port->interrupt_in_urb, it stays active without a runtime PM reference,
-and the next kobil_open() on KOBIL_ADAPTER_B_PRODUCT_ID triggers the
-active-URB warning in usb_submit_urb().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179836402887.4604.1=
-0131501095307658037@gmail.com?part=3D1
+If you want to undo deduplication, reply with:
+#syz undup
