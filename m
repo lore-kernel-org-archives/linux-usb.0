@@ -1,58 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798396586;
-	b=Si3l7H7pAOYVV04Kj51GySTiHLhVNXHYDu3IXpNkCGrnxAyLJLzimr6dpKSfqVmyn9+d
-	 9AEb9vnx+u+GBAU5ZBZX5jfMRxQQIM+/5nCgdJN3SRHPxeZOlodWClRJAWrzj6cn0RzoT
-	 7yvkbPVRdZE0+/BmwLvlrA2if0f0qgrQfz/YZY8QzNk8PizTg0k7QeiGZiLOpgBlj5ZZq
-	 TPvO8F576XfV9OR7H+AE7KrF2MiyREDS+Tj39pZP7P63rlnz/JxEi1wlsa54481r959ga
-	 rIjv811PFbMAVppdV3HBSpjX7z0UrBnXGzOjbt2TjM+OR3IQ09c9mOqdsiGWcZ2BqkQ==
+	t=1798406908;
+	b=QzRh8f+QCxoxFO0E4Fdo9TenTufq+eeAYfTlyJ8Ldu2AoJEeXw+7Xt6xzF6teiCgubTK
+	 vZl0uQtI2DDJFqIRRvLjdDkPE+/CDos+vEfKPWLSyYTzCOTd1ardGIHhTaHM14jTQV1yH
+	 NQNMMmJ92z2y0m/yoaOJL1Nyp2/DKtEpurM8OP+7st3vj+nribEha98E9k4kD0HLK2L4G
+	 V05ya0yYl6bSfD5MhOz+WC3S6Cz098vKtbpLOTaGx+6jVhJ0rJ7OKRW3nrcKqG6/gg12T
+	 q1pKfaFDnywVTcPhlccM7PLQyoDZD/Q99DxfVbZhg6JaxU20u5LBK7Ky/yr059YdcDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798396586;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eLzLycHoUINxQaYdpcEk0s7FKlwUktb8UIHnb7XbIvo=;
-	b=ecQA7hA+6dNZfzLgjIg0KFUcM3K/koNPCzdUuGNLcsivzM0no76Tqq2O/cGdpR8aDl/d
-	 yC1sJphO7aphaMsIsjpy2Ygx5pvGZemlY5hMSrTlJjVxD/aonK+SNsEnxgHKYKLMPeGWh
-	 mdA5TmozN/hVOiLWsKNIwLeZM7KXoS4/1X+Mk9eXLreEBzPCMLOumrXHMpY2Sj3M7emhs
-	 lAGKg4efSRf6Rv3t6HWWI5BqzHeTVYS+UxN+hVRvBQmnqiA1DQ82DCO/rKd/QrkA8EZIJ
-	 DVeXvELA4jw0VbdIJV2JndrrVAr2yvqphN/VCbVV9xPgLht9tyHXyuOGn99xSb2VOww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798406908;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=tia4EOa9yctKAVq+YfoaDAqGFYb807RlUMe+goDYy7Q=;
+	b=ZbzgckfFrmL9BVmJIkefh0haBFifZvOT26CwrlWAgnZpbI3TnlTJIzS/nQJ9uKs01m9u
+	 asDGL3s6AfxKw1/6ps7LbL0zAK+rJyRsQq2fugLS25fHaLq0fq/rtmG4HHRs68v8xPqRr
+	 qLL+lwbs0D3pT4eV8e/v5pYF/JlCbaRU6Y1oZS3v2cq7xfQX73KWen+FI1AY6uhXm5vE8
+	 XDRiHUAA9wR01FebOSkPMv/TfY4gYub5h0Zmz8+gM+FyfpYg8WgzhSiTjw41XUwm/x/2M
+	 3kzRXWQU37MLWixJd6z+KQnHyrk8kfH2CRZxTrmD/SXIT3fP7TkE8EzlO/+GW9DHIKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT4MR2hs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GhjbtGyp;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71167606A31A
-	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 18:36:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B50606A32A
+	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 21:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B50606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT4MR2hs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E13FF1F000DA;
-	Sun, 27 Dec 2026 18:36:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798396586;
-	bh=eLzLycHoUINxQaYdpcEk0s7FKlwUktb8UIHnb7XbIvo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kT4MR2hs6yoZNI2vL1oVWx1emIR5qBMmomIa7JAt/umjaTbTryS2yoSjK+DXp6bH3
-	 AFeITBr2+yKecIdx+zPXlT3+kCxTLZZ5xpYnanAGqtDMjsYuac6XadE9Ey1Qh7cN9a
-	 UAlSovSzYIrBWZX/gjJ/CPaABa1NjjYBVdnywPtWeMYj5QTnwM8Z4u6HwDbL3ELTaw
-	 EHHbUISCB89FC1uIsfchRQe3QkS3hixCeWA/5KP7Cr/fewTbPXNf5Wyg+9OvRCLsru
-	 kX90Zsox/IQXL62kqpWk/YoXkrVeEWGujmSctpP9iAhZ6U+vKYKp2QkMkc1Q69YaT0
-	 lKfRROQwQdzJA==
-Message-ID: <sashiko-outbox-289750@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/2] usb: dwc3: gadget: linearize SG requests that
- exceed the TRB cache
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Faisal Hassan" <faisal.hassan@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261227182300.1387428-3-faisal.hassan@oss.qualcomm.com>
-References: <20261222142438.3231920-1-faisal.hassan@oss.qualcomm.com>
- <20261227182300.1387428-1-faisal.hassan@oss.qualcomm.com>
- <20261227182300.1387428-3-faisal.hassan@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GhjbtGyp
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387486ad5abso8848809eec.0
+        for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 13:28:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798406906; x=1799011706; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tia4EOa9yctKAVq+YfoaDAqGFYb807RlUMe+goDYy7Q=;
+        b=GhjbtGypEZAUgpGIY0n/gHSEHbn52UVfk2EVv4nCpsnnA9GvbDc1V5PvdrUxJcXI0q
+         WvIAfe81WUI5a0PyUizfD8IwxRupEyiAkhMqlD/qSwdbb4/9chLJ/OlvvbmntiU4IYD1
+         SqRa13mS5uJmES9tpfOV7/0Zs2K3HL+VwtYT5zvD6f++Zd/W7iXSVltav1U037cJmtDn
+         72HGagFNgJ6DyyrIS+xDQsFRKc+Tfyds22dW4Zpd84caoEYJ/POryQAtmocyODtG2Gjq
+         n76nLSbkydbU3zsVdab97bQKiLZCM0U9Z6ZibkOO5BqbsgoSeHE2wyl+xrx/Dzif2kM9
+         L6Ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798406906; x=1799011706;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tia4EOa9yctKAVq+YfoaDAqGFYb807RlUMe+goDYy7Q=;
+        b=e/qi8IwwSDnWnQm91SvbKJQcP5wWguFPeAOQ43qvqZ9NCpBEntffeP8b1WDvH77hz8
+         1H3ZLWs6+xs1pLPhqKnzS5U5eI9NLBrVE96+fwPp963NPUD9FGgZMIl0v/ukiGQfpk85
+         yTADXwKkpaohHW3l7a88zbphQw27Lh/CVsD34LPez9ih7MMoGHUr8sKCXpGtyR0qEICz
+         K4Xn0bZIKbPOLd0ldcfcmXab0pxPpZSc6mtOvdpTopfjJusBAD2qR16sNRnxHYAbCPeQ
+         ji7Il45V6iXK7WI73in7AqrY2Yu1b4Vq0P7TWUhiZ/gH+WQqurbYRuPWTZ1AoImYHCEf
+         fI0Q==
+X-Gm-Message-State: AB4q+uHXkDSX9Q/6DnoAtOKZEiwzEbKTf37XrBm1bI1Xe524qplnKbRq
+	AgU9nEZxgwfaG7O6tZfTJUFkWCCXnHqFjzy7Ou+yV+4zhcMcH7grz8aC
+X-Gm-Gg: AZFdTZdg4lvSkFx2aLjq/k/tTwaRD7O6zlkRex4Kcirk2b7GmOZbwaE60RdJYXCzgTe
+	/fnauT0xGxn7YPo2Tf/TaVCYOxlj94P0c+ZRp3llybkUNdhhXts7K+DbaUG9664OxrnWFmwE3vz
+	FB33Mf921+zb8G9MLfy1ebp4LN3Zk9pnJaaJttnLWMd5x0ds5L3U2zNiU+xzOvi7yt7yrfZyvwH
+	EsvWknE6YAvtD5PpfBlRjdFmga7eYL68euI2OtVCy6WPd/GGklqC61pAEL1kFCHs0ZT+EFDEXF9
+	MNNGqtayXwbn0uGBJWjPykXkxQkrGKDxzMV5IS6w/la6zGN7D6T8t78NtwI2o+BvkTeAwdSCMXl
+	uWLSn/sVGk8gcuL14LqcYYOPT+ar+dGImDw6N6BgfgDIa8jahplZhVo9beQmgh46+bMKQPCexgt
+	KZiJurPGKt+oj5BGdn+ITi2yfsnxe+B3XiDQ1Vn63lKrFdvhLj1svPtAfRKMiGevsSecu3YetMb
+	lUvz91AkpgTQhsH724MrYs50Bd/jTmkt1Cw1EBfyn5Q7orK9A5Fr8DZc7b+TFByV75dzZAVUIjd
+	GVVIwIV7NbdEI//zZrH0SlLGMftj2sk1GJOLCWVa1CtuvITCAh6nNkALaE1WgllQJNBhQxccE+e
+	1CtGngh4rUbcovk+W2YYOASy+Fyzxjg==
+X-Received: by 2002:a05:7300:30c7:b0:387:2fe5:907b with SMTP id 5a478bee46e88-38b2783196amr26468434eec.21.1798406906234;
+        Sun, 27 Dec 2026 13:28:26 -0800 (PST)
+Received: from tofu.. ([2407:8700:0:53ab:228a:43c4:3cad:b7aa])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm34097897eec.22.2026.12.27.13.28.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 13:28:25 -0800 (PST)
+From: Alan Almeida <alan241093@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] USB: cdc-acm: send ZLP to Uno R3 clones with a fake 16U2
+Date: Mon, 28 Dec 2026 02:58:08 +0530
+Message-ID: <20261227212808.836130-1-alan241093@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,138 +94,46 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 18:36:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: dwc3: missing unwind on __dwc3_gadget_start_isoc() error
-  in ep queue
-- [Medium] usb: dwc3: bounce alloc, SG copy, and kfree held under
-  controller dwc->lock
---
+Some Arduino Uno R3 clones have a USB chip that is marked ATmega16U2 but
+is a different part with its own firmware. It uses the VID and PID of the
+genuine board (2341:0043).
 
-commit fc9fe7a666e0b8a4d5186856036199acc490bafb
-Author: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+Its firmware passes data from the host on only after a short packet or
+after 1024 bytes. A write whose length is a multiple of 64 bytes gets
+stuck until a shorter one follows.
 
-usb: dwc3: gadget: linearize SG requests that exceed the TRB cache
+Set SEND_ZERO_PACKET for it, so that such writes end with a zero-length
+packet. Match on bcdDevice, which is 1.00 on the clone and 0.01 in the
+genuine firmware. The entry has to be above the generic ACM entries,
+because the first match is used.
 
-This commit inspects scatter-gather IN requests when they are queued and
-copies requests that would exceed the controller's per-packet TRB cache
-limit into a single linear bounce buffer, restoring the original request
-fields on completion.
+This does not help with another bug of the chip: it stops accepting data
+when a single write is longer than 1024 bytes by a full packet or more.
 
-> diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-> index fd6786345ae99..a80065d33c106 100644
-> --- a/drivers/usb/dwc3/gadget.c
-> +++ b/drivers/usb/dwc3/gadget.c
+Tested with v7.0 on such a clone (marked MEGA16U2 2248 PH M3E28Q): 64 byte
+writes to the Uno bootloader get 32 of 32 replies in three runs, and none
+without this change until a shorter write follows.
 
-[ ... ]
+Link: https://github.com/iwtga/uno-r3-fake-16u2
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Alan Almeida <alan241093@gmail.com>
+---
+ drivers/usb/class/cdc-acm.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-> @@ -1503,6 +1517,126 @@ static int dwc3_prepare_last_sg(struct dwc3_ep *d=
-ep,
->  	return num_trbs;
->  }
-
-[ ... ]
-
-> +static int dwc3_gadget_linearize_sg_request(struct dwc3_ep *dep,
-> +		struct dwc3_request *req)
-> +{
-> +	void *buf;
-> +	size_t copied;
-> +
-> +	if (!dwc3_gadget_sg_exceeds_trb_cache(dep, req))
-> +		return 0;
-> +
-> +	/* The linear request is queued as a single TRB. */
-> +	if (req->request.length > DWC3_TRB_SIZE_MASK)
-> +		return -EMSGSIZE;
-> +
-> +	buf =3D kmalloc(req->request.length, GFP_ATOMIC | __GFP_NOWARN);
-> +	if (!buf)
-> +		return -ENOMEM;
-> +
-> +	copied =3D sg_pcopy_to_buffer(req->request.sg, req->request.num_sgs,
-> +			buf, req->request.length, 0);
-
-[Severity: Medium]
-Does this hold controller-wide dwc->lock with IRQs disabled across the SG
-scan, bounce allocation, payload copy, and completion kfree()?
-
-dwc3_gadget_ep_queue() acquires spin_lock_irqsave(&dwc->lock, flags) across
-__dwc3_gadget_ep_queue().  As a result, dwc3_gadget_sg_exceeds_trb_cache()
-walks the SG list with a runtime modulo (len %=3D maxp) on every healthy
-multi-page IN SG transfer above max_trbs, and
-dwc3_gadget_linearize_sg_request() runs a potentially high-order kmalloc()
-and full-request sg_pcopy_to_buffer() under dwc->lock.
-
-On completion, dwc3_gadget_del_and_unmap_request() also runs kfree() via
-dwc3_gadget_restore_sg_trb_cache_buf() before dwc3_gadget_giveback() drops
-dwc->lock.  Because dwc->lock is shared with dwc3_thread_interrupt() and
-every other endpoint on the controller, this adds IRQ-off latency and can
-stall event handling and unrelated endpoints such as EP0 or isochronous
-streams.
-
-Moving the scan, allocation, and copy outside dwc->lock (with rollback if
-queue checks fail, similar to how usb_hcd_submit_urb() handles
-XHCI_SG_TRB_CACHE_SIZE_QUIRK outside xhci->lock) and deferring kfree() until
-after spin_unlock(&dwc->lock) in dwc3_gadget_giveback() would avoid this
-contention.
-
-[ ... ]
-
-> @@ -2040,6 +2175,10 @@ static int __dwc3_gadget_ep_queue(struct dwc3_ep *=
-dep, struct dwc3_request *req)
->  				dep->name, &req->request))
->  		return -EINVAL;
-> =20
-> +	ret =3D dwc3_gadget_linearize_sg_request(dep, req);
-> +	if (ret)
-> +		return ret;
-> +
->  	pm_runtime_get(dwc->dev);
-> =20
->  	req->request.actual	=3D 0;
-
-[Severity: Medium]
-Can this leak the bounce buffer or leave req->request mutated when starting
-an isochronous transfer fails?
-
-Later in __dwc3_gadget_ep_queue(), an unstarted isochronous endpoint with
-DWC3_EP_PENDING_REQUEST set returns the error from
-__dwc3_gadget_start_isoc() directly without unwinding linearization,
-pm_runtime_get(), or dep->pending_list insertion:
-
-drivers/usb/dwc3/gadget.c:__dwc3_gadget_ep_queue() {
-    ...
-	if (usb_endpoint_xfer_isoc(dep->endpoint.desc)) {
-		if (!(dep->flags & DWC3_EP_TRANSFER_STARTED)) {
-			if ((dep->flags & DWC3_EP_PENDING_REQUEST))
-				return __dwc3_gadget_start_isoc(dep);
-
-			return 0;
-		}
-	}
-    ...
-}
-
-If usb_gadget_map_request_by_dev() fails in dwc3_prepare_trbs() during
-__dwc3_gadget_start_isoc(), a negative error is returned to the caller while
-req remains on dep->pending_list with the bounce buffer installed.
-
-Callers such as ffs_epfile_io() immediately call usb_ep_free_request() on a
-non-zero return, which leaks the bounce buffer (dwc3_gadget_ep_free_request=
-()
-does not restore it) alongside the pre-existing pending_list use-after-free
-and pm_runtime_get() leak.  Callers such as uvcg_video_hw_submit() instead
-return req to a free list, where reusing req->buf can later cause
-dwc3_gadget_restore_sg_trb_cache_buf() to kfree() a caller-owned buffer on
-giveback.
-
-Ignoring the return value of __dwc3_gadget_start_isoc(dep) and returning 0,
-matching the __dwc3_gadget_kick_transfer(dep) path below it, would keep
-ownership with dwc3 so giveback always restores and frees the bounce buffer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227182300.1387=
-428-1-faisal.hassan@oss.qualcomm.com?part=3D2
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -2093,6 +2093,11 @@
+ 	{ USB_DEVICE_INTERFACE_CLASS(0x17ef, 0x6161, USB_CLASS_COMM),
+ 	  .driver_info = VENDOR_CLASS_DATA_IFACE | ALWAYS_POLL_CTRL },
+ 
++	/* Arduino Uno R3 clones with a fake ATmega16U2 (genuine: bcdDevice 0.01) */
++	{ USB_DEVICE_VER(0x2341, 0x0043, 0x0100, 0x0100),
++	.driver_info = SEND_ZERO_PACKET,
++	},
++
+ 	/* control interfaces without any protocol set */
+ 	{ USB_INTERFACE_INFO(USB_CLASS_COMM, USB_CDC_SUBCLASS_ACM,
+ 		USB_CDC_PROTO_NONE) },
