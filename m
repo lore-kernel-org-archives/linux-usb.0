@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798409641;
-	b=RI3oiFIOMuVD0UMdaVtEeYnqtadiXbPG62hN9pjgrk/qx5oeut/wqKN5uJTmexkFZY/V
-	 j+e7ViPu/hoDBn86ImYcsuU07SFjtu7sKc89edBSqRVaoRvGXi6xKudJdoyXdHNlwgI2D
-	 zAxut9PqVr/+gPyQ0ni+SW8YPjcSTOjPHrJw0vIgFzLKpjtDe3TQscbgTmC3LWEjLgpQR
-	 GYpTe16OE90jYMYfbj2bmk+eTpSZoNRDQSapPw/ByWR27gBRiIpSe8w97N4ssyd4DhQ10
-	 hhVbj9GA7ywVvGQEs883uveA4/FIjbqd52dnLZ+LbdwhH3v1KmYEyeAZaT9Q2jEk2BQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798409641;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=K9tMwnIsbdQBYvxpJm95xVBx5ch32Q6Jz3CfVVaFUDc=;
-	b=pdZToTWrRk55dRomFNOz9lcLAVq0e51eG6JWMxVfyIUj2wvE/M6rILA9m9G6C0NgGJA2
-	 kOfxXbeBUfVaBcaXtes+1UbXLinKTx+xdBwxGnQqjXS4fd0Xenr681Bj/TZPcd2QyEkNv
-	 OhgjMExSOxn+WZaNWQ+3PMyGTWSIzU41OmridIT1JM44mT8lcdrLVvmbDdsrw5Em09Fb9
-	 Xp7b0PnlwKnj77rmWk4WeWkKN8X5HFJSQmWjoYwiUZKWmeJ/YfoNH7maZBai0BLqo/D/z
-	 2AeBz+3bFNQjQtbV8QBjO84jBuMOOXYJeRL1Hc9zX2G7i4huNCvavY0UkeYQNmAMiWg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImxSjZNI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798409676;
+	b=nATBTor+I+9z/2dT6o1xN9SAtt+dxdKjFHb9WgvKMGIjjRtSUKbPJz4NS+ibHfptDS9g
+	 dpDoLsEWaZfptkEUuBXrYw21VC7YStYrJU6S1jEUlPq0LP+QsxCwWmDzxdWe0lgcRRcst
+	 Vcnr4mQt4J7QeOgsnLo567ARDma08Ssi0VTLQ7gwkhNFWiDqBUtzct7QFVE299ooqOHCI
+	 xErWftdYn3Nvm+S3m6tcxcZEUZ/EhaKniJcOVYnl9qzMMdHMPiG5gch8SPDU8cQAa+2Na
+	 INX+D58yFfddQvcS78xoIPQlsuD0GHZUuDh57EMY5UggcuDonfdRCOXoofNxW89PeCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798409676;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Op/WOY73ODwxbCv+mQIwqDo4LZwGKEEXrteaSRm1ov4=;
+	b=mjhtNNToIL6bsEprNmyL7hDfrPU4YLbjjDbJqEdCWSufR5PMa6KLZkh8U0aSSnGKTay+
+	 Qco4EAn4Qvbs3Ov0446idL1YOO9q8WQKQvrMvOFNUdHuWGJOYkNTcjop0xmivoSv9sG1x
+	 Mt2XnOMRJfaEvTCBKVIch83nsSj+P9jTZDpnuN2B7Xio50PhZF0aPzm+ypcWGDcPgV5Id
+	 yuLomftYQtciDdEbzIkj4lcZ3AEKNograrba1pBUWe9MnAQbPxhg+lLLYmMeUgkMXw4hb
+	 UX817E3lCrzDYyFfIX8cPE0ObmU8nTHnTe4y8rlyd/MziqL7rMFe3V79PYupaLo1mug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oqe9wbKV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41490606A32A
-	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 22:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41490606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D691E606A31F
+	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 22:14:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImxSjZNI
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-68226988f6cso2597545d50.2
-        for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 14:14:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798409640; cv=none;
-        d=google.com; s=arc-20260327;
-        b=P1QSZqIQmetNwZYTY0GbF9yZH8Ia92Iut/ptbalY3LnAlUzvvy0evb2+Omacrj4Ilh
-         q08MUgFEHb3rmNRPONuU89v1YzYz+pTHjC8nbkMdV29lvdVDv/4sLYWYPl9SHAapMVH4
-         uMGjafPuWYwJklY2UnXhChy5kG6BXK2osvauoC+TZ9DMJImrTQZ/WKgR0FSaWSNgFho6
-         ks4NH6EHtKpbz+avX5iSRVn7GBIYA1eGAXx7KihTYQ0p72NYPcV+GU8dWXQlX8lCG/NL
-         CawcVas2RJxW4VS9t+VKmM9MsjizynbTadAr3ZzR/KMFomHqTxR5TCafMuV+RYeGkt3G
-         x7lw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=K9tMwnIsbdQBYvxpJm95xVBx5ch32Q6Jz3CfVVaFUDc=;
-        fh=89ckEaYrYnk3lOq5D1eU5XVs5LytlZpTLMtYJZbsGbg=;
-        b=L1Tn6IlySsAYbDxsGlltrTJ4POxxSVuCoY1kOWWF2ni198KrqnkazGc2RXzlIcNK+v
-         tQOvd5P/h3F9wXSrDz3yKWqq8Otj/+fewAZOLNv1hVUkJTMH9WCbMFtekIJ2AgZp1rr9
-         nQk/9nzMkLKAmbPhvv8KA6tOnHUBhUlaKpAsTQYEAq5Q0snKnLUFXVEyHL/R3j6okBw5
-         gKXKk0ezqgGrIy/OafZtGSz3KOcANfUfoWsHMnxupsxHpIXcn8Tevzk4rAa8CjCDo+5y
-         rMnmJ3jhjJsdOz9Vfzi/bn8lQ8XmngWYfCoLMbNRPs0lNypopQ52O6Yq/2h1+jb26rA4
-         BjHg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798409640; x=1799014440; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=K9tMwnIsbdQBYvxpJm95xVBx5ch32Q6Jz3CfVVaFUDc=;
-        b=ImxSjZNIQjsyOJ5qpGWgzBbRK838t5Ibn2gF5goNMaSXkZFjwgKxxIjivffbszfXbS
-         KLGp+1UY1GPDQeRmQ/yuO9thgm6ytxv1ExCmW/NrUNeUao+/9StIVd/GOD2BmDaVPUFJ
-         KdqCo2LIkY4g+VqasFB0J543KzSn7WZ7TlMi80mVhzgAjQRoEv6uTJTfH/0UoJjcXyyp
-         Ig8ki/7axNPQzwEFqZCAAdYafjBx3kFF44dJ82AmUEauXCg8mntFWqBcDR62ysPO3hcq
-         2F4fxJwTgmEWioTpwOd3o0YfdGphwVorXRWwHHXxeTPsbcKog7eEygztsO5Ozq2b3Jtm
-         DcuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798409640; x=1799014440;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K9tMwnIsbdQBYvxpJm95xVBx5ch32Q6Jz3CfVVaFUDc=;
-        b=P+suYeXNs2s84IHtXYywF3Witafj3gnysjhIQ4M2DVCJzItthgUtjqzog4HrtfgFAw
-         O3ZhElwEIMM1MAaNxBBCXpUT/jI06CjkI8mACLj7xptUJ2DZY/QQp+AmrkHfU4N3eI2v
-         4nZIbFKsRtmE5ljiiUAOyhTZXZWbUqyxKV9VLN+fiHwXFWqPRmFn3lim6PGeaDuWNcpL
-         DVIipfS0cV9juJyhUtmC6K4V9QqOrSt1jnm/QrSK9ZaFl6gLr/attg19p2siI8b6TLKg
-         kOB5wF6QOAi6Hu/arjFnznvStEfhfogYYXGFpvNZ/EsHSgnetQ3DF8IjEvlWtqxTczMs
-         L2VQ==
-X-Forwarded-Encrypted: i=1; AL+hErF3Djf2KhddO8IskZ7u70CN9NughJEH5IGfuN503B0DCHD+/TSDaNGalmk7BLIfFZWNpJNy9+5gtQk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6tZnKBz41iBGL7Y7jo+D7B2m08Bq3VOiU1K1xafKlUDLq8mMP
-	A6XGQRK0PLSON924+VNsI5vyQGp7Pt+pJ/22i8QfD+cu7o/qecTesgea5a2cwHnOIYgi7qM/CUQ
-	NM9BrbJKOD4wEt0/tInIa48HjDWlGM9ZLhlHaDg==
-X-Gm-Gg: AZFdTZcV9UD/kThXmZDtqNS47FW6aCCFoGhoQWJKBTGiePlORmSxDYQ6q3SdUMNhNaq
-	0yr4gY2amEeitpWXZYt2vB6LD3Fc3MU6ij4AY/ONpgT+V+1kRWBeLYvRbJFtT7ESZbH88gkSi0u
-	GCV68rxw8ADKm0ZmoMorcrpamNWmEpmPOi3ERD855X7tzzXE4/Q/M+/ijQoTw2IdfCEepH7CzTH
-	PfvAXh06Irk7gB0OprWvp6NMO0Jm8EuvkcBjs/f0+GApMLeubWOrlfutM8PCTtpgEReuGiz2pCR
-	BFt//AjxbOKBD9En2w4utDZhZ4D9/SXYGDt2U9kMqEAuDWIWMP7CV/ii2kz23IyCZ5ruqwlVBf6
-	kvqPrWzD5VM9JPyWiWGvQwqrwci+wRzOV987tnGwZwW3PKmJWu+vm2vuyYMFrcQnJFfginhow0S
-	e27pR7nbAdnsmNWkTnHFlHqHan4fVe6Brt8Xrm
-X-Received: by 2002:a05:690e:4804:b0:682:2a6b:33f9 with SMTP id
- 956f58d0204a3-6822a6b3a6cmr1675873d50.37.1798409640338; Sun, 27 Dec 2026
- 14:14:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oqe9wbKV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530241F000D9;
+	Sun, 27 Dec 2026 22:14:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798409676;
+	bh=Op/WOY73ODwxbCv+mQIwqDo4LZwGKEEXrteaSRm1ov4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Oqe9wbKVnj1k8TCW0B88GrecE8or8mpJEvm72Kzp36aFDMpzqQeCl9C1PuUK9gq38
+	 9/RpGf0599sj1w4yp/fiem/2+5ioAYZbU5NEI8rfok5yOtG8VYCD6yuYPw/N+ENSOC
+	 ATLH/el5jAIjc+wDBw+8a6UVgSyIC5ukXtE5JvkRXFoRz9BR1/GH2ztJGMrnQSNC0s
+	 LAr6E1fG+HT+KgCZklOQ72saINHwSjsZ7Jq3fK849yIa68EOigkCrInApYFizvUFLb
+	 7I5IV7LHQyzx79lOrd0Muo+I3ck/DtUhHjLyRcev55HSvUFNDfKNaNc5v0dC5Pf7m2
+	 pmRfX0R2ea8og==
+Message-ID: <sashiko-outbox-289827@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] usb: storage: alauda: bound media-ready polling in
+ alauda_init_media()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Owens" <dowens@arescorporation.com>
+Cc: =?utf-8?b?bGludXgtdXNiQHZnZXIua2VybmVsLm9yZw==?= <linux-usb@vger.kernel.org>
+In-Reply-To: <PH1P110MB136312EB9CBDB910770A8EABDA23A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+References: <PH1P110MB136312EB9CBDB910770A8EABDA23A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -105,58 +60,86 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
- <20261215-musb-sunxi-unbind-v3-1-b3c338e97f5f@gmail.com> <sashiko-outbox-270100@kernel.org>
- <CANxy8yTQMV1n8Qnx4Du-QnsHhxvQQKkeYMsFYvSdqCCoBcfNDQ@mail.gmail.com> <2026121759-carat-promoter-daf9@gregkh>
-In-Reply-To: <2026121759-carat-promoter-daf9@gregkh>
-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Date: Sun, 27 Dec 2026 16:13:49 -0600
-X-Gm-Features: Aa3M54q3zOkj9udySfCxCD1Uq6qnenENGvcNvtqw6B3qCjjB39ttUO5yBYCtmyM
-Message-ID: <CANxy8yTzXOEh7KwHrvca+2t0zaOL0pWQaRhPcOC2L5LVajjk4w@mail.gmail.com>
-Subject: Re: [PATCH v3 1/3] usb: musb: sunxi: Unregister the generic PHY after
- dropping its reference
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: sashiko-reviews@lists.linux.dev, linux-usb@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Sun, 27 Dec 2026 22:14:35 +0000
 
-> Fix it up properly please.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: storage: alauda: alauda_check_media() swallows init
+  timeout error
+--
 
-Done in v4. It moves usb_phy out of struct sunxi_glue into a local
-variable in probe(), and adds the second Fixes tag:
+commit dcc193e2f9b9eb269cc18f5d1af8489ba603ae70
+Author: Daniel Owens <dowens@arescorporation.com>
 
-https://patch.msgid.link/20261218-musb-sunxi-unbind-v4-1-4c3edb431010@gmail=
-.com
+usb: storage: alauda: bound media-ready polling in alauda_init_media()
 
-v4 is only this patch. I will send the other two later as a separate
-series.
+This patch adds a 5-second jiffies timeout to the media-ready polling loop
+in alauda_init_media(), returning USB_STOR_TRANSPORT_ERROR if the device
+never sets the ready bit.
 
-Thanks,
-Rajan Y.
+> diff --git a/drivers/usb/storage/alauda.c b/drivers/usb/storage/alauda.c
+> index 5493f25a70d67..7dd9dd007ccfa 100644
+> --- a/drivers/usb/storage/alauda.c
+> +++ b/drivers/usb/storage/alauda.c
+> @@ -376,17 +376,32 @@ static int alauda_reset_media(struct us_data *us)
+>  		command, 9, NULL);
+>  }
+> =20
+> +/*
+> + * Wall-clock budget for waiting on the media-ready bit. Reporting ready=
+ is
+> + * a short hardware operation, so this is generous for a working reader =
+and
+> + * stops one that never reports ready from polling for the lifetime of t=
+he
+> + * command.
+> + */
+> +#define ALAUDA_READY_TIMEOUT_MS		5000
+> +
+>  /*
+>   * Examines the media and deduces capacity, etc.
+>   */
+>  static int alauda_init_media(struct us_data *us)
+>  {
+> +	unsigned long deadline =3D jiffies +
+> +			msecs_to_jiffies(ALAUDA_READY_TIMEOUT_MS);
+>  	unsigned char *data =3D us->iobuf;
+>  	int ready =3D 0;
+>  	const struct alauda_card_info *media_info;
+>  	unsigned int num_zones;
+> =20
+>  	while (ready =3D=3D 0) {
+> +		if (time_after(jiffies, deadline)) {
+> +			usb_stor_dbg(us, "Media never became ready\n");
+> +			return USB_STOR_TRANSPORT_ERROR;
+> +		}
 
-On Thu, Dec 17, 2026 at 9:06=E2=80=AFAM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> On Tue, Dec 15, 2026 at 08:27:05AM -0600, Rajan Yadav wrote:
-> > > Should the Fixes tag reference 744543c599c4 ("usb: musb: sunxi: Add s=
-upport
-> > > for the Allwinner sunxi musb controller") instead?
-> >
-> > The unbind crash is a regression from 498dbd9aea20. From 6ed05c68cbca
-> > (v4.14) until 498dbd9aea20, sunxi_musb_exit() released the PHY
-> > reference, so unbinding the glue did not hit this use-after-free.
-> > 498dbd9aea20 removed that, and a bisect lands on it.
-> >
-> > You are right that the probe error path is older: it has had the wrong
-> > order since 744543c599c4. If there is a v4, I will add a second Fixes
-> > tag for it. The maintained stable trees have both commits, so they get
-> > the patch either way.
-> >
-> > > Can the usb_phy field now be removed from struct sunxi_glue?
-> >
-> > Yes, it is only used in probe now. I kept it so this stable fix stays
-> > small, like the mediatek fix 9e849380e3f8, which also kept its field.
-> > It can be removed in a later cleanup.
->
-> Fix it up properly please.
+[Severity: Medium]
+Does alauda_check_media() swallow this USB_STOR_TRANSPORT_ERROR return?
+
+drivers/usb/storage/alauda.c:alauda_check_media() {
+    ...
+		rc =3D alauda_init_media(us);
+		if (rc =3D=3D USB_STOR_TRANSPORT_GOOD)
+			MEDIA_INFO(us).media_initialized =3D true;
+		info->sense_key =3D UNIT_ATTENTION;
+		info->sense_asc =3D 0x28;
+		info->sense_ascq =3D 0x00;
+		return USB_STOR_TRANSPORT_FAILED;
+    ...
+}
+
+Because alauda_check_media() converts the timeout into
+USB_STOR_TRANSPORT_FAILED with UNIT_ATTENTION (0x28/0x00) while leaving
+media_initialized false, usb_stor_invoke_transport() never fails the
+command with DID_ERROR or resets the transport.
+
+Upper SCSI callers such as scsi_test_unit_ready() and sd_check_events()
+then retry on UNIT_ATTENTION, re-entering the 5-second polling loop on
+each attempt and even reporting media present with
+DISK_EVENT_MEDIA_CHANGE.  Propagating USB_STOR_TRANSPORT_ERROR from
+alauda_check_media() when alauda_init_media() fails would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/PH1P110MB136312EB9C=
+BDB910770A8EABDA23A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM?part=3D1
