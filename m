@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798407685;
-	b=JjDm2/iLdM79IVHFGyx2LF/ftyTrThteKJSppU6gwNZ3uC2bHcoT3rToOk4f4+JFxZOl
-	 pFb5gvrQp5rGKduMvfIcEuxTZMeUjKK8g+sx1YRQktLHhIaN7gPHHXTeVuMk2OTuFHRoB
-	 9wj+Ma9TnkI7Vc8Q+qI1kJ7CIO76i94nbCW/jokpfkE75j70JavEa5ExlkumFDEVqi+BW
-	 GvWNYftQTZj8TTlt9w+HYGyP0tIaJXaWNo18pk1/VWHjQh7KSquH87eXrXzXCZVacSq4i
-	 vB2SxoKPYXat4JQszED6gzzhFm25CFuZNMg0R0hLi6cDJI16v78XT+tuO9O49lmyk4A==
+	t=1798409207;
+	b=llQzKLARiziWR3JM5dIeasbDIjpsXob2AQrZFNJWdhgLrii7uAhxvKrJpsJC1yKI/hnv
+	 e80JDN3Vr4A7H1Uhayn6QfzVDJPu3YuN+PbjN2dW5uHuOJjZWYDgcGhUYP0Ejy33nfEpI
+	 cha7prG37mXepPZjS7uk3X+oVV8S4d+/eZOZo/M9RD50Dq5yekXTYa+nVUyIXLekxsUTn
+	 3CdeV3Z5a+YNUC2wuobjy/z6YLkGzasA1z3hGCLChwvxP+PU+F4vMB3BKLE0nzV/tYUtx
+	 uwpV2XHz6QCWlpL+QuvJ/4Mg6mQ983rNNqdFll/FnrhOwtoEiUlnzVbUEQ/72VYCcoA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798407685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798409207;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
 	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
 	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
 	 x-microsoft-antispam:x-microsoft-antispam-message-info:
@@ -24,34 +24,34 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-fromentityheader:
 	 X-MS-Exchange-CrossTenant-id:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Mrj4FKWFbn9dm5tNHqWrTDaiaGb/L8XBEnsfsgQqals=;
-	b=qMoaaLr+UrPckuwhHGY3cwFREhHfISXg6yoWMIfmJ3B57+M9V0TN4cbCaZllIr+x0Jz+
-	 cbwGgSyJm6CA6D6tD1r7OLBMOuoBWoTYFc/cLl+sE3HbT9bU1U8f20cboPNp232HObUrj
-	 stpuHE6cH/11ToABW5+aF65y33hQXssRZc5OuuBqyw2YDA6SnkWNqOTbJGOX+Kez0evDx
-	 2s8FzFUzik7HgvYVh/1kMJkVsY4FL6G7wLH+kmkYH+kgTFosrWTdYvUDrHNiIgXDRFMI5
-	 c/uQqx61XYvs+kCKOTdDKJpcUyXGYmPEUybk7jFyIemT/KbMiwFTYtWG+/P+3oLlK/w==
+	bh=Eqgw5TnJxymdbNIo6qbdYFw+vxb5Jam1nClkOTcjMMY=;
+	b=ACMd1k1TsLHFSA4jB/JtxPHq1g57QCcgRGLCxqgoXgbhlUWItNrev0nfTjbmYZOekVk1
+	 vQFm+gVZv7ZzkPRdLYdZc9/pTI7d2CUwWn8ydjstlssTUa3IycHP8v6rVz70My1+fNioZ
+	 +BAs1Mj5k7H2mCpESfvvPIZl969tQ2t0mgDBqEk8jVXdbSw11/v4gwLH8sQQ7ROADLULc
+	 d4+oHUJAcpkRAvoBIb5tLm8W04/Jpv2agZg2xtT2Ow/lp0+aW+9zsd3M0YW6oBgVYREGV
+	 vYX7ztfbcMUS2leoXLgtF9Hs+D3m3hDQWOpeYRHaNQkqowfFzWky1CV81c9G3aoBUUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arescorporation.com;
 	spf=pass smtp.mailfrom=arescorporation.com;
-	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=AqCpnETG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.45
-Received: from USG02-BN3-obe.outbound.protection.office365.us (mail-bn3usg02on0045.outbound.protection.office365.us [23.103.208.45])
+	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=2w82tlD8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.47
+Received: from USG02-BN3-obe.outbound.protection.office365.us (mail-bn3usg02on0047.outbound.protection.office365.us [23.103.208.47])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574F3606A32C;
-	Sun, 27 Dec 2026 21:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574F3606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C1F606A31F;
+	Sun, 27 Dec 2026 22:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C1F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arescorporation.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arescorporation.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=AqCpnETG
+	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=2w82tlD8
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=LDJvmp1rE9JAqUamLLQtto2u5eX3ouG0Cf04lBC5NgNBoHTUWemIwdZ4G1e4e83gF5SBI+4ayJiJbWyPLih5gAvCJF/XTFOVsxwn+72ew9qkQZ4a5324nomQ5zGg0xhmteobvZJ9/ua7UKhLxdd6SrF9TDgd+bf6Nj2SvzV1qkVvCENafPOvikP6Rvb7GrWG6i3IyExjTrPrMuVPIKk3NipVrIl03Dnc7iNm+IVlq+ctFsZBFK6vCFm/JUXCExKfeXv6+PpeCXVFZOnclIKSYFa81J0Pb6QvjPjiKWkUCoWUt/QgI0GUVHOS3r0QlM+BJX7DwLmV7bd3X6VAl5ykIA==
+ b=dsOJ0JCR0XIJ4J2+JFFE52GQbnImrQQsgvQvfvV/3crHk9FKJDXEEoawoS+/fUAsOEZL/4rk12Ss5+nJY0rY4ss2HWgm2JhM8ZeGG3aYpE3DGp5oy3SHanel8/kAFxGlhU5/t4Wh1KpB7WhztfCDkLHqChZhsW3n2W+wqIqC7bjG8bA3EAmd0jjzu+RLAQqh/ddahH9fUP6wSRfSL+TECSYGG1MBzLF/IAtAsvek7SExiiVZl9YDO9mNLQufqBAR05X98CXg7eqGIsZF2GhysacchxDDPbhNNfUQ+li4JeKa6cZdS2/EcDeA8J4EJrJjx/UoOom8WWllO8SBupCcig==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector5401;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Mrj4FKWFbn9dm5tNHqWrTDaiaGb/L8XBEnsfsgQqals=;
- b=rUF0ZJ6YSAR1YYBjLpBA/EgWc5uyfv90E9o+bi1AeiFLbjUtpab/vaxuHCIUyIY2+6C/oghzHMvb0iygRkZhoxZVEq11NoqwefQ4/LwM0j8NLilXRmBPSEHRJhsQpKoYJVavFy4lwCi+oBxUl/bqLRhiDv2K0Tvl5tOtpC1CO8yHGjOUib6oL+2P+D5Myl4s8Ury5RZ+PC2tjc2gNUG5IMBnuoUoV4/Lhe/7VgwPrDCsWMK6B3H5WTod1yOX20eudJTpf7O3wSiuQ8NKQaYZqGsRxetlR2i9By+KXzA4oBSxn0Rn5+h3nlbLC4xfsSjh3vL3XOv5lqqB3sJLY0OrCg==
+ bh=Eqgw5TnJxymdbNIo6qbdYFw+vxb5Jam1nClkOTcjMMY=;
+ b=xPE1j8H3JmPdIrw9oN2OwdTzpHG2bewJYiPAbfWCaBoIofHvrAoOwtmJ2hOQtKE4xrLWBdRu3WieoinqM7NdpHiIPTseipsf115GS57vMFZUgTg3fGqeI9sd80/OevYUA9isZgBNuhItMiShLvjOUf4YpYHGYKxtGKlOBonyQQQ8dBNbrpbHYdlz2OP6jfMfva2LKojvMA2WorVDt1ubyUUwog5aQWNAQoCSewCKES20SAmEVErjKfVuouw6o2LuV05OAku8gVmLsbZijgIbzWwPcZagdcFOPtzI2zGJGfhQIVGUWxHEuHuvAty/PnWfuy2ITRTqlpEXTM1HXPhmXw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=arescorporation.com; dmarc=pass action=none
  header.from=arescorporation.com; dkim=pass header.d=arescorporation.com;
@@ -59,40 +59,34 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arescorporation.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Mrj4FKWFbn9dm5tNHqWrTDaiaGb/L8XBEnsfsgQqals=;
- b=AqCpnETG7EfysRX/lVGQ3o1K3FpZKzMYVRc6kbYofX+RUS/hAr76F/WuE6X+Zlus+GLgF4ZMTBsYsP5F3NGLJkNSg5wxDl3C/soenQwAPKMHx8PxKvTkkUxi8BvFBYwNhiC+3MP06nJisdXF4a/8nW07b58XKpME+IwkbMEP+VDMRTqnTEd12BKeyakhF256fQZhy1bfmqk/gKRXuWMRLg/E+qkQhAV7DzlHWfzMBuH5V94wy3WbAQL+0IqgXYd8YbVbcqpX8ciWW0jATdeg4PHmF7QEu3U8Afd0GFO0SCMU+0srfIaNDTgz2mOElB9kZSbMtBs0AZQm1W17qt+whw==
+ bh=Eqgw5TnJxymdbNIo6qbdYFw+vxb5Jam1nClkOTcjMMY=;
+ b=2w82tlD8sYqSh1blPJbhfTZCjotJF1l+x8TGB7nWdwIHtCxe7GTi2x6qkuE5283OTz5h6YRimv/doPu2l6BHVhsSccktdRHW1iRtkGLTeGOPWzQxkcWLxlrIhbK6nVUGUl4Chk0g9l+67ASUiI2UMQTrctRasZmsqfh86+9EkU1NsP3TgGGphUb76j3lvckBK1Q+Rc7/GoaUxfxoZKXYqLpjfyYHVevjWRBZXUYBbALtsXtDiRU9Eg/mLX8GnGwJQ+98vRe0cuGMQ4sW6BN5x+LM9sdBm3Ljm5KuvfE3Wt2GFlGd2i+HpoaZAiqkRDIcjbMoicJLr6SRF9jcCDOW8w==
 Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:18f::12)
- by PH1P110MB1050.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:176::15) with
+ by BN0P110MB2211.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:19c::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.22; Sun, 27 Dec
- 2026 21:41:16 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.19; Sun, 27 Dec
+ 2026 22:06:32 +0000
 Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
  ([fe80::b13:b5ad:6cef:718f]) by PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
  ([fe80::b13:b5ad:6cef:718f%4]) with mapi id 15.21.0709.020; Sun, 27 Dec 2026
- 21:41:16 +0000
+ 22:06:32 +0000
 From: Daniel Owens <dowens@arescorporation.com>
-To: Alan Stern <stern@rowland.harvard.edu>
-CC: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-	"mdharm-usb@one-eyed-alien.net" <mdharm-usb@one-eyed-alien.net>,
-	"usb-storage@lists.one-eyed-alien.net"
+To: "stern@rowland.harvard.edu" <stern@rowland.harvard.edu>,
+	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+	"mdharm-usb@one-eyed-alien.net" <mdharm-usb@one-eyed-alien.net>
+CC: "usb-storage@lists.one-eyed-alien.net"
 	<usb-storage@lists.one-eyed-alien.net>, "linux-usb@vger.kernel.org"
 	<linux-usb@vger.kernel.org>, "stable@vger.kernel.org"
 	<stable@vger.kernel.org>, "linux-kernel@vger.kernel.org"
 	<linux-kernel@vger.kernel.org>
-Subject: RE: [usb-storage] RE: [EXTERNAL] Re: [PATCH] usb: storage: add
- timeout budgets to alauda and freecom status polling
-Thread-Topic: [usb-storage] RE: [EXTERNAL] Re: [PATCH] usb: storage: add
- timeout budgets to alauda and freecom status polling
-Thread-Index: Ad2Uo1zBGQacFwYSS7a2AcqwTRQtvAAETriAAAFRF1AAL/+fAAA0NSBw
-Date: Sun, 27 Dec 2026 21:41:15 +0000
+Subject: [PATCH v3] usb: storage: alauda: bound media-ready polling in
+ alauda_init_media()
+Thread-Topic: [PATCH v3] usb: storage: alauda: bound media-ready polling in
+ alauda_init_media()
+Thread-Index: Ad2WSzhvwhvg9OayRmuwOdK8yhhElw==
+Date: Sun, 27 Dec 2026 22:06:32 +0000
 Message-ID:
- <PH1P110MB1363BFBECE3CA203539F92A1DA23A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
-References:
- <PH1P110MB1363D29B82C1F2EBAD07F87DDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
- <97e6b8f9-aa73-4baa-a909-88480f25af0c@rowland.harvard.edu>
- <PH1P110MB13637FD57C3423F7884A36C4DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
- <1c696362-3e9c-457b-be70-2650495db1e6@rowland.harvard.edu>
-In-Reply-To: <1c696362-3e9c-457b-be70-2650495db1e6@rowland.harvard.edu>
+ <PH1P110MB136312EB9CBDB910770A8EABDA23A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
@@ -100,48 +94,47 @@ X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=arescorporation.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH1P110MB1363:EE_|PH1P110MB1050:EE_
-x-ms-office365-filtering-correlation-id: b1063f64-c34d-4a83-e16d-08df64622274
+x-ms-traffictypediagnostic: PH1P110MB1363:EE_|BN0P110MB2211:EE_
+x-ms-office365-filtering-correlation-id: 08244524-b6ef-4b32-41f1-08df6465aa9f
 x-ms-exchange-senderadcheck: 1
 x-microsoft-antispam:
- BCL:0;ARA:13230040|41320700013|23010399003|1800799024|366016|261223233116899003|56012099006|4143699003|6133799003|5023799004|261009223027099003|260925021911599003|22082099003|18002099003|260925021311599003|260925022911599003|261102123227099003|261022105027099003|261022113327099003|261026121527099003|261028144727099003|261022075727099003|261021121427099003|38070700021|261026140227099003|10067099003;
+ BCL:0;ARA:13230040|23010399003|41320700013|366016|1800799024|261223233116899003|5023799004|56012099006|6133799003|261009223027099003|38070700021|18002099003|261026121527099003|261028144727099003|261102123227099003|261021121427099003|261022075727099003|261022105027099003|261026140227099003|10067099003;
 x-microsoft-antispam-message-info:
- SDjupXkWVtQfeBi95jvrLooEhs4p+qHSMRuy0CoMJ88YNExarLGO1xjb2y+RF79nKUv8rF/43xIhxKr5FQyndJRK5w1QqB4XyQh3SvlgAm7hmD0LGA/h9lRMSghlEdpSzZz582TWwR1/h4jIYqJLG4ZIW1TxXKZtBNsVqSDSsgFg0LZ08dlAKm3ddmzz1a8DxhE3VpmMuQlRMamZ8T3UEeKNZwx/wmY69NlyXQmXo46zYpUL0A5cUxgLKNT9Oj5T0qCa9eNinDd2SWvSkAsr9CQRYB7NNUAkfICaYlQ95bdwSUExsXHE36NZa+6+iRq4sJS6y+UIoBM8uc+xw8VJazpU2fR83FUk1M792bhCJfsZnCpZmpJw4wpvRoH1enQmi0bt5Zu22Y2E0d72kBY3o+2WvwvANAzimVI1SmMCOTq7/nmk0uz1UwJDBmOdna0BsdRfTqGHxn9ZFCg+M70TBk/0xw9tW2peLCatN9Y5A+K8h5vmSztOr5KGBEUEBfvBH0Cf1pil8pO75jjodeh/236JPYzuvXrjUQGeQ/JNQzH692Cpvr8ffrH18XVn/QiRD4b2Ib7nLpw4xI3p+AXSNJxK5kfKAuJPraH6JOfyN8vMApapeI5RWZwJQPTfNokbl7YtmPNZIhYKBJ3Zq1Wl3yzRMgYqESMzGIODB+dliHE=
+ HGMlk+9CKbkLby5pLoOPduqvjinokQBpRMNKrCNQaxFXIqjsd0F/KdiBE+ZpbXPHxsVzO9VPlJCh4fwQefE7v5Ry/AIK4J/4TaM1BDheFvsmHJggm0RaAHMoavyZ/YKZvH6PUzE9q2qSMznhKSt+zn6rKv31sA+SLFVzI3GO1tPHcbQE9JGIOBGHNNUqj/gnDXmeNgyiLXLOo0nogE97chJIPo/TBozFqesaRlyNDoZUNLUJY4OGbWRX9TwTbN4Eg6IqzNydwRky4s4vhZ8Z71mZpaJB2cErX93Y4n4vrB7JSsjGM4f1SUwsp2dE830wQwlQy2cNpuWHAudyUrvkPincdtkw7OJk7MkL+HVdmLeUW8Ol6ht7UZKnPzRBPGAELsUNkUtxuxC0UclXgIcXOjiERUIqQva1rOYVZLV1/h3ib7NXWvhPa9ANC6YftUJHmZmtudsoDwXyNJb3owu2ucFaKZvIWMG0efHTtzUOUzqexB3ESWIJ+qMivHViu2Y1sxLku/5W30w5HwUWr0y7SnlunN8OzE+mZKEwl5Q9arRdB/7gsJZ0deUiHHfebNIRUGILgOuUIa8sesi6ZgbW7AOyy7vhf+1fV9Iv6qU1N767oEfDBEDkxUcGy818lXAv4bX+e2ys3ZGNmbkYczgmv91J1FNkJLRGy90ElNpDn0LUITHYXSnvy8/IG3m0UQwDt2jnfUpta9BffbQyMA5VyiMiggqqI/8ITBmwQqaLPo4=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(41320700013)(23010399003)(1800799024)(366016)(261223233116899003)(56012099006)(4143699003)(6133799003)(5023799004)(261009223027099003)(260925021911599003)(22082099003)(18002099003)(260925021311599003)(260925022911599003)(261102123227099003)(261022105027099003)(261022113327099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021121427099003)(38070700021)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(41320700013)(366016)(1800799024)(261223233116899003)(5023799004)(56012099006)(6133799003)(261009223027099003)(38070700021)(18002099003)(261026121527099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?z0B9RpWRVfYGIiqozPJOSPy1p2weqen62+YqINkzLmU0JDW5G4H7cGNfEp?=
- =?iso-8859-1?Q?FImsAqsuDMxlOhzW9wFnjdmHI9os7g4OyUKM9TA3BxGCIR6ZaBh9mT+JtN?=
- =?iso-8859-1?Q?3/1MdriTHAQLv79lw1X00baX9KV0pwFl423WtKORpAnKbQVIQNjdoRG5+r?=
- =?iso-8859-1?Q?TsG89K0pXaEA6a/gllpk020L/gaDwrTK3yAwq9f5qJorR4+2aDzmSi8mNt?=
- =?iso-8859-1?Q?TP0+e4jFH8JH0fGlMz5gyRmNctejzx7Z2MFuan8EFi4w2kvoQ4enNnba6U?=
- =?iso-8859-1?Q?24gleP1yi33DekSqiyHbtVuIvQbbltSqh6NfzJcofRO45hxnaREuK0tJpE?=
- =?iso-8859-1?Q?ghjkJiAYSK9KN15vo9BgCix8QyAgeKQ9WTnLMt0mlXwZ3DF3Mzew3Gar9J?=
- =?iso-8859-1?Q?c6FByH4nPvUFRcP27BVMoWRO7QuPfoRl3m0MQL9fcYh/zNeK5UUT3+0OKG?=
- =?iso-8859-1?Q?MeEkPq1yfMFLdefze4EFDBtb9rez74gbCf8xOQ2XHYXaFGZxr1yBblhocS?=
- =?iso-8859-1?Q?o4kqxHEXBJxX6BLH6c0Dow8zLRmTr0TMby9NWh5fiBCKDtBO1+mYzRg0ZB?=
- =?iso-8859-1?Q?h+fT2atfEQazO+1tvHN93bqInsb7NNItyEJRCYukE6Q22tBTTsrwXp0KUM?=
- =?iso-8859-1?Q?WvHkdRTXqErfC+RIYsJwSO1USO4Zaa4cHrT78mPgVKcWFu+8E/1ziNPfdS?=
- =?iso-8859-1?Q?C+tWT+nuhsFrO2s9vPwiDGhPtEUEooKk7QV7VDcsRAFcOUZWrT+T2H06AQ?=
- =?iso-8859-1?Q?TOLvYAdaEN1Bvg/JEQShK3idJDHag5D+cI+y5GURhtUosXe9tAsmfgBQwH?=
- =?iso-8859-1?Q?GU4RGEZS0wMLhiwb9bJusdxLp+YayPy+qeAjdi/ke4sChdTfiA/WWpTXT2?=
- =?iso-8859-1?Q?xvKDmeW6U9JY5S2rzeqmtPWKZr//EKISJ56jXy7oMNhkXT+Ew+ssvoJ4aJ?=
- =?iso-8859-1?Q?/qW7O1JAOprn7VdUwsRKbjdw42xy3d4WBbG7WopBR9d4a5oap5lOJfu95j?=
- =?iso-8859-1?Q?dKkn4Mi/72yMLFxZBDhPJPIH/8Yn3t7b6s7k2P6oUaZ7XpmBGhq6hGckGt?=
- =?iso-8859-1?Q?F0/ijpdKSaIqth/l6HuXcEya80OgrQh5Z0ApUDTzDpYcTHn42HQ7JdrBOV?=
- =?iso-8859-1?Q?ZSyyiRxgM9P1PBXn2OjPiTDTvDrURjzwyahcY2OFyjM/ed9/xA3/2oaD9m?=
- =?iso-8859-1?Q?xqp/ZHlWPtvRLPQUNTUQEeQEJ4P7um8ZqzhQRK9hhctsFqTa7pX2Nd45I1?=
- =?iso-8859-1?Q?mhMA+nwY72st0Zm3UwjFegIT1YTo7qe0ioJBtYChWX16RcFqA/hTlN+YZy?=
- =?iso-8859-1?Q?N5GplXnLaPKtxwXfIJ9ZPECqovwUaI3JVRvF6eVfcvPRykCPVNR8rMTCdQ?=
- =?iso-8859-1?Q?ICnszp4eTF25VImdCA1LnNWkq50mf0lysdLGiEA47z1aPkYZEmdsHBNyx0?=
- =?iso-8859-1?Q?CSe+ji5rCMPzrv7mh8CJfLO9CBJYaQmft7WvsVDr80zIoOT/2ll+uDvaqW?=
- =?iso-8859-1?Q?oUNT3kWLyCAl9mhdtNR7K+tSXjgvwA+buFGZCbAtZ8fxRmrxatDICwRW7y?=
- =?iso-8859-1?Q?Z62hJUpeO8xPX7ONQVDyWujP6+I/YoelThatVKGCOC1/QAL6oMHJL7IU7I?=
- =?iso-8859-1?Q?bVjrKIyfoWj63u5ckuATEzXBa+5F3Ul/ngVLFz2zYi159hm3esVjkQqGsl?=
- =?iso-8859-1?Q?ACOYdPB5BDaryBCflRv5hHDOnJsnAas7A6VlPU9Cmvy37fLGwCn0pHdRSL?=
- =?iso-8859-1?Q?8PHw=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
+ =?us-ascii?Q?i1wsbs/sCgWPsTHqzHf9q8SUXWthLyQEpKdEYHR+idMzUvT9faJySpuKiFmH?=
+ =?us-ascii?Q?sPyEfuH78GefYLnlnlGt6vjMzAbRzk1INdkHuRWDJuvweQl1V0VqPdzlf4wq?=
+ =?us-ascii?Q?ugnagH9mxRD2GEaGyv0CEhPX8GOs8CoSqr4DCdcH3JxWbCIHAjpFBalNhKoU?=
+ =?us-ascii?Q?NrgA+U6atZscSaAbwK0/Y53lUHcCLPLAyEXSEUyN/IQhmY1V/gNqzriNMg0h?=
+ =?us-ascii?Q?vtA3PguJ41WjKk2ei5rVsOyfJygixVph1LtC45+RTvn7NFkXv21dklk2zRSB?=
+ =?us-ascii?Q?KuKNuCS34AMufDYGsecuAtBpoNANihFJxtisNG5MHb0RkDDMa1TR9YUXXA5c?=
+ =?us-ascii?Q?LqH0rKuDWjXzXTrpiUHUEHwd80FSPa8+8lurOe+6XzQpViLq3GQEdjyPSq+k?=
+ =?us-ascii?Q?WNstUnQ8cnoQvabLIWubNsXNoJJqsv5UAkZkrJ0tcjIZISdxLrXhRvAEN2AI?=
+ =?us-ascii?Q?gd1rACWYNTab0cEg+8Gh4Ss+ed0FksVvHrlFHLQyfUTDAcHeHFjZUufjd9xg?=
+ =?us-ascii?Q?Ioo3jY4d0VoBGCl/feRO4WwemBwcPmMKplBEfNJVFXxbfBb/7Q+fOTxIuS3q?=
+ =?us-ascii?Q?J9q/d+D9iJllUj5wM/xmMfUZlZHQx57wShbpnuboBbMUWT/G7ZHlhB9zE0Nw?=
+ =?us-ascii?Q?YPAfSm+vLcwn6vPPTomhAmxTuFpR4eon/Y/sFT6wYBxyjsqltU6qMtOvTbE0?=
+ =?us-ascii?Q?IlnDm+B95e0JdecVkSL2eE2Ywovw8S/4iQ8gvrdrfUgJA/jJdOwtc8i2xYTM?=
+ =?us-ascii?Q?HSbMUWMPEOdVBcBllwbMmw4o5QzSf17rjXtSG5my7q8YjoYa/+Kf37Rq5ZRV?=
+ =?us-ascii?Q?YX2GEDfLMYonOpCi/KPIQfT2U5Rz3Y8D97raDxR2fFB4NcTGQnuUD6UA12K7?=
+ =?us-ascii?Q?wCw90MIN8aGp7QWvJti84dnjQ68Myh8X8kFk46RulkDqOGstfx/alEhZAyFS?=
+ =?us-ascii?Q?RQSg2mWiLidKLy32OV7I1FYR+zPI4X0MXdMRS5bML2VNbgqVbjEDfU/Rtd+i?=
+ =?us-ascii?Q?eRH/EScRbDByUTPEAEYuhOJSVwe4sxXLTBwnghxuzgB43XQ6wMOVHtc2x5Ux?=
+ =?us-ascii?Q?loY+3G0WPIQHIknVvbcVWmTQkqOQA9MdWjOLfssgou1wL6x0RtWze+wdcDuS?=
+ =?us-ascii?Q?KJUzy6xNMeQQfHN6TU9Ri8NRb6l03QGh2f1nC3K5TPVSaH7ygmFNCiMAGUwv?=
+ =?us-ascii?Q?qUDbkav0dXpEfnQ1Z1irDpgkOUdKX8i/dM+OdsRoGG6rRms9JK1lwI//crIm?=
+ =?us-ascii?Q?vZ3xDDsC5x1vOjJTwdrJazYqida5DeKluEHQgjCrInhse4DPQwW/KN+y2qLr?=
+ =?us-ascii?Q?/MheQnPPd9okJ24n1fDF/mNdyhHsm86fkGvryk205Hkju43mWhGRQX2MrNI4?=
+ =?us-ascii?Q?KEJWw/LvFJxfs2KbHaC+iXOm5vD2x5YeXG+1pyD9IbLYvXjFU92Kn05bcvjp?=
+ =?us-ascii?Q?gM+Vvg90w5oxqsyI05MnBUzbJmMwLVHB77Rrtc+JJIctZaDB0fb0KkW0P/Pv?=
+ =?us-ascii?Q?+psgU4GzbMpuEkKAEKWfZ5UAQaDZLwJiB9HZYfHa5O4rawwE+xftizBJjgUk?=
+ =?us-ascii?Q?jyoI5ZEIzit6VE2ieYteGV9IeDLs7nNooQN/vfadXPDvtRSBL3efoQGquzaH?=
+ =?us-ascii?Q?iVhSTFjGi07xGoCUUqW63Rstz5FOTnof/Ti07BLaazNiJJ9gBDxegiDuO+2Y?=
+ =?us-ascii?Q?eZPFLA=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
@@ -155,174 +148,72 @@ MIME-Version: 1.0
 X-OriginatorOrg: arescorporation.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: b1063f64-c34d-4a83-e16d-08df64622274
-X-MS-Exchange-CrossTenant-originalarrivaltime: 27 Dec 2026 21:41:15.7147
+X-MS-Exchange-CrossTenant-Network-Message-Id: 08244524-b6ef-4b32-41f1-08df6465aa9f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 27 Dec 2026 22:06:32.6137
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 8fb73d9b-8318-4520-b9be-149aab393ed5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH1P110MB1050
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN0P110MB2211
 
-Hi Alan,
-Thank you for following up, and apologies for missing your inline questions
-in my previous reply.
+alauda_init_media() in drivers/usb/storage/alauda.c polls the device's
+media-status byte in a while (ready =3D=3D 0) loop with msleep(20) and no
+timeout budget.
 
-1. alauda_get_media_status() duration:
-You're right that alauda_get_media_status() calls usb_stor_ctrl_transfer(),
-which submits the URB without an URB-level timeout. If a single control
-transfer stalls on the bus, the SCSI command timeout invokes
-command_abort() -> usb_stor_stop_transport(), unlinking the URB and
-returning USB_STOR_XFER_ERROR so alauda_init_media() exits immediately.
+While a stalled USB control transfer in alauda_get_media_status() is
+eventually aborted by the SCSI command timeout via command_abort(), a
+malicious or malfunctioning reader that completes each status transfer
+quickly (USB_STOR_XFER_GOOD) without ever setting the media-ready bit
+(0x10) holds the usb-storage control thread in this loop for the full
+SCSI command timeout on every command that invokes alauda_check_media().
 
-The 5-second deadline specifically bounds the case where each control
-transfer completes quickly (USB_STOR_XFER_GOOD) while the device never
-sets the media-ready bit (0x10)-failing fast in 5s rather than stalling
-the usb-storage thread for the full 30-second SCSI timeout on every
-command that calls alauda_check_media(). (If a single transfer takes
-longer than 5s and still returns not-ready, time_after(jiffies, deadline)
-catches it at the top of the next iteration.)
+Bound the media-ready polling loop in alauda_init_media() with a
+5-second jiffies deadline, returning USB_STOR_TRANSPORT_ERROR if the
+device does not become ready in time.
 
-2. freecom_transport() and the SCSI command timeout:
-On closer inspection, you're right here as well: when the SCSI command
-timer expires, command_abort() sets US_FLIDX_TIMED_OUT and
-usb_stor_stop_transport() causes the next freecom_readdata() call to fail
-with USB_STOR_XFER_ERROR, which already breaks out of the
-FCM_STATUS_BUSY loop.
+Reported by Daniel Owens of ARES, Ron Edgerson of Amtrust, Cory Dunn
+of Citizens Bank, Logan Coulson of RSM
 
-Since the SCSI midlayer timeout already bounds freecom_transport(), I
-am dropping the freecom.c change and sending v2 with only the alauda.c
-fix and an updated commit message accurately describing this behaviour.
+Fixes: e80b0fade09e ("[PATCH] USB Storage: add alauda support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Owens <dowens@arescorporation.com>
+---
 
-Best regards,
 
-Daniel Owens=A0|=A0Lead Cybersecurity Professional
-ARES Corporation
-8444 Westpark Drive, Suite 800, McLean, VA 22102
-O: 858-397-8184 |=A0 M: 858-397-8184 |=A0dowens@arescorporation.com
-=A0
-Creating Opportunities Through Risk Insight
-=A0
-www.arescorporation.com
-
------Original Message-----
-From: Alan Stern <stern@rowland.harvard.edu>=20
-Sent: 26 December 2026 15:44
-To: Daniel Owens <dowens@arescorporation.com>
-Cc: gregkh@linuxfoundation.org; mdharm-usb@one-eyed-alien.net; usb-storage@=
-lists.one-eyed-alien.net; linux-usb@vger.kernel.org; stable@vger.kernel.org=
-; linux-kernel@vger.kernel.org
-Subject: Re: [usb-storage] RE: [EXTERNAL] Re: [PATCH] usb: storage: add tim=
-eout budgets to alauda and freecom status polling
-
-On Fri, Dec 25, 2026 at 09:51:12PM +0000, 'Daniel Owens' via USB Mass Stora=
-ge on Linux wrote:
-> Hi Alan,
->=20
-> Thank you for the review. I will split this into two separate patches=20
-> (one for alauda and one for freecom) and send them as v2 shortly.
->=20
-> Regarding testing: we identified both unbounded loops via static=20
-> analysis across 6.1 through 7.4 and verified the polling behavior and=20
-> timeout fixes in a QEMU test environment with simulated peripheral=20
-> responses rather than physical legacy Alauda/Freecom hardware.
-
-But you didn't answer any of the questions I raised in the review of the pa=
-tch.  They remain quoted below so you can read and respond to them now.
-
-Alan Stern
-
-> > diff --git a/drivers/usb/storage/alauda.c=20
-> > b/drivers/usb/storage/alauda.c
-> > --- a/drivers/usb/storage/alauda.c
-> > +++ b/drivers/usb/storage/alauda.c
-> > @@ -377,16 +377,31 @@
-> >  }
-> >
-> >  /*
-> > + * Wall-clock budget for waiting on the media-ready bit. Reporting=20
-> > +ready is
-> > + * a short hardware operation, so this is generous for a working=20
-> > +reader and
-> > + * stops one that never reports ready from polling for the lifetime=20
-> > +of the
-> > + * command.
-> > + */
-> > +#define ALAUDA_READY_TIMEOUT_MS              5000
-> > +
-> > +/*
-> >   * Examines the media and deduces capacity, etc.
-> >   */
-> >  static int alauda_init_media(struct us_data *us)  {
-> > +     unsigned long deadline =3D jiffies +
-> > +                     msecs_to_jiffies(ALAUDA_READY_TIMEOUT_MS);
-> >       unsigned char *data =3D us->iobuf;
-> >       int ready =3D 0;
-> >       const struct alauda_card_info *media_info;
-> >       unsigned int num_zones;
-> >
-> >       while (ready =3D=3D 0) {
-> > +             if (time_after(jiffies, deadline)) {
-> > +                     usb_stor_dbg(us, "Media never became ready\n");
-> > +                     return USB_STOR_TRANSPORT_ERROR;
-> > +             }
-> > +
-> >               msleep(20);
-> >
-> >               if (alauda_get_media_status(us, data) !=3D
-> > USB_STOR_XFER_GOOD)
->=20
-> alauda_get_media_status() calls usb_stor_ctrl_transport(), which does not=
- have a timeout.  What happens if that call lasts a very long time?
->=20
-> > diff --git a/drivers/usb/storage/freecom.c=20
-> > b/drivers/usb/storage/freecom.c
-> > --- a/drivers/usb/storage/freecom.c
-> > +++ b/drivers/usb/storage/freecom.c
-> > @@ -226,6 +226,7 @@
-> >       int result;
-> >       unsigned int partial;
-> >       int length;
-> > +     unsigned long deadline =3D jiffies +=20
-> > + scsi_cmd_to_rq(srb)->timeout;
-> >
-> >       fcb =3D (struct freecom_cb_wrap *) us->iobuf;
-> >       fst =3D (struct freecom_status *) us->iobuf; @@ -276,10 +277,21 @=
-@
-> >        * command that only waits for the interrupt and then sends statu=
-s,
-> >        * without having to send a new ATAPI command to the device.
-> >        *
-> > +      * Re-reading the status is therefore how a legitimately long com=
-mand
-> > +      * is waited out, so the only safe bound on it is the command's o=
-wn
-> > +      * SCSI timeout: once that has passed the error handler is going =
-to
-> > +      * abort the command anyway, while a bridge that never clears
-> > +      * FCM_STATUS_BUSY would otherwise keep this thread polling forev=
-er.
-> > +      *
->=20
-> I don't get the point of this comment.  What is it trying to say?  That t=
-he deadline value should be computed using the SCSI timeout?  If that's the=
- case, why isn't this comment placed where the deadline is computed?
->=20
-> >        * NOTE: There is some indication that a data transfer after a ti=
-meout
-> >        * may not work, but that is a condition that should never happen=
-.
-> >        */
-> >       while (fst->Status & FCM_STATUS_BUSY) {
-> > +             if (time_after(jiffies, deadline)) {
-> > +                     usb_stor_dbg(us, "Bridge still BUSY, giving up\n"=
-);
-> > +                     return USB_STOR_TRANSPORT_ERROR;
-> > +             }
-> > +
-> >               usb_stor_dbg(us, "20 second USB/ATAPI bridge TIMEOUT occu=
-rred!\n");
-> >               usb_stor_dbg(us, "fst->Status is %x\n", fst->Status);
->=20
-> Doesn't the regular SCSI command timeout handle this already?  What addit=
-ional benefit is there in checking against this deadline?
->=20
-> Alan Stern
+diff --git a/drivers/usb/storage/alauda.c b/drivers/usb/storage/alauda.c
+--- a/drivers/usb/storage/alauda.c
++++ b/drivers/usb/storage/alauda.c
+@@ -377,16 +377,31 @@ static int alauda_get_media_status(struct us_data *us=
+, unsigned char *data)
+ }
+=20
+ /*
++ * Wall-clock budget for waiting on the media-ready bit. Reporting ready i=
+s
++ * a short hardware operation, so this is generous for a working reader an=
+d
++ * stops one that never reports ready from polling for the lifetime of the
++ * command.
++ */
++#define ALAUDA_READY_TIMEOUT_MS		5000
++
++/*
+  * Examines the media and deduces capacity, etc.
+  */
+ static int alauda_init_media(struct us_data *us)
+ {
++	unsigned long deadline =3D jiffies +
++			msecs_to_jiffies(ALAUDA_READY_TIMEOUT_MS);
+ 	unsigned char *data =3D us->iobuf;
+ 	int ready =3D 0;
+ 	const struct alauda_card_info *media_info;
+ 	unsigned int num_zones;
+=20
+ 	while (ready =3D=3D 0) {
++		if (time_after(jiffies, deadline)) {
++			usb_stor_dbg(us, "Media never became ready\n");
++			return USB_STOR_TRANSPORT_ERROR;
++		}
++
+ 		msleep(20);
+=20
+ 		if (alauda_get_media_status(us, data) !=3D USB_STOR_XFER_GOOD)
