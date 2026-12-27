@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798377791;
-	b=Ifo4RcBhnhURlMdZ8oK3rK2PqVg1hgYT2rw0DK6SvhO4d9vBw6hIyR2H6+sWPBrbT/HO
-	 uQMVWiYesJFJBwSuzCl4PWe7C4cIhPlfpGIHdOmLUK7M2GBmgWg3pY45G7xPhF5K38SSK
-	 DPLZPQr3MEUZ7bcHxa7NqQnL3Cyel3yXnqUd/WNejNkuNAJVMqkOfYFuWrjI6tINFQWSZ
-	 geksYy1dfpxwnZN5csPMCfWTeBLeAxH6xN6PN0EL7NUcOdUMRX9HYDGD2dnoMcJk8mYa+
-	 HV0U5Noq6ioeFGSkf0cVh8p/F7ns3YQ0cp5+Zatxo0/Oq28KumpOGiUUYg+jzxWUVPg==
+	t=1798379037;
+	b=jbjA0gIB3+cWwsxVcB/4Ibn+Mf8hSqiHrpP2pvxPjNcmiX1RV69SggXSsIUaJf0yvSH1
+	 HTk+O0mFrwQnYQ7iVro3Y+/pPW1zACftgJCdzvFXPGSV5oCK+bt3MWsEri8ZnI54adRsI
+	 s5s5ltc29jtG70ky1ib+gQTPugxQiKxgPY0p4GCsxvpJb89+MgnkMjpbHuzgLD+ZFDBqa
+	 sDabePMAQPsZIGy/8gKv/jlIzdOx4zfBtRBGUCpq+kBLp/cWOx6w9TMDOGOetmtx/1+2V
+	 j3NqsPV5bkWFgwLlwV3XrRZMmBKxNv9Ni+l9jZKv8SSFgnIcfUXTX7WV0NmReh9ij9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798377791;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1YpqRFjHwuk64sfrWNbDgbPr6C/9U4ns8NCYvrobClg=;
-	b=Bp6hheG5Cexl6fM9OFy8UB45jtK0Ma8qv+/mqYk2aAGmWWhj0KGcMwRx4bHfkfRF1+Py
-	 l6JcgCk/H+1y2nARYRssoPIOrXZxR+WUTOP/F8+IKEhiFIv0iuAx9Fiv90+Cm3DDi5L7w
-	 2q+u6iZ44imuOIGsk65ssEW7bIvDl1Rn+9AL1r0mR2o2RjsCfoUzeWy1alxVcBf0fMxGJ
-	 s1sxKENZhlb54X/KTC7dosY2rizODigAfc54DfdbQvdM5vYNU+zt8UY7KfEZXYVv7ox3X
-	 vGleYEQmPIOihYvpxVkgXWdE6e4pTBmLBIrCAAGiE6RGiIbDnVlZ4rySImgvT78ixwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798379037;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gl8Wv8X2mZ7Wr9DMP3aaobpbrseKow4MLrUC3DBahi4=;
+	b=weaqR9Y9DziufsJYJCwmvXk1zMDOE/Q/tpVoZmD5BxZ3gfQ9fe1kPB1LBTgsq9CmlPfc
+	 81Xjma4UGkMYVgDDeHta2YzruIOA/870q8XRoQmJkZ8Di2XqTHEgY98mkJF4UkPPMLUmX
+	 Ewyt8I8r/wNV0cLZvpcdoPZjSajRAZQYL+hNEgcee93m3xMpq08+OcXKClvwrm3T0PUQH
+	 2pRHBkRZLiz+6xdqad29/wm/SAr1r3LqqKKoyf0dvMRc02TUPBplE7std3ZAlAELc9WEI
+	 2Ylx35Epgts87j2DSA4RBR7mFj4w8I8l5W0IRwvuN+4GERcX9RusKbBQdH9lwYTlrNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqmP5oVu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=btSNMv2Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3311A606A31A
-	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 13:23:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D501606A32C;
+	Sun, 27 Dec 2026 13:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqmP5oVu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAB7A1F000DA;
-	Sun, 27 Dec 2026 13:23:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798377790;
-	bh=1YpqRFjHwuk64sfrWNbDgbPr6C/9U4ns8NCYvrobClg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hqmP5oVuO3W7TjNrPSu5FrkH6rx9l/GJIYej+9jSA8XP0o9lmq5SCnjEzGtfBZJP/
-	 KwPuGWRssQgByIrxechrraKSvN0abKEQnsGJcwbsKb9Z15RRXmuD3HtYm8DX0fVI91
-	 LyX1gFYmSTfzKS7n3WemN5mRkaTt5mAzQBeS8a/nj5AspVY7aivv1aJfLSIdHTxEnB
-	 3Ey3HzaZLP0TCGC1qve/nKx7KrJ23wmCNGyIzhNdKELj2qHoN0X89qC7nZpQqTzq4I
-	 FxmdgLojDLRNl/C8z4h/CHhZpjv3dSehe/Hsm/xB25Sxhbvd/LuJuNXr+4P+mOkI1W
-	 7Dsmd+nbrzFmg==
-Message-ID: <sashiko-outbox-289588@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=btSNMv2Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423FB1F000DB;
+	Sun, 27 Dec 2026 13:43:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798379036;
+	bh=gl8Wv8X2mZ7Wr9DMP3aaobpbrseKow4MLrUC3DBahi4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=btSNMv2Z4lP5EtKxiHiK+tMu90sqrT4xUR7p3RLQMJMSKXXDfiTzGsQaQIx0KoQz4
+	 TLndbjOTp/n2h6Qk0k7c2OHlZOnn2h5qwhKTAEPtUMqJPiVshZPqO+EMU9u7nNgVS0
+	 ZoQ5cKWFfZGR2I5jYgJ+eF5HxxGah7qMXaIOrEaY=
+Date: Sun, 27 Dec 2026 14:43:34 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Taiqi Ding <yinshibai114@gmail.com>
+Cc: Johan Hovold <johan@kernel.org>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+2f8a2038faa905b92ff6@syzkaller.appspotmail.com
 Subject: Re: [PATCH v2] USB: serial: kobil_sct: serialize interrupt OUT
  writes asynchronously
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Taiqi Ding" <yinshibai114@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179837705111.4844.8443341294002002759@gmail.com>
+Message-ID: <2026122749-girdle-recolor-6560@gregkh>
 References: <179837705111.4844.8443341294002002759@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,178 +55,70 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 13:23:10 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179837705111.4844.8443341294002002759@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] USB: serial: kobil_sct: missing chars_in_buffer breaks drain
-  and drops writes
-- [Medium] USB: serial: kobil_sct: missing suspend leaves write_work
-  active on suspend
-- [Medium] USB: serial: kobil_sct: UAF on usb_serial_port via softint on
-  console unplug
---
+On Sun, Dec 27, 2026 at 09:10:51PM +0800, Taiqi Ding wrote:
+> kobil_write() submits port->interrupt_out_urb in a loop separated only
+> by msleep(24) and returns immediately after submitting the final chunk,
+> while kobil_write_int_callback() is an empty stub. In addition,
+> priv->buf, priv->filled, priv->cur_pos, and port->interrupt_out_urb are
+> not serialized across concurrent writers.
+> 
+> If the previous interrupt OUT URB is still active (for example, on a
+> slow or NAKing device, when bInterval exceeds 24 ms, or across
+> consecutive writes), kobil_write() overwrites the active transfer buffer
+> and resubmits port->interrupt_out_urb, triggering the "URB submitted
+> while active" warning in usb_submit_urb().
+> 
+> Convert write handling to a non-sleeping delayed_work state machine
+> protected by port->lock:
+> 
+> - kobil_write() only validates state, appends to priv->buf, and
+>   schedules write_work once a complete APDU block is buffered, returning
+>   0 when a write is already in progress. It never sleeps and keeps debug
+>   logging outside port->lock.
+> - kobil_write_work() runs in process context, stops and later restarts
+>   port->interrupt_in_urb for half-duplex adapters (Adapter B/K), copies
+>   one chunk up to port->interrupt_out_size (skipping invalid <= 0 sizes),
+>   and submits port->interrupt_out_urb with GFP_NOIO.
+> - kobil_write_int_callback() advances to the next chunk after the
+>   existing 24 ms delay or finishes immediately on completion/error,
+>   aborting remaining chunks and avoiding read URB restarts on teardown
+>   errors (-ENOENT, -ECONNRESET, -ESHUTDOWN, -EPERM, -ENODEV,
+>   -EHOSTUNREACH).
+> - kobil_close() marks the port closed under port->lock, poisons both
+>   interrupt URBs, cancels write_work synchronously, resets write state,
+>   and unpoisons the URBs so late writers or callbacks cannot leave an
+>   active URB on a closed port.
+> - kobil_port_remove() clears driver data and marks the port closed under
+>   port->lock before cancelling write_work and freeing priv, preventing
+>   use-after-free when concurrent ldisc writers race with disconnect.
+> - kobil_write_room() reports remaining buffer space only while open and
+>   idle.
+> 
+> Reported-by: syzbot+2f8a2038faa905b92ff6@syzkaller.appspotmail.com
+> Closes: https://lore.kernel.org/all/93f47100-892a-4cc2-ba5f-8c10e26dbf08@mail.kernel.org/T/
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+> ---
+> Changes in v2:
+> - Replace the per-port mutex and wait_for_completion_timeout() with a
+>   non-sleeping delayed_work state machine protected by port->lock so
+>   kobil_write() never sleeps in atomic or console contexts and does not
+>   stall uninterruptibly per chunk.
+> - Clear port drvdata and priv->open under port->lock before calling
+>   cancel_delayed_work_sync() and kfree(priv) in kobil_port_remove(),
+>   avoiding mutex destruction and use-after-free on disconnect races.
+> - Poison both interrupt URBs and cancel write_work in kobil_close(),
+>   and expand the teardown error filter (-EPERM, -ENODEV, -EHOSTUNREACH)
+>   so late writers or callbacks cannot restart interrupt_in_urb on a
+>   closed port.
+> - Move debug logging outside port->lock and update kobil_write_room()
+>   to reflect buffer availability while idle.
 
-commit 757cf46b7ea8358d441f946d78ea5ebff3add25e
-Author: Taiqi Ding <yinshibai114@gmail.com>
+Please slow down and do not send patches so quickly, and again, test
+this on a real device.  Make this 1 patch a week at most.
 
-USB: serial: kobil_sct: serialize interrupt OUT writes asynchronously
-
-This commit replaces the synchronous msleep() write loop in kobil_write()
-with a delayed_work state machine serialized by port->lock, and adds
-teardown synchronization in kobil_close() and kobil_port_remove().
-
-> diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sc=
-t.c
-> index 4a622cf8e6aed..1cb6a1a362b47 100644
-> --- a/drivers/usb/serial/kobil_sct.c
-> +++ b/drivers/usb/serial/kobil_sct.c
-
-[ ... ]
-
-> +static void kobil_finish_write(struct usb_serial_port *port,
-> +			       struct kobil_private *priv, bool restart_read)
-> +{
-> +	unsigned long flags;
-> +	int result;
-> +
-> +	if (restart_read) {
-> +		result =3D usb_submit_urb(port->interrupt_in_urb, GFP_NOIO);
-> +		dev_dbg(&port->dev, "%s - Send read URB returns: %i\n",
-> +			__func__, result);
-> +	}
-> +
-> +	spin_lock_irqsave(&port->lock, flags);
-> +	priv->filled =3D 0;
-> +	priv->cur_pos =3D 0;
-> +	priv->write_busy =3D false;
-> +	spin_unlock_irqrestore(&port->lock, flags);
-> +
-> +	usb_serial_port_softint(port);
-> +}
-
-[Severity: Medium]
-Can this usb_serial_port_softint() call cause a use-after-free of struct
-usb_serial_port when a console port is disconnected?
-
-When a KOBIL port is opened as a USB serial console,
-usb_serial_console_disconnect() tears it down without calling kobil_close(),
-and port->port.tty is NULL so tty_port_tty_vhangup() skips kobil_close() as
-well.  priv->open stays true through usb_serial_port_poison_urbs() and
-cancel_work_sync(&port->work):
-
-CPU0                              CPU1
-usb_serial_disconnect()
-  usb_serial_console_disconnect()
-  tty_port_tty_vhangup()
-  usb_serial_port_poison_urbs()
-                                  kobil_write_int_callback(-ENOENT)
-                                    schedule_delayed_work(&priv->write_work)
-  cancel_work_sync(&port->work)
-                                  kobil_write_work()
-                                    kobil_finish_write()
-                                      usb_serial_port_softint(port)
-  device_del(&port->dev)
-    kobil_port_remove()
-      cancel_delayed_work_sync(...)
-  usb_serial_put(serial)
-    ... -> kfree(port)
-                                  usb_serial_port_work()
-                                    tty_port_tty_wakeup(&port->port)
-                                      <-- use-after-free
-
-kobil_finish_write() does not check priv->open before calling
-usb_serial_port_softint(), and kobil_port_remove() does not cancel
-port->work after cancel_delayed_work_sync(&priv->write_work), so port->work
-can run after usb_serial_port_release() frees port.  Cancelling
-priv->write_work in a .disconnect callback or calling
-cancel_work_sync(&port->work) after cancel_delayed_work_sync() in
-kobil_port_remove() would prevent this.
-
-[ ... ]
-
-> +static void kobil_write_int_callback(struct urb *urb)
-> +{
-> +	struct usb_serial_port *port =3D urb->context;
-> +	struct kobil_private *priv;
-> +	unsigned long flags;
-> +	unsigned long delay;
-> +	int status =3D urb->status;
-> +
-> +	spin_lock_irqsave(&port->lock, flags);
-> +	priv =3D usb_get_serial_port_data(port);
-> +	if (!priv || !priv->open || !priv->write_busy) {
-> +		spin_unlock_irqrestore(&port->lock, flags);
-> +		return;
-> +	}
-> +
-> +	if (status) {
-> +		priv->cur_pos =3D priv->filled;
-> +		if (status =3D=3D -ENOENT || status =3D=3D -ECONNRESET ||
-> +		    status =3D=3D -ESHUTDOWN || status =3D=3D -EPERM ||
-> +		    status =3D=3D -ENODEV || status =3D=3D -EHOSTUNREACH)
-> +			priv->read_paused =3D false;
-> +		delay =3D 0;
-> +	} else if (priv->cur_pos < priv->filled) {
-> +		delay =3D msecs_to_jiffies(24);
-> +	} else {
-> +		delay =3D 0;
-> +	}
-> +
-> +	schedule_delayed_work(&priv->write_work, delay);
-> +	spin_unlock_irqrestore(&port->lock, flags);
-> +}
-
-[Severity: Medium]
-Could priv->write_work remain scheduled or run after usb_serial_suspend()
-returns?
-
-kobil_device does not define a .suspend callback, so usb_serial_suspend()
-only calls usb_serial_port_poison_urbs() and returns 0.  If an interrupt-out
-URB is in flight during suspend, poisoning it completes
-kobil_write_int_callback() with -ENOENT while priv->open and
-priv->write_busy are still true, which reschedules priv->write_work; an
-already queued 24 ms delayed work item also stays armed across suspend.
-
-kobil_write_work() can then run against a suspended interface and schedule
-port->work via usb_serial_port_softint(), or fire after resume and send
-trailing chunks of a stale pre-suspend APDU.  Adding a .suspend callback to
-quiesce and cancel priv->write_work before usb_serial_suspend() returns
-would keep the driver idle while suspended.
-
-[ ... ]
-
-> +			priv->cur_pos =3D 0;
-> +			priv->write_busy =3D true;
-> +			schedule_delayed_work(&priv->write_work, 0);
-> +		}
-> +		spin_unlock_irqrestore(&port->lock, flags);
-> +	}
-
-[ ... ]
-
-> +	usb_serial_debug_data(&port->dev, __func__, count, buf);
->  	return count;
->  }
-
-[Severity: High]
-Does omitting .chars_in_buffer on kobil_device cause close() and tcdrain()
-to return early and drop pending APDU writes?
-
-kobil_write() now returns count immediately while priv->write_work sends the
-APDU chunks asynchronously.  Because kobil_device has no .chars_in_buffer
-callback, usb_serial_operations_init() installs
-usb_serial_generic_chars_in_buffer(), which always returns 0 here since this
-driver uses an interrupt-out endpoint and priv->buf rather than
-port->bulk_out_size or port->write_fifo.
-
-As a result, tty_wait_until_sent() sees 0 bytes pending and returns
-immediately on tcdrain() and close(), allowing kobil_close() to poison
-port->interrupt_out_urb, cancel priv->write_work, and silently discard an
-APDU that write() already accepted.  Implementing .chars_in_buffer to report
-remaining buffered bytes while priv->write_busy is true (and 0 while idle so
-incomplete APDU fragments do not stall close) would fix this regression.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179837705111.4844.8=
-443341294002002759@gmail.com?part=3D1
+greg k-h
