@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798413143;
-	b=dz4Sq5TT03QloK6d4q9ktIGTxxU+MKhsZIOspdioKYzCzzCfDaDgaT/rmJJW07vU7P8/
-	 v5tOZ/wUk7OPoXZDW2+AtbiOWeBTOMMX4O/zBYaYTvlnVc2PAP1DIcK1BZo0UFxYzpSaL
-	 boqWguaYA7O8qf8bb3dJh4JGl4gtOUvfoCHb8dvtKRqluxqGkZYZIF0S3NlcQrPIx62ij
-	 /xi+/GiSo91onC4GWiyumDtU4xbhMUUo9VrNLzvbkFo8vcdUgH20Bwf3bl/07F8WW0OKD
-	 cwUqquEoN2GjaH8cljW4O+gRwWROi/eSgZdUFC6UlFclTwDmPWvKKuhgCc1p1i/FL8A==
+	t=1798413164;
+	b=vKDi9YqQkOOW6HJH+KTmpvSQP0CmsyrQqhXXW1f9ZzgWNUic0Wv4ZNSnQaOEAbSBKr8l
+	 f7+6HIJChDlZHCU9J+lNmYouvBuYSYJQJEeuhAi0JjgKevonaUFhdqIOGTedJiGfgK7AL
+	 x/73AkNiH6yWlVdqvKcFZ/n7Jj+iRJUcC5SpXOnzepMTeqPKkJ7Ln0oFixLJJGON1X6f8
+	 kqGOmk1SXaKclg9u8r+nyvoK0tIN9PsuKVs12cjB84L9kP9YTXAm3+I62Ey08J1c94dum
+	 W0U8cIo99jeJTr/+3S/ooewsLRjd+ZAPpPq29AUEmbod1CTuJE69RlS2hw3VixRpMpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798413143;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D8iTikEExoISiaNgAnnMB86OI2JHVPxhJLoqDnjE4Tc=;
-	b=V1RgrmeFQzT9BrT7xH0Vx/3jAl/OAc8QW2dy8l1+BLuBUGOcs335uxFyiye4ASyq6Bct
-	 bVsIZiQpE4JgjR1XHkvLn/XY3DkApqNMbsu3hfzL+2YScCyyJYBC3393fqRXb7hIcJNOR
-	 fnrMvRSDb0dl2QFzU6S2Mx6ZUKb8r2M3YcOHJtXHLAkjUiOL8AoYGoxAhlQ2K4xPBvgB2
-	 Fc+88SLcUR4DgdQvvz7vbyfsGbyiFDY5SaNTKW9uCTYxj8JjBlKVl5/JI1JLO2sW0bQyn
-	 dYVmhNUnBzFK/gEjGtCD0kH5CEM8HR8qgHBdIVp2iKqRMfIgo6vVwUmTko7kFkpOrsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798413164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=eETGzMXCO2LOvSduoHtLsKZMKIuhXRbYt87N7vkaTsg=;
+	b=yUGUkmGi1hwii9rPrthB+Rn0NohrfPP6dMqBN0qC1uKQUX4OqcnLk6aVUBNHO+3e9qLl
+	 deyQ53diDi5pYYY1LDnIory7frZ3ge18A5T1FCQQpN4x4Dx79GA7uwT8Zxz0Q2OfCzbOE
+	 8nMguJXiZfKmOO6qWhXxw1pVTb5CPvtV8nuOjE+Ue+D6mVWncJa2GLcS6yfz439J9I+x7
+	 U0YPsf0hsuPpeW4qtn/5cKxH9iWVEmuHfelAdkEKS94+zDkwfP5RceEvGKFLBf8NvyhD+
+	 FSlRsiWtOkfDhQuoC1oh0mGJBq67k1x+LCVn41PQleUwLvyCJgqp3gFslj0+b+gs1Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfwGQQgk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jn6giBiV;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13F2606A31F
-	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 23:12:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BC1606A32A
+	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 23:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51BC1606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfwGQQgk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A3D41F000D9;
-	Sun, 27 Dec 2026 23:12:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798413143;
-	bh=D8iTikEExoISiaNgAnnMB86OI2JHVPxhJLoqDnjE4Tc=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=kfwGQQgklDkCqs40zW3LGiE9CqiMUosIGbEbjVLYdtKKHmlIepj16fvkUeIPCodrJ
-	 RZpBPCP/lM7UKYaDkFEBYE8tK9JthweTIBZY2kALDb4LDCIMiwMVA6gEK+ZtlMGCF4
-	 ugQNTpJicVtvpVaedB82mNYFOb7bO/1BqIoeBR5uPqUViWh+P/V3UcEYMZSCvweRqn
-	 V5A+oEcNpzVvMQ0IhZz0Kz46smTQ4E1tdEQmI9dvs2UZ9vAJgv9MxB8aJJ43rHhq5T
-	 05LuvUMxtigmjJLReBzAQsifI9tXhBT7h7v+OQXx6tjoDkp2glIFbNCCCf01yCH4st
-	 ewkWSg8NvqdIw==
-Message-ID: <sashiko-outbox-289860@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 3/4] usb: gadget: f_printer: clear the receive
- request that unbind frees
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ibrahim Zein" <zeroxjacks@gmail.com>, linux-usb@vger.kernel.org
-In-Reply-To: <179841219813.1023.2540624832321129463@gmail.com>
-References: <1798308650.3353-0-cover@gmail.com>
- <179841219812.1023.10450969136779101254@gmail.com>
- <179841219813.1023.2540624832321129463@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jn6giBiV
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so24955695e9.1
+        for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 15:12:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798413163; x=1799017963; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eETGzMXCO2LOvSduoHtLsKZMKIuhXRbYt87N7vkaTsg=;
+        b=jn6giBiVa9ZsRXX1/to6Kkze62oLK6NtIbM8HunHbTSswQwyRfkTb8MvDT6VZyNRqp
+         BP8Sw/Dn5we8HGe+AYBsh8qyVsBvvVsKnCIVNBoNdxKvZEEIvJefMpMNcsZ4p90190hq
+         qWFNndI8qc5K6er+pR8RxIGRhN9Mb6yWjcc8elo/l7isewIPwcskraZqyzE7171L61O0
+         hIpWjDfOnRL6U9aRxayuhSsL1peqq4IXECnqdPQRc/cRFFTQvuluyfl+zWkgV2kajm7T
+         OeyxO9IWjkMxXUTwS66XRb9cBTpoKYIWmf+TKSYXXqNlEUPiPn/CE5QABxVimtkr+1qC
+         EqxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798413163; x=1799017963;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eETGzMXCO2LOvSduoHtLsKZMKIuhXRbYt87N7vkaTsg=;
+        b=AOYH9OpYg9CWvggCW59bQiuFkmLiIxaNzhtNBDwFkaIEjuq6xxit1X4jw6sBBxz9J7
+         2BAIo71Js+hFZnQr165ElAOIER5qVd1HkemRv8fN34fdli2o0nFbtbXy85/F3JO/Jr/q
+         VvMOqcrTGMdX/MGXvIo92gMeI5EQS/GjZrwP03OSXjYjTOF7795YIukEY66Ysqf7J9Pj
+         J/Ty+UQWoO6JL4GgWw3uIFY7f2tZxX2Ci7jGjRn8Fb6bm1mBIziZ95cEwiLD6YBt4pV1
+         pIBsFnXdEzMCYhoqEUT/8cqeH7N9keD7qKxj+UfE0Hd4m0H+POlqjOcl7r1zgfN8nxaa
+         3a4g==
+X-Forwarded-Encrypted: i=1; AL+hErGkMpXZy+cHeNOLiiY1+oT+sETiT030mdnFx/IceUY/kJU+dp1e4NbmqAn3/Om6Fu3wJWVUyqKtbEA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQ0ccoVWd0vWd6vvC6Zwn4HeKT8g6mgTgre6j5rqnFtxqACVOC
+	+4qNOHgvYBwgOL+REhvi4ueFrBx8RV6C8flG+0z3jX2ss2XPCorMlJ9gDK7FrWpCpJ8=
+X-Gm-Gg: AZFdTZcGZVSz1a5sYD4vimq/6jWFP0ATmCJpKb2zJWF378MXvY/RpYnUAF9lwqv5+ob
+	lI/ZYEg5ye6lT1mPTxCOzAPjjZ25JJ5byxkUDZwWSc6Rl6n9me8vMijftRCM81zr7ExFGDAhbUk
+	BdtDW1eAmwNPbKxJ/CLi3tuPzWvpllxvT7h1fU8QhII/zzLy6Vo9wyWcaTDbZTATUl+hc2+3PL1
+	BjT4RVxrgIhq6o6vL+zxlEmAdtb8vGRDK6hnfFWALQVNIv8q9LbbxjXvv8nIDjXqIRuWpmw8b9B
+	ubpjvTqi1MFBTRXoXiGNz+W0ZgirTurKvrtupsgHQKJfqN6TGItbOPu3wC9qSuT3Hkfk1dn8Txo
+	mbq3QGoSMVHEEWCRMMDtfa/QtkKSqGtlPFCiHvdWy6MyqgAgjiN6sHGv3qbT1Xe4qMC9hu0xQ22
+	MgdXTuBmaxdS8HEqXS+oHeob4f85ZkRbiN9/YUyzySfddjU08DKE9YFg5+NDU1cVBKUwHZmfz0f
+	MozM5DcWtKTUHp5G5S9zFdMO6T5fmWwZK7Rbwtl21KLkpDrLSn0pSxLEkRNcFbjfBx76eEyQN5q
+	JD+H6/VsMozPgG1xYYSZTuy82pXnE3En42oBb/rlw31CpL/rIwgc+k0RdV8V2g==
+X-Received: by 2002:a05:600c:4f4c:b0:4bf:341a:a8 with SMTP id 5b1f17b1804b1-4bf341a0169mr39480935e9.28.1798413162673;
+        Sun, 27 Dec 2026 15:12:42 -0800 (PST)
+Received: from [192.168.0.163] ([51.37.238.74])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm649658245e9.3.2026.12.27.15.12.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 15:12:42 -0800 (PST)
+Message-ID: <be84f837-5275-46d7-8ebd-263652d52411@linaro.org>
+Date: Sun, 27 Dec 2026 23:12:41 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,158 +90,45 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 23:12:22 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 4/4] usb: typec: qcom-pmic-typec: support wakeup on
+ attach and detach
+To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org
+References: <20261217064441.54496-1-vladislav.poplavskiy2004@gmail.com>
+ <20261217064441.54496-5-vladislav.poplavskiy2004@gmail.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261217064441.54496-5-vladislav.poplavskiy2004@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] usb: gadget: f_printer: dev->unbinding is never cleared on
-  rebind
-- [High] usb: gadget: f_printer: lock_printer_io held across wait
-  deadlocks read/write
-- [High] usb: gadget: f_printer: mutex_lock(lock_reset) called in atomic
-  gadget paths
-- [Medium] usb: gadget: f_printer: kbuf leaked on dev->interface < 0 in
-  printer_read()
-- [Medium] usb: gadget: f_printer: concurrent printer_read() overwrites
-  current_rx_req
---
+On 17/12/2026 06:44, Vladislav Poplavskiy wrote:
+> +	bool				wake_armed;
+>   	int				irq;
+>   	struct pmic_typec_port		*pmic_typec_port;
+>   };
+> @@ -178,6 +179,8 @@ struct pmic_typec_port {
+>   	struct mutex			vbus_lock;		/* VBUS state serialization */
+>   
+>   	int				cc;
+> +	bool				suspended;
+> +	bool				cc_pending;
+>   	bool				debouncing_cc;
 
-commit 5dd787ddd7a157295fdc8121d44c4e3b4758a822
-Author: Ibrahim Zein <zeroxjacks@gmail.com>
+Highly suspicious adding of three new flags. It feels like representing 
+a lot of complex state inside the driver.
 
-usb: gadget: f_printer: clear the receive request that unbind frees
+Are we not reacting to events correctly, does TCPM not handle events 
+correctly - a plethora of new flags indicates one of those is true.
 
-This commit clears dev->current_rx_req, dev->current_rx_bytes, and
-dev->current_rx_buf under dev->lock in printer_func_unbind() before
-freeing the request.
+debouncing_cc itself I think with some work we could drop - since we 
+have a better view of the hardware state-machine regs. In other words, I 
+think we need to go the opposite direction to adding flags.
 
-> diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget=
-/function/f_printer.c
-> index 607b821402d64..7c0b134ff64a9 100644
-> --- a/drivers/usb/gadget/function/f_printer.c
-> +++ b/drivers/usb/gadget/function/f_printer.c
-
-[ ... ]
-
-> @@ -1728,6 +1728,10 @@ static void printer_func_unbind(struct usb_configu=
-ration *c,
->  	list_splice_init(&dev->rx_reqs, &rx_reqs);
->  	list_splice_init(&dev->rx_buffers, &rx_reqs);
->  	list_splice_init(&dev->rx_copy, &rx_reqs);
-> +	cur =3D dev->current_rx_req;
-> +	dev->current_rx_req =3D NULL;
-> +	dev->current_rx_bytes =3D 0;
-> +	dev->current_rx_buf =3D NULL;
->  	spin_unlock_irqrestore(&dev->lock, flags);
-
-[Severity: High]
-Does configfs rebind remain permanently broken because dev->unbinding is
-never cleared?
-
-Commit "usb: gadget: f_printer: keep the io requests reachable across
-disable" sets dev->unbinding =3D true in printer_func_unbind(), but
-printer_func_bind() never resets it.  Because purge_configs_funcs() keeps
-the same struct printer_dev for the next configfs_composite_bind(), every
-post-rebind set_interface(), printer_open(), printer_read(), and
-printer_write() fails with -ENODEV.
-
-Tracking a bind generation counter instead of only clearing
-dev->unbinding avoids a use-after-free if a pre-unbind printer_read()
-stalled in copy_to_user() resumes after rebind and calls
-list_del_init(&current_rx_req->list) on the freed request.
-
-[Severity: Medium]
-In printer_read(), does the dev->interface < 0 path added by commit
-"usb: gadget: f_printer: return the read request to the free list on
-disable" leak kbuf?
-
-drivers/usb/gadget/function/f_printer.c:printer_read() {
-    ...
-		if (dev->interface < 0) {
-			list_add(&current_rx_req->list, &dev->rx_reqs);
-			spin_unlock_irqrestore(&dev->lock, flags);
-			mutex_unlock(&dev->lock_printer_io);
-			return -ENODEV;
-		}
-    ...
-}
-
-When the interface is disabled during copy_to_user() without unbinding,
-this branch returns -ENODEV without freeing kbuf, leaking USB_BUFSIZE
-bytes on each occurrence.
-
-[Severity: Medium]
-Can concurrent read() calls sharing the same /dev/g_printerN fd overwrite
-dev->current_rx_req and leak a usb_request?
-
-Commit "usb: gadget: f_printer: keep the io requests reachable across
-disable" began releasing dev->lock_printer_io across copy_to_user() in
-printer_read(), allowing a second reader to run while the first is
-copying:
-
-CPU0                                CPU1
-printer_read()
-  list_add(&req1->list, &rx_copy)
-  mutex_unlock(&lock_printer_io)
-  copy_to_user(...)
-                                    printer_read()
-                                      mutex_lock(&lock_printer_io)
-                                      ... (partial read of req2)
-                                      dev->current_rx_req =3D req2
-                                      mutex_unlock(&lock_printer_io)
-  mutex_lock(&lock_printer_io)
-  ...
-  dev->current_rx_req =3D NULL  <-- orphans req2
-
-On loop exit or !copied, CPU0 unconditionally assigns dev->current_rx_req
-without checking whether it is already non-NULL.  req2 and its unread
-data are lost from every list, leaking the request and its buffer even
-across printer_func_unbind() and stalling RX once all q_len requests are
-orphaned.
-
-[Severity: High]
-Can holding dev->lock_printer_io across wait_event_interruptible() in
-printer_read() and printer_write() deadlock a concurrent printer_read()
-returning from copy_to_user()?
-
-CPU0                                CPU1
-printer_read()
-  mutex_unlock(&lock_printer_io)
-  copy_to_user(...)
-                                    printer_read() / printer_write()
-                                      mutex_lock(&lock_printer_io)
-                                      wait_event_interruptible(...)
-  mutex_lock(&lock_printer_io)  <-- blocks while CPU1 sleeps
-
-When CPU0 finishes copy_to_user(), it blocks uninterruptibly on
-dev->lock_printer_io while CPU1 sleeps holding it, so CPU0 cannot return
-its request to dev->rx_reqs, restore leftover bytes, or wake
-dev->rx_wait.
-
-In addition, the wait_event_interruptible() condition on dev->rx_wait in
-printer_read() does not check dev->current_rx_bytes, so the wakeups after
-restoring dev->current_rx_req cannot wake a sleeping reader.
-
-[Severity: High]
-Are printer_reset_interface(), set_interface(), and printer_soft_reset()
-acquiring the sleeping mutex dev->lock_reset from atomic gadget paths?
-
-Commit "usb: gadget: f_printer: keep the io requests reachable across
-disable" added mutex_lock(&dev->lock_reset) in all three functions, which
-are invoked under spinlocks and IRQs-disabled or hardirq context:
-
-  configfs_composite_setup() -> composite_setup() ->
-    printer_func_set_alt() -> set_interface()
-  configfs_composite_disconnect() -> __composite_disconnect() ->
-    printer_func_disable() -> printer_reset_interface()
-  configfs_composite_setup() -> printer_func_setup() ->
-    printer_soft_reset()
-
-Because configfs_composite_setup() and configfs_composite_disconnect()
-hold gi->spinlock and composite.c holds cdev->lock, every host
-reconfiguration, soft reset, or disconnect sleeps in atomic context and
-deadlocks the CPU if printer_func_unbind() holds dev->lock_reset.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179841219812.1023.1=
-0450969136779101254@gmail.com?part=3D3
+---
+bod
