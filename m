@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798336871;
-	b=U+ldGTIy4DbdJWodi6DiUHR8RfBpciRc4WE2bAEgt+2jprupte5oONvvORsLdsXOmrqW
-	 GW6QpEKhTvowav9dYLJiUlyZSCANTWnJ49oamHLqf9RPGmzo3BBBlp6H+McIT/7aqT4d3
-	 LkzZeoQKsWncRosmYp1IZ/3bjeNh3BeiDRxFyNJeaW6FQxhWm9Gv3l+UJvWc+IFVrEDAC
-	 ZppE5n/AmF8/8CgyIPgIpxVT0mU50uxKL1PcyZ1TTO/DfO/bKvzQpFIU/BvyWLYByrEXX
-	 7t61fujM4qARZjTn5RrI+S9k3paPsBVVZuEjR5Ubkbv2eb9aAnhcXZfHnrLad5F6E4Q==
+	t=1798337357;
+	b=kchmYSeSGABwkICEWCHd5XjXKaDcDLL9di5f83WOO0bR3ScC6zW4NMJqy30tcNUmx1b+
+	 dSiF/oRlQOAO/onW7ebQKNOx5B4uZhs10JL3Y6eXfqdYAh7Sic9w6Iw5vlRkh+tWOMEMe
+	 jgHp54enTxFUjO9PyxRQ2Btbkq2McNHjETcIiXmPbD1sokLjvRey4t76cRkEt6OYe/B1M
+	 9HOxTOVyfGqM2XSc3bWZ9FbUlg6qk/gPYNcbJMD4Via+yiTF4gfM56ocSbObMzUPYvLXL
+	 tfJ+5+aQoM16J0j+Sw7n9pG5wz9ZJwxiXWD2WxD6NB4Wz+QkW7SLHN9zVidTkqHUdxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798336871;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=bu1bYIIibhD1iFHGEdINN0tRNVJjXef0nTKDGcx2d0o=;
-	b=wdcDC5gpKDECCxMumZfk3BNQ4yLxpDnK9ZaczlHWRWGveCcJMmIQk9DhMpdJc4h0D2en
-	 umR1D51+kUXsV0awZzAtgIrVC6Im4gNRwkt3z0eywOGkMPqSUfRuNJiPoBhiFU8I0kAp3
-	 dgMmW7dHGHVw4cx8iFjAGtdACXDfLwyTyxhR/AfPLxbcwCt+mdmM3wWTgDh2Krksxwfp6
-	 DO01GY7Nr7wFNPsuR8hcELF5AvpORXWptfLad4xVSMBZtgbXutBFOCs1TYSzewg0J6KFb
-	 6lvcI99Ovbnwzgyk9UJVPpYH7NdygcwXFJa+U1nNaBxJwE9RY2DKcHBCMyO3EmdlvGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798337357;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=n4sEo69B9b8tI0VEzKvgfcwZgae1giYecACibL0Pxxo=;
+	b=tWr2NSl/nOuEsxeuurrBWQ6quW2sFVYcLlXvqUU/Dy6J7kvgySgMA1FrP9P0GYyhmPH/
+	 eRVZLC/fcygm7QDU9MZZmNRe40oNeHT/taogcMwMp508llYss/bUibeqfApmsrxlJpdpy
+	 4VlbDGy5azDn4eC1HXeOFDMuIkA/kdHbyxWzjKtPIJFAqLlgQW0DdXETa0NbE666x6qB4
+	 6DIOdyGHWe20VJD193DYPXYoMHq7J+sP+D4h2x0//fDzV+EWLMYz8tJtIkJBxc9sOZKsN
+	 //SrhjarFOSWXJ/TYeF9Ls+z2MU6rpevIGAoN3y1mk9tfESTjKSs8cjubK8ElJ6HnpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Y3pW3BxL;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13E1C606A31F;
-	Sun, 27 Dec 2026 02:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13E1C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihp7u21G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F2E606A31A;
+	Sun, 27 Dec 2026 02:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Y3pW3BxL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=bu1bYIIibhD1iFHGEdINN0tRNVJjXef0nT
-	KDGcx2d0o=; b=Y3pW3BxLou4DC09FK6razHKv4pBp1LRvzbMUUDNIM+PSDwF1kk
-	MWRoLLGNk6gyO+iMtGkMvC6l+xweJVqhn8sqwELyzQUQbs4eI1iasMii+HOdMxVh
-	ElwObZUarGFy3+VjXIa0rMxXnmTghvZVGvVbPWQp6OwMRq+eVqMVclctM=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.181.160])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCXCC1ScTBreXWgAQ--.966S3;
-	Sun, 27 Dec 2026 10:00:53 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Thinh.Nguyen@synopsys.com
-Cc: gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	balbi@kernel.org,
-	heikki.krogerus@linux.intel.com
-Subject: [PATCH v18 1/3] dt-bindings: usb: add USB HS connector mux binding
-Date: Sun, 27 Dec 2026 10:00:48 +0800
-Message-ID: <20261227020050.679134-2-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihp7u21G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4B6C1F000D9;
+	Sun, 27 Dec 2026 02:09:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798337357;
+	bh=n4sEo69B9b8tI0VEzKvgfcwZgae1giYecACibL0Pxxo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ihp7u21G5CVYgw7CT0zMlGrLTxXTdZ9anQ5oTTjrNxUK+n11p31uuQo47Lrw45UHJ
+	 NNkj8d3Uc2p6aR0bBnS9JLIgEwfkfdThTB81ImYfhgu1m8fZtaPZyDXfdC1rH9lxfA
+	 +XqNlAGB7tyUR8+FgvTBHiM3qle2dqlc1szAbocN1AfVqYPATclQ72nBoB9AmVDl7f
+	 Y1RdwrSvlwYsEBx6vPjhZz64OOF2AbeumL2IkKy+P6Xu+qwlb0Czcy4+c5810/GKVa
+	 dvTzK72e18pqch7F5INIxY+1cK/DQJM5ib4P8q3qzNWhosZpaRirYzNTa7f2h39TM9
+	 trL2Kn8kHYmvw==
+Message-ID: <sashiko-outbox-289323@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v18 1/3] dt-bindings: usb: add USB HS connector mux
+ binding
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261227020050.679134-2-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261227020050.679134-2-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -68,185 +61,122 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCXCC1ScTBreXWgAQ--.966S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxWr4kZr43AF43tr1rCF4rXwb_yoWrZrW8pF
-	97GF4xJr40gF13Xw4Ik3W8Cw1FgF4kJrnrtF9rXw1UAFW3Wa4FvF43Kwn8Wa4UCrn7WFy3
-	uayDW347K3W7ZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmjb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2
-	jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0V
-	AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1l
-	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04
-	v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
-	AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
-	2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcV
-	C2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kfnx
-	nUUI43ZEXa7IU0co7tUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARENB2su-KcOKQBWs1
+Date: Sun, 27 Dec 2026 02:09:16 +0000
 
-Describe a USB High Speed data-line multiplexer that selects which of two
-connectors connects to one controller. The mux and both connector endpoints
-live in their own node, separate from the USB controller, and the node
-points to the controller whose role switch receives the selected role.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] dt-bindings: usb: custom usb-controller phandle instead of OF
+  graph port
+- [Low] dt-bindings: usb: ports schema omits required port@0 and port@1
+- [Low] dt-bindings: usb: custom mux-state endpoint property allows
+  duplicate states
+- [Low] MAINTAINERS: USB HIGH SPEED CONNECTOR MULTIPLEXER entry out of
+  order
+- [Low] dt-bindings: usb: commit subject repeats redundant word binding
+--
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
- .../devicetree/bindings/usb/usb-hs-mux.yaml   | 120 ++++++++++++++++++
- MAINTAINERS                                   |   6 +
- 2 files changed, 126 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+commit dfa1d005b9da0d554472a102e7f0e75ae5dbc362
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and takes full responsibility for the content.
+dt-bindings: usb: add USB HS connector mux binding
 
-diff --git a/Documentation/devicetree/bindings/usb/usb-hs-mux.yaml b/Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
-new file mode 100644
-index 000000000..8497eaa31
---- /dev/null
-+++ b/Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
-@@ -0,0 +1,120 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/usb/usb-hs-mux.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: USB High Speed connector multiplexer
-+
-+maintainers:
-+  - Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-+
-+description:
-+  A multiplexer that selects which of two USB connectors is connected to the
-+  shared High Speed D+/D- pair of one USB controller.  The driver exposes one
-+  USB role switch per connector and forwards the selected role to the USB
-+  controller's role switch.
-+
-+properties:
-+  compatible:
-+    const: usb-hs-mux
-+
-+  mux-controls:
-+    maxItems: 1
-+    description:
-+      Phandle to the multiplexer controller, for example a "gpio-mux"
-+      controller.
-+
-+  usb-controller:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Phandle to the USB controller whose role switch receives the selected
-+      role.
-+
-+  ports:
-+    $ref: /schemas/graph.yaml#/properties/ports
-+    description:
-+      The two connector ports, each with one endpoint on the connector side.
-+
-+    properties:
-+      port@0:
-+        $ref: /schemas/graph.yaml#/$defs/port-base
-+        unevaluatedProperties: false
-+        description: First connector.
-+        required:
-+          - endpoint
-+        properties:
-+          endpoint:
-+            $ref: /schemas/graph.yaml#/$defs/endpoint-base
-+            unevaluatedProperties: false
-+            required:
-+              - mux-state
-+              - usb-role-switch
-+            properties:
-+              mux-state:
-+                $ref: /schemas/types.yaml#/definitions/uint32
-+                enum: [0, 1]
-+                description: Multiplexer state selecting this connector.
-+              usb-role-switch:
-+                $ref: /schemas/types.yaml#/definitions/flag
-+
-+      port@1:
-+        $ref: /schemas/graph.yaml#/$defs/port-base
-+        unevaluatedProperties: false
-+        description: Second connector.
-+        required:
-+          - endpoint
-+        properties:
-+          endpoint:
-+            $ref: /schemas/graph.yaml#/$defs/endpoint-base
-+            unevaluatedProperties: false
-+            required:
-+              - mux-state
-+              - usb-role-switch
-+            properties:
-+              mux-state:
-+                $ref: /schemas/types.yaml#/definitions/uint32
-+                enum: [0, 1]
-+                description: Multiplexer state selecting this connector.
-+              usb-role-switch:
-+                $ref: /schemas/types.yaml#/definitions/flag
-+
-+required:
-+  - compatible
-+  - mux-controls
-+  - usb-controller
-+  - ports
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    usb-hs-mux {
-+        compatible = "usb-hs-mux";
-+        mux-controls = <&usb_hs_mux_ctrl>;
-+        usb-controller = <&usb>;
-+
-+        ports {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            port@0 {
-+                reg = <0>;
-+                endpoint {
-+                    remote-endpoint = <&connector0_hs>;
-+                    usb-role-switch;
-+                    mux-state = <0>;
-+                };
-+            };
-+
-+            port@1 {
-+                reg = <1>;
-+                endpoint {
-+                    remote-endpoint = <&connector1_hs>;
-+                    usb-role-switch;
-+                    mux-state = <1>;
-+                };
-+            };
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3839407e8..5f6195165 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29152,6 +29152,12 @@ L:	netdev@vger.kernel.org
- S:	Maintained
- F:	drivers/net/usb/smsc95xx.*
- 
-+USB HIGH SPEED CONNECTOR MULTIPLEXER
-+M:	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-+L:	linux-usb@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
-+
- USB SUBSYSTEM
- M:	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
- L:	linux-usb@vger.kernel.org
+This commit adds a Device Tree binding schema for a USB High Speed
+connector multiplexer and a corresponding MAINTAINERS entry.
 
+> dt-bindings: usb: add USB HS connector mux binding
+
+[Severity: Low]
+The dt-bindings: prefix already indicates this patch adds a binding, so
+the trailing "binding" in the subject is redundant (for example,
+"dt-bindings: usb: add USB HS connector mux").
+
+> diff --git a/Documentation/devicetree/bindings/usb/usb-hs-mux.yaml b/Docu=
+mentation/devicetree/bindings/usb/usb-hs-mux.yaml
+> new file mode 100644
+> index 0000000000000..8497eaa311adf
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+
+[ ... ]
+
+> +  usb-controller:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle to the USB controller whose role switch receives the selec=
+ted
+> +      role.
+
+[Severity: Medium]
+Should the controller-side connection use an OF graph port instead of a
+custom usb-controller phandle?
+
+Physically this is a 3-port data switch, and existing USB controller and
+mux bindings (such as snps,dwc3-common.yaml and ti,hd3ss3220.yaml) model
+both controller and connector links with OF graph ports.
+
+Using a custom phandle also bypasses fw_devlink: of_supplier_bindings[] in
+drivers/of/property.c tracks remote-endpoint via parse_remote_endpoint(),
+but has no parser for usb-controller, so no supplier/consumer device link
+is created for probe or suspend/resume ordering.
+
+> +
+> +  ports:
+> +    $ref: /schemas/graph.yaml#/properties/ports
+> +    description:
+> +      The two connector ports, each with one endpoint on the connector s=
+ide.
+> +
+> +    properties:
+> +      port@0:
+
+[Severity: Low]
+Should ports list port@0 and port@1 as required?
+
+Without a required list under ports, an empty ports node or a node with
+only one port passes dt_binding_check and dtbs_check even though this
+binding describes a two-connector multiplexer.
+
+[ ... ]
+
+> +            properties:
+> +              mux-state:
+> +                $ref: /schemas/types.yaml#/definitions/uint32
+> +                enum: [0, 1]
+> +                description: Multiplexer state selecting this connector.
+
+[Severity: Low]
+Could this use port reg values directly (as video-mux.yaml and
+i2c-mux-gpmux.yaml do) or the standard mux-states property from
+mux-consumer.yaml instead of a custom mux-state endpoint property?
+
+Hardcoding enum: [0, 1] also prevents using a wider mux controller where
+the two connectors are wired to other states, and the schema does not
+prevent both port@0 and port@1 from specifying the same mux-state value.
+
+[ ... ]
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 3839407e89f7c..5f6195165b69e 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -29152,6 +29152,12 @@ L:	netdev@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/net/usb/smsc95xx.*
+> =20
+> +USB HIGH SPEED CONNECTOR MULTIPLEXER
+> +M:	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+> +L:	linux-usb@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+> +
+>  USB SUBSYSTEM
+>  M:	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+>  L:	linux-usb@vger.kernel.org
+
+[Severity: Low]
+This entry is out of alphabetical order in MAINTAINERS; it belongs
+between USB HID PID DRIVERS and USB INTEL XHCI ROLE MUX DRIVER.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227020050.6791=
+34-1-xiaqinghuan@mail.ustc.edu.cn?part=3D1
