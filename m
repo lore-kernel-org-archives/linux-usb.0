@@ -1,86 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798412973;
-	b=L0jgfO0Kr3CPLLk1uIgrpmZBIzTPoSyclMwSrQFn1W8BPcjc8w3zr4NzlRnQq6lL6mDe
-	 mEKlE97GWPgsH47Z9yYisNx8hplafOABydwGHziL61yUUlH6oj6wSqdPekHF1ROqf4Jkq
-	 SJHxVg/4yDU/6OvoyyOjYe0etPfVtkSJb1CpBZCRAmHwOJjINse5F9cK46Y+7ZtMG4BcS
-	 HFL5gyk6SeN8QyULOFCk/+FCyxc377ZcnkunvS7fBLTJQQNAfQ5Yx3Zb8khobbeJnFXY5
-	 8CzMgJzoQf4HhGbaYDt/RC50gNUO9tzT1tg2wD7S00w2ZLPsRlejhdc1SRxTaEiP1HQ==
+	t=1798413143;
+	b=dz4Sq5TT03QloK6d4q9ktIGTxxU+MKhsZIOspdioKYzCzzCfDaDgaT/rmJJW07vU7P8/
+	 v5tOZ/wUk7OPoXZDW2+AtbiOWeBTOMMX4O/zBYaYTvlnVc2PAP1DIcK1BZo0UFxYzpSaL
+	 boqWguaYA7O8qf8bb3dJh4JGl4gtOUvfoCHb8dvtKRqluxqGkZYZIF0S3NlcQrPIx62ij
+	 /xi+/GiSo91onC4GWiyumDtU4xbhMUUo9VrNLzvbkFo8vcdUgH20Bwf3bl/07F8WW0OKD
+	 cwUqquEoN2GjaH8cljW4O+gRwWROi/eSgZdUFC6UlFclTwDmPWvKKuhgCc1p1i/FL8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798412973;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=F/aI8D/0pmR/x1l1gYWlWO4OaxeUhYSwjnQ56bo0rgo=;
-	b=LFXHziIfx87MFE3f8FpejW5wtzu2D17XSj3gD0ORuia04iIBtRxrU0iWfAvVDoWmgl2/
-	 0QQea/xnSEfyEjVCpSQ5L27fwN2szw2EM2JFlBpO1KWgZN1mFSgA4RffD+g5D71ehzpgM
-	 DbCgDwdHWDo6LcOmkHtFsYcvbAOb3cgXqYbE0Z5Gm9kwzPvXtTnq4Sk53aDkjQMXfJBNy
-	 RJqfUR/q1wYOLSvww7BPog9qsMMSwlHjJvsw4QcOUsFaaf+ZvesYZlUWHCzpO4rQYL8W1
-	 A9U5NUQL4Duh0yckbpItMOp5Vk3WTp+u9pHLQMDnOYwmI1SU+2+U10VgSmvFm0Cz4HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798413143;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=D8iTikEExoISiaNgAnnMB86OI2JHVPxhJLoqDnjE4Tc=;
+	b=V1RgrmeFQzT9BrT7xH0Vx/3jAl/OAc8QW2dy8l1+BLuBUGOcs335uxFyiye4ASyq6Bct
+	 bVsIZiQpE4JgjR1XHkvLn/XY3DkApqNMbsu3hfzL+2YScCyyJYBC3393fqRXb7hIcJNOR
+	 fnrMvRSDb0dl2QFzU6S2Mx6ZUKb8r2M3YcOHJtXHLAkjUiOL8AoYGoxAhlQ2K4xPBvgB2
+	 Fc+88SLcUR4DgdQvvz7vbyfsGbyiFDY5SaNTKW9uCTYxj8JjBlKVl5/JI1JLO2sW0bQyn
+	 dYVmhNUnBzFK/gEjGtCD0kH5CEM8HR8qgHBdIVp2iKqRMfIgo6vVwUmTko7kFkpOrsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Eq0KwLSP;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfwGQQgk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5352606A32A
-	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 23:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5352606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13F2606A31F
+	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 23:12:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Eq0KwLSP
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f16b07fb09so227415f8f.3
-        for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 15:09:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798412971; x=1799017771; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F/aI8D/0pmR/x1l1gYWlWO4OaxeUhYSwjnQ56bo0rgo=;
-        b=Eq0KwLSP8/KHSGYQBm1tEHYfv0s9E5c0ZS+3/qyvWJk39Qly7IouCdxHsAd77DN9Z3
-         naAneePWeD2qlpzfTtK7SK7GK5omprMixPtGluvQ5VZU5VEt79EOOf1w/vKqcn9uYRzN
-         IdbWGnlq8Tje8nP/eDdn2kZC/SZUmlV84aWYIAD7JapvWwiFIIUm9z0fjRAWTBCSmBrm
-         Y9pig7kE/ZFJgA06JDmN6MM/EhlEWeipBTiSnD8wbYg4uO2gQfZGXjoifOYwc813lxaM
-         JlQAoPPWhdCWzbu3mirZELXZeEY2OYIKqKxJFVcD4a4z3TdsM5UGpKzTuW5AgBdCWvqN
-         zHoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798412971; x=1799017771;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F/aI8D/0pmR/x1l1gYWlWO4OaxeUhYSwjnQ56bo0rgo=;
-        b=EYYoVVIaXFuWLpPJYpilMZ+pthub2AvpU1svQYACOcOJnXZEPmfdBcMKse33iF186A
-         B/E40vn0E1kUplTJN82bzOIu5bLIqfZQXDQFBHgjiFojvBuB1Rnmnjo7NieqnNrs8bSw
-         kpBJD7okMgu3tWKhfYTGGI6jZxhaN8ccirk674f92n2EVuMVQic4FMwriAi96kq0JhVp
-         z6eHcEvnYdTBaVQiwlyzKVumTY8pSgvTCmwBNCPIih9eDWr9qzNW2fd8vZsWXDZ+TZD/
-         XtcETHQbe3ZY7XX4mGSaYpsusW6xhgmkUCeuY8+oY67BATUVIm3LhMZKmHsC0Edbbg9w
-         HWzg==
-X-Forwarded-Encrypted: i=1; AL+hErFW0/8/lZmsSKD+uySe9vzisHBCVHItTKFbVZPh9qRVfbl4VP2MWUgPO43F3HxbAUvwIawFZrnVAFc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvEvDYYQ7ah9YeZO+FPH3+pChWDJTNHXIYSBuEP50+8N30Wkdn
-	TbUqir7+2LGBQulWN0haBpwJeg+5oC++NwP8y5vjc6qN9k0DThoDFqCMJUpEK4oyuMs=
-X-Gm-Gg: AZFdTZfL6bU8P6upMdafvgZNQLGQhpzJNEuzEcQVJfeH1SxiLwE1CnDaySTkWFcqlc9
-	AnYZhQ4YhC3p2u+Q0U8J/+wEXho0CPNcb8leULVej5IpeFGtOvHMkyEtH0foYdV0ldb1KndBPeW
-	D2OTftqTS9p3vgatx4qRjF1xYkIDfK5qvGt/ND0fAcm5q/xf1pa4ShJbuVEuSkRDIs3ikRXRaZW
-	N+2jU6TL3vpD1bFNaKodvLUBQPYa0A0Mn3YWLamRgUn6TKfkxUpdtezPwj9An6krD1gJaUL2U0Y
-	OlTq7U/t05v4ThiYDs/v3dvqfwnfW+u90mz/OW+vtUXVKd+YNHoVZUFqlFl77TNs+RLqd5U4JHp
-	xsDv1FfexiS+voHSQxhJSmNFL9E+SiXduVkSnCKDuxrFsOilDkskZdCJ1NNVwk2cgAncrUYO2KR
-	W0peJA43fXJLHWjFj+eXgzfuu+PtmqpLMnke/kcPxCzo8j63C4R4XKT+aAM15Dggo6/uYwQ+jxJ
-	h89H5M8+U9nxuEXwk+dL3LcCvwkxzD4dn3d1soolOmVDC+f1DWXpdNS+9RWVRterbxc6GLD3bxk
-	mVWEx5shU51NHS2aQZ0xy99cWsiMspkRJ8r+Lr5UI+EGMwLdtrICBR5IPJbWLQ==
-X-Received: by 2002:a05:600d:82c5:b0:4bd:afed:266f with SMTP id 5b1f17b1804b1-4bdcf896660mr270932555e9.15.1798412970290;
-        Sun, 27 Dec 2026 15:09:30 -0800 (PST)
-Received: from [192.168.0.163] ([51.37.238.74])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm385423755e9.0.2026.12.27.15.09.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 15:09:29 -0800 (PST)
-Message-ID: <7de0a54e-2cf0-4ffb-bb86-791a3b331323@linaro.org>
-Date: Sun, 27 Dec 2026 23:09:27 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfwGQQgk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A3D41F000D9;
+	Sun, 27 Dec 2026 23:12:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798413143;
+	bh=D8iTikEExoISiaNgAnnMB86OI2JHVPxhJLoqDnjE4Tc=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=kfwGQQgklDkCqs40zW3LGiE9CqiMUosIGbEbjVLYdtKKHmlIepj16fvkUeIPCodrJ
+	 RZpBPCP/lM7UKYaDkFEBYE8tK9JthweTIBZY2kALDb4LDCIMiwMVA6gEK+ZtlMGCF4
+	 ugQNTpJicVtvpVaedB82mNYFOb7bO/1BqIoeBR5uPqUViWh+P/V3UcEYMZSCvweRqn
+	 V5A+oEcNpzVvMQ0IhZz0Kz46smTQ4E1tdEQmI9dvs2UZ9vAJgv9MxB8aJJ43rHhq5T
+	 05LuvUMxtigmjJLReBzAQsifI9tXhBT7h7v+OQXx6tjoDkp2glIFbNCCCf01yCH4st
+	 ewkWSg8NvqdIw==
+Message-ID: <sashiko-outbox-289860@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 3/4] usb: gadget: f_printer: clear the receive
+ request that unbind frees
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ibrahim Zein" <zeroxjacks@gmail.com>, linux-usb@vger.kernel.org
+In-Reply-To: <179841219813.1023.2540624832321129463@gmail.com>
+References: <1798308650.3353-0-cover@gmail.com>
+ <179841219812.1023.10450969136779101254@gmail.com>
+ <179841219813.1023.2540624832321129463@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -90,296 +61,158 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] usb: typec: qcom-pmic-typec: pdphy: reset the PHY
- when re-enabling RX
-To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-References: <20261217064441.54496-1-vladislav.poplavskiy2004@gmail.com>
- <20261217064441.54496-4-vladislav.poplavskiy2004@gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261217064441.54496-4-vladislav.poplavskiy2004@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Sun, 27 Dec 2026 23:12:22 +0000
 
-On 17/12/2026 06:44, Vladislav Poplavskiy wrote:
-> After a Hard Reset the PM8150B can miss the source capabilities and
-> leave a Xiaomi Pad 6 at 5 V. The PHY raises neither msg-rx nor
-> msg-rx-discarded.
-> 
-> Reset the PHY when TCPM switches RX from off to on. A repeated enable
-> during a Soft Reset must leave the PHY running. Unmask the interrupts
-> before accepting frames because unmasking clears pending edges.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] usb: gadget: f_printer: dev->unbinding is never cleared on
+  rebind
+- [High] usb: gadget: f_printer: lock_printer_io held across wait
+  deadlocks read/write
+- [High] usb: gadget: f_printer: mutex_lock(lock_reset) called in atomic
+  gadget paths
+- [Medium] usb: gadget: f_printer: kbuf leaked on dev->interface < 0 in
+  printer_read()
+- [Medium] usb: gadget: f_printer: concurrent printer_read() overwrites
+  current_rx_req
+--
 
-There is way to much happening in this patch in one go my guess is 
-unfiltered LLM output ...
+commit 5dd787ddd7a157295fdc8121d44c4e3b4758a822
+Author: Ibrahim Zein <zeroxjacks@gmail.com>
 
-> 
-> Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
-> Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-> ---
->   .../typec/tcpm/qcom/qcom_pmic_typec_pdphy.c   | 106 ++++++++++++++----
->   1 file changed, 87 insertions(+), 19 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> index 07eedf2..c601a3c 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> @@ -5,8 +5,10 @@
->   
->   #include <linux/err.h>
->   #include <linux/interrupt.h>
-> +#include <linux/irq.h>
->   #include <linux/kernel.h>
->   #include <linux/module.h>
-> +#include <linux/mutex.h>
->   #include <linux/platform_device.h>
->   #include <linux/regmap.h>
->   #include <linux/regulator/consumer.h>
-> @@ -101,6 +103,9 @@ struct pmic_typec_pdphy {
->   	struct work_struct		receive_work;
->   	struct regulator		*vdd_pdphy;
->   	spinlock_t			lock;		/* Register atomicity */
-> +	struct mutex			rx_lock;	/* Serialize RX with start and stop */
+usb: gadget: f_printer: clear the receive request that unbind frees
 
-A second lock but why we already have a spinlock - now we're adding 
-mutex too ?
+This commit clears dev->current_rx_req, dev->current_rx_bytes, and
+dev->current_rx_buf under dev->lock in printer_func_unbind() before
+freeing the request.
 
-> +	bool				started;
-> +	bool				rx_on;
+> diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget=
+/function/f_printer.c
+> index 607b821402d64..7c0b134ff64a9 100644
+> --- a/drivers/usb/gadget/function/f_printer.c
+> +++ b/drivers/usb/gadget/function/f_printer.c
 
-Two flags what - why - repeating my point about stuff just mashed into 
-one patch.
+[ ... ]
 
-This patch 100% needs to be broken out into the three ? separate things 
-you're trying to fix here so they can be reasoned about.
+> @@ -1728,6 +1728,10 @@ static void printer_func_unbind(struct usb_configu=
+ration *c,
+>  	list_splice_init(&dev->rx_reqs, &rx_reqs);
+>  	list_splice_init(&dev->rx_buffers, &rx_reqs);
+>  	list_splice_init(&dev->rx_copy, &rx_reqs);
+> +	cur =3D dev->current_rx_req;
+> +	dev->current_rx_req =3D NULL;
+> +	dev->current_rx_bytes =3D 0;
+> +	dev->current_rx_buf =3D NULL;
+>  	spin_unlock_irqrestore(&dev->lock, flags);
 
+[Severity: High]
+Does configfs rebind remain permanently broken because dev->unbinding is
+never cleared?
 
->   };
->   
->   static void qcom_pmic_typec_pdphy_reset_on(struct pmic_typec_pdphy *pmic_typec_pdphy)
-> @@ -124,7 +129,7 @@ err:
->   	dev_err(dev, "pd_reset_on error\n");
->   }
->   
-> -static void qcom_pmic_typec_pdphy_reset_off(struct pmic_typec_pdphy *pmic_typec_pdphy)
-> +static int qcom_pmic_typec_pdphy_reset_off(struct pmic_typec_pdphy *pmic_typec_pdphy)
->   {
->   	struct device *dev = pmic_typec_pdphy->dev;
->   	int ret;
-> @@ -134,6 +139,8 @@ static void qcom_pmic_typec_pdphy_reset_off(struct pmic_typec_pdphy *pmic_typec_
->   			   FRAME_FILTER_EN_SOP | FRAME_FILTER_EN_HARD_RESET);
->   	if (ret)
->   		dev_err(dev, "pd_reset_off error\n");
-> +
-> +	return ret;
->   }
->   
->   static void qcom_pmic_typec_pdphy_sig_reset_work(struct work_struct *work)
-> @@ -404,10 +411,11 @@ static irqreturn_t qcom_pmic_typec_pdphy_isr(int irq, void *dev_id)
->   	return IRQ_HANDLED;
->   }
->   
-> -static int qcom_pmic_typec_pdphy_set_pd_rx(struct tcpc_dev *tcpc, bool on)
-> +static int pmic_typec_pdphy_reset(struct pmic_typec_pdphy *pmic_typec_pdphy, bool rx);
-> +
-> +static int qcom_pmic_typec_pdphy_write_rx_ack(struct pmic_typec_pdphy *pmic_typec_pdphy,
-> +					      bool on)
->   {
-> -	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
-> -	struct pmic_typec_pdphy *pmic_typec_pdphy = tcpm->pmic_typec_pdphy;
->   	unsigned long flags;
->   	int ret;
->   
-> @@ -418,6 +426,56 @@ static int qcom_pmic_typec_pdphy_set_pd_rx(struct tcpc_dev *tcpc, bool on)
->   
->   	spin_unlock_irqrestore(&pmic_typec_pdphy->lock, flags);
->   
-> +	return ret;
-> +}
-> +
-> +static void qcom_pmic_typec_pdphy_disable_irqs(struct pmic_typec_pdphy *pdphy)
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < pdphy->nr_irqs; i++)
-> +		disable_irq(pdphy->irq_data[i].irq);
-> +}
-> +
-> +static void qcom_pmic_typec_pdphy_enable_irqs(struct pmic_typec_pdphy *pdphy)
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < pdphy->nr_irqs; i++)
-> +		enable_irq(pdphy->irq_data[i].irq);
-> +}
-> +
-> +static int qcom_pmic_typec_pdphy_set_pd_rx(struct tcpc_dev *tcpc, bool on)
-> +{
-> +	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
-> +	struct pmic_typec_pdphy *pmic_typec_pdphy = tcpm->pmic_typec_pdphy;
-> +	int ret;
-> +
-> +	guard(mutex)(&pmic_typec_pdphy->rx_lock);
-> +
-> +	/* TCPM can request RX before start or after stop. */
-> +	if (!pmic_typec_pdphy->started) {
-> +		pmic_typec_pdphy->rx_on = on;
-> +		return 0;
-> +	}
+Commit "usb: gadget: f_printer: keep the io requests reachable across
+disable" sets dev->unbinding =3D true in printer_func_unbind(), but
+printer_func_bind() never resets it.  Because purge_configs_funcs() keeps
+the same struct printer_dev for the next configfs_composite_bind(), every
+post-rebind set_interface(), printer_open(), printer_read(), and
+printer_write() fails with -ENODEV.
 
-Are we arbitrating that the phy has started logically or that it has 
-hooked tcpm_port ?
+Tracking a bind generation counter instead of only clearing
+dev->unbinding avoids a use-after-free if a pre-unbind printer_read()
+stalled in copy_to_user() resumes after rebind and calls
+list_del_init(&current_rx_req->list) on the freed request.
 
-I thought tcpm_port but then I went through the upstream code, tcpm_port 
-_should_ be OK.
+[Severity: Medium]
+In printer_read(), does the dev->interface < 0 path added by commit
+"usb: gadget: f_printer: return the read request to the free list on
+disable" leak kbuf?
 
-So this is flagging if the thing has started logically.
+drivers/usb/gadget/function/f_printer.c:printer_read() {
+    ...
+		if (dev->interface < 0) {
+			list_add(&current_rx_req->list, &dev->rx_reqs);
+			spin_unlock_irqrestore(&dev->lock, flags);
+			mutex_unlock(&dev->lock_printer_io);
+			return -ENODEV;
+		}
+    ...
+}
 
-> +
-> +	/* A Soft Reset can re-enable RX within the same session. */
-> +	if (on && !pmic_typec_pdphy->rx_on) {
-> +		qcom_pmic_typec_pdphy_disable_irqs(pmic_typec_pdphy);
-> +		flush_work(&pmic_typec_pdphy->reset_work);
-> +		ret = pmic_typec_pdphy_reset(pmic_typec_pdphy, true);
-> +		/* Unmask clears latched edges. Open the frame filter last. */
-> +		qcom_pmic_typec_pdphy_enable_irqs(pmic_typec_pdphy);
-> +		if (!ret)
-> +			ret = qcom_pmic_typec_pdphy_reset_off(pmic_typec_pdphy);
-> +	} else {
-> +		ret = qcom_pmic_typec_pdphy_write_rx_ack(pmic_typec_pdphy, on);
-> +	}
+When the interface is disabled during copy_to_user() without unbinding,
+this branch returns -ENODEV without freeing kbuf, leaking USB_BUFSIZE
+bytes on each occurrence.
 
-This gets more to my point about mushing things into the same patch - 
-whatever is going on here needs to be reasoned about on its _own_.
+[Severity: Medium]
+Can concurrent read() calls sharing the same /dev/g_printerN fd overwrite
+dev->current_rx_req and leak a usb_request?
 
+Commit "usb: gadget: f_printer: keep the io requests reachable across
+disable" began releasing dev->lock_printer_io across copy_to_user() in
+printer_read(), allowing a second reader to run while the first is
+copying:
 
-> +
-> +	/* TCPM ends the session even if disabling RX failed. */
-> +	if (!on || !ret)
-> +		pmic_typec_pdphy->rx_on = on;
-> +
->   	dev_dbg(pmic_typec_pdphy->dev, "set_pd_rx: %s\n", str_on_off(on));
->   
->   	return ret;
-> @@ -450,7 +508,7 @@ static int qcom_pmic_typec_pdphy_set_roles(struct tcpc_dev *tcpc, bool attached,
->   	return ret;
->   }
->   
-> -static int qcom_pmic_typec_pdphy_enable(struct pmic_typec_pdphy *pmic_typec_pdphy)
-> +static int qcom_pmic_typec_pdphy_enable(struct pmic_typec_pdphy *pmic_typec_pdphy, bool rx)
->   {
->   	struct device *dev = pmic_typec_pdphy->dev;
->   	int ret;
-> @@ -473,7 +531,7 @@ static int qcom_pmic_typec_pdphy_enable(struct pmic_typec_pdphy *pmic_typec_pdph
->   	if (ret)
->   		goto done;
->   
-> -	qcom_pmic_typec_pdphy_reset_off(pmic_typec_pdphy);
-> +	ret = qcom_pmic_typec_pdphy_write_rx_ack(pmic_typec_pdphy, rx);
->   done:
->   	if (ret)
->   		dev_err(dev, "pdphy_enable fail %d\n", ret);
-> @@ -493,7 +551,7 @@ static int qcom_pmic_typec_pdphy_disable(struct pmic_typec_pdphy *pmic_typec_pdp
->   	return ret;
->   }
->   
-> -static int pmic_typec_pdphy_reset(struct pmic_typec_pdphy *pmic_typec_pdphy)
-> +static int pmic_typec_pdphy_reset(struct pmic_typec_pdphy *pmic_typec_pdphy, bool rx)
->   {
->   	int ret;
->   
-> @@ -502,7 +560,7 @@ static int pmic_typec_pdphy_reset(struct pmic_typec_pdphy *pmic_typec_pdphy)
->   		goto done;
->   
->   	usleep_range(400, 500);
-> -	ret = qcom_pmic_typec_pdphy_enable(pmic_typec_pdphy);
-> +	ret = qcom_pmic_typec_pdphy_enable(pmic_typec_pdphy, rx);
->   done:
->   	return ret;
->   }
-> @@ -511,25 +569,31 @@ static int qcom_pmic_typec_pdphy_start(struct pmic_typec *tcpm,
->   				       struct tcpm_port *tcpm_port)
->   {
->   	struct pmic_typec_pdphy *pmic_typec_pdphy = tcpm->pmic_typec_pdphy;
-> -	int i;
->   	int ret;
->   
-> +	guard(mutex)(&pmic_typec_pdphy->rx_lock);
-> +
->   	ret = regulator_enable(pmic_typec_pdphy->vdd_pdphy);
->   	if (ret)
->   		return ret;
->   
->   	pmic_typec_pdphy->tcpm_port = tcpm_port;
->   
-> -	ret = pmic_typec_pdphy_reset(pmic_typec_pdphy);
-> +	ret = pmic_typec_pdphy_reset(pmic_typec_pdphy, pmic_typec_pdphy->rx_on);
->   	if (ret)
-> -		goto err_disable_vdd_pdhy;
-> +		goto disable_phy;
->   
-> -	for (i = 0; i < pmic_typec_pdphy->nr_irqs; i++)
-> -		enable_irq(pmic_typec_pdphy->irq_data[i].irq);
-> -
-> -	return 0;
-> +	qcom_pmic_typec_pdphy_enable_irqs(pmic_typec_pdphy);
-> +	ret = qcom_pmic_typec_pdphy_reset_off(pmic_typec_pdphy);
-> +	if (!ret) {
-> +		pmic_typec_pdphy->started = true;
-> +		return 0;
-> +	}
->   
-> -err_disable_vdd_pdhy:
-> +	qcom_pmic_typec_pdphy_disable_irqs(pmic_typec_pdphy);
-> +	cancel_work_sync(&pmic_typec_pdphy->reset_work);
-> +disable_phy:
-> +	qcom_pmic_typec_pdphy_disable(pmic_typec_pdphy);
->   	regulator_disable(pmic_typec_pdphy->vdd_pdphy);
->   
->   	return ret;
-> @@ -538,11 +602,11 @@ err_disable_vdd_pdhy:
->   static void qcom_pmic_typec_pdphy_stop(struct pmic_typec *tcpm)
->   {
->   	struct pmic_typec_pdphy *pmic_typec_pdphy = tcpm->pmic_typec_pdphy;
-> -	int i;
->   
-> -	for (i = 0; i < pmic_typec_pdphy->nr_irqs; i++)
-> -		disable_irq(pmic_typec_pdphy->irq_data[i].irq);
-> +	guard(mutex)(&pmic_typec_pdphy->rx_lock);
->   
-> +	pmic_typec_pdphy->started = false;
-> +	qcom_pmic_typec_pdphy_disable_irqs(pmic_typec_pdphy);
->   	cancel_work_sync(&pmic_typec_pdphy->reset_work);
->   
->   	qcom_pmic_typec_pdphy_reset_on(pmic_typec_pdphy);
-> @@ -581,6 +645,7 @@ int qcom_pmic_typec_pdphy_probe(struct platform_device *pdev,
->   	pmic_typec_pdphy->regmap = regmap;
->   	pmic_typec_pdphy->nr_irqs = res->nr_irqs;
->   	pmic_typec_pdphy->irq_data = irq_data;
-> +	mutex_init(&pmic_typec_pdphy->rx_lock);
->   	spin_lock_init(&pmic_typec_pdphy->lock);
->   	INIT_WORK(&pmic_typec_pdphy->reset_work, qcom_pmic_typec_pdphy_sig_reset_work);
->   
-> @@ -600,6 +665,9 @@ int qcom_pmic_typec_pdphy_probe(struct platform_device *pdev,
->   						irq_data);
->   		if (ret)
->   			return ret;
-> +
-> +		/* Do not replay an edge from the previous PD session. */
-> +		irq_set_status_flags(irq, IRQ_DISABLE_UNLAZY);
->   	}
->   
->   	tcpm->pmic_typec_pdphy = pmic_typec_pdphy;
+CPU0                                CPU1
+printer_read()
+  list_add(&req1->list, &rx_copy)
+  mutex_unlock(&lock_printer_io)
+  copy_to_user(...)
+                                    printer_read()
+                                      mutex_lock(&lock_printer_io)
+                                      ... (partial read of req2)
+                                      dev->current_rx_req =3D req2
+                                      mutex_unlock(&lock_printer_io)
+  mutex_lock(&lock_printer_io)
+  ...
+  dev->current_rx_req =3D NULL  <-- orphans req2
 
-This might fix a real thing or a series of real things but the fact 
-several things are concatonated into one patch makes it basically 
-inscrutible.
+On loop exit or !copied, CPU0 unconditionally assigns dev->current_rx_req
+without checking whether it is already non-NULL.  req2 and its unread
+data are lost from every list, leaking the request and its buffer even
+across printer_func_unbind() and stalling RX once all q_len requests are
+orphaned.
 
----
-bod
+[Severity: High]
+Can holding dev->lock_printer_io across wait_event_interruptible() in
+printer_read() and printer_write() deadlock a concurrent printer_read()
+returning from copy_to_user()?
+
+CPU0                                CPU1
+printer_read()
+  mutex_unlock(&lock_printer_io)
+  copy_to_user(...)
+                                    printer_read() / printer_write()
+                                      mutex_lock(&lock_printer_io)
+                                      wait_event_interruptible(...)
+  mutex_lock(&lock_printer_io)  <-- blocks while CPU1 sleeps
+
+When CPU0 finishes copy_to_user(), it blocks uninterruptibly on
+dev->lock_printer_io while CPU1 sleeps holding it, so CPU0 cannot return
+its request to dev->rx_reqs, restore leftover bytes, or wake
+dev->rx_wait.
+
+In addition, the wait_event_interruptible() condition on dev->rx_wait in
+printer_read() does not check dev->current_rx_bytes, so the wakeups after
+restoring dev->current_rx_req cannot wake a sleeping reader.
+
+[Severity: High]
+Are printer_reset_interface(), set_interface(), and printer_soft_reset()
+acquiring the sleeping mutex dev->lock_reset from atomic gadget paths?
+
+Commit "usb: gadget: f_printer: keep the io requests reachable across
+disable" added mutex_lock(&dev->lock_reset) in all three functions, which
+are invoked under spinlocks and IRQs-disabled or hardirq context:
+
+  configfs_composite_setup() -> composite_setup() ->
+    printer_func_set_alt() -> set_interface()
+  configfs_composite_disconnect() -> __composite_disconnect() ->
+    printer_func_disable() -> printer_reset_interface()
+  configfs_composite_setup() -> printer_func_setup() ->
+    printer_soft_reset()
+
+Because configfs_composite_setup() and configfs_composite_disconnect()
+hold gi->spinlock and composite.c holds cdev->lock, every host
+reconfiguration, soft reset, or disconnect sleeps in atomic context and
+deadlocks the CPU if printer_func_unbind() holds dev->lock_reset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179841219812.1023.1=
+0450969136779101254@gmail.com?part=3D3
