@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798343775;
-	b=kGYRjjckxoNRHawE++tR4NndkthGTjOpQEpviKQzseSWjEqB8Fbfd925iZXGVMATdBSx
-	 uxWARBuqfbTzXGrZd5hPvAQpiUCac5IHQ0/smjtBB2oWqP4iV6T9gmaKbHffsWJ8LOaWH
-	 S/EqdtpMkvTk5RuC9As93sJABl6BQeuzoA/EnMbKiHO43781PoppRbxR7QZyrIwy/Zyhm
-	 TmrUtSEds3T/vXvcipAF0K/eLaM79Rs2eOI9neAPYaln9b9pLOENkJSmhIbWu8uzU8PUT
-	 xD9+06XGnZUOHD6ljq1rPWWCRqJq034V/WEcnLDfza0w+2wxkJKg3nxIEHc+z+ul+xQ==
+	t=1798343778;
+	b=bA2uZc42dSkFp3gKnLgj/YYeATRfofr+6mGXgpAOu9rup9SZbwsJ/RTc05kefsXciIJP
+	 f9D7KwzMiq3JbTZSNfwm/GR/8EtaavLr4/yLCAraMnDgo9Q5Sid8cBs90Xn8Iri2qNbni
+	 y0+8/wWUpIgICwNbr+zXMh0HjoAS66pocftLZ0rx/iUOrmXAwz12Qetctzv3XuRBVmys/
+	 QSGD+ys726QT9XnnQJCUjxOV0wMyNKGJiGTeGa1FkpBeHPn1TmCdpdfXm1GVyzPj9I50y
+	 cDsQkJSf17DrnzfxAi/ki43DWqXl2fgqGkeIv0eTwpyYEt6O3ofszdxIdgeVPm4pnhw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343778;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WQ9D4wqpG9GlhksbTz8cxuU/qHintad8ftigJ5+aq/Q=;
-	b=1i6wNR18mDq3iGQmJZnLKYaujvnwt4T8l65M3L+Iw2V8D84YpjBvr/dxjSJlTKjYSzHg
-	 W+C7zJFaFgYkvAG45QOssRI9sxrH06RgqqFKdsD8bkQZkvXqgWI96NU8AIKgKNZ4A1niD
-	 FBhztC/42pbczSt2UubaJWzpyzpyoTL773vk3XOPDgO5Yj85ad5LLyIsJW+oCJf7zIuma
-	 EeWVe0c+PKVZEf32o/KSLMWdVp8+SFwVyozEi9EImVW/sfAnQp2J6aCojNQOqwjJiKw1U
-	 ZuVg2iyIhqmKabHEdqRUMpATWwPM7CZBMfCIZlFB7IX+BO6SNg//1l2FIHco1E/0KSA==
+	bh=w5ZlRuqdo0PRkUsQbo0krgXThVb3YUEP3D1kvATupao=;
+	b=BM2RpiAtsoXP7izPVT8SIiXiSKl8vNFBWyG4AdMC5xnILt45x5LvN6HE05t37I29uaxb
+	 bO476piXbidKgLy7KUGdnAotmIau3EhZqj/tOhmzj1wW7pCdUo67Sm+Xy0ohTrDX6Qzvj
+	 valjCeB901i6zD+XgNtaTv9tfv49Rgeu5Vi7Oxy+QVOj2iQJeSN4Xl09hyL2iqtu/FGF/
+	 l5ZaOrpmGlFoG8Si1jvxLTGAhRR85pTkzqRsYng7/MLGfjZJzIhPllEkOlYsaltu0kHO2
+	 dpCJxNNBwTD4n+VzWWsaCkjgtQA698Udg/4pgFtCXkm3Po5cSlX6DVEl3lMTo/xoInA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfh0XBd0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EeE50m/g";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1B160A5BCD;
-	Sun, 27 Dec 2026 03:56:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B09860A2621;
+	Sun, 27 Dec 2026 03:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfh0XBd0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeE50m/g
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343775;
-	b=b5r8c6ORnZsDrpX3OemPMrCeSQF86DoZVhIu/NaUd9YFu3VQL6EOy7gZkql+opnFyvrX
-	 eq/Z4ehNJx8v4XfF94fMVIcVXtNIAoeBowxIXUCrVI5J4tgx/t1bwDJDmFm1b5Kf/oiCe
-	 LK00WlTpb2pFiKLuu1hV9fc9lEfzs7plCvP6kX/qmJLtSYRBcoccRhrK5T4V5zeo2eLs8
-	 rfCq3RbByjFnpe9DPS5IIfUZZySThEv4gJ/GddORb3lh8gSifdyCc9cuPsDQfHcHuSktm
-	 QjoVrfCl3dHpXuKUYBV3Hg7vZimBY9XiB+2D+FbjJuIKfnLy59vE5jbfWcXiYZM3ntA==
+	t=1798343778;
+	b=FkIvXp0Pr/Tq4+t9EgEbyPBCHZtJ6uHS0WNqaOl/abxFeJ40NmKXn1WvEgy/jKufonZN
+	 ajjBQVE4EgpeSK83YTNMjhEBjybwP6rTHCFBIkvSmgiJiWGT6CVKet2nlRzXazbxHHm0u
+	 CsE7d0EEuSgGaYF97fcp6C5NAmezQT76xTbTy47OMsp2f5jhBGWaW/G+unuYXg6QkOF4D
+	 IFTPHZf7ydNlJ0V6++a+mdH9cfL+LbcHBnGyJrsZ5VATryZ1IGE/9rXZnGwLN7YkGniQC
+	 YQXvXBvvFfSUF/V0oSx1H/LE6o7tNMnjqqXyIiRbCG5nz3SmUW+a/hKUAUGfxqnj6/Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343775;
+	c=relaxed/relaxed; t=1798343778;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WQ9D4wqpG9GlhksbTz8cxuU/qHintad8ftigJ5+aq/Q=;
-	b=ENWdO9mjp8FqEv7L4+u/BVTod8LftDpPIdvXLW1f4x1wTEWXsddYLt6OGl7XRiFgIVoN
-	 mjQ7/THENqOhBvgqVOSVfThjGMusTaUv0i0fzrCe9lKwGPmBhlNwU4LVUWx3mHS8oyP60
-	 sidd5QrjWCSM4QwDYufUOpRxKaWcTU+6Zz6/dfeLPJZnZK2ybzta2j/go9wqvbCihLDJ3
-	 boUiThyRy1dmNX4/2pmp1zPgRL6aQlWhXm2pLGEhAlRvgjRQIDm/NPJfjeJfqYGoCIz5q
-	 3+OrZ1FIv5N0Plg5WIMin9arFRVSpOOxcSRCBJH6jiuZ1cypBTWKNaSJMpedzuFszgw==
+	bh=w5ZlRuqdo0PRkUsQbo0krgXThVb3YUEP3D1kvATupao=;
+	b=U5bDcT+EY9TvjFeI+WK2ra6SX3MhUKqBKb8I+37j09UxwzwxYnU6rMX1ConrzAbsAemb
+	 WbJGyYzQ+6+Q6Bp4CoxWzqJQk0gswlRIotRSt+ymFffZN4rEQj/pBzGRLh2Hy/TxzWy/U
+	 yI88F5RjWLEcMH45lGDk39lDWcnzHt5ynd5d/iq8SbCjJPi1Samqc2D+3eq8aVJ8CB9oh
+	 nDXUAUBtGnJ1D9O0DRdMUVs+8+BJkkd1ddnjbvKBesPGNZUz4IEbJ83Byz2Hcnd4Y//dW
+	 RGcNFYxaD0lNVKjLuz5jleiQx/kQHrLAxQtD+zvGNK6f9dQ3DomKS7brYWPI3IlfP8A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 443381F00AE8;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7A6891F0182B;
 	Sun, 27 Dec 2026 03:56:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343775;
-	bh=WQ9D4wqpG9GlhksbTz8cxuU/qHintad8ftigJ5+aq/Q=;
+	s=k20260515; t=1798343777;
+	bh=w5ZlRuqdo0PRkUsQbo0krgXThVb3YUEP3D1kvATupao=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hfh0XBd0G91KHIihRdrry13RWiYqAP3ZTJAJ3e4SPBrx+mLW3oGRJJ7ngs/vhIIMf
-	 TaWJNCgyCfu+6QcFAhCjkL+M72f0zIETu0i1qd6dxlgPGpDGmia2WrPh8oU1XjsaRf
-	 xMOFERjKbMPVTnCILlhoJDXFzPVnD3v3x6fS/nkBRi+P8cZezyfp8NQWkq0pKWpbi2
-	 xO24bkTvpaXlWx5AUw128Fcjxz9H3RIqXNWVitb19eqC0JATt8dDQAkakZ7JW0/MZZ
-	 x6AXKlIQQUc4gEIMZvdmBL3tlmXx1WQ/KygeuewEELTkDjvLzQi8x7MivpGXGXhBYV
-	 +njC8jMrnDjHg==
+	b=EeE50m/g6NIU/JoWBeHeIanDd2pO8ifoUhsE9pPmf4BarbJ3Nb7DTuQ5+Yz8M8774
+	 Rf6DT5VVv4HKLrj3mpjpGocL5+1miZ0fvUAzIeTHNOFlzr3u1mh82CMzTS1g7x8Gt7
+	 yLWcN/dO9y4XBnrz9D8IzobChlnnuMpwpnDr2R1QHO6XHtLDGruB8V9JSbBocro0Up
+	 4u31Xt9++AwM6StIyZPt2kvAnPRjdQCCxJPN0vR/LQJC20Z/j/gB2KTA/UFbM3LWmc
+	 C6FYH+GpMqVkd3tLLO+GuJKSgDGsCfe3O6wNT55uiOTo+EEFyTQODOFMDXqoKEq2b8
+	 AXFxpAv02qMRQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2419C57F31;
+	by lkml.kernel.org (Postfix) with ESMTP id 661F157F34;
 	Sun, 27 Dec 2026 03:56:02 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sun, 27 Dec 2026 05:55:17 +0200
-Subject: [PATCH RFC 13/48] soc: qcom: pbs: Find the PBS of the same PMIC
+Date: Sun, 27 Dec 2026 05:55:18 +0200
+Subject: [PATCH RFC 14/48] thermal: qcom: temp-alarm: Support devices
+ created by the PMIC driver
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-13-b3488aad9392@oss.qualcomm.com>
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-14-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -121,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2683;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4047;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=wptt51dNNBi1+MBGVkNEZBOO6xVC6IIE29Z/3YCY9rA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwolGl29bgoEPsfGJS6p5w1HowEK8Yk7FZ2F
- fXIbJCrl16JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMKAAKCRCLPIo+Aiko
- 1Z02B/0VZf4T+vD6EOFPR1p0cTBa0xKdOSW+gE3+oXjV+XATRu5XD1+nHnyeeqTNfQSs1qNP0Sn
- JWYFoZdVRVX6dmrJXpMICh/8I5EkUv5ld155n4/SdUBi/Jrju3oiD2lxjjxkuZIccvQeuU5A6XM
- KjBIcKy1VnrPWklKK3DDkVCm0eQ09CNpLj1BfaCbdPkY+1YBqJ+14qcyugkPY8bWvzHTnyLcRA4
- 9PY8E2rwZ6FwtnIqtnGZIzxAHLjrtWrT7H+vZaTIDh+Y0JwXBp5efXYo38Fir8hLlLbtkIwD3nB
- K1/iLqsndiHjNuWWo8OZqsOqw53P/0JVmPC8W6ovBVFIG7Vz
+ bh=Aprblhi8jrR1b4u+9zA6LV/R2C1rGaSfrB/RSbVKMq4=;
+ b=kA0DAAoBizyKPgIpKNUByyZiAGswjCnI31vyQBaLlnFGlyESHWn67i+o8TnrNYiPMmyMoXeND
+ okBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrMIwpAAoJEIs8ij4CKSjV+eIH/jC5
+ BOAH69DZvdHUYUHM8tnw8kgmAJ0T+PDIQVP0qImwsMTu/9cqpyMcY3z3ZHe9OKeNy7M/TYmsWpY
+ FFB2txhijf1/g23HqM9IaIkEceTHDhga1fLeLlnj8vrf99ZkjcLrwjC+qcUsBw2q8yf4oKYQZO1
+ C0Pt3LwViewzE4HpjcLsT6zF96P4ZXr/yS+4hPYXMv+H3pjJol7BlyQEQAusN9zKbcc/zptiDqM
+ nOEBv37hns5NbhmsqA4InMqPzDHa8ApmwtjAFux/bXmEkEeKsAvf+VGxjT6VTLDSJt78bQcClts
+ gcAovdG7qRqEiaQ8Pi5qRUrvt2z/PgXS0tOVFHc=
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -141,80 +142,122 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The clients find the PBS using the qcom,pbs phandle. PMICs described by a
-single device node have no node for the PBS, since there is nothing in it
-which depends on the board, so there is nothing to point the phandle to.
+The driver depends on the device node of the function for the register
+base and the interrupt. This prevents it from being used by the PMICs
+which describe all their functions with a single device node, like
+PM8008. The temperature alarm is created by the PMIC driver there and
+has neither reg nor compatible properties.
 
-The PBS is always a part of the same PMIC as its client. If the client was
-created by the PMIC driver, find the PBS device sharing the node of the
-PMIC.
+Get the base from the platform device resource if there is one and
+replace the module alias with a platform device ID table.
+
+There is also nothing to specify the trigger type of the interrupt for
+such devices, in which case it is enabled without selecting any of the
+edges and never fires. Use both edges by default, as most of the device
+trees do. The type specified in the device tree still has a priority.
+
+The interrupt is named after the device node, which now can be the PMIC
+itself. Use a fixed name, matching the node name required by the
+bindings.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/soc/qcom/qcom-pbs.c | 38 +++++++++++++++++++++++++++++---------
- 1 file changed, 29 insertions(+), 9 deletions(-)
+ drivers/thermal/qcom/qcom-spmi-temp-alarm.c | 35 ++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/soc/qcom/qcom-pbs.c b/drivers/soc/qcom/qcom-pbs.c
-index 878f1704b148..5e9abf454398 100644
---- a/drivers/soc/qcom/qcom-pbs.c
-+++ b/drivers/soc/qcom/qcom-pbs.c
-@@ -138,12 +138,37 @@ int qcom_pbs_trigger_event(struct pbs_dev *pbs, u8 bitmap)
- }
- EXPORT_SYMBOL_GPL(qcom_pbs_trigger_event);
+diff --git a/drivers/thermal/qcom/qcom-spmi-temp-alarm.c b/drivers/thermal/qcom/qcom-spmi-temp-alarm.c
+index 9fb63fa36fa7..4b047587fe30 100644
+--- a/drivers/thermal/qcom/qcom-spmi-temp-alarm.c
++++ b/drivers/thermal/qcom/qcom-spmi-temp-alarm.c
+@@ -10,6 +10,7 @@
+ #include <linux/err.h>
+ #include <linux/iio/consumer.h>
+ #include <linux/interrupt.h>
++#include <linux/irq.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+@@ -758,13 +759,12 @@ static int qpnp_tm_init(struct qpnp_tm_chip *chip)
+ static int qpnp_tm_probe(struct platform_device *pdev)
+ {
+ 	struct qpnp_tm_chip *chip;
+-	struct device_node *node;
++	struct resource *res;
+ 	u8 type, subtype, dig_major, dig_minor;
+-	u32 res, dig_revision;
++	unsigned long irq_flags = IRQF_ONESHOT;
++	u32 dig_revision;
+ 	int ret, irq;
  
-+static struct platform_driver qcom_pbs_driver;
-+
-+static struct platform_device *qcom_pbs_find_device(struct device *dev)
-+{
-+	struct device_node *pbs_dev_node __free(device_node) = of_parse_phandle(dev->of_node,
-+										"qcom,pbs", 0);
-+	if (pbs_dev_node)
-+		return of_find_device_by_node(pbs_dev_node);
-+
-+	/* Clients created by the PMIC driver use the PBS of the same PMIC */
-+	if (!of_property_present(dev->of_node, "compatible")) {
-+		struct device_node *pmic_node __free(device_node) = of_get_parent(dev->of_node);
-+		struct device *pbs_dev;
-+
-+		pbs_dev = driver_find_device_by_of_node(&qcom_pbs_driver.driver, pmic_node);
-+
-+		return pbs_dev ? to_platform_device(pbs_dev) : NULL;
-+	}
-+
-+	dev_err(dev, "Missing qcom,pbs property\n");
-+
-+	return ERR_PTR(-ENODEV);
-+}
-+
- /**
-  * get_pbs_client_device() - Get the PBS device used by client
-  * @dev: Client device
-  *
-  * This function is used to get the PBS device that is being
-- * used by the client.
-+ * used by the client. It is either specified by the qcom,pbs property or
-+ * is a part of the same PMIC.
-  *
-  * Return: pbs_dev on success, ERR_PTR on failure
-  */
-@@ -152,14 +177,9 @@ struct pbs_dev *get_pbs_client_device(struct device *dev)
- 	struct platform_device *pdev;
- 	struct pbs_dev *pbs;
- 
--	struct device_node *pbs_dev_node __free(device_node) = of_parse_phandle(dev->of_node,
--										"qcom,pbs", 0);
--	if (!pbs_dev_node) {
--		dev_err(dev, "Missing qcom,pbs property\n");
--		return ERR_PTR(-ENODEV);
--	}
+-	node = pdev->dev.of_node;
 -
--	pdev = of_find_device_by_node(pbs_dev_node);
-+	pdev = qcom_pbs_find_device(dev);
-+	if (IS_ERR(pdev))
-+		return ERR_CAST(pdev);
- 	if (!pdev) {
- 		dev_err(dev, "Unable to find PBS dev_node\n");
- 		return ERR_PTR(-EPROBE_DEFER);
+ 	chip = devm_kzalloc_obj(&pdev->dev, *chip);
+ 	if (!chip)
+ 		return -ENOMEM;
+@@ -777,9 +777,14 @@ static int qpnp_tm_probe(struct platform_device *pdev)
+ 	if (!chip->map)
+ 		return -ENXIO;
+ 
+-	ret = of_property_read_u32(node, "reg", &res);
+-	if (ret < 0)
+-		return ret;
++	res = platform_get_resource(pdev, IORESOURCE_REG, 0);
++	if (res) {
++		chip->base = res->start;
++	} else {
++		ret = of_property_read_u32(pdev->dev.of_node, "reg", &chip->base);
++		if (ret < 0)
++			return ret;
++	}
+ 
+ 	irq = platform_get_irq(pdev, 0);
+ 	if (irq < 0)
+@@ -794,8 +799,6 @@ static int qpnp_tm_probe(struct platform_device *pdev)
+ 			return ret;
+ 	}
+ 
+-	chip->base = res;
+-
+ 	ret = qpnp_tm_read(chip, QPNP_TM_REG_TYPE, &type);
+ 	if (ret < 0)
+ 		return dev_err_probe(&pdev->dev, ret,
+@@ -876,8 +879,12 @@ static int qpnp_tm_probe(struct platform_device *pdev)
+ 
+ 	devm_thermal_add_hwmon_sysfs(&pdev->dev, chip->tz_dev);
+ 
++	/* MFD cells do not specify the trigger type */
++	if (irq_get_trigger_type(irq) == IRQ_TYPE_NONE)
++		irq_flags |= IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING;
++
+ 	ret = devm_request_threaded_irq(&pdev->dev, irq, NULL, qpnp_tm_isr,
+-					IRQF_ONESHOT, node->name, chip);
++					irq_flags, "temp-alarm", chip);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -892,7 +899,14 @@ static const struct of_device_id qpnp_tm_match_table[] = {
+ };
+ MODULE_DEVICE_TABLE(of, qpnp_tm_match_table);
+ 
++static const struct platform_device_id qpnp_tm_id_table[] = {
++	{ .name = "spmi-temp-alarm" },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, qpnp_tm_id_table);
++
+ static struct platform_driver qpnp_tm_driver = {
++	.id_table = qpnp_tm_id_table,
+ 	.driver = {
+ 		.name = "spmi-temp-alarm",
+ 		.of_match_table = qpnp_tm_match_table,
+@@ -901,7 +915,6 @@ static struct platform_driver qpnp_tm_driver = {
+ };
+ module_platform_driver(qpnp_tm_driver);
+ 
+-MODULE_ALIAS("platform:spmi-temp-alarm");
+ MODULE_DESCRIPTION("QPNP PMIC Temperature Alarm driver");
+ MODULE_LICENSE("GPL v2");
+ MODULE_IMPORT_NS("IIO_CONSUMER");
 
 -- 
 2.47.3
