@@ -1,45 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798336871;
-	b=nz4Q3KPHiTDdw9cJRkRHB879IpKeMESuJbKMO8gRG52PHpMEXzk0IxQgY9ie+AEx/DbK
-	 DtcGA+UqUTeMx2QfPwfajNvQjeKTe/08VjuXV3GsY6v1rJeeKSsO77Effz7eQ/gCssuGk
-	 r5uPDQ33jghhcghOxmwTFqvInUbvfxv4773iojeENNbwTOLIxZZ5TnymJ3H3wBJYiOp1k
-	 2GNEyq0Tj7lUxj8BjPM4AOMbrCs98Qh4kdAL/PFuQZOaXWCELAzkUU8wAJl0WqqfDhyqF
-	 snek/+EKlgehre2ziYT+ubsaCtjB9RayEjRvT0+AR6JBFNP/Bt6E7Z188gNffEi2Crw==
+	b=bCr7f+Q4mLZT/IPOkQlqEoY+S628a1Dy7Uh/pNWRY1PaiVt6C6gXziYUPFJCXAo0PLQ4
+	 eo16iGwwnb7OTY6LzT9RQQuSMNk9V9VEHoKreUDOvxSM9FtxoDHrHaSsBncDfXDVqzPnd
+	 tdiAFRIaCpy/VejvZnLLCDOj6Y6hFobamqj0q8m8lQh9Y881LZAak7EhnX40sFSsbkTgr
+	 Kc+kJKZTKSI3OcqbasSTfMlwX1nn1onRN5bmwQkifDs+0v5L8HkTcPnn/L3VfK4lz7FcL
+	 ZiTYj5i7jRsWYGExboJGjgQv0rUZENqD0njNVgufj8oPPEIIHLdkON8WmfDdwzLWy3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798336871;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/VDRTa7zEWYAS1OiyihMjOC6XKH91eK1NGGY1Ys/bTM=;
-	b=1sUo/KFu5uZtApFhX1o7uxWfxNPScF2b6NiZgQS1KQ1lGblROUcOm4TEo7/YAaKNmAE/
-	 8x2ASbkLLqvyZw51aN+VrG4hkmFhDgrwnC02C2OoKzoONwJG/OWj2076vrDZW2O5PzDmq
-	 nL5EEszz7VYxiR+eI2RXae4H4mOcDnc0yl/AwN2GSlUtxw9q2y5p9BxZbixI/xA8aVsGR
-	 pGzJw7QKH0xcJQSiBO3Cs89SzDOD+NXns/o0buVVLqa0wIYeeCV35kOcSauM+CkaD25DF
-	 wq2Pe6agokSpITuddUoGoss3XFHS3ws1GJkevjxJVL9I1kPoLk8i1Etzp0GmOoVg/NQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=6C2uqoRC7XiUUtZEpshlNIe7ve1tlMNpM7BvsuEAOKY=;
+	b=lnQclVYpCEw1Z1z7gULCejhasHBZc1BOwr3bfUJovrpodMmd0FeyiS8vcukU5nO1L1hq
+	 VULC+shCqNf4b2mXiVe3EM5O2E0fGMbrlLjnQDTc8pRHZPS+labQpNwR4I76LJ82V5kN4
+	 Wr62LyNPeKdd0OeHiI36EQ3ce8WYRikK9O6VtetfhufgxaJ1VOL+4XB5yfyEuccvvlD9M
+	 Xs5KYu517U4e8emILVbVcWkLDePmzNO4TRHY5dEr5p2wFIezgLyWllHqbkK7xvSfHZfA7
+	 YA2Kv7ui7aTuf99w62z6UsV/GsdfUf4gfm3osEDKfiOnDRXv8sV9l/GAjeGQeAdh4cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=A4jZbVx0;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=j4051hIW;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13EAE606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13EDD606A321;
 	Sun, 27 Dec 2026 02:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13EAE606A320
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13EDD606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=A4jZbVx0
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=j4051hIW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=/VDRTa7zEW
-	YAS1OiyihMjOC6XKH91eK1NGGY1Ys/bTM=; b=A4jZbVx0+YUtvyPFt4xrL/SZF1
-	6lw7pPOcxb/SuObzVxCMrviSBYSxsvYUYa3VswnoQDXclHohtqFDj3LYwLHgyqej
-	qk+/0KvY4WSZNSY1WnwqKshsmvk47AHBer+WAi4KUhtJVIIMpN1Tr0pZuaTiHxFT
-	NYFb7MGyey4B/hbh0=
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=6C2uqoRC7XiUUtZEpshlNIe7ve1tlMNpM7
+	BvsuEAOKY=; b=j4051hIWVu/8fbf7Hop7ROb/AVpB7p7YfXdu2p0m+Nd6WE7HaP
+	UjiRabZfHwIHoi/sUBtyRl0Krq0DlEL6hqbNSO2EP/DmYjoO2rvw8lxqDub7kmiX
+	0mE0O26ZIQhQUAHovCewK4owrNKHOM8b7+RteoWDH6barQihj8WAYUaHM=
 Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.181.160])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCXCC1ScTBreXWgAQ--.966S2;
-	Sun, 27 Dec 2026 10:00:51 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCXCC1ScTBreXWgAQ--.966S4;
+	Sun, 27 Dec 2026 10:00:54 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: Thinh.Nguyen@synopsys.com
 Cc: gregkh@linuxfoundation.org,
@@ -52,10 +53,12 @@ Cc: gregkh@linuxfoundation.org,
 	linux-kernel@vger.kernel.org,
 	balbi@kernel.org,
 	heikki.krogerus@linux.intel.com
-Subject: [PATCH v18 0/3] usb: roles: support two connectors sharing one HS data bus
-Date: Sun, 27 Dec 2026 10:00:47 +0800
-Message-ID: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH v18 2/3] usb: roles: look up role switches attached to a graph endpoint
+Date: Sun, 27 Dec 2026 10:00:49 +0800
+Message-ID: <20261227020050.679134-3-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -66,71 +69,113 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCXCC1ScTBreXWgAQ--.966S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KrW5CFW3Gr1xWFWfAFW7CFg_yoW8urW8pr
-	Z8tFsxAr4kX34fXwsrC3W8KFyrGa1kJr9rJFW2q34Uu34rAa1UZrW8tFW5WF9rCrn3Wr1Y
-	va47W3yvka47CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU90b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjc
-	xK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG
-	64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r
-	1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628v
-	n2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
-	67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
-	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIda
-	VFxhVjvjDU0xZFpf9x07betCcUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARENB2su-KcOKQBVs2
+X-CM-TRANSID:3pYKCgCXCC1ScTBreXWgAQ--.966S4
+X-Coremail-Antispam: 1UD129KBjvJXoWxWr4kWF13JrWxtrykGrWfKrg_yoW5Zw1rpr
+	yYkr1Fgw4DJFya9w4fGa15ArWrWr4fGF1UJF4xtr1fC3ZaqrWrJr48ta43Ar15CanrWw1Y
+	v348J348ua4DA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmjb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2
+	jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0V
+	AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1l
+	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04
+	v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
+	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
+	AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
+	2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcV
+	C2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kfnx
+	nUUI43ZEXa7IU8DUUUUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARENB2su-KcOKQBXs0
 
-Two USB Type-C receptacles can share one High Speed D+/D- pair when a
-multiplexer selects which connector drives the controller.  This series
-describes that mux in its own DT node and binding, adds role-switch lookup
-on graph endpoints, and adds a separate driver that owns the mux and both
-connector role switches.  dwc3 is unchanged against usb-testing.
+usb_role_switch_get() and fwnode_usb_role_switch_get() only look for a
+switch on the caller's parent or through a device connection. A connector
+whose role switch is registered against the remote graph endpoint has
+neither, so also match switches registered on the remote endpoint.
 
-Changes since v17:
-- the mux and both connector role switches are no longer in dwc3; they
-  live in drivers/usb/roles/usb-hs-mux.c and their own usb-hs-mux node
-  (1/3, 3/3)
-- switching connectors with the same role only flips the mux and does not
-  reinitialise the controller
-- rebased on usb-testing (ed33571be2468)
+A switch described by the graph but not registered yet still returns
+-EPROBE_DEFER, and existing lookups are unchanged when no endpoint switch
+is found.
 
-Testing: both connectors were exercised in device role on hardware; a
-same-role connector switch only moved the mux and did not reinitialise the
-controller.  In host role, a device enumerated through xHCI on each
-connector (SuperSpeed on one, high-speed on the other).
-
-Qianhui Xu (3):
-  dt-bindings: usb: add USB HS connector mux binding
-  usb: roles: look up role switches attached to a graph endpoint
-  usb: roles: add USB High Speed connector multiplexer driver
-
- .../devicetree/bindings/usb/usb-hs-mux.yaml        | 120 ++++++++
- MAINTAINERS                                        |   7 +
- drivers/usb/roles/Kconfig                          |   9 +
- drivers/usb/roles/Makefile                         |   1 +
- drivers/usb/roles/class.c                          |  45 +++
- drivers/usb/roles/usb-hs-mux.c                     | 327 +++++++++++++++++++++
- 6 files changed, 509 insertions(+)
-
-base-commit: ed33571be246833f63e637e6333cceede7be2ab3
-
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
-Prepared with AI assistance (LLM coding assistant); reviewed and edited by
-the author, who takes responsibility for the content.
+ drivers/usb/roles/class.c | 45 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-Changes in v18:
-- moved the receptacle mux and both connector role switches out of dwc3
-  into drivers/usb/roles/usb-hs-mux.c and a standalone binding
-- dwc3 core, core.h, drd.c and debugfs.c are unchanged against usb-testing
-- fixed same-role connector switching to only move the mux
-- added hardware testing of both connectors
-- Link: https://lore.kernel.org/linux-usb/20261130012603.189458-1-xiaqinghuan@mail.ustc.edu.cn/
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and takes full responsibility for the content.
 
---
-2.53.0
+diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
+index 31b30539e..0d5536e34 100644
+--- a/drivers/usb/roles/class.c
++++ b/drivers/usb/roles/class.c
+@@ -164,6 +164,47 @@ usb_role_switch_is_parent(struct fwnode_handle *fwnode)
+ 	return dev ? to_role_switch(dev) : ERR_PTR(-EPROBE_DEFER);
+ }
+ 
++/*
++ * Look up a role switch registered against the remote endpoint of one of the
++ * caller's OF graph endpoints.  This is how a connector endpoint that shares a
++ * USB data bus with another connector (for example two Type-C receptacles on a
++ * single DWC3 controller, selected by a GPIO mux) finds its own role switch.
++ */
++static struct usb_role_switch *
++usb_role_switch_at_endpoint(struct fwnode_handle *fwnode)
++{
++	struct fwnode_handle *ep, *remote, *parent;
++	struct usb_role_switch *sw;
++	bool available;
++
++	fwnode_graph_for_each_endpoint(fwnode, ep) {
++		parent = fwnode_graph_get_remote_port_parent(ep);
++		if (!parent)
++			continue;
++		available = fwnode_device_is_available(parent);
++		fwnode_handle_put(parent);
++		if (!available)
++			continue;
++
++		remote = fwnode_graph_get_remote_endpoint(ep);
++		if (!remote)
++			continue;
++		sw = usb_role_switch_match(remote, "usb-role-switch", NULL);
++		fwnode_handle_put(remote);
++		/*
++		 * ERR_PTR(-EPROBE_DEFER) means the switch is described by the graph
++		 * but not registered yet: pass it up so the caller defers instead of
++		 * concluding that this connector has no role switch at all.
++		 */
++		if (sw) {
++			fwnode_handle_put(ep);
++			return sw;
++		}
++	}
++
++	return NULL;
++}
++
+ /**
+  * usb_role_switch_get - Find USB role switch linked with the caller
+  * @dev: The caller device
+@@ -176,6 +217,8 @@ struct usb_role_switch *usb_role_switch_get(struct device *dev)
+ 	struct usb_role_switch *sw;
+ 
+ 	sw = usb_role_switch_is_parent(dev_fwnode(dev));
++	if (!sw)
++		sw = usb_role_switch_at_endpoint(dev_fwnode(dev));
+ 	if (!sw)
+ 		sw = device_connection_find_match(dev, "usb-role-switch", NULL,
+ 						  usb_role_switch_match);
+@@ -199,6 +242,8 @@ struct usb_role_switch *fwnode_usb_role_switch_get(struct fwnode_handle *fwnode)
+ 	struct usb_role_switch *sw;
+ 
+ 	sw = usb_role_switch_is_parent(fwnode);
++	if (!sw)
++		sw = usb_role_switch_at_endpoint(fwnode);
+ 	if (!sw)
+ 		sw = fwnode_connection_find_match(fwnode, "usb-role-switch",
+ 						  NULL, usb_role_switch_match);
 
