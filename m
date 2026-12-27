@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798337674;
-	b=cTwxrb3M9S06TysHLmcXizylTT4o1MGVkri/3FF5FdYxnEoWGcTEhbxHtf7YqVkTsCys
-	 sVGhRrRAj3fWX4tM7aivnLkvJYdKkYxi4ER+DN9wqCZ4uBSMSzWaY/iVkAafObgo2Fowi
-	 4gML/KTWuTCJDtVMFdrnl2FCynDasaMvpj1nBcSzdi6AbpF5yfMazA12WZ/MTsqNXbhph
-	 87FQS1jny4++Cn6eVkIcd43xobCNo4PgqxZzmG67nBfy11wyEktFFVV3B4hf1rwtyMzIX
-	 vOBYVMaisqqJfv/Q+Hu6zd0+8XYsc4bZw6nn8sTubmCEl8V+tQulD3SlANGPmoUtxIw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798337674;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SvfjAGG4e2MmiHE9Itidq1gKS5B/JS1vuLT4X2UAkQ0=;
-	b=OfVLje7PQaVzoZ9f6v9Wj1Kkt0m36nIhBQUp8vkq09izKf5Gzp/15FW9hhvM88cxaD1+
-	 dxq8GJbK2ebntLjA1S3CoMzV8/ww7s8v5gu2ZewYHwq0y/G771qdK5wIeRKJCIgJtJpvi
-	 OHMbBARHvnzSUEh8qqtKCUYJawxYgZFr+BbzcsRpKkPWU8scWBM7g089bFLdFDbCTCEZ8
-	 ETzhcpJZEXPjrhOddD+IYbGQTmaYo67VyPtuPBMfw7ritGUUsdb4Yq6W24BSByrGFNUxw
-	 fxLFY7UcEUi3G2QNBFEyAwCn6Xtg9E3KD4OhE2Nye8V6pPZPD7ibTAX7/0pLOVNqm2g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDifkaDo;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798343761;
+	b=zK+rX5Xk/jXt6mR7D5N8hYiCPGfgH2hNem8lNg6rD5xSjr5AOwbxhR7lMhvG/3imyPoi
+	 pgrRErq81gPzFo2xc6E/botu7JvyZ13GI83k+pg9Z2WKnQi1kdsnhyFhGNs9CbrqI0oD5
+	 GqQqyxlr32cN5a/vEpwo8S1SsiEbe5wexKUFVV+hraloKcLEgEQehmut/Rq9MfM7YtdWG
+	 ZlTbUzFDMJev2IT+AjXyc2zT+pvk6E9tkL0wbi7KIgZGbR1c3ofEzeaVJtjcOJON/krIO
+	 fRzeSQJ9f1Qol3/PBztIBdy17lFFQR4V35Oy0ICRQjQxFTylUFj4w16lIoYHM0QHfaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343761;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4c3AjXzWDP5p6bOWLiQhVK64Twwh90G13n5LnytGKZE=;
+	b=O2CH1eYrKiKnE414vkKzk0ta+fDQGwr2mwBN4+/IMf/ieEoHUUXBFH9zvLG4Q3g6SGT3
+	 KhSQ2JHARsSU4OHTQWi6deX1/ijm5rH8+NZFkbEqPmNcSvnEd6TYNJKhiNWWAMpa6jY7h
+	 tjfGMMNMXon82EDgYc3XWPZcyqiZ3u/H8uIelUwq/9VgNxt+8X9Jrn4zAkS6gviHicUCk
+	 7/BKjzh5R4FciIcIT+zaFYTPUGTXGYC61oTWUuNJILGBAzmzz9XIRPd3dAl9+TXnxGfUx
+	 SyHOLiCFg+a6Eb2EOi7rJCgOtBfiZTV/V2rpYSx9DkNDbsI7+cs48a+VnSfMqTY3VCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6DNimkx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 326D3606A33B
-	for <linux-usb@vger.kernel.org>; Sun, 27 Dec 2026 02:14:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFA9606A31A;
+	Sun, 27 Dec 2026 03:56:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDifkaDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5EBF1F000D9;
-	Sun, 27 Dec 2026 02:14:33 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6DNimkx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798343760;
+	b=UOvBCmIEcXNIcWph2kLGym36DuXX9/YZz40RvqiAf9AJLacfNp5S2A26pRYjsXfoX4HI
+	 EG2DJ5nT5ydF/rkVuyE2K7dyrSKIQLpTp8gqJaKU3TqgUNVJGm4NYPg/+hSEJuD1thOFV
+	 TqMfoDAMD+hBQDK4DU6ccWCQNUBW1I3QsdTT/HDlC2fY43QBPT/uR4WKDIdM1ntw4f0N/
+	 sYBXdAM+UxRSOL6CMo284gAo7YUtcmcAmw2vNXZhlWEHFEKKW9eYmDCYOsdhD/mH+XVKb
+	 SnpUFE13f4tYtB/LAXkNm3UQ2XgMr2+EJbrMT55SJHLUR+LXpfzYXmIGMDe74cjl5fw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798343760;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4c3AjXzWDP5p6bOWLiQhVK64Twwh90G13n5LnytGKZE=;
+	b=TWynAaYXDiMWutWrG0cI+jKyP+c6Wndz9ImYEFsdiJZRTNij1SWUWtdZza5bh/iixS47
+	 Wjs2/UEWThKsmMWN2+IznweGxBbt4OPrB23BmIAES0sdY3jryhmvBTXhvRoixkadOqPr6
+	 fnX78Vl879o8cAlj94M6L7so05xgT8HEVzjjkFsbZobIuBlQHQp6nh56TL3nySYc5WFi+
+	 29syDu+XqeXuGMiapT5edataNF2AVdfVLy0npV988MUawn5a4EMf9RHPM+adkZ4cW1NE6
+	 XDKlzfK99b8BPcLzKJ84PtalsHiJJAMa8orcD23+Po7rkvienOujUF85fj62E/aPr8A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6963C1F000DD;
+	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798337674;
-	bh=SvfjAGG4e2MmiHE9Itidq1gKS5B/JS1vuLT4X2UAkQ0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FDifkaDo8qNfWbyL9yLRdTYPqgzAC/J/lYlYQBmAPRTQhg9mdhCRKOJzOUzUgZylc
-	 JadDeqwWNO5is4PM6gu3KuO/nRQ/NlMU66YTKlZvyzH0ma15rIE4uh6l2mrEPwieW5
-	 E+HwBIjg3FQcyjt51Ssgo3yxU/v2qxJ5CIiVMU28wz7lG4tdnezRVc7k649iI2ELa9
-	 5pDcof2M+0Rw/9v93XoI3nUDN7o1RBCojDuje6JgtIkKPEQoktjLiCFYdmXA++vt/w
-	 Ss0YWZKyU+WmnTHQtiH3sL6Kue1NjffhS5p3vgtsO5FjlLCWRiiDqDGAUOGOEMt26X
-	 cLBlB5GxI6oqA==
-Message-ID: <sashiko-outbox-289326@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 0/3] usb: roles: support two connectors sharing one
- HS data bus
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798343760;
+	bh=4c3AjXzWDP5p6bOWLiQhVK64Twwh90G13n5LnytGKZE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I6DNimkxXn98E+Hinix555DR48vQdPqDOkXQG1xjWNuC+0eDgEzmO5G+mPMvruF40
+	 KV4+ZkhVDAabYEJNBCMJlv/qmlpX+OMGsNARzimdaM8stJ3WCqKG6XaofMvVnqWquL
+	 WmoiGxpf97v97/FcwoavxPLu2y5h7tzMU/o9LRCN4Upt5h1bPQQMnTRilhp7/IwiG0
+	 lIku72eY1GGPLrQaP6b1fg/U8Fw4vd4fqDR1vJ+FnIr1vTKsVNrXl2ReiO8Jad9KST
+	 mBUiGkj+BtGwUEy7JGsrw1Q0oXdChVez2f7REnTgEsjngRJEn+jb1d8WIOumMURp3Z
+	 AkD/0HxHSjNcg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E6DFD57EFF;
+	Sun, 27 Dec 2026 03:55:58 +0000 (UTC)
+From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Date: Sun, 27 Dec 2026 05:55:05 +0200
+Subject: [PATCH RFC 01/48] dt-bindings: spmi: Allow several user IDs per
+ device
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,18 +83,109 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 02:14:33 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-1-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Sebastian Reichel <sre@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-sound@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1514;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=4QP2aCnrFa4mJgWddC5iNJ5iMEaVBS2aS0EftJHCMjw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwdc0GW4iCNrlxZpnRnxV7fmHdrJGDp/0aJO
+ I12LT7f2vaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMHQAKCRCLPIo+Aiko
+ 1ZnpCACTG2Zyens92GJ/6wwTJVK8WGxxLH9h8cWmygKP6BBfUKP7o/67CQvJZzzg9l92fcLYph6
+ Mvnss3ulQrnPHtCiV5h/y6y/866Pl2giZ/pkM4t4r9H6d/rLme5RPscojEoY6l2QheWpAM1toBn
+ ihmyiunk3abnqu1vdWFeV6ashTdFeZNNNNeeohho92EGUhz6S6IS6qmv4JqLreqjW0z0IuHbjDb
+ 1mMz5RvOa6e6QPUqR51P97232lmZy/ncEbLXqZtTJGeEfxBqKfvbEgYRCHhNHYpImz3IguB8dcu
+ UD2AqKS42pnNu0sCkFE/G1LTyY7tHooILqHMOChkVOxdS9Sl
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Endpoint-Received: by B4 Relay for
+ dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
+X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-Sashiko has finished reviewing this 3-patch series:
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-- Patch 2: no issues found.
-- Patch 1 ("dt-bindings: usb: add USB HS connector mux binding"): 5
-  potential issues (1 Medium, 4 Low)
-- Patch 3 ("usb: roles: add USB High Speed connector multiplexer..."): 8
-  potential issues (4 Medium, 4 Low)
+A single SPMI device can respond to several user IDs. It is common for
+Qualcomm PMICs, which split their peripherals between two of them. The
+schema permits just one reg entry, forcing such a PMIC to be described
+as two unrelated devices.
 
-Detailed reviews have been sent as separate replies to patches 1 and 3.
+Allow listing all user IDs used by the device.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227020050.6791=
-34-1-xiaqinghuan@mail.ustc.edu.cn
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ Documentation/devicetree/bindings/spmi/spmi.yaml | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/spmi/spmi.yaml b/Documentation/devicetree/bindings/spmi/spmi.yaml
+index c1b06fa5c631..d65e74f79eb9 100644
+--- a/Documentation/devicetree/bindings/spmi/spmi.yaml
++++ b/Documentation/devicetree/bindings/spmi/spmi.yaml
+@@ -37,15 +37,17 @@ patternProperties:
+ 
+     properties:
+       reg:
++        minItems: 1
++        maxItems: 16
++        description: one entry per user ID the device responds to
+         items:
+-          - minItems: 1
+-            items:
+-              - minimum: 0
+-                maximum: 0xf
+-              - enum: [ 0 ]
+-                description:
+-                  0 means user ID address. 1 is reserved for group ID
+-                  address.
++          items:
++            - minimum: 0
++              maximum: 0xf
++            - enum: [ 0 ]
++              description:
++                0 means user ID address. 1 is reserved for group ID
++                address.
+ 
+     required:
+       - reg
+
+-- 
+2.47.3
+
+
