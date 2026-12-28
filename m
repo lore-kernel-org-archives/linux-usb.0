@@ -1,109 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454564;
-	b=jKuaHwukYFsGEfEPd8Kwxr5lxdrdLOOUCyLkiVcZhP2eesbBkXUv8SkcU2hZ0X/oR+TR
-	 UadyiriQCK5b3aQK8EhWfjuVbXQyXmK4IH732vizk0R+pE6ak3mHohIliJC9E3gX+4K68
-	 I5k/FbzmIYM3D/MjQyg1BvQFrNOYH5hRKUzbK4j9pwBCbfAoSO3+ihudZWU4BpLnT1qaR
-	 eCDIJ5yp0MntGMxfxPOaHFVi9DvNnc9vtt4zmYsyx5KACC8Ib0WBluhACLc5Cq8cxth8y
-	 6DoRlK6SeQ6bik7Xb49QDiVMXXXJqNGYguqrn4DYdysdj3e372c3yj1k9M0xApJFUbw==
+	t=1798454747;
+	b=rmU5dt+2qnR6NGk8faxKjCT90Oh0v+YYI1cHPwxcXfs45H6hDiGIY6gGoeMMyQtND/Q+
+	 xo3S6HNboWyklCk3VFc4WG5i2+FQJECfgoJekByNzGGK56ZT0JomMWEcio8lVVCNH6b3k
+	 03MTijHJYlDDwjW1ZBD1wlxuuaW6/jeEx7lUEwU1MJF84v4JkFNf4LfUBeWRiotSBz4Y9
+	 oyS9D1GBzuqBRPpUDOtNf+Z/4hfbiPQ6dOswe4H31agHOvHRAAoD/3iS1urxTApv+2YZc
+	 Pnbd530GvphfLe5U9EcgVqWgF/amFGi414zKy9Rh+dhddOpKCxE+Rl82uCZ+NImtW7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454747;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=9uRx4OOALb8vOxITskJjZyBXtj2AEjP9c/0GwH5JFvw=;
-	b=UiknMFxOgerU4Yob/9NlunKMgtJqNxCp4+FUgD+KS+lVHGbg9LPAZCasjRxOOhtsg81V
-	 Bf+t3BqNMrJIMmrpeWm8B70AOEXqw91Rw1PisvSdcCfYo/3sptqG20TQc3aqgc+TE3I4V
-	 x3gfgSGih7kGBFqisGpJwCWGas0uHpVIHpzXvH5w1JTDK9Z2kay7xXoIvbBFQ0AN3Jky9
-	 0vu4fJsJ9Q3hAxOu9E2d0kS9UQ8hWsRlRzhKSMo3ZgdrCWAgpNP47SBQRtpQMWpRh3yV5
-	 fnphf4DjnylpoIAlZjAs7GDP3IwVgWHJdu3fESjGt+mZFHyLk/7nPYREv9RxL12oVEg==
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=yRB3BMZqNm2zNKrrGHWF3gBSMsYSiNEcYlzzTkRBcrw=;
+	b=wt1b0wf9843Z/5EJhTkMl9jKdsVTgy0tY9FYwlK8I/WbSbylJ7cTNlz0CYgnE7UjhMJ9
+	 4rxFyP24lMs2fzj9lKHp+3+JVdioyCsf75pYg70GF0eSPyKN6YeTtq7Gr8JE7bUsQWDcJ
+	 fOBOZMVX+AjLR9nefYHIjU0NNsfeKsdEn3uwtqkplFZp1w7kTKfIyfFcmcjp79H/+xcBf
+	 pME/AC5gvFFx86/PbIOT2qrpBZ/MmY1BmL9vfdx91ufDsOLviT2+7gibrPpz2lqYdHwSH
+	 vlsxJQysq2XI5S9sW44qWkLcm/mI+KKoW2MuGSSP7CRBDZpQzNv8nSQXKprNHjogt6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ohSVXaUL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9yaMGt5;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d+9CvbSC;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fxxqVtd8;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E520606A682
-	for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 10:42:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E520606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F82606A31F
+	for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 10:45:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F82606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ohSVXaUL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9yaMGt5
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7pCkC1376384
-	for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 10:42:43 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d+9CvbSC;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fxxqVtd8
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7p6Sn3242398
+	for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 10:45:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=9uRx4OOALb8vOxITskJjZy
-	BXtj2AEjP9c/0GwH5JFvw=; b=ohSVXaUL7PQ6eMP5cD/qJuHCbuEpe8X3o13fGo
-	rprckNcvujUdvbw1XNh9V1DDRt2gejPpVP2MqBqTG5U9o9buv60Wi943aGuh8QZ4
-	qzOpSYp8oEVi8rBL/8JN0ExhGFGt5Ro8DyWWdQXQH6BrZOufotbFeW02xQq8e+uO
-	y2PtGpOmXcYbzfxnoMWgunWAS1uWEPBdIhLNI42hYmxNpM7TqUhff3OnY2vqdJVe
-	c9137wXWi1aEy7Gl99AYNo3GS5j9eguG8VcS8bw33ABp2TrHXfAemXR+h09TxefX
-	Cz+xALVxiN2NvhY4h2IY0rsMSpeoIPv+tdS6WL+5KxzcqnNg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6bfmtuq-1
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=yRB3BMZqNm2zNKrrGHWF3gBSMsYSiNEcYlz
+	zTkRBcrw=; b=d+9CvbSCByJhyfQPPHiKDWlXuxMMZdETUXgXWx8mBc0A1G1FVEe
+	Hk1YLuwk2vUjLkHMkwS1kDexilyTvK6F8nCevD8V0HV7X0Yaaev2Ao//jVb4rcl2
+	On0/fUs92BfNnIxY1jIbZ7nORPb4pi030/hgDR29/zIxTVWRIIcQDmuXN7JNhi2a
+	R+w2Sm5pFqXOqmBeu+qWD4uxBZsEoLuRiOc8OZddVGS3xrZ+pf6/PDhB+qA7oKlg
+	TNP0hSU+xYHATcELvMuxC6dAajpoIhZKfrkjNokI14mAl2sehWJh3USHN2waUmU+
+	IXRhivmC0OijBzLrb6P5K3HMsIWRxsLEUQg==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4hrn0wn-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 10:42:42 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-953314b4437so1022930285a.3
-        for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 02:42:42 -0800 (PST)
+	for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 10:45:46 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f712ccdbd2so41556325ad.0
+        for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 02:45:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798454562; x=1799059362; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9uRx4OOALb8vOxITskJjZyBXtj2AEjP9c/0GwH5JFvw=;
-        b=Q9yaMGt5uT8aQGiy8kG/KbZoOaj5W50+Sn9G50yAN2KxPtYKDXLiANdgQA8GYSSE0p
-         eQQRsMtf6QkMTirYLh7mOUNCzsJmm+LLyEEL0w3rL5LvW5DbwgjX8qmybFfZaZI19LaM
-         onbEBxkP9y3852TjoxXcf3QiDXOI8BOpiUIds91ekbYKMlrhrfLDAYShp9nP/b+YY1N/
-         F+Dw2xGPMTwq34RqvXSIOzCkXF1GuJQqieEKrNMAwvuOGUCBvI33bRVXvzRIuYOT2PBP
-         TU+1p1CGLoUruGqQgjySk2I8/uS7nFT8JS1nUZNPTCMFUwtxkWhZCa0Qb2H8tmwIfhbU
-         aw4Q==
+        d=oss.qualcomm.com; s=google; t=1798454745; x=1799059545; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yRB3BMZqNm2zNKrrGHWF3gBSMsYSiNEcYlzzTkRBcrw=;
+        b=fxxqVtd8EhCOxQhU98ITa1jExxTpsLNXo8lBJQhwSQR1Ig9nPXEqYNspMOpp0pVApL
+         FLsmVMZbmTW24idqwWKkzb0nibe6FlTwiBsJXyVQy+FH4WEoqLCvImpBVuCD8b/ebOnn
+         IqUb+Niy9F0YXVtbaE96wF3w0oT3nx7xbTrLhu31VsyX6s7VFrKp0oOZgsoU8DrG/h+F
+         5K+ooxWfLut5wxPyuN2G0VC+54BvSP0Rk+TEY1rhmi3uE8J/kilXFJuHr/RQCJ0zivwI
+         Ra+vdeCs4GMbmLJGsqVayjv1i4tnTmAFC0HcRzZ66VwvqLFK/3dLEnfLbKOKa3xSafDT
+         h9zA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798454562; x=1799059362;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=9uRx4OOALb8vOxITskJjZyBXtj2AEjP9c/0GwH5JFvw=;
-        b=QhO3bIfwWSDubjycVU1/TjA6PSjiW+Ku3XT3Lq4mWvepX+jJ/GThVrNq77b2ZdP9UJ
-         SMrxKo+6WyGU++ATiup83Lxuq4bLsCtlYsj03PgO642f6vnszdDTx3Z9yENtulpANsQw
-         Fpv2hD4IvRv+d7NgxYwCHze3Gmwf9I/IWT9Ze+5Ufw+t4gisV+i4WR3XN1KvhxQm1Qe3
-         sMjBVX+9HyvboYqfA+3EULHcqA+PVq0RgitRh5voGdQ5yXMkveVCKMs9muaDMMvbizry
-         dEgWbZVB0T0D0eBYhweYhaoUc/c+y0Ik84yO4hF9zcgjK/aSNjcv2YZVU28qED084NIE
-         hvDQ==
-X-Gm-Message-State: AB4q+uFFNLDCrXLOc12D1eGCwAzB21rw11zo7HsaQREwUWzIrpddKDxf
-	3ryfNUc2Ax2Vb8AjTl0dC46HHcYxwM1zseCG3nn2qBRB82Lb/HbYx1zEjwa3psX1b/9ZvGbaGYu
-	SIM1/9pbBOGx5rV2rY2HJQ2HztK7yIry+TMPUv3ZDkee/9Er+3PnG4fk0HWpkXtQ=
-X-Gm-Gg: AZFdTZehnFkuByMtMUDuzPLBggJjEOdSD0Z9nxV0r9D4b0TJHB5DSJ+PZVSTgElGb9R
-	uMW9gbjbPknz5TnptzgdMkNJHb5xCQGerHCEmvXHxL6Uk19kT0tEcDf6fZjFaWCTnFRugcdPvAk
-	vntUULeiJoZJuoU6q8c0p/1sVWpjGRTD3Frux59SgtTaWpCco6i9fsQqp7p5vX1pHBGOCRxSaZU
-	1d2k63p5y6JMSgxsZyhnic/Ueb4aOV8fJBMdjoPXlc3CLvJ2nUqxqIYiwEPatHUPQfUuBTCvnRJ
-	Cq4Bs2VXjBGZV6Fv6wosKa5jPF9Oc4LeEvfkm20J17TqVJ4GUcp0B9HS6W8ZHp9SJ5pCN9Q0rhj
-	hU/iVhVrHk89PRAK4mE/SOpXeY7aoKm5g4SgDny5bX3FG1ytdrCAl0Nfyg7cH2MKSaCF93epZxc
-	hgk4U2GkDOjneI+8R+ffi7Gbn/QkngoUTKSB3VLvHTTanJloKr9zXM1qxCZf+h6NfFfEFhiXYY
-X-Received: by 2002:a05:620a:4453:b0:94e:31fc:28d9 with SMTP id af79cd13be357-9562c002a3cmr3381976385a.53.1798454561714;
-        Mon, 28 Dec 2026 02:42:41 -0800 (PST)
-X-Received: by 2002:a05:620a:4453:b0:94e:31fc:28d9 with SMTP id af79cd13be357-9562c002a3cmr3381973985a.53.1798454561216;
-        Mon, 28 Dec 2026 02:42:41 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5c67080e2sm3096603e87.1.2026.12.28.02.42.39
+        d=1e100.net; s=20260707; t=1798454745; x=1799059545;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yRB3BMZqNm2zNKrrGHWF3gBSMsYSiNEcYlzzTkRBcrw=;
+        b=SeGoiyxzFX0hnV7ezBWytjjjKec95Q0Wlj1qgJ2APbhlR/FzOZUbZZBw3c9e/kljG8
+         5gvNYNsMDs6lo9c8u+qVGKJSKX1SByk53X8jrME5B5vabI3k/dGf5FGd70pEl7Wff6Jb
+         3VSGsagnm5hSu32Dgf4hf2z9L5nJd3C1sHMxDiqxSArOwicXt0j+vRBrGZjU0t0M3NOq
+         cb9xcjBx5uRabkeNQ6J2DEnP1VoRznmqkZUDjKH67IXzi0jOPFjcUJ67iFD2+pPvUjqL
+         axoeHLADHyBD64+/XJ7dNZ7fkooc117gXLl+z+xVvhCa1zLioKsC9oOItv4tLp99JBmN
+         SRGg==
+X-Gm-Message-State: AB4q+uFn4jtOlK9vyUkSTf90Oo0YvgUq3jd0D+D8ZBlW1FYOHTlZOieN
+	YvKn4GTBmrVEwl7mgamwwTCDTHjrdlnfmOWSJGS5yZdijjKvIq9pk40cpqnVItZxPP76RsmJdMt
+	cDhQD9tL5KnWhsV4hj+u7EWyRCJT2Z/6gUq6YpOgk0bqwSFNGU0SpExdwJ80i6wI=
+X-Gm-Gg: AZFdTZdRlVNEGCoHEfRvrgW6qxaiVc7S40ibz8vNbHKBjP2F/6rLO9Iqw7ccEL1iQWn
+	/Zgku9i2b/SsuxuTQLU3XVaHRTXhuthijoHl+Skn2/TXPIzVtjdsgATqBdk5289ZRDGbEfPNp66
+	kXqeyNBSDoXRzje691zhbECXkM/vD237ql3WWOHFhD6Qf3W+I21L2H2eV111+stEWlc7nxPyQXV
+	ArdsFkBUZOVnmlnkZJrwLRi2Lxbe+IRsR/QGxyIgQcCVPWOg3D7AW9CuTE67AktbM1BNqOjQ1Gg
+	2a8obmJUS6DzI8OYBDc1BXxFPl/12BEen4uL7ZNW0CB5QpM9u00SiE2n1pCc9pTPcHqF3OqLR9+
+	NA6b5KQCA4Ly8J4fDZOsQMk8vVV44yuMNh/7Y50KvKMl0OS+hYVLJxg6idyadLkVk7DQDL0DvA1
+	5JMu6lRSuKX01Z3QmR
+X-Received: by 2002:a17:902:fc46:b0:2f7:66ef:ed6b with SMTP id d9443c01a7336-2f7722e754amr153102095ad.9.1798454745359;
+        Mon, 28 Dec 2026 02:45:45 -0800 (PST)
+X-Received: by 2002:a17:902:fc46:b0:2f7:66ef:ed6b with SMTP id d9443c01a7336-2f7722e754amr153101905ad.9.1798454744834;
+        Mon, 28 Dec 2026 02:45:44 -0800 (PST)
+Received: from hu-faisalh-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7e3ea3a54sm55245695ad.66.2026.12.28.02.45.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:42:40 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 12:38:13 +0200
-Subject: [PATCH] usb: typec: ucsi: fix use-after-free when registering
- again
+        Mon, 28 Dec 2026 02:45:44 -0800 (PST)
+From: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+Subject: [PATCH] usb: dwc3: Program eUSB2 UTMI opmode in host mode
+Date: Mon, 28 Dec 2026 16:15:40 +0530
+Message-Id: <20261228104540.2483332-1-faisal.hassan@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -113,114 +116,178 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-ucsi-unregister-uaf-v1-1-42e75ef806e2@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIABQ8MmsC/yXMQQrCMBBG4auUWTtgRlDxKuIiTf/UcRFlpilC6
- d2b6vJbvLeQwxROt24hw6yu79IQDh2lZywjWIdmkqOcg8iVa3LlWgyj+gTjGjPLKYbLkJFjL9T
- KjyHr93e9P/722r+Qpn1F67oBKHvI33cAAAA=
-X-Change-ID: 20261228-ucsi-unregister-uaf-23a17dfefab2
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Guenter Roeck <linux@roeck-us.net>
-Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1889;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=n6sBkf8FQfoBqG4YyBhkHna+LTuaRCuBEQVVgMT3BGA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMj0c/OMQKpOr4ixU71KelePUGU4sI6JUZY7jZ
- qYbgTiiLrCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazI9HAAKCRCLPIo+Aiko
- 1SzEB/9hY/IAxJ95d6IaI//VW4Cns1zot/V+wD1haeY2aecjmALNh3ocEotCAdX48C3v0r8LXdQ
- XAnRNNl9+63b50Yg5lMhtk2g2gz+i96prdqhiERXzJOTZk53cTRaKH7/ozp2O7WTbcqUvNGX0GK
- B1HLjKWGKbMTslkAoxQfZlo6zAApzxkDCNiM5BqFYWzd75xqQuRv7fjEGbbAE3n+wWIalcwLqgZ
- 4ISeCCWu4kv+syY4rolDpK3qYl8YY9VzwWVQCBcrNM/Kjrzi4sAhd0jzbsQvLGBu6HY1pF/ZLad
- y4RFcbiVUrbIPWloXTibTKtTeHYilesYgOGe30R4sckpiVH6
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MSBTYWx0ZWRfX0gTWthO5Zv6M
- AHXRHMidAdcwenvemBw8uGnQPXZir6dnukk0lgpxx0SmLbhG2CCTA0HX832bktLM+CZ/U0JYU12
- GQWFnxxhL1gcAY+3pedBFrJ1JofMhNXHOrW2/mjUbJ3QODkRL8NVMo44rrEDhcIdPzFjgcaFocf
- IXX1V6BvKDskthr1BCQz5oasa4HIu9PMojXe/AxsPMYzmyQD+tqypYqiABHZFHTh/dDEkbvRYxN
- uXzaKwElu4aWcxvJftXpfzud4HBH7G4h4K2FQ//VT0xCV+Mso5jzn+jPjLUkFWK4p/p2jNQPeIn
- LONEZHGQd4CftEt3K1kr6wDPfWK0+/qOMk9myPyDW2+9GuQCg12kVMkv6RvyExAjtQp3PkAQN4V
- epELU/E1MuXpRYnso8gQRrTXr4Y1iNK0v4L2qwVmMg0zpgCiuk+yrpEUHQi2N/5r1irWM/sqheQ
- lKszVjj4tSMGhoa0u9w==
-X-Authority-Analysis: v=2.4 cv=YYUodARf c=1 sm=1 tr=0 ts=6b323d22 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=OfoNnRTY c=1 sm=1 tr=0 ts=6b323dda cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=F0MPXdpvmRGWSiH366kA:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-GUID: R8Lkof1v8gXfCkNrqtZtoz-j-WLI3P76
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MSBTYWx0ZWRfX6QK/FejzN+y+
- MnHz1Q2gH+hX4Tzba7nTHcn0za8BD/8jE5/cBy7/wVRw/pFBW3n9fBN8IZ1Ld0Q+4ab+C/g/hkk
- qpZeQ9KzGP8CUtxv0FgXMgT2GlJU/ro=
-X-Proofpoint-ORIG-GUID: R8Lkof1v8gXfCkNrqtZtoz-j-WLI3P76
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
+ a=NvqZ42uWA-zxnnWS4bkA:9 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-GUID: kExR1DI8OrHzP4Hr6yU6C3SO4rBf036R
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MSBTYWx0ZWRfXyKEWd7NOmIWq
+ XoixxsPNYqLwl2/K6DM/CeLnWT9e6PD0TPXkTJI8vLQZ2bGtpDJ/iiOlxHy3Nr2rIVvsLYYvopo
+ CdFJ/CeiqRwOkF8vMsvjdAVr4rEF7gc=
+X-Proofpoint-ORIG-GUID: kExR1DI8OrHzP4Hr6yU6C3SO4rBf036R
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MSBTYWx0ZWRfX4be8jUxig14H
+ m19Q0EnUIP+w6HkRNG7rtv1aFcrFijWI6szp2CDDFZ2Kzs/N1+DxtgU53dl9hjqGiLKWWgo0VZ+
+ HyVBkgRh5xyDUKOP4yRns4PO74Cv9llPfnplg6h9ZF/nzze26qhtEZ7APPKNv9YE9eTj+0WPgpr
+ VZZiXs+koZIUH13/sL+gUs4Zo49rpy7sMyCVAbNp9LKO3Xe45tVwg7/lut3q3C0dihuiPGMX0mU
+ 24PJVjSpHLgnPWN70ApUCI2Erq3nl85m8X4zcN6QMAR5mzr9Yj9EGd4TSVdsYOMPpqtGNgv6cW2
+ 9WGsa3XUBLGaGfpfo+NCEsOtCXv6EMmuL6kgM3Jn9slMEuxRQoN4me9tDKyiywRTnwKpnUoPGZv
+ SOqcLPHqZHN/tnZcfsP0GN79dkPPm5DgXJkws/s80+ONo/wpzk91mKeieb7bKkDYqn/wBSoT9tg
+ Z1xLuWpMj+Vp917z5zg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 phishscore=0 adultscore=0 impostorscore=0
- bulkscore=0 suspectscore=0 clxscore=1015 malwarescore=0 priorityscore=1501
+ priorityscore=1501 clxscore=1015 impostorscore=0 spamscore=0 adultscore=0
+ malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280041
 
-ucsi_unregister() frees the connectors, but leaves ucsi->connector and
-ucsi->ntfy set. That's harmless if the instance is destroyed next, but
-ucsi_glink and ucsi_ccg register the same instance again, the former
-each time the ADSP restarts.
+Some SoCs, such as SM8550, pair the DWC3 controller with an eUSB2 PHY.
+With an eUSB2 PHY, the DWC_usb31 2.20a user guide requires
+GUSB2PHYCFG.eUSB2OPMODE to be set in host mode for USB2 test modes such
+as TEST_J and TEST_K. Without it, D+/D- can stay low (SE0) and
+compliance testing fails. With the bit set, the controller changes
+opmode and utmi_txvalid on the same clock when opmode switches to test
+mode operation. The reset value of the field is chosen at core
+configuration time, so it has to be programmed explicitly. On cores
+without the field, bit 14 is reserved and read-only, so setting it has
+no effect.
 
-Until ucsi_init() has set up the new connectors, a connector change
-queues the work of a freed one, and ucsi_unregister() cancels the works
-and unregisters the ports of the freed ones. The latter happens on the
-Qualcomm RB3 Gen 2 if the ADSP stops again before ucsi_init() is done:
+Detect eUSB2 PHYs through the PHY type reported by the PHY framework,
+and set the bit for each USB2 port whose PHY reports PHY_TYPE_EUSB2
+from dwc3_set_prtcap() when it enters host mode. This covers fixed host
+mode, role switch through the drd worker, glue drivers that manage mode
+transitions themselves, and the resume path that reinitializes the
+core, as the controller can be reset across it. Native OTG programs
+PRTCAP as OTG, so set the bit explicitly when the OTG state machine
+enters host mode, including on resume. The setting is only needed in
+host mode and is optional in device mode, so it is left as is when
+switching to device mode.
 
-  ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: error -EIO: PPM init failed
-  Unable to handle kernel paging request at virtual address 00636f7270657400
-  Workqueue: events pmic_glink_ucsi_register [ucsi_glink]
-  Call trace:
-   try_to_grab_pending
-   __cancel_work
-   cancel_work_sync
-   ucsi_unregister
-   pmic_glink_ucsi_register
+Update the register under dwc->lock, as dwc3_enable_susphy() does, and
+take the lock around dwc3_set_prtcap() on host resume.
 
-Clear both when unregistering.
-
-Fixes: bdc62f2bae8f ("usb: typec: ucsi: Simplified registration and I/O API")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
 ---
- drivers/usb/typec/ucsi/ucsi.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/usb/dwc3/core.c | 30 +++++++++++++++++++++++++++++-
+ drivers/usb/dwc3/core.h |  2 ++
+ drivers/usb/dwc3/drd.c  |  1 +
+ drivers/usb/dwc3/glue.h |  4 +++-
+ 4 files changed, 35 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index ef9b1c9ce73f..7f69bc3dee89 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2476,6 +2476,7 @@ void ucsi_unregister(struct ucsi *ucsi)
- 
- 	/* Disable notifications */
- 	ucsi->ops->async_control(ucsi, cmd);
-+	ucsi->ntfy = 0;
- 
- 	if (!ucsi->connector)
- 		return;
-@@ -2487,6 +2488,7 @@ void ucsi_unregister(struct ucsi *ucsi)
- 	}
- 
- 	kfree(ucsi->connector);
-+	ucsi->connector = NULL;
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index 46d793d20576..fa3ada172347 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -161,6 +161,28 @@ void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
  }
- EXPORT_SYMBOL_GPL(ucsi_unregister);
+ EXPORT_SYMBOL_GPL(dwc3_enable_susphy);
  
++/*
++ * eUSB2 PHYs need GUSB2PHYCFG.EUSB2OPMODE set in host mode for proper UTMI
++ * signaling during USB2 test modes. The setting is optional in device mode,
++ * so it is not cleared when switching to device mode.
++ */
++void dwc3_set_eusb2_host_opmode(struct dwc3 *dwc)
++{
++	u32 reg;
++	int i;
++
++	lockdep_assert_held(&dwc->lock);
++
++	for (i = 0; i < dwc->num_usb2_ports; i++) {
++		if (phy_get_type(dwc->usb2_generic_phy[i]) != PHY_TYPE_EUSB2)
++			continue;
++
++		reg = dwc3_readl(dwc, DWC3_GUSB2PHYCFG(i));
++		reg |= DWC3_GUSB2PHYCFG_EUSB2OPMODE;
++		dwc3_writel(dwc, DWC3_GUSB2PHYCFG(i), reg);
++	}
++}
++
+ void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode, bool ignore_susphy)
+ {
+ 	unsigned int hw_mode;
+@@ -183,6 +205,9 @@ void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode, bool ignore_susphy)
+ 	reg |= DWC3_GCTL_PRTCAPDIR(mode);
+ 	dwc3_writel(dwc, DWC3_GCTL, reg);
+ 
++	if (mode == DWC3_GCTL_PRTCAP_HOST)
++		dwc3_set_eusb2_host_opmode(dwc);
++
+ 	dwc->current_dr_role = mode;
+ 	trace_dwc3_set_prtcap(dwc, mode);
+ }
+@@ -2712,7 +2737,8 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
+ 			ret = dwc3_core_init_for_resume(dwc);
+ 			if (ret)
+ 				return ret;
+-			dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST, true);
++			scoped_guard(spinlock_irqsave, &dwc->lock)
++				dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST, true);
+ 			break;
+ 		}
+ 		/* Restore GUSB2PHYCFG bits that were modified in suspend */
+@@ -2746,6 +2772,8 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
+ 		dwc3_otg_init(dwc);
+ 		if (dwc->current_otg_role == DWC3_OTG_ROLE_HOST) {
+ 			dwc3_otg_host_init(dwc);
++			scoped_guard(spinlock_irqsave, &dwc->lock)
++				dwc3_set_eusb2_host_opmode(dwc);
+ 		} else if (dwc->current_otg_role == DWC3_OTG_ROLE_DEVICE) {
+ 			dwc3_gadget_resume(dwc);
+ 		}
+diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+index d552d86d4e2e..0abcd8aab61c 100644
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -300,6 +300,7 @@
+ #define DWC3_GUSB2PHYCFG_PHYSOFTRST	BIT(31)
+ #define DWC3_GUSB2PHYCFG_U2_FREECLK_EXISTS	BIT(30)
+ #define DWC3_GUSB2PHYCFG_ULPIEXTVBUSDRV	BIT(17)
++#define DWC3_GUSB2PHYCFG_EUSB2OPMODE	BIT(14)
+ #define DWC3_GUSB2PHYCFG_SUSPHY		BIT(6)
+ #define DWC3_GUSB2PHYCFG_ULPI_UTMI	BIT(4)
+ #define DWC3_GUSB2PHYCFG_ENBLSLPM	BIT(8)
+@@ -1629,6 +1630,7 @@ struct dwc3_gadget_ep_cmd_params {
+ 
+ /* prototypes */
+ void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode, bool ignore_susphy);
++void dwc3_set_eusb2_host_opmode(struct dwc3 *dwc);
+ void dwc3_set_mode(struct dwc3 *dwc, u32 mode);
+ void dwc3_set_role(struct dwc3 *dwc, u32 mode, enum usb_role role);
+ u32 dwc3_core_fifo_space(struct dwc3_ep *dep, u8 type);
+diff --git a/drivers/usb/dwc3/drd.c b/drivers/usb/dwc3/drd.c
+index 55036466ec7a..d4efed1f4983 100644
+--- a/drivers/usb/dwc3/drd.c
++++ b/drivers/usb/dwc3/drd.c
+@@ -380,6 +380,7 @@ void dwc3_otg_update(struct dwc3 *dwc, bool ignore_idstatus)
+ 		spin_lock_irqsave(&dwc->lock, flags);
+ 		dwc3_otgregs_init(dwc);
+ 		dwc3_otg_host_init(dwc);
++		dwc3_set_eusb2_host_opmode(dwc);
+ 		spin_unlock_irqrestore(&dwc->lock, flags);
+ 		dwc3_pre_set_role(dwc, USB_ROLE_HOST);
+ 		ret = dwc3_host_init(dwc);
+diff --git a/drivers/usb/dwc3/glue.h b/drivers/usb/dwc3/glue.h
+index a3c8d339f050..d57920deef71 100644
+--- a/drivers/usb/dwc3/glue.h
++++ b/drivers/usb/dwc3/glue.h
+@@ -171,7 +171,9 @@ void dwc3_enable_susphy(struct dwc3 *dwc, bool enable);
+  *
+  * Updates PRTCAP of the controller and current_dr_role inside the dwc3
+  * structure. For DRD controllers, this also disables SUSPHY unless explicitly
+- * told to skip via the ignore_susphy parameter.
++ * told to skip via the ignore_susphy parameter. In host mode, it also sets
++ * GUSB2PHYCFG.EUSB2OPMODE for USB2 ports with an eUSB2 PHY, which requires
++ * dwc->lock to be held.
+  *
+  * This is usually handled by the dwc3 core code and should only be used
+  * when skip_core_init_mode is used and the glue layer needs to manage mode
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261228-ucsi-unregister-uaf-23a17dfefab2
-
-Best regards,
---  
-With best wishes
-Dmitry
+base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
+-- 
+2.34.1
 
