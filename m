@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798464747;
-	b=SERtNhOkPjt/wexsZdcTEldKLE+ldq8i0Z6l8OAnXpkKKSfuT5B7Ctb4VpEtrRLoBqXq
-	 MYZvFOIRG6E+dQ2CODof5LesjJmaxPUlh6GvM8fBSjxBPKL0ZigjfQonzoLwaYfqEgZPd
-	 7W0HmmorpwhKjCwnZytXcOCBm/CVzMD+Md6ork+Ab+yHMYx9bBfqfe5MoLh7nnJBOGro6
-	 2reKRgSGsLTIEmawtZZ3J24sx0MkWyQqLwjLjW1dg0s4E82qkYDjqxcNoQYHKSGxCH0hS
-	 fZWfNSl9+pYLdhxDy8qtcYR6AA68FwnKV08HFVX+TjQ2BCJ/p7fn2iUysqqSTXHSVHg==
+	t=1798465734;
+	b=Kuj4ujfck7e0pfPzoOCRrpymb+RsX8n0Yv8sJLBylt6KSc6i8B7ZBn4C+4G0xlWWMPxE
+	 GgZWoX+jROobmj3bKDozcz2pfYNFYF5i+PciMQX4SAlFWY79VZB/yjMUrPt4Sqyt7yStq
+	 HnQvGb2XvqhEV0nLNtdkMRiywjgw2PtVzov40+nX2p4h5DPgLtiGut4kVl7gKIe9VVGfW
+	 jP2DtV8PkUm7JKsfmYWUYc5odzbBifI16GQxpT+xYqi30KDLvpmzDufP9yCVnMf1ac35k
+	 3gupV9kiLpJGKDEKezm9oti0EC3NcTjYo6NhnqKCEpBre63iHVil2HIYV4DUhiufNbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798464747;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gMqeLEEoK5KOYZLfmuJJgpI18Nd5MJZ4wwq0Qx48elo=;
-	b=wvlaJhNIdZyLZuKnT7wnU/W3rDeFysMgwFhfe9niuqdimlqzzCEmCKssO59PxLPBlvZA
-	 zGYhJbWIW06GrEpJx0U4Rq2YK1bkK7aY64QoQ9Qr/oLiCaS3phsuldJ42wEwsmgBRZbxJ
-	 lMLkOYWtbkqQx6yGt1oFtkZetCfW6IUtVs0DyxI0Ad5Wpoi4w/xcxuv6Pi5QCIFRDKZJS
-	 MmNvKIEsY4dzocFj8+FuGJq10M96w+uqRNiP0affOX2BNiBhTWXxfGYgTX93B+WJEOKWL
-	 V4sQehoQcSIGdMMmkDr4KFN1m0gAk9dH4XVfCP8f+mYjCuLXQxuC+VNzDqiVLQpVAWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798465734;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mTXd1/K/JEJIUe1N3PwwTMQaZcNqRIXyLJernAS+kJM=;
+	b=gWqcNESCppiIN2/nHVYBvGi2k5Piy8Q55eF7/kbQeeFtsKqU6R6P9sDoRBYZMX/NZWWr
+	 Uyd0pIRRoV1ga4+0DaAFlKddHArdApGFpfLevIBw3WBZ6hHimlwWDYmnmFwuSXjtvORIN
+	 MZE/UGX7UYboV9flMaedGcBtvFAq17DA3GL3e9THdZlJXFxF36AYsGwlZIPmswEnT0VqU
+	 MI2RMbV1Mpqfnms2rZJPesEEgPyuKMa7r3RWSJA0KvPezwxzrxFMzrjcay+GDYSQgXy3t
+	 qQt+NpFadsUZJ/u8B+2GqylU++1uO6aEpNz8ow8RdPI70yyFfXMJZaxTUZJJYAwYbbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ztmt.nl;
-	spf=pass smtp.mailfrom=ztmt.nl;
-	dkim=pass header.d=ztmt.nl header.i=@ztmt.nl header.a=rsa-sha256 header.s=protonmail header.b=RL2hNCEe;
-	arc=none smtp.remote-ip=185.70.43.96
-Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiRiBuCa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8526F606A31F;
-	Mon, 28 Dec 2026 13:32:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8526F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ztmt.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ztmt.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCBA606A31F
+	for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 13:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ztmt.nl header.i=@ztmt.nl header.a=rsa-sha256 header.s=protonmail header.b=RL2hNCEe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ztmt.nl;
-	s=protonmail; t=1798464744; x=1798723944;
-	bh=gMqeLEEoK5KOYZLfmuJJgpI18Nd5MJZ4wwq0Qx48elo=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=RL2hNCEeQuJy5JlwgpsWt9iGr4y210VDGm+U3kEeJ/areGhgQeFmkBgqWrOKUHveM
-	 0sCpeglKcd0bOGa1lzoujDK2kGXfIFCOaiu/9Mf6LGqOsRmhRqwQCYxVRSMkiv2Dr0
-	 NOSum/zwAX6p3S6H+yOrlMqgLIMd/x75EtBP1+sFB4cUFnzdFB5V5pirRrBILRfNVI
-	 q7CRbbc5ZmKKnZhPpHfAjWDKsvHCvTTi3wLoj3qv4j949IYDdTR5BqDmimv1QofVvc
-	 GEsR16ET4Z0y3I4Gn5j8mmia21YQSuDzSsNX0eOk4zcAkjKqX6NLIqTGoLsQl3r172
-	 Sfez5dbhsX+Fg==
-Date: Mon, 28 Dec 2026 13:32:19 +0000
-To: Sakari Ailus <sakari.ailus@linux.intel.com>
-From: Hielke Kramer <h.kramer@ztmt.nl>
-Cc: Dan Scally <dan.scally@ideasonboard.com>, Hans de Goede <hansg@kernel.org>, Lixu Zhang <lixu.zhang@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Johan Hovold <johan@kernel.org>, Brian Helba <brian.helba@kitware.com>, linux-media@vger.kernel.org, linux-usb@vger.kernel.org
-Subject: [PATCH 1/2] media: ipu-bridge: Reattach software nodes to re-created devices
-Message-ID: <20261228133212.262489-2-h.kramer@ztmt.nl>
-In-Reply-To: <20261228133212.262489-1-h.kramer@ztmt.nl>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiRiBuCa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 798631F000D9;
+	Mon, 28 Dec 2026 13:48:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798465734;
+	bh=mTXd1/K/JEJIUe1N3PwwTMQaZcNqRIXyLJernAS+kJM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kiRiBuCa6FykyHGuEigcTDl40J2Zjlxz3of4QvJWIFQ7mG6ZF9QlHjLj9OaZxXe/7
+	 gV/w6x2+6sDnT3SuQIbzIWbsADGkqFgiRBXBB/CJx3ChxoeuMNFTJk5cNCcGhz0zkV
+	 gbsR5K9B1RPVCvDQiM2gFNYRq7I1xy7pS/0QGK13bXA94NpyfcKV8D7vXailCzBeOw
+	 qKKqKQ2JtIef/Le+7A2jGSobk+tDf5lSRkVYOsCaI0K6CPXovQwP6U0T6PukPdbqUf
+	 vhuZDF3cTfm+5wspLzgQnVKEyKB1XW53/99qXAykOiQLZOrgt6lBh0FnSPrk5Z3icu
+	 pHf8Cq89HKuaQ==
+Message-ID: <sashiko-outbox-290497@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] media: ivsc: ace: Probe sensors again after
+ switching the camera to host
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hielke Kramer" <h.kramer@ztmt.nl>
+Cc: linux-usb@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261228133212.262489-3-h.kramer@ztmt.nl>
 References: <20261228133212.262489-1-h.kramer@ztmt.nl>
-Feedback-ID: 96451309:user:proton
-X-Pm-Message-ID: 06450ce056374163d702db4615799c3909734969
+ <20261228133212.262489-3-h.kramer@ztmt.nl>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,206 +61,73 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Mon, 28 Dec 2026 13:48:54 +0000
 
-On the Dell XPS 13 9320 the ov01a10 sensor and the IVSC sit behind the
-Intel LJCA USB bridge. When resuming from hibernation, the USB core
-resets the LJCA device and, as usb-ljca has no .reset_resume() callback,
-unbinds and rebinds it. That removes and re-creates all devices behind
-it, including the I2C device of the sensor and the MEI client devices of
-the IVSC.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] media: ivsc: ace: unlocked ACPI companion UAF in
+  mei_ace_reprobe_consumer()
+--
 
-ipu-bridge sets up its software nodes only the first time it is called:
+commit 4db0b3a02953f1c1ca1585aac0ffe3775ec86b4a
+Author: Hielke Kramer <h.kramer@ztmt.nl>
 
-- The software node of the sensor is made the secondary fwnode of the
-  ACPI node of the sensor. Removing the I2C device unbinds its ACPI
-  companion, which clears that secondary fwnode.
-- The IVSC software node is set as the secondary fwnode of the IVSC CSI
-  MEI client device. The re-created device doesn't have one.
+media: ivsc: ace: Probe sensors again after switching the camera to host
 
-mei-csi then fails to probe ("mei-csi probed without device fwnode!"),
-and the camera is gone until the next reboot.
+This commit walks the I2C bus in mei_ace_post_probe_work() and calls
+device_attach() on devices whose ACPI _DEP lists the IVSC device, after
+switching camera ownership to the host.
 
-mei-csi calls ipu_bridge_init() from its probe function. If the bridge
-has been set up already, find the re-created devices and attach the
-software nodes to them again. Keep a list of the bridges to find the
-bridge that belongs to the IPU device.
+> diff --git a/drivers/media/pci/intel/ivsc/mei_ace.c b/drivers/media/pci/i=
+ntel/ivsc/mei_ace.c
+> index 45baa593f73ff..15bba0f74966f 100644
+> --- a/drivers/media/pci/intel/ivsc/mei_ace.c
+> +++ b/drivers/media/pci/intel/ivsc/mei_ace.c
 
-This relies on commit 071bbeab6aad ("software node: fix unbalanced
-reference counting") and commit ff4e64e69415 ("software node: ignore
-primary nodes in device_remove_software_node()"). Without those, removing
-the I2C device of the sensor or the IVSC CSI device drops a reference to
-a software node that was never taken, and the software node is freed
-after a few hibernation cycles. For that reason, this has no Fixes tag:
-it must not be backported to kernels without those commits.
+[ ... ]
 
-Reported-by: Brian Helba <brian.helba@kitware.com>
-Closes: https://lore.kernel.org/linux-usb/CAPwbRufPfXvUzy9qzrf52Jj2gnA3X_MW=
-esDGu0nnh9CZexFQng@mail.gmail.com/
-Signed-off-by: Hielke Kramer <h.kramer@ztmt.nl>
----
- drivers/media/pci/intel/ipu-bridge.c | 109 ++++++++++++++++++++++++++-
- include/media/ipu-bridge.h           |   1 +
- 2 files changed, 109 insertions(+), 1 deletion(-)
+> @@ -432,6 +433,35 @@ static int mei_ace_setup_dev_link(struct mei_ace *ac=
+e)
+>  	return ret;
+>  }
+> =20
+> +static int mei_ace_reprobe_consumer(struct device *dev, void *data)
+> +{
+> +	struct acpi_device *ivsc =3D data;
+> +	struct acpi_device *adev =3D ACPI_COMPANION(dev);
+> +
+> +	if (adev && acpi_device_dep(adev->handle, ivsc->handle) &&
+> +	    device_attach(dev) <=3D 0)
+> +		dev_dbg(dev, "no driver bound after probing again\n");
+> +
+> +	return 0;
+> +}
 
-diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel=
-/ipu-bridge.c
-index 2a38c4bd8..c42f76d0f 100644
---- a/drivers/media/pci/intel/ipu-bridge.c
-+++ b/drivers/media/pci/intel/ipu-bridge.c
-@@ -1127,6 +1127,110 @@ EXPORT_SYMBOL_NS_GPL(ipu_bridge_get_ipu6, "INTEL_IP=
-U_BRIDGE");
-=20
- static DEFINE_MUTEX(ipu_bridge_mutex);
-=20
-+/* Bridges set up by ipu_bridge_init(), protected by ipu_bridge_mutex */
-+static LIST_HEAD(ipu_bridges);
-+
-+static struct ipu_bridge *ipu_bridge_find(struct device *dev)
-+{
-+=09struct fwnode_handle *fwnode =3D dev_fwnode(dev);
-+=09struct fwnode_handle *ipu_fwnode;
-+=09struct ipu_bridge *bridge;
-+
-+=09list_for_each_entry(bridge, &ipu_bridges, list) {
-+=09=09ipu_fwnode =3D software_node_fwnode(&bridge->ipu_hid_node);
-+=09=09if (fwnode =3D=3D ipu_fwnode ||
-+=09=09    (!IS_ERR_OR_NULL(fwnode) && fwnode->secondary =3D=3D ipu_fwnode)=
-)
-+=09=09=09return bridge;
-+=09}
-+
-+=09return NULL;
-+}
-+
-+static void ipu_bridge_reattach_sensor(struct device *dev,
-+=09=09=09=09       struct ipu_sensor *sensor)
-+{
-+=09struct fwnode_handle *primary =3D acpi_fwnode_handle(sensor->adev);
-+=09struct fwnode_handle *fwnode;
-+
-+=09if (primary->secondary)
-+=09=09return;
-+
-+=09fwnode =3D software_node_fwnode(&sensor->swnodes[SWNODE_SENSOR_HID]);
-+=09if (!fwnode)
-+=09=09return;
-+
-+=09/*
-+=09 * As in ipu_bridge_connect_sensor(), only set the secondary pointer of
-+=09 * the ACPI node, not the one of the software node. That way
-+=09 * device_remove_software_node() leaves the software node alone when
-+=09 * the sensor device is removed: it was not added to the device with
-+=09 * device_add_software_node().
-+=09 */
-+=09primary->secondary =3D fwnode;
-+=09dev_info(dev, "reattached fwnode to %s\n", acpi_dev_name(sensor->adev))=
-;
-+}
-+
-+static void ipu_bridge_reattach_ivsc(struct device *dev,
-+=09=09=09=09     struct ipu_sensor *sensor)
-+{
-+=09struct device *csi_dev;
-+
-+=09if (!sensor->csi_dev)
-+=09=09return;
-+
-+=09/*
-+=09 * Look the device up on its bus by name: when it is being probed, it
-+=09 * is not yet on the list of children of its parent.
-+=09 */
-+=09csi_dev =3D bus_find_device_by_name(sensor->csi_dev->bus, NULL,
-+=09=09=09=09=09  dev_name(sensor->csi_dev));
-+=09if (!csi_dev)
-+=09=09return;
-+
-+=09if (csi_dev =3D=3D sensor->csi_dev || dev_fwnode(csi_dev) ||
-+=09    ACPI_COMPANION(csi_dev->parent) !=3D sensor->ivsc_adev) {
-+=09=09put_device(csi_dev);
-+=09=09return;
-+=09}
-+
-+=09put_device(sensor->csi_dev);
-+=09sensor->csi_dev =3D csi_dev;
-+
-+=09if (ipu_bridge_instantiate_ivsc(sensor))
-+=09=09dev_warn(dev, "failed to reattach fwnode to %s\n",
-+=09=09=09 dev_name(csi_dev));
-+=09else
-+=09=09dev_info(dev, "reattached fwnode to %s\n", dev_name(csi_dev));
-+}
-+
-+/*
-+ * On some platforms the sensor and the IVSC sit behind the LJCA USB adapt=
-er.
-+ * When that adapter is unbound and bound again (e.g. because it was reset
-+ * while resuming from hibernation), all of its children are removed and
-+ * created again:
-+ *
-+ * - Removing the sensor's I2C device unbinds its ACPI companion, which cl=
-ears
-+ *   the secondary fwnode (our software node) of the ACPI node.
-+ * - The IVSC CSI device is a MEI client device. The new one lacks the sof=
-tware
-+ *   node that was assigned to the original one.
-+ *
-+ * Either way the camera is gone until reboot. mei-csi calls ipu_bridge_in=
-it()
-+ * from its probe, so attach the software nodes again here.
-+ */
-+static void ipu_bridge_reattach(struct device *dev)
-+{
-+=09struct ipu_bridge *bridge =3D ipu_bridge_find(dev);
-+=09unsigned int i;
-+
-+=09if (!bridge)
-+=09=09return;
-+
-+=09for (i =3D 0; i < bridge->n_sensors; i++) {
-+=09=09ipu_bridge_reattach_sensor(dev, &bridge->sensors[i]);
-+=09=09ipu_bridge_reattach_ivsc(dev, &bridge->sensors[i]);
-+=09}
-+}
-+
- int ipu_bridge_init(struct device *dev,
- =09=09    ipu_parse_sensor_fwnode_t parse_sensor_fwnode)
- {
-@@ -1137,8 +1241,10 @@ int ipu_bridge_init(struct device *dev,
-=20
- =09guard(mutex)(&ipu_bridge_mutex);
-=20
--=09if (!ipu_bridge_check_fwnode_graph(dev_fwnode(dev)))
-+=09if (!ipu_bridge_check_fwnode_graph(dev_fwnode(dev))) {
-+=09=09ipu_bridge_reattach(dev);
- =09=09return 0;
-+=09}
-=20
- =09if (!ipu_bridge_ivsc_is_ready())
- =09=09return dev_err_probe(dev, -EPROBE_DEFER,
-@@ -1185,6 +1291,7 @@ int ipu_bridge_init(struct device *dev,
- =09}
-=20
- =09set_secondary_fwnode(dev, fwnode);
-+=09list_add_tail(&bridge->list, &ipu_bridges);
-=20
- =09return 0;
-=20
-diff --git a/include/media/ipu-bridge.h b/include/media/ipu-bridge.h
-index 3ef94c2b7..e0fbe7c02 100644
---- a/include/media/ipu-bridge.h
-+++ b/include/media/ipu-bridge.h
-@@ -196,6 +196,7 @@ typedef int (*ipu_parse_sensor_fwnode_t)(struct acpi_de=
-vice *adev,
- =09=09=09=09=09 struct ipu_sensor *sensor);
-=20
- struct ipu_bridge {
-+=09struct list_head list;
- =09struct device *dev;
- =09/* PCI product ID of the IPU, 0 if it is not a PCI device */
- =09u16 pci_id;
+[Severity: Medium]
+Can adev be freed before mei_ace_reprobe_consumer() passes adev->handle to
+acpi_device_dep()?
+
+bus_for_each_dev() pins dev, not its ACPI companion, and bus_remove_device()
+calls non-blocking klist_del() rather than waiting for active iterators.
+During dynamic ACPI device removal (such as unloading an SSDT overlay),
+acpi_device_del_work_fn() can unbind and free adev concurrently:
+
+CPU0 (system_wq)                    CPU1 (kacpi_hotplug_wq)
+mei_ace_post_probe_work()           acpi_device_del_work_fn()
+  bus_for_each_dev(&i2c_bus_type)     i2c_acpi_notify()
+    mei_ace_reprobe_consumer(dev)       i2c_unregister_device()
+      adev =3D ACPI_COMPANION(dev)          device_del()
+                                            bus_remove_device()
+                                              klist_del()
+                                            acpi_unbind_one()
+                                              acpi_dev_put(adev)
+                                      acpi_device_del(adev)
+                                      acpi_dev_put(adev) -> kfree(adev)
+      acpi_device_dep(adev->handle, ...)  <-- use-after-free
+
+In addition to the data race on dev->fwnode, this can read freed
+struct acpi_device memory and pass a corrupted handle to acpi_device_dep().
+
 --=20
-2.53.0
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228133212.2624=
+89-1-h.kramer@ztmt.nl?part=3D2
