@@ -1,86 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457829;
-	b=C9ovu6HbBhlNIIw6Grm1HNue3gwh+MFuatnK/vDMIxVy2JIy+SAGEhWoyjVBNk5TH0Q9
-	 yvKea7fNc0MwbPZaIw5Act7oXDc0ra3S1GcEZaeCA2xAkwpcZp5dnpvFb/l7GW4m2Yu/z
-	 J/0uuovgIDlPsU4bGwE/zR2BZbl77Dx+DyfPNWmMgPOLj78dlXY3vpwbd1PmtSOKgCy9/
-	 HzxqRpbpKDjo/w7uKN5tQvR4e2vp9t7z78qcvKONvuUHkt0pqgWPHD/WibqEawqLqgOQw
-	 x0CK+c+z8NVE+0HWVhuJt5I+QidOH5F2dIR81XitAPuWLEzEBq49zxXMK/NCho87P1w==
+	t=1798458788;
+	b=XZECDY04/bA0p/F+B1iz1z/egfl9smA3a51CbvY0vbvZabjCtvcOJspNoEHP5U/vcu+r
+	 ODIaRRgu/sttoF5syBe4RZ0slE3q6rP8GlqVEI1frl18LyoyHkEIvXWarcLxDK7iXNHZP
+	 c5Sm2gc+RnJtmPEchWMbs3fyzXf4TTamfu6rz6+qJLur+26jXiTPFeV/SSkiQqRoAHp7+
+	 +yNOvG0o5f0KNtTWlvTjNUQPkn86N8tUGz0QGE7f6pdNct424UJv6l3WLad9qg8CRst2l
+	 HBJ+Xld33dGviPl2rwsxlsGUY3Akvydle8fdJPYiuq4o7NIGv52a/30uL1tgTRnFaeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457829;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1oWTIFrxgbUBKRwdC42yuxuMLUCpNdGGxPp4rodIy38=;
-	b=xNMyOpbTqHJzmZrJGKpDA0M1d0vwLFQSX/bogBE/aVStm4F8lYr22uONwCVB0qT6YKuJ
-	 dl2KkhPxNBypjujYVqyDOvNLXmPAt47sEBT2cJMrQWhC+j1YcOEDZjxAzvt7j1QFPARgp
-	 oCJdvdZ77BGDh6OFG/sfxot8tvZqAVpA+DfvG8Bav/Qbz2ssKbFjwspLUSQCxRF/RpyXh
-	 w1BARjN2lWfVMjl1eE5rHfrV70W5tIxQEmgHMATw/Egi8XUuiOXOv2ACC4tRUgIBuqsVj
-	 7gtxCk6Imczl+VzuF1aPfn3loz7STuj2PDTxwskc3EEz6vlTpZdhOD2UN8RZi9b/7uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458788;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fe3SZIk1KoOkVkNzJ4Be84QGszQB0cWfYD2mfmZamv8=;
+	b=HKEl/Va9wWYcSK9JQIIxUJDQvnPeHBBH3PGFz5lC7oF4O/+rZUr59Egi3FJ0yV+7wFsK
+	 T1afpGYfaKKjgVfkmvSVSs6tpcIjFDohtqe9N961wNKTRVPt+ZSg0TCwB1Es/JAMWtZDB
+	 CKmS+Saq8qVsBEAMf0ZUJjI5fwRcMNd+mdvNvyVG4BNP3lNBe+BvqFrECqZKeDTLLcqhd
+	 yHVqRDpl9qJMvNoB2gLb1NRminNkb0Kj5ETb5UaVC77p6uMwZPig5SDlUXyAPqf/SdtRw
+	 aJGbcjgZ+sbsCZHmAF3oca7EFxK1wFHYvqjygkMgrNUVen2vYDQ6I2eFHkl8tS0jLjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoudoEMB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zvgpcuoy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705CC606A31F;
-	Mon, 28 Dec 2026 11:37:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 624DC606A31F
+	for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 11:53:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoudoEMB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7551F000DA;
-	Mon, 28 Dec 2026 11:36:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zvgpcuoy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8D301F000D9;
+	Mon, 28 Dec 2026 11:53:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457829;
-	bh=1oWTIFrxgbUBKRwdC42yuxuMLUCpNdGGxPp4rodIy38=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=NoudoEMBPjw16i0048pa2EH15+rZpR5neQIRsHrUfWkf0wKd71PU5TIrKj9BdtrWZ
-	 tqRZB9MKuGa8qceO+qx1kRFuMIaazhmPXfZdoB4rIxrQdWrWmq1SeRrnrup74UdMSm
-	 uMJRdAoTvDLgKyytun66QiLNQNN5yDURY1b6UpdwgK1xmCi+Q/OXFv7mdtw854KOLw
-	 aI13uVf4F34wGPIgWzkqFRB4NBYblU5xD1x3P6GbHLtpJcB1udnnZZV20rg/GRZw4W
-	 5fiOCVHC8ELi+xAO811MFpSaDsLrALbLcBY4lL7foJw0nTl9p9DfyOuTXqg0bq9lYJ
-	 T4uxrzoeBQ2Gg==
-Date: Mon, 28 Dec 2026 11:36:44 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 07/48] mfd: core: Allow cells to share the OF node
- of the parent
-Message-ID: <20261228113644.6a637147@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798458788;
+	bh=fe3SZIk1KoOkVkNzJ4Be84QGszQB0cWfYD2mfmZamv8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZvgpcuoyybVzKr6RsA38newWYXq/RGQfw9cf3EDsJdi+wmOh0foHAyHpPj1I8ElnU
+	 61bZPEufloKjL/bAb63+6m9SO//s0/cyeFtTJ7nAD1CUwQ54os7kmeYPmIU55JZ7of
+	 kJReEprZNvaLL5kEHfZpLtrHFeyLBLMSNmqCKPDE6R+cpp1OTUuOEgaa9ym3YdRAXi
+	 tAwgFil32F4WqIs1f+CvNCJEgzfQZY0B8LcoRbWxq8q0tXTFoNbALePXllIp6MkIm/
+	 LEyBdZkLAG0BFoAuBDOrykqP9IsbuwMssXGI+KNi9nA1KlEx22HG7U72dKCW/9Thkq
+	 6PfOUtXbGK0FA==
+Message-ID: <sashiko-outbox-290341@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v13 3/5] usb: gadget: gadgetfs: NAK new setups while ep0
+ buffer is in use
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jing Lin" <kayano050408@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261228-gadgetfs-ep0-v13-3-f8b718b57bc1@gmail.com>
+References: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
+ <20261228-gadgetfs-ep0-v13-3-f8b718b57bc1@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -90,84 +61,135 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Mon, 28 Dec 2026 11:53:07 +0000
 
-On Sun, 27 Dec 2026 05:55:11 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] usb: gadget: gadgetfs: ep0_zlp_defer_replay hangs
+  pending_setup
+- [Medium] usb: gadget: gadgetfs: zero-len ep0_write() status_req UAF on
+  cdns2
+--
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> If the functions of an MFD device have no OF nodes of their own, the cells
-> are created without a node. However, a function still needs one if it is a
-> provider, like a thermal sensor or a PWM controller, as its consumers
-> refer to the node of the parent. The function drivers have to replace the
-> node of the device while probing it.
-> 
-> Add a flag to share the OF node of the parent with the cell and a macro to
-> define such cells.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  drivers/mfd/mfd-core.c   |  3 +++
->  include/linux/mfd/core.h | 14 ++++++++++++++
->  2 files changed, 17 insertions(+)
-> 
-> diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
-> index 16ad4fd26357..7f5dae618568 100644
-> --- a/drivers/mfd/mfd-core.c
-> +++ b/drivers/mfd/mfd-core.c
-> @@ -191,6 +191,9 @@ static int mfd_add_device(struct device *parent, int id,
->  	if (ret < 0)
->  		goto fail_res;
->  
-> +	if (cell->use_parent_of_node)
-> +		platform_device_set_of_node_from_dev(pdev, parent);
-> +
->  	if (IS_ENABLED(CONFIG_OF) && parent->of_node && cell->of_compatible) {
->  		for_each_child_of_node_scoped(parent->of_node, np) {
->  			if (of_device_is_compatible(np, cell->of_compatible)) {
-> diff --git a/include/linux/mfd/core.h b/include/linux/mfd/core.h
-> index faeea7abd688..12bb550413f8 100644
-> --- a/include/linux/mfd/core.h
-> +++ b/include/linux/mfd/core.h
-> @@ -43,6 +43,14 @@
->  #define MFD_CELL_RES(_name, _res) \
->  	MFD_CELL_ALL(_name, _res, NULL, 0, 0, NULL, 0, false, NULL)
->  
-> +#define MFD_CELL_PARENT_OF(_name, _res)					\
+commit 2a33d59468e628028fe7267f825a845d2eab8102
+Author: Jing Lin <kayano050408@gmail.com>
 
-That could be very easily assumed to mean this was somehow defining
-a node that represented the parent of something.
+usb: gadget: gadgetfs: NAK new setups while ep0 buffer is in use
 
-It's a bit ugly but maybe
+This commit defers incoming SETUP packets in dev->pending_setup while ep0
+is busy or userspace is copying to or from dev->rbuf, and replays them
+once ep0 becomes idle.
 
-MFD_CELL_WITH_PARENT_OF_NODE() avoids that?
+> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legac=
+y/inode.c
+> index ccde611779be1..34c653bd35faf 100644
+> --- a/drivers/usb/gadget/legacy/inode.c
+> +++ b/drivers/usb/gadget/legacy/inode.c
 
-Or maybe I need more coffee..
+[ ... ]
 
-> +	{								\
-> +		.name = (_name),					\
-> +		.resources = (_res),					\
-> +		.num_resources = MFD_RES_SIZE((_res)),			\
-> +		.use_parent_of_node = true,				\
+> @@ -1017,8 +1052,10 @@ static void ep0_status_complete(struct usb_ep *ep,=
+ struct usb_request *req)
+>  	spin_lock_irqsave(&dev->lock, flags);
+>  	dev->ep0_zlp_seq++;
+>  	dev->ep0_zlp_queued =3D 0;
+> +	dev->ep0_zlp_defer_replay =3D 0;
+>  	if (dev->state =3D=3D STATE_DEV_UNBOUND)
+>  		wake_up(&dev->wait);
+> +	schedule_ep0_replay(dev);
+>  	spin_unlock_irqrestore(&dev->lock, flags);
+>  }
+
+[Severity: Medium]
+Can a stale ep0_status_complete() callback clear dev->ep0_zlp_queued while
+dev->status_req is actively queued on cdns2, leading to a use-after-free in
+gadgetfs_unbind()?
+
+On cdns2, cdns2_gadget_ep0_queue() handles CDNS2_STATUS_STAGE on the bus
+immediately and defers req->complete() to pending_status_wq without linking
+dev->status_req onto pep->pending_list.  Because neither gadgetfs_setup()
+nor the len =3D=3D 0 path in ep0_write() checks dev->ep0_zlp_queued, a 0-by=
+te
+control-IN response can re-submit dev->status_req for CDNS2_DATA_STAGE
+before pending_status_wq runs:
+
+CPU0                              kworker (cdns2 pending_status_wq)
+queue_ep0_status() [SET_CONFIG]
+  dev->ep0_zlp_queued =3D 1
+  cdns2_gadget_ep0_queue()
+    queue_work(pending_status_wq)
+gadgetfs_setup() [3-stage IN]
+  delegates to userspace
+ep0_write(..., len=3D0)
+  queue_ep0_status()
+    cdns2_gadget_ep0_queue()
+      links status_req on pending_list
+                                  __pending_setup_status_handler()
+                                    ep0_status_complete()
+                                      dev->ep0_zlp_queued =3D 0
+gadgetfs_unbind()
+  sees !dev->ep0_zlp_queued
+  skips usb_ep_dequeue()
+  usb_ep_free_request(status_req) <-- use-after-free on pending_list
+
+Neither cdns2_gadget_pullup(0) nor cdns2_gadget_udc_stop() drains ep0
+pep->pending_list, so freeing dev->status_req leaves a dangling entry in
+the UDC.  Routing 0-length 3-stage control-IN responses in ep0_write()
+through dev->req instead of dev->status_req would avoid reusing status_req
+for data-stage transfers.
+
+[ ... ]
+
+> @@ -1103,6 +1142,18 @@ static int queue_ep0_status(struct dev_data *dev, =
+unsigned long *flags)
+>  		 */
+>  		dev->ep0_zlp_queued =3D 1;
+>  	}
+> +	if (dev->ep0_zlp_queued) {
+> +		/*
+> +		 * Do not immediately replay a SETUP that arrived while
+> +		 * submitting dev->status_req while it is still queued on ep0;
+> +		 * let ep0_status_complete() schedule replay once it finishes.
+> +		 */
+> +		if (dev->setup_pending)
+> +			dev->ep0_zlp_defer_replay =3D 1;
+> +	} else {
+> +		dev->ep0_zlp_defer_replay =3D 0;
+> +		ep0_replay_pending_setup(dev, flags);
 > +	}
-> +
->  #define MFD_CELL_NAME(_name) \
->  	MFD_CELL_ALL(_name, NULL, NULL, 0, 0, NULL, 0, false, NULL)
->  
-> @@ -97,6 +105,12 @@ struct mfd_cell {
->  	/* Set to 'true' to use 'of_reg' (above) - allows for of_reg=0 */
->  	bool use_of_reg;
->  
-> +	/*
-> +	 * Set to 'true' to share the OF node of the parent, if the cell is
-> +	 * described by it rather than by a node of its own
-> +	 */
-> +	bool use_parent_of_node;
-> +
->  	/*
->  	 * These resources can be specified relative to the parent device.
->  	 * For accessing hardware you should use resources from the platform dev
-> 
+>  	return ret;
+>  }
 
+[Severity: Medium]
+Does setting dev->ep0_zlp_defer_replay here permanently stall replay of
+dev->pending_setup on UDCs that never call req->complete() for 0-length ep0
+status requests?
+
+As queue_ep0_status() notes above, UDC drivers such as mtu3, bdc, and
+at91_udc complete the status stage inside usb_ep_queue() and return 0
+without ever invoking ep0_status_complete().  If the host sends the next
+SETUP packet after the hardware status ACK goes out but before
+queue_ep0_status() reacquires dev->lock:
+
+CPU0                              <hardirq>
+queue_ep0_status()
+  dev->ep0_submitting =3D 1
+  dev->ep0_zlp_queued =3D 1
+  spin_unlock_irqrestore()
+  usb_ep_queue() [status ACK sent]
+                                  gadgetfs_setup()
+                                    sees dev->ep0_submitting
+                                    dev->pending_setup =3D *ctrl
+                                    dev->setup_pending =3D 1
+  spin_lock_irqsave()
+  dev->ep0_zlp_queued still 1
+  dev->ep0_zlp_defer_replay =3D 1   <-- ep0_status_complete() never runs
+
+Because both schedule_ep0_replay() and ep0_replay_pending_setup() require
+!dev->ep0_zlp_defer_replay and ep0_status_complete() never executes on
+these UDCs, dev->pending_setup is never replayed and ep0 keeps NAKing the
+host until timeout or disconnect.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-gadgetfs-e=
+p0-v13-0-f8b718b57bc1@gmail.com?part=3D3
