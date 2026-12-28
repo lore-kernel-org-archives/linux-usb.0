@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798464596;
-	b=j0jK31YeF+Q00Uwx/R2qDOKrEf3oYXlotuUCW4jAbBI4g5nVsUbPPord+ukgSpUBriiP
-	 51mBHV1ITePMOVbeBQWQs/6tYs9SXWrBDT9lviyV74Y6OlBPGnx9RzWO7ZUZdjxXzwhh0
-	 Y6sSN12pnYK/9SYFPRfgyfqAZGfepBTWC+CZLHyr2M7C1SLZaDUw+04Q/nQmDorSyhqLk
-	 M7GbtDUiKkIDBx7Lgtce2YVboTDve+fiEAO8+Z+Np/DzmhHdmOXwAkpjCrQbHFQn4uoWU
-	 Rb1Kv3jSogdSbFKTzvrjIgPDmWGyiNxK6jrgovW9gI8027qjkBlhee8vQtyd9aefRFw==
+	t=1798464745;
+	b=s/u4syv65HdiZ5jsLod7ROYydm0lHQaVowrRj7arRBvK2urN3K7DyjpLqtT2YX9GqTdn
+	 ByiLI8wuIOnoP76lD5sLdVRWyigXbCMKZ4TD67uQCbrDMSWQAT3CJzM4ogMsStAAdwSSk
+	 5SZBnnnE0FAps7EFBgFaZcpWyRYpJKpONuOTQ+xyZ5+leG/GRRZwsjHFHTCNl+IgcCuuY
+	 JVwQnYtUjA2926mKbZuDYjjW1FIjdUHQH7S+V03lsC5R5pVsr1MsCgmVKAgv4f9A+ExgV
+	 +K+BzpLX0Y06H+X1IOehwJzz+Fmw0Ej5e+We9Ge/WwSoAiXG/toPkK3YWSaQsRvsU3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798464596;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JcYuXegByZ93XaYtX/phTFc1cLH0RFZm/K9GAN+kR78=;
-	b=3o7a07d+zQjgzdUMjYf13USND1it8KINUT71qjKSQztakXrLmZUjkcSvhAMnT6lQEV+G
-	 Y+1cgsJNGua9bSdleKky2bbrZV60Obdkp86G2PG+95anSy2RMH4RbUQv8LJtM00OTKpW4
-	 QDXOVa7vtryyXP+aPJyjuw+Smnf9SZo7LXgqJxLN7dV5t7lCarleGTgTO/pZ1A8wc1iN/
-	 nh7ve+5aNfl12aklFmj7yYnkE8DfbQpNA1vkBkIThXbR8ths/YtwsyrELV+kuW4w1pv6E
-	 lFDyfjgK1ym4q8dkOPURx41Ohrv3lxH3qmZW6hDbRhIK9S62COFvneyTkZAyRMkV5hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798464745;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gBzFeZc04NY8FAynzNFDd52f7Grq8Qv0N0o4+UtKNak=;
+	b=SCWqdTIOVJsfy1fYYsy8Sezx28pn0aIv5a3ZD09+mOlbEOzH2mfh++Yo9SvcQTw4VV4y
+	 8G//3BLq/ZJWuJNEPNQT4z9aeNsHM6Q/3t4dMCYn1yVdo9WS+WHtmD2eaFzlVdVNdQqrn
+	 BnUQbeYICpabAPzC1cDzb/z1A5IvY1CdQ2pe0jTnnTekXF1A2gJ7d8a6K9gCEc1AjMepa
+	 LFgVtB7vcsnBsCt5gBU3nyeBCBH5foNEmLBal/pOdD7949hZQe7wbPJaxwz1L/uxXa8gK
+	 jKZ4gxoCbM7y3SHF1jQnqCCR8XoK8jz1vYfE8XY7AjzQJXze4jR1a9MsV0Z7GZvz4/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FLO7rIBV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=ztmt.nl;
+	spf=pass smtp.mailfrom=ztmt.nl;
+	dkim=pass header.d=ztmt.nl header.i=@ztmt.nl header.a=rsa-sha256 header.s=protonmail header.b=hLMYCzig;
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B147606A31F;
-	Mon, 28 Dec 2026 13:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E67606A31F
+	for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 13:32:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64E67606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ztmt.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ztmt.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FLO7rIBV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 957121F000D9;
-	Mon, 28 Dec 2026 13:29:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798464596;
-	bh=JcYuXegByZ93XaYtX/phTFc1cLH0RFZm/K9GAN+kR78=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FLO7rIBV/UZAoVkW2zlY5ZFP8PBbhfqh+yKGEE0CR2qmSQ1/dLExWinqCfE2XUNkc
-	 sraWTxIjLlrf0NPXXg5T9r02VGvkJXWEwz2iZwed1IYPGcTrPRmq6EDJnqwVHWd+h2
-	 cEdMp2Rmok+3vUhkoKCFUjK06aD40ZlMlSh3Fd98=
-Date: Mon, 28 Dec 2026 14:30:29 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org,
-	linux-usb@vger.kernel.org
-Subject: Re: [GIT PULL] USB/thunderbolt driver updates for 7.5-rc1
-Message-ID: <2026122811-racing-defiling-a29f@gregkh>
-References: <azJjrTkZsC-gsciS@kroah.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ztmt.nl header.i=@ztmt.nl header.a=rsa-sha256 header.s=protonmail header.b=hLMYCzig
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ztmt.nl;
+	s=protonmail; t=1798464740; x=1798723940;
+	bh=gBzFeZc04NY8FAynzNFDd52f7Grq8Qv0N0o4+UtKNak=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=hLMYCzigu3xJu8ISEtgsJH7l4WxNys7IsTysmgEIepbSpTqUqb8fMoLmZTCcwmEOX
+	 O9AhJ0tmr8DSPUn6UJSUl2SYDWa/A9lV52Ip9jXOuYyGsM9BSDxuQi9HEXBxnNWfSV
+	 8PGAcfvCQErA0Hx355Q8EsD1MkapGL+OAjLJlIh/6w13yoZeuZsbDttJmcThpXmPoA
+	 FeWbHhS8JxaEqSuNu49NN+rBKdsX2Ir2ePHNbXxY2K3v+QBogOV38KlZqrF5PpWe+0
+	 6N7k7/7EETaOe6/KqrapXXVBs03bAbnJS4m6kSdGCe6lInEc+KG/NmSd8+0Cf7XlaH
+	 +5vav9JD55dHA==
+Date: Mon, 28 Dec 2026 13:32:14 +0000
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+From: Hielke Kramer <h.kramer@ztmt.nl>
+Cc: Dan Scally <dan.scally@ideasonboard.com>, Hans de Goede <hansg@kernel.org>, Lixu Zhang <lixu.zhang@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Johan Hovold <johan@kernel.org>, Brian Helba <brian.helba@kitware.com>, linux-media@vger.kernel.org, linux-usb@vger.kernel.org
+Subject: [PATCH 0/2] media: intel: Bring back the camera behind LJCA after hibernation
+Message-ID: <20261228133212.262489-1-h.kramer@ztmt.nl>
+Feedback-ID: 96451309:user:proton
+X-Pm-Message-ID: 11b489561844ea2bd45ce5c4cb35cc99ca049055
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -53,103 +61,79 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <azJjrTkZsC-gsciS@kroah.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 02:27:09PM +0100, Greg KH wrote:
-> All of these have been in linux-next for a while, with merge conflicts
-> only, which I'll send separately from this pull request to help with the
-> resolutions.
+On laptops where the camera sensor and the IVSC sit behind the Intel
+LJCA USB bridge, such as the Dell XPS 13 9320, the camera is gone after
+every resume from hibernation until the next reboot. Brian Helba reported
+this on linux-usb [1], and I see the same on my XPS 13 9320.
 
-There are a number of tiny merge conflicts with your current tree here,
-that linux-next has turned up over the past weeks.  Here's the links to
-the threads about this:
+On resume, the USB core resets the LJCA device. usb-ljca has no
+.reset_resume() callback, so it is unbound and bound again, and all
+devices behind it are removed and created again. Two things then break:
 
-  - This is the "biggest" conflict, with the acpi tree:
-	https://lore.kernel.org/r/axbjAoMbHVuGtNJS@sirena.org.uk
+1. The re-created IVSC CSI MEI device lacks the software node ipu-bridge
+   attached to the original one, and the ACPI node of the sensor has lost
+   its secondary fwnode. mei-csi fails to probe with "mei-csi probed
+   without device fwnode!". Patch 1 attaches the software nodes again.
 
-  - Here is the conflict with the qcom tree:
-	https://lore.kernel.org/r/axbi8Z2liwL0t9Y9@sirena.org.uk
+2. The re-created sensor is probed while the IVSC still owns the camera,
+   and fails with -EIO, as its ACPI dependency on the IVSC was met long
+   ago. Patch 2 makes mei_ace probe such sensors again once it has
+   switched the camera to the host.
 
-  - Here is the conflict with the devicetree tree:
-	https://lore.kernel.org/r/awXPxgFucDwZGns_@sirena.org.uk
+A .reset_resume() callback in usb-ljca could avoid the re-creation, but
+the IVSC firmware loses its state during hibernation anyway, and the
+drivers behind LJCA should cope with the adapter being unbound and bound
+again for other reasons too. Hence these fixes in the consumers.
+
+Patch 1 relies on 071bbeab6aad ("software node: fix unbalanced reference
+counting") and ff4e64e69415 ("software node: ignore primary nodes in
+device_remove_software_node()"). On kernels without them, removing the
+re-created devices drops references to the software nodes that were never
+taken. Patch 1 has no Fixes tag for that reason: please don't backport
+it to kernels without those two commits.
+
+Testing: Dell XPS 13 9320 (ov01a10, IPU6, IVSC), Ubuntu 26.04 kernels:
+
+- 7.0.0-56 with 071bbeab6aad backported and these patches. As that kernel
+  lacks ff4e64e69415, the tested version of patch 1 took an extra
+  reference on the sensor software node, which mainline doesn't need.
+- Unmodified 7.0.0-56 with these patches built as modules, with extra
+  references compensating for both missing commits.
+
+In 8 hibernation cycles (camera idle, streaming in the foreground,
+application in the background), the camera came back each time without a
+reboot, and there were no warnings in the kernel log. (The application
+sometimes had to be reopened, as it gave up while the camera was still
+being re-created.)
+
+I have not booted these exact patches on a mainline kernel; they are
+build-tested on top of a79543c10b20 with W=3D1 and checkpatch --strict.
+
+These patches were written with the help of an AI coding assistant
+(Claude Code, model claude-opus-5-5). It analysed the kernel logs and
+source code, found the root causes, wrote the code and the commit
+messages, and helped run the tests on my laptop. I reviewed and tested
+the result.
+
+[1] https://lore.kernel.org/linux-usb/CAPwbRufPfXvUzy9qzrf52Jj2gnA3X_MWesDG=
+u0nnh9CZexFQng@mail.gmail.com/
+
+Hielke Kramer (2):
+  media: ipu-bridge: Reattach software nodes to re-created devices
+  media: ivsc: ace: Probe sensors again after switching the camera to
+    host
+
+ drivers/media/pci/intel/ipu-bridge.c   | 109 ++++++++++++++++++++++++-
+ drivers/media/pci/intel/ivsc/mei_ace.c |  31 +++++++
+ include/media/ipu-bridge.h             |   1 +
+ 3 files changed, 140 insertions(+), 1 deletion(-)
 
 
-And here's the whole merge resolution all at once, if you don't want to
-go and dig through those lore links to try to figure it all out.  If you
-want me to provide a merge point with this fixed up, I'll be glad to do
-so:
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+--=20
+2.53.0
 
 
-diff --cc Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
-index 9158d04621c3,90dc104e4475..000000000000
---- a/Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
-@@@ -144,19 -132,6 +144,17 @@@ allOf
-          - '#size-cells'
-        properties:
-          ports: false
-- 
-- allOf:
- +  - if:
- +      properties:
- +        compatible:
- +          contains:
- +            const: qcom,qcm2290-eud
- +    then:
- +      required:
- +        - qcom,tcsr-reg
- +    else:
- +      properties:
- +        qcom,tcsr-reg: false
-  
-  additionalProperties: false
-  
-diff --cc Documentation/devicetree/bindings/usb/ti,usb8041.yaml
-index 74021d13a43a,a7ce487090a2..000000000000
---- a/Documentation/devicetree/bindings/usb/ti,usb8041.yaml
-+++ b/Documentation/devicetree/bindings/usb/ti,usb8041.yaml
-@@@ -17,8 -16,10 +17,12 @@@ allOf
-  properties:
-    compatible:
-      enum:
- +      - usb451,8025
- +      - usb451,8027
-+       - usb451,8040
-+       - usb451,8041
-+       - usb451,8042
-+       - usb451,8043
-        - usb451,8140
-        - usb451,8142
-        - usb451,8440
-diff --cc drivers/usb/core/usb-acpi.c
-index d12eda176034,f1462327334b..000000000000
---- a/drivers/usb/core/usb-acpi.c
-+++ b/drivers/usb/core/usb-acpi.c
-@@@ -326,18 -462,8 +462,24 @@@ static struct acpi_device *usb_acpi_fin
-  	return usb_acpi_get_companion_for_port(port_dev);
-  }
-  
- -static struct acpi_device *usb_acpi_find_companion(struct device *dev)
- +static struct acpi_dev_type usb_dev_acpi_dev_type = {
- +	.dev_type = &usb_device_type,
- +	.find_companion = usb_acpi_find_companion_for_device,
- +};
- +
- +static struct acpi_dev_type usb_port_acpi_dev_type = {
- +	.dev_type = &usb_port_device_type,
- +	.find_companion = usb_acpi_find_companion_for_port,
- +};
- +
- +void usb_acpi_register(void)
-  {
-++	acpi_handle xhc1;
-++
-++	if (x86_apple_machine &&
-++	    ACPI_SUCCESS(acpi_get_handle(NULL, "\\_SB.PCI0.XHC1", &xhc1)))
-++		usb_acpi_apple_detect_ssp(xhc1);
-++
-  	/*
-  	 * The USB hierarchy like following:
-  	 *
