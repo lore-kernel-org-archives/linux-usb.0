@@ -1,79 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798457609;
-	b=GCCNlU0uZN9Uj8VMtlS6wbqLY4fCdqGNfmqI0dDU5M9JAPCVrYc7MDiyUHsWCQJ7fy99
-	 4rNEcSaZaigllCvi8heNK1KEwTP+c0j6WUyrQTBvx9NHSPVugjg7kVo8AMnpiSWDvESJu
-	 czovWi8EvUP0Y0EWB1eor1ocUIM5KjAqbI+jXFJ0/C61jTzPqJJyNaXS866aefh65rKsl
-	 7nU8hSISdd8wRw61oeiKV8yRO07BEyxtL86ZF5xxPaDGjA7IG897en9eI36pifz+mZAJh
-	 NkIcs3IGhX1kClz5S/4ujNaBGlrPFdChc3BIdAaTH1niVegoj+s6FwkI3ekg2I3YZsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457609;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2AkVyhtv9tKT/ZaDKqciBIxc1VmYNkp7VktoPctGwVc=;
-	b=GHEEYlIDCUFLPw1N06cAXqRw1p3aUCZep8XA386kqfaM6cY7czZUd8/wlty5kpfO9UCe
-	 2SRdNylYb72GgUIwbY+w0eWTSFwS4g9g0HqaBm/XC7x0OHzpk2RdDyswrYZsdLOrR+DG3
-	 HyxKpybo4xdi3T3RpyjEw6d/iLVOkwIpOVZMIZRGPzLPD6tJJjtcTMJSl9xs5qS3/3CRR
-	 hfjRLNhUUFDIh6Ti3sIGMpHWglMjpFlY/eIHo1xdDimnaIUpl74IRG9ysBp3fwa3wr4yz
-	 bk8flRu3FOQ3C3Z2nVfOZ9B3ppY3X/sAxF1eBLQQWwj2bTUruTCikDPYYgIreNax8jA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpwrMoMq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798457624;
+	b=jY9Oo3YeiQWq+mB+5ZuZ0RoFS9m/3rqK7CbR66APiVuLJIy/YHi2t8aOto6naPi03OR9
+	 pH1ZUsCjjS80Keg3cv9ogxzoIA5jV94xgPqSMicX60yMymFvE+qRR/Vq+l4hZxw6mGIUU
+	 WgtsdbNwoWlqPvmW2wSf/ZPrdmgdg6zMzLTg8/4h6UbjIKcN0iWa9AsDhAqdRLEvxgQ0Z
+	 VytUygZD3rnHhM058pox5yCbpWrNn7gA7bgAQfvv6iL11HpYcmvJJcBfpbipM/BeMQSCf
+	 AsxlXDJYoAJWxwDwSCLQN9dtmhG2mWEL1trB9rc/7E7Bd5du/Spw6EWMcEnU9nJhVmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457624;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
+	b=Ff929Kir/LVy/MnrvFyCvSEBdZTn+xfMLPJu6294j0bwwsM7W/W3oHATZF8MhX7F5iiZ
+	 G1y/9OGh4H1ZuNbHPHPuCSQLg2pyCcYkq831cxQZU+2ecfeNtr90BU1JcKTJzjUpiPsfn
+	 K6xcmgVNlz0U1x2GbP6yM+DzjDA4D/MIDgZPKKRdAXCei0+tI568NyPRQL5Eiam9/G4Yh
+	 A3UXyo0TXda2UnSrZjqOAYyyB3wRIKTi84G8Q6J+/p6ZL9eTxUCLdNW9Uxh7dWFjJtDFY
+	 E7zGbNnCvvXh0h1GCVT+DPXF/FD0Rd4RL0wk60xjHI7R0ZlFR1EEs5s7DqFvi6tXt7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YmKqUd//";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6B7606A69D;
-	Mon, 28 Dec 2026 11:33:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7839606A690;
+	Mon, 28 Dec 2026 11:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpwrMoMq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798457608;
-	b=2U3KA/MZWq1cLDSFlUzRppi3yqIf8ntqkhLbpmU2B0I4JGyZZvmgBTPTMsXRppCcI81X
-	 6ci2AXX6zy+fsIPvZsoWC2cllHqQgQTv5rdzqwvdzWOsyrHP4AJwtAqflt7InxhB9HN37
-	 erLO0npBOCJ4ipSJevzfxbaDgR4pP/Av9iwg4bYKsnNNYTke43H3ZEvR3zUNur3LaSkLu
-	 VmkBby5qtvvs338Rc4dT44sBgUTDc8N6iMZNidTjI1stQqWwp3NdMD8ZugUTmNOvThWEG
-	 LeUUXyhILI31Yl1bSvRtEYjv43++42j6MEtO2+ZlZgppB3BmeLMvzKVjbtXYK0xoWhQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798457608;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2AkVyhtv9tKT/ZaDKqciBIxc1VmYNkp7VktoPctGwVc=;
-	b=wF1Auwaf11dEAJzqoPzi/YDlyZupByMO7VEq3hjB5F/VUZQ3ZPjFNAy+5yBV7Cva8MOc
-	 ZBv8mtA2MzAZxDzx1HxHjqcEuv4MxY5j/IoPkubgfv1hJ/iaD9YFi2Z5M9e9R7S1MkZyU
-	 6gzI68fGaZThqXhPpe18uq3zwkqlA9a17M14IJMR7yu+0LeEQ0Cg2knVVUf2/WS/cLtf+
-	 TX8dJMRDtl1foZTBV1q7GUBWFFyqcuw15FdWtnoUi5bhnmz4PKNOlZPaS7YkHkrk6+lc7
-	 eYfN/4Vy+TRML5/lhOBXos9Gk2DSEMF1eUF4F48yJM2NPw9C2o3fH3YORpoSu1p0LVg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 414C71F000DB;
-	Mon, 28 Dec 2026 11:33:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmKqUd//
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30E3B1F000D9;
+	Mon, 28 Dec 2026 11:33:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457608;
-	bh=2AkVyhtv9tKT/ZaDKqciBIxc1VmYNkp7VktoPctGwVc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YpwrMoMqW7X9czq/Q/7MjUARaDDUoaLdYw3K5cdHQQZRYVIMQuYRfcWs1Bg2EY6xp
-	 hRhtgwQ1i7+HERGLwNDUiTxVDLUpLTzL67k1bRXOraX0u6wdKsfum8JZvBrKyGUrOB
-	 4MGNQpOPPqP6cOi0TgLRscz76XG4d29fbm+1hmyroU1d2MCI0VBZeUD5a1PEYhgVqx
-	 Sntr0ZbvkPtZRxALWeVMNvLV35UprZdVuztn3uFCCQeW9LBukpl7WQ2BURxdx1XYC5
-	 rY9AIHykXnSN6xUDBg02mtJ3ZEZfVpXyVcCT1Luww3m9t8ogfvBZr5wEe7pHVZ37DE
-	 bsZs3EQplQ1OA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B6FE458335;
-	Mon, 28 Dec 2026 11:33:27 +0000 (UTC)
-From: Jing Lin via B4 Relay <devnull+kayano050408.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 20:32:58 +0900
-Subject: [PATCH v13 5/5] usb: gadget: gadgetfs: avoid writing through the
- const setup pointer
+	s=k20260515; t=1798457624;
+	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YmKqUd//uwkao9ZEeqN0F3rGfACqOKJ8ZBqv9bpRuF91bAOSn9uKVi1P84AceJAHi
+	 XkNKiwnr3fhN9X3jRGZridLP/HrOc6qQv5EO2aPpptPluD6vpwYlHLPOvYhhrhNV/V
+	 s8GoCZl1ErWADQ/qzC27UVgjj0i6hfCpwzJVVsHyysmqx9t2diCDinZYj8G4i4xonr
+	 6dZqf1ZE5i7j4TtPrdLzWGxHdnrsHmHY/7ukob3/DFRPoEwdNPKE0nLY9CGpwSJSkD
+	 FPNU6xnKhDlYCwGiqkf3Brz+cbBFAPXIMBH3N3FTc8LaxwStq3Ut5LLQlhpd/4N/NM
+	 WozsHekiLXq4w==
+Date: Mon, 28 Dec 2026 11:33:20 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 05/48] driver core: platform: Add
+ platform_get_match_data()
+Message-ID: <20261228113320.30109780@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,73 +90,90 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-gadgetfs-ep0-v13-5-f8b718b57bc1@gmail.com>
-References: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
-In-Reply-To: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com, 
- stable@vger.kernel.org, Jing Lin <kayano050408@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798457604; l=1664;
- i=kayano050408@gmail.com; s=20261106-gadgetfs-gmail;
- h=from:subject:message-id;
- bh=/xHVp0yriiUpwwQn6w8WEDVMG796+O65xKpMMd1eefA=;
- b=7AJqXHed/ENv3s/59B5nW+WgOABuzDNE20DVRUomKiRwQuLNXJeKXX8NJz77nfvdGvNfSM9Ce
- cEK9mwi6rK4Bk6SWLOGIrh6BcjhxhZocZkaESFRNWNk9HxutfDv/gJv
-X-Developer-Key: i=kayano050408@gmail.com; a=ed25519;
- pk=DtAI52kU3F0sVbAiS4n+5b4UKMnVF398eKHlj3H9KBY=
-X-Endpoint-Received: by B4 Relay for
- kayano050408@gmail.com/20261106-gadgetfs-gmail with auth_id=1433
-X-Original-From: Jing Lin <kayano050408@gmail.com>
-Reply-To: kayano050408@gmail.com
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-From: Jing Lin <kayano050408@gmail.com>
+On Sun, 27 Dec 2026 05:55:09 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-gadgetfs_setup() receives the setup packet as const, but clamps an
-oversized control-IN request by casting away the constness and writing
-the truncated length back into the caller's wLength field.
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> A platform device can be matched either by the firmware node or by the
+> platform device ID table. device_get_match_data() handles only the former
+> case, so the drivers which support both have to look at the ID table entry
+> on their own.
+> 
+> Add a helper which checks both, similar to i2c_get_match_data() and
+> spi_get_device_match_data().
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Good.  I've asked a few folk to do this as part of various driver submissions
+over the years, but it never quite happened and I never got to it myself.
 
-The setup() callback has no business modifying the setup packet, and
-ctrl->wLength is only used afterwards when initializing event->u.setup.
-Store the clamped w_length into event->u.setup.wLength directly instead.
+There are some sashiko comments on possible use after free, but I think
+they apply to paths that don't matter for the ways this will typically
+be used.  Maybe it could be hardened though so take a look and
+make your own choice.
 
-Suggested-by: Alan Stern <stern@rowland.harvard.edu>
-Signed-off-by: Jing Lin <kayano050408@gmail.com>
----
- drivers/usb/gadget/legacy/inode.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+For me this is good enough!
 
-diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-index ca0cc045e..90057dcc9 100644
---- a/drivers/usb/gadget/legacy/inode.c
-+++ b/drivers/usb/gadget/legacy/inode.c
-@@ -1758,10 +1758,6 @@ gadgetfs_do_setup(struct dev_data *dev, const struct usb_ctrlrequest *ctrl,
- 
- 	if (w_length > RBUF_SIZE) {
- 		if (ctrl->bRequestType & USB_DIR_IN) {
--			/* Cast away the const, we are going to overwrite on purpose. */
--			__le16 *temp = (__le16 *)&ctrl->wLength;
--
--			*temp = cpu_to_le16(RBUF_SIZE);
- 			w_length = RBUF_SIZE;
- 		} else {
- 			return value;
-@@ -1921,6 +1917,8 @@ gadgetfs_do_setup(struct dev_data *dev, const struct usb_ctrlrequest *ctrl,
- 			/* state changes when reader collects event */
- 			event = next_event (dev, GADGETFS_SETUP);
- 			event->u.setup = *ctrl;
-+			/* Report the length we can actually handle */
-+			event->u.setup.wLength = cpu_to_le16(w_length);
- 			ep0_readable (dev);
- 			/*
- 			 * Return USB_GADGET_DELAYED_STATUS as a workaround to
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
--- 
-Git-155)
 
+> ---
+>  drivers/base/platform.c         | 26 ++++++++++++++++++++++++++
+>  include/linux/platform_device.h |  2 ++
+>  2 files changed, 28 insertions(+)
+> 
+> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+> index 7e3d874c9208..766c77d661f0 100644
+> --- a/drivers/base/platform.c
+> +++ b/drivers/base/platform.c
+> @@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id *id, struct platform_device *p
+>  	return NULL;
+>  }
+>  
+> +/**
+> + * platform_get_match_data - get match data of a platform device
+> + * @pdev: platform device
+> + *
+> + * Get the data from the firmware match table of the driver and, if there is
+> + * none, from its platform device ID table.
+> + *
+> + * Return: match data or NULL if there is none.
+> + */
+> +const void *platform_get_match_data(const struct platform_device *pdev)
+> +{
+> +	const struct platform_device_id *id;
+> +	const void *data;
+> +
+> +	data = device_get_match_data(&pdev->dev);
+> +	if (data)
+> +		return data;
+> +
+> +	id = platform_get_device_id(pdev);
+> +	if (!id)
+> +		return NULL;
+> +
+> +	return (const void *)id->driver_data;
+> +}
+> +EXPORT_SYMBOL_GPL(platform_get_match_data);
+> +
+>  #ifdef CONFIG_PM_SLEEP
+>  
+>  static int platform_legacy_suspend(struct device *dev, pm_message_t mesg)
+> diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
+> index 3bd0f1f0d870..60ffe95fe794 100644
+> --- a/include/linux/platform_device.h
+> +++ b/include/linux/platform_device.h
+> @@ -43,6 +43,8 @@ struct platform_device {
+>  
+>  #define platform_get_device_id(pdev)	((pdev)->id_entry)
+>  
+> +const void *platform_get_match_data(const struct platform_device *pdev);
+> +
+>  #define dev_is_platform(dev) ((dev)->bus == &platform_bus_type)
+>  #define to_platform_device(x) container_of((x), struct platform_device, dev)
+>  
+> 
 
