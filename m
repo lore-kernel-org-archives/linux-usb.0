@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466837;
-	b=i7Rrk4HxmaOz2qInBaHPMgRD1wMso58veWJwF3n6McKT/z+nGb1To76kLIperAdeNTbZ
-	 MLZ2LS61zVeqzyRv8+LG51Xyc7E0OheXTioxNbNh7Gjq+ueB2A378Mn65vpbuOYZ9Tlmc
-	 4KL7lDQ2MNm3ghQF5VpB1ymYcebzGD8fBnxkLgu7O0JWcAwG0al/c85hIldFdnRpzCzfJ
-	 e5973J8/wEGOW5S/sXZ68ebooTCJIIYPQw3+F/vC7g5GAjmtaRCrrTH+Z2S4SjljwGuk0
-	 EHJW8KlR/m0yLjoz97OVT0Pbhn/VejnWobrN6DZKL6HZECpAM5HuvgdUCUZ86OGJTvw==
+	t=1798466913;
+	b=15H3lS/co5HeavBHSmYxdJQj/zEV3TOYJcRuHgjAkZ9YKtW5Lp63HnsbqBGwdj88qoKg
+	 tnuRhl3Kzdh4fER1UtFpfOFieYfnXxrvyt04ysdejs33Ss0mfrgJluQOQHKvkDsRSKMP9
+	 VdqksiiS2dh3dK/MB9e7EudO5j6+WhYRnQjCi34HSB3CTvm+Xfiyhzy1QkWI3FtMVV79U
+	 pL98CShjOzx0mEzxMOotwzRlKt0I1eqWhYAuRS5ccj6lHzZLxwp3qSEdehx93FH/m7M7Q
+	 q6hhx2qdVEd8twZcaZms10VX6DV0G6ym2v9viuFAzlZPDr+Qgqa9E214GIAYQskccQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466913;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GV2uJYJ8fy9yHnHLKgAD43/zSIUzgY1UmYMaubCQCMk=;
-	b=sb9Vxhx6F0n0B20TBpWffbT+pAD9uxyHnABxhksRBZQGtpGonQWr8ld+wimWCdTkWJ/I
-	 AZeYcJM26ElbdfBLnwMrgglIfWBiuKaavo/RJZq0KDYy2uXYs9b+BlQWd6x8Yj0rfR9ry
-	 6ZXIR0U7c654RHiVhW+pnu5+7+Es89dMIJgVoLs6ZnUWYZcprC+zFoRrGTdttSCM/lXj8
-	 FZVGw+Au8rW7FAYrDo1+FF88mLnTl6cp8TWQQ284KfLNztaRMep6B++qFd/Yqk9hbR4SS
-	 hVQ8ldxGYwo0v0it33fhLWHO714dVgfsZIn6wCCnG4qhD0VxXlrqlxMN9UJyqmIHs5g==
+	bh=UfW17GzlcYdnfUyOHggChOtCFikB9RYEemgP6c4bpss=;
+	b=4i3W73mGexe24UgYCssaZpg8R2WWDE1z4YJ3+V8yZzRUnxl6qP9SRNV4VUWharJwHFAN
+	 89AimwdFBJMH0KN64KzQytR/OzewXfuxAycyg55f1PBw1JjYwt+QPt5g3Ak0UXDP+lyeE
+	 7TCXu6SUDOLFMQKLm6q4zroI0/TeYI5kekTMnTx7aER9oV+xVgk4utkCXdu9p8OPLzygp
+	 tyfUtQfZ911QNxLbbs9ZR9LFDSs2LZJxE/V/OogsALTFlekrsdijrQ+5X4hpcFilEe+Ty
+	 QXeFfbe/eh7nAdzD+caO2agwDZqcUTl5B4TegaQWkDhD2tmpRQTxDllX3NsLkIsnEgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgalCZss;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuT6cQ0c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A14A606A31F;
-	Mon, 28 Dec 2026 14:07:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4400F606A31F;
+	Mon, 28 Dec 2026 14:08:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgalCZss
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19E271F000D9;
-	Mon, 28 Dec 2026 14:07:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuT6cQ0c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9C0E1F000DA;
+	Mon, 28 Dec 2026 14:08:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798466837;
-	bh=GV2uJYJ8fy9yHnHLKgAD43/zSIUzgY1UmYMaubCQCMk=;
+	s=k20260515; t=1798466913;
+	bh=UfW17GzlcYdnfUyOHggChOtCFikB9RYEemgP6c4bpss=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IgalCZssUerA8wK0YzUmMqhBJX44FozwSTx6m2WBHY11kOb+bT1qyL4sKxRx0l9jV
-	 xTcp7vekEYxidetuDPP4N10rXMeW4EZULxHE9KHyE5xDe0odYDzd3r1DpUH9Q/gfe7
-	 M6R3YT8LT8jLv7oh7cWPdEXqOgQzqRnKcEnciSHai36Cev0eAXU3b4/x8Mw6rrTAtY
-	 oJFMpNoGeOHIqXOtIiASgnwPGAZH3cqRTnbPXJFTxNB8HMuHx+rb8C4YWsOOnT8CzP
-	 B1USqddHzzbGRv4nhs0GyIGIfv4sYz1W6dQyeXHHrk0fNr01H3z0YSweh+YfkfHiB9
-	 dsYrFcjSqwiQg==
-Message-ID: <sashiko-outbox-290509@kernel.org>
+	b=WuT6cQ0cvg5K9rTluWpuNcT7QtWotiCH0j5CtMZv1rxC+x8Db8UvyEnBjlFUSJjjg
+	 Aw7UTGVQlrh5yxOHNzllq0UShmyQ/aw7EvQOUZ2sr5kABrOeJRL+2F9tyHvFDD2wdW
+	 HCE4JAUTZpdmcHoXtXSdus8h7dbMyBVeUhBnHEtnODcHbQltzgaUyTl3LdJpIenAvU
+	 Uhv0sBPDdopzWiHGrdA7SXhgVMd4QaEcHCviSUneYa6y6bTbNzHJKuLo2FachveG6S
+	 L/7lCVfTcGJZ87mg/cS95Q0NACH6vgZUvnp8Uw3kYJFThwNbIW2YNghRlMY46/NSre
+	 AkUPbITdmGnCw==
+Message-ID: <sashiko-outbox-290510@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 5/6] usb: dwc3: qcom: Support firmware-managed
- resource states for power management
+Subject: Re: [PATCH v7 6/6] usb: dwc3: qcom: Enable VBUS override at probe
+ for default peripheral role
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Faisal Hassan" <faisal.hassan@oss.qualcomm.com>
 Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228135115.2721732-6-faisal.hassan@oss.qualcomm.com>
+In-Reply-To: <20261228135115.2721732-7-faisal.hassan@oss.qualcomm.com>
 References: <20261228135115.2721732-1-faisal.hassan@oss.qualcomm.com>
- <20261228135115.2721732-6-faisal.hassan@oss.qualcomm.com>
+ <20261228135115.2721732-7-faisal.hassan@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,186 +61,108 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 14:07:16 +0000
+Date: Mon, 28 Dec 2026 14:08:32 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] usb: dwc3: qcom: UTMI-as-PIPE clock config lost after system
-  suspend reset
-- [Medium] usb: dwc3: qcom: failed pm_resume leaves dev RPM_ACTIVE,
-  bypassing recovery
-- [Medium] usb: dwc3: qcom: early return in dwc3_qcom_remove() skips
-  dwc3_core_remove()
-- [Medium] usb: dwc3: qcom: fw_managed remove fallback leaves wakeup
-  IRQs armed
+- [Medium] usb: dwc3: qcom: mode mismatch in
+  dwc3_qcom_vbus_override_wanted()
+- [Low] usb: dwc3: qcom: missing Fixes trailer for commit 21188e8d6d75
 --
 
-commit 9f4e5782caa0d0749bf4215ccc9ecad60c602375
+commit be8aadf30a9c433c75b360673ba5d22744b05f41
 Author: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
 
-usb: dwc3: qcom: Support firmware-managed resource states for power managem=
-ent
+> usb: dwc3: qcom: Enable VBUS override at probe for default peripheral role
+>
+> When the controller is in OTG mode with usb-role-switch and the initial
+> role is peripheral (role-switch-default-mode set to peripheral, or not
+> set), the role notifier never sees a transition at probe, so the
+> QSCRATCH VBUS override is not programmed until the gadget is started,
+> and the device gets no session-valid indication before that.
+>
+> Enable the VBUS override once at probe, after the initial role has been
+> determined, when that role is USB_ROLE_DEVICE and either dr_mode is
+> "peripheral" or a usb-role-switch owns the role. This also covers the
+> dr_mode =3D "peripheral" case, which previously programmed the override on
+> its own, and shares the condition with the system resume restore. As
+> with the restore, it is skipped when the core is built host-only
+> (CONFIG_USB_DWC3_HOST), even for dr_mode =3D "peripheral". In OTG
+> mode without a role switch, for example when the role comes from extcon,
+> the real initial role is only known to the dwc3 core and this driver is
+> not notified, so the override is left off at probe as before; it is set
+> when the gadget starts.
+>
+> Validated on SA8255P with an HS host attached: 20 unbind/bind and 20
+> suspend/resume iterations completed with no failures.
+>
+> Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
 
-This commit adds firmware-managed power domain handling for Qualcomm DWC3
-controllers such as SA8255P, replacing direct clock and interconnect
-control with runtime PM votes on the power and bus domains.
+[Severity: Low]
+This fixes a regression introduced when dwc3_qcom_probe() stopped enabling
+the VBUS override for non-host modes other than USB_DR_MODE_PERIPHERAL.
+Should this include:
+
+  Fixes: 21188e8d6d75 ("usb: dwc3: qcom: Implement glue callbacks to facili=
+tate runtime suspend")
 
 > diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-> index a3437d44299dd..91f4d638b0b09 100644
+> index 91f4d638b0b09..1dc03be013794 100644
 > --- a/drivers/usb/dwc3/dwc3-qcom.c
 > +++ b/drivers/usb/dwc3/dwc3-qcom.c
-
-[ ... ]
-
-> @@ -488,29 +740,21 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom,=
- pm_message_t msg)
->  	 * the next resume, whichever kind it is.
->  	 */
->  	if (qcom->state_lost) {
-> -		ret =3D reset_control_assert(qcom->resets);
-> +		ret =3D dwc3_qcom_reset(qcom);
->  		if (ret) {
-> -			dev_err(qcom->dev, "failed to assert resets, err=3D%d\n", ret);
-> +			if (qcom->fw_managed)
-> +				dwc3_qcom_resources_disable(qcom, false);
->  			return ret;
->  		}
-> +	}
-
-[Severity: High]
-Does system resume lose the QSCRATCH_GENERAL_CFG UTMI-as-PIPE clock
-configuration after the controller reset?
-
-sa8255p_dwc3_qcom_priv_data sets power_lost_in_suspend, and
-Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml requires
-qcom,select-utmi-as-pipe-clk on high-speed-only SA8255P controllers
-without a USB3 PHY.  dwc3_qcom_probe() only reads that property into a
-local variable and calls dwc3_qcom_select_utmi_clk() once at probe.
-
-After power loss and dwc3_qcom_reset(), Qscratch returns to power-on
-defaults, and dwc3_qcom_resume() restores VBUS override but not
-QSCRATCH_GENERAL_CFG.  Without PIPE_UTMI_CLK_SEL and PIPE3_PHYSTATUS_SW
-restored, dwc3_pm_resume() -> dwc3_core_init() -> dwc3_core_soft_reset()
-can fail or hang when no PIPE3 clock is present.
-
-The !held recovery reset in dwc3_qcom_remove() has the same omission
-before calling dwc3_core_remove().  Saving ignore_pipe_clk in struct
-dwc3_qcom and re-running dwc3_qcom_select_utmi_clk() after
-dwc3_qcom_reset() would avoid this.
-
-[ ... ]
-
-> @@ -923,15 +1189,43 @@ static void dwc3_qcom_remove(struct platform_devic=
-e *pdev)
->  {
->  	struct dwc3 *dwc =3D platform_get_drvdata(pdev);
->  	struct dwc3_qcom *qcom =3D to_dwc3_qcom(dwc);
-> +	bool held;
-> +	int ret;
+> @@ -1137,7 +1137,6 @@ static int dwc3_qcom_probe(struct platform_device *=
+pdev)
+>  		qcom->current_role =3D USB_ROLE_HOST;
+>  	} else if (qcom->mode =3D=3D USB_DR_MODE_PERIPHERAL) {
+>  		qcom->current_role =3D USB_ROLE_DEVICE;
+> -		dwc3_qcom_vbus_override_enable(qcom, true);
+>  	} else {
+>  		if ((device_property_read_bool(dev, "usb-role-switch")) &&
+>  		    (usb_get_role_switch_default_mode(dev) =3D=3D USB_DR_MODE_HOST))
+> @@ -1146,6 +1145,15 @@ static int dwc3_qcom_probe(struct platform_device =
+*pdev)
+>  			qcom->current_role =3D USB_ROLE_DEVICE;
+>  	}
 > =20
-> -	if (pm_runtime_resume_and_get(qcom->dev) < 0)
-> -		return;
-> +	held =3D pm_runtime_resume_and_get(qcom->dev) >=3D 0;
-> +	if (!held) {
-> +		if (!qcom->fw_managed)
-> +			return;
-> +
-> +		/*
-> +		 * Bring the domains back up by hand and tear down anyway,
-> +		 * rather than leave the children registered with the
-> +		 * controller powered off.
-> +		 */
-> +		scoped_guard(mutex, &qcom->pm_lock) {
-> +			ret =3D dwc3_qcom_domains_get(qcom);
-> +			if (!ret && qcom->state_lost) {
-> +				/* Finish the reset a failed system resume left undone */
-> +				ret =3D dwc3_qcom_reset(qcom);
-> +				if (!ret) {
-> +					qcom->state_lost =3D false;
-> +					qcom->is_suspended =3D false;
-> +				}
-> +			}
-> +			if (ret) {
-> +				dwc3_qcom_resources_disable(qcom, false);
-> +				return;
-> +			}
+> +	/*
+> +	 * Force the VBUS valid indication to the PHYs in device mode. With
+> +	 * extcon, the initial state is applied inside dwc3_core_probe()
+> +	 * without notifying this driver, so in OTG mode the override is not
+> +	 * set up here unless a role switch owns the role.
+> +	 */
+> +	if (dwc3_qcom_vbus_override_wanted(qcom))
+> +		dwc3_qcom_vbus_override_enable(qcom, true);
 
 [Severity: Medium]
-Can this early return leave dangling registrations pointing to freed
-qcom->dwc memory?
+Can dwc3_qcom_vbus_override_wanted() skip the VBUS override when the core
+forces peripheral mode?
 
-Platform .remove returns void and cannot abort unbind, so
-device_unbind_cleanup() -> devres_release_all() still frees the
-devm-allocated struct dwc3_qcom right after dwc3_qcom_remove() returns.
+dwc3_qcom_vbus_override_wanted() handles CONFIG_USB_DWC3_HOST, but not
+CONFIG_USB_DWC3_GADGET, and checks raw DT qcom->mode and qcom->current_role
+before dwc3_core_probe() resolves dwc->dr_mode:
 
-Skipping dwc3_core_remove() leaves non-devm objects registered by
-dwc3_core_probe() (such as dwc->role_sw and power_supply/extcon
-notifiers) referencing freed memory, causing a use-after-free on later
-sysfs reads or notifier callbacks.
+drivers/usb/dwc3/dwc3-qcom.c:dwc3_qcom_vbus_override_wanted() {
+	if (IS_ENABLED(CONFIG_USB_DWC3_HOST))
+		return false;
 
-> +		}
-> +	}
-> =20
->  	dwc3_core_remove(&qcom->dwc);
+	if (READ_ONCE(qcom->current_role) !=3D USB_ROLE_DEVICE)
+		return false;
 
-[Severity: Medium]
-Does the !held fallback enter dwc3_core_remove() while host wakeup IRQs
-are still armed?
+	return qcom->mode =3D=3D USB_DR_MODE_PERIPHERAL ||
+	       (IS_ENABLED(CONFIG_USB_ROLE_SWITCH) &&
+		device_property_read_bool(qcom->dev, "usb-role-switch"));
+}
 
-If pm_runtime_resume_and_get() fails before dwc3_qcom_runtime_resume()
-runs, the wakeup IRQs armed by dwc3_qcom_runtime_suspend() remain
-enabled, and the fallback neither disables nor synchronizes them before
-unregistering xHCI:
+Under CONFIG_USB_DWC3_GADGET, dwc3_get_forced_role() forces dwc->dr_mode to
+USB_DR_MODE_PERIPHERAL and Kconfig does not select USB_ROLE_SWITCH.  On DTs
+with omitted or otg dr_mode, dwc3_qcom_vbus_override_wanted() returns false,
+skipping the VBUS override at probe and on power-losing system resume.
 
-CPU0                              CPU1
-dwc3_qcom_remove()
-  dwc3_core_remove()
-    dwc3_host_exit()
-      platform_device_unregister(dwc->xhci)
-                                  qcom_dwc3_resume_irq()
-                                    if (dwc3_qcom_is_host(qcom))
-                                      pm_runtime_resume(&dwc->xhci->dev)
-                                        <-- use-after-free
-      dwc->xhci =3D NULL
-
-Because dwc3_qcom_remove() is also wired to .shutdown, where devres
-cleanup does not run, armed wakeup IRQs are also left enabled after
-shutdown powers off the controller.
-
-[ ... ]
-
-> @@ -963,13 +1257,9 @@ static int dwc3_qcom_pm_resume(struct device *dev)
->  	if (ret)
->  		return ret;
-> =20
-> -	qcom->pm_suspended =3D false;
-> -
-> -	ret =3D dwc3_pm_resume(&qcom->dwc);
-> -	if (ret)
-> -		return ret;
-> +	WRITE_ONCE(qcom->pm_suspended, false);
-> =20
-> -	return 0;
-> +	return dwc3_pm_resume(&qcom->dwc);
->  }
-
-[Severity: Medium]
-Does this early return leave qcom->dev in RPM_ACTIVE after a failed
-system resume, bypassing the recovery path in dwc3_qcom_remove()?
-
-On qcom,sa8255p-dwc3, dwc3_qcom_prepare() runtime-resumes dev before
-system suspend because power_lost_in_suspend is set, so qcom->dev enters
-suspend as RPM_ACTIVE.  If dwc3_qcom_resume() fails in
-dwc3_qcom_domains_get() or dwc3_qcom_reset(), returning here skips
-dwc3_pm_resume() without calling pm_runtime_set_suspended(dev), leaving
-qcom->dev RPM_ACTIVE while both domains are off and state_lost is true.
-
-When dwc3_qcom_remove() later runs, pm_runtime_resume_and_get(qcom->dev)
-sees RPM_ACTIVE and returns 0 (held =3D true), bypassing the !held
-recovery block and calling dwc3_core_remove() with the controller
-powered off and unreset.  Synchronizing runtime status to RPM_SUSPENDED
-on resume failure, as dwc3_pm_resume() does, would avoid this.
+The same mismatch occurs on DWC3 >=3D 3.30a, DWC_usb31, and DWC_usb32 witho=
+ut
+extcon or usb-role-switch, where dwc3_get_dr_mode() also forces omitted or
+otg dr_mode to USB_DR_MODE_PERIPHERAL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228135115.2721=
-732-1-faisal.hassan@oss.qualcomm.com?part=3D5
+732-1-faisal.hassan@oss.qualcomm.com?part=3D6
