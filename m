@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798448424;
-	b=WhrQY6uZ3p+/Oyt1XZcONKDcRbtNak/OjvllN7zK2PMh2qXeo9o6UGE8zkIKhzfmY5SU
-	 hw6l+LE2Fcnq3+tZWFF9QqI3+/ei28q6Q0b4m/74fAIFUvjZEKOvP56J/qyD7GTLdoc/L
-	 AYZSNKPvEyjTE4zpHqpqWG8XkAEoeaSAIhox4NcNdVN+0M+vE0HhFvGfI4DWt/RsRCQUo
-	 bba4A0hoIW+6rfGSY/f+Z//QZ4A8SZ3wVqT1TkJk1FoVy/ofXlCwEcloZCfJNKllLtWrJ
-	 XhUVAaFfmIKRCshhtwKptas/ezvbEp/f5pelGnhLn8ceFTGBPigKflo6GIMnWlBxjcQ==
+	t=1798449042;
+	b=Vwtzc9I4aOczpK/nXWNK/hLfvXVkCpz5nUPUd0AT2EhayhULiapZ9r6m7qmcRfmsluIQ
+	 ClNNUenZ6p3MOFV7KF1USF+rXZ4/gIS1IrpLVRHGwMBSFDR3P0viMP+5hCQJPVxc53WwH
+	 I8YgEsjf/SiMlf5hI+M4gku7B4vNT2cWflsKbA6TrsCfXNmPJ464u4uoZJNmZLTF8Qj/y
+	 haqvkhpce2P1+fSIO5A0695apnRbAKrSywNTxriT5MPftcl8Xl+JsF4lArO5TcTheUsvW
+	 f4oqsanEYUlTy2tmeUK+3kY57QuJqiM7arE/T3ur8edeHwjuc5Me3DqwVRJ696cCKWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448424;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=cTSgmsIPdBqOH8owqIx02S8u6qHMHAks7PNxRski104=;
-	b=i06HTSPFSS5xjT8r15ubcQd1r3TlOvxxBX6FOJow93Iwoyp+QPdVPc00pEIZNJHxG6z3
-	 07ZcjGobmh2/cTAZbYAZKpmYTFllc9yvCjKcaJ+ioD/7P6cBhXsIxXAg1F9C2nWG1AAsi
-	 wHPQbXHn50fM/8Z9Qv8ugyrOlGmro7izLIAge5Clu34VOKEBMAVDxyTpKeETlSz3f4Dfj
-	 nLDhbX7Bl5XF72RJsMhBdRBTeVlLqDGlAV4DcASXOoxAQQWJYs6wGPmzoKsc+4bg/pE0l
-	 YW/BAUnewwAnLIuft1rtRJskkd4DM86mOiVbGPL0YGZkFVmKgfpbBbGddirW23UEl/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449042;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=p/48Qmr26ai+w+zk2+JE3MTEyQuwWQklzLTZC0CEtYw=;
+	b=e/e8YoWjDC8eC+E5SNBbocWLy1zPqFnB6ZK+AzmV3nQevpGMPqh2Ta7VO/kSy90q8Me1
+	 cwxim7tB5G6cF2mzuT7HfWFoPRUnNK6MgdTDInrUHpL78XE8zXF7pbZ2kVA0gYO0FFho/
+	 71alZ14Hcv0UHPWr14AZMpR1W91Oucf/XX5BODMbq/6FJtPzkAmygoMN3Kutlg6KJ0ziE
+	 fp8+X2+LfLLcPQiJbX9Nt430HrG02TLMGncAFsLqGoGmNFmD3LSIlj8ZcvJnOwzPV+sDp
+	 1WJiJCnBdzitks5+7Y9iPnp6hJMvE/g6qn/rUSS5UfLcy5LqH4a81O9fKa/DCZyQyIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Dr0LwzQ0;
-	arc=none smtp.remote-ip=203.205.221.190
-Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLwDXrPc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B33606A31F;
-	Mon, 28 Dec 2026 09:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5B33606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52115606A31F
+	for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 09:10:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Dr0LwzQ0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798448419;
-	bh=cTSgmsIPdBqOH8owqIx02S8u6qHMHAks7PNxRski104=;
-	h=From:To:Cc:Subject:Date;
-	b=Dr0LwzQ0FCn4eTuwr8cSpLZl8m5YlQx9GbiHtHhK2FaBpHNsYarvebSfT0zReZCwa
-	 o5/3BzCIKOTij4HUVbLmkWzszOorS12cvQk00nkDsA3pD4Ji6p1rG0h17gZozJjbR2
-	 VyaV2Suht/sFZRGCm3Ze4/G0RdnzjS4VoSwhgOgQ=
-Received: from [127.0.1.1] ([36.110.14.157])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 108E4AE; Mon, 28 Dec 2026 17:00:16 +0800
-X-QQ-mid: xmsmtpt1798448416t3p21h53n
-Message-ID: <tencent_BA2A4918ED55FFB056326109EB005BAFB10A@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoevy8UFEq8kqo+fXbqwiDMbchOWK72fGDQC4xZf6VYYQmGoH1vK/
-	 axTcErJwzU6riq6DurxgoEbmS01E30wcv1n3eoxL5ADuH5oBCLpSCTl0S+wDP6I0KyMxGuCuev2P
-	 BR+hNDNnqL6zsSuUJj4kOXdtcCBv/wOMyD1r4bpDVwAoQcV1QUZmz5a3KLCqEpxwxmgtA2/6xY4T
-	 xuK8Jx431l5HvZh4vtFQYuTrHKBliB1jcAapCpZ3wNqelNt3LirDeY1qyyl7GRYsZnX23sU6pQwJ
-	 ICgBPcAXxVVtio/xQvgymkcRiwh9JTELk2+mwBiJ3S6vtQzQvlGwdJVtBsq73m4dIdazO0qBc0XQ
-	 uwhJXmqu7+dKKYK7g/4TMynlp+vmjBRa5qkge7hvAlmKfbfsRFXKb6KyAqnQ/VHh7uxTCBneQhHx
-	 qYpQotQ+lu46lBmfgJGLohDA2aDoYikJfbeqo9dqoUrS8Ps+ZeINBHnZNuPmke7X8gMSncXJk4Z2
-	 GuKNEF137H3Pz3giy8y6SD1vPEiFYf9z4f/NarofAVCy85gz9BTxhZV77OBe4HCz3unjGeJUl520
-	 MzTGBjQKuq1tx1U1BEBegN8mgzokiIO36ckoP+TI0yj5Q6WZ0lNR8FZmQ9ShsFriUu8zOi3rcv1j
-	 dza7NQYsoqye6M8iddm1TgldMC12zXVK9kSAEcn5wC7Ql8bDCxjsbMc4bFR8iWmt6KOnsfQqnj/S
-	 XvpXtfK/ilGZ1NWMZ7pOpXikAj/t49TGnC+WXCKlJQQMLQbQ+bGVY46bJmeYkXvxMwOIH+qR74io
-	 myD7kwQ4GcivgzALbCxUqYvvlKSnBvqFb4jkggWVfpN6RQ4xs4IZkldmWx1A1iScIagcGgBXZbBn
-	 rEQpPGuDlS2vXjUY0saLYjMqlb0EF1pBckVcOyv5zhcZxnUKdl3wrgwU/H+dk6Ikif8esP9340vz
-	 H00Y8fVYyZbw7rQ1K2hKtAKOUTIvNnk2bWfX7wSvGQovwvO92y2YI17+9dxU/AlLk0vZ4FmLtftY
-	 VYLDVmXDvqomPiVn6nmMAbD6oILfA=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Wencong Xu <xuwencong2003@foxmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: configfs: protect cdev.configs with gi->lock
-Date: Mon, 28 Dec 2026 17:00:14 +0800
-X-OQ-MSGID: <179844841489.3247028.1969957060160509887@foxmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLwDXrPc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C63871F000DC;
+	Mon, 28 Dec 2026 09:10:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798449041;
+	bh=p/48Qmr26ai+w+zk2+JE3MTEyQuwWQklzLTZC0CEtYw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LLwDXrPcLZWGecVVFwN+Z4jnnwoh8lAo0+MyMQz5E4R6N0hrcT2i522WZfFEbnJwS
+	 lk/Dxn4kckN7LnV6l8hFR899peNapkuQ15bq/PVbQd93nTxe/ixN+jTrZgyvKAl8nz
+	 RnODlc7d4uW/ddURHzGJXtcK57bNwCi6Zbk16jIS2kHuCn1QpOtKY9uQZpZAz4TxDb
+	 AYFBnfCWQBUdPVC0aiwaewDYL8WVoSLlTveRWYil3kqCJ67I+ADddM/2dUnyCEqf8c
+	 YSbfnzUmib/yodRPdAT3EB/3FVEgNgk2BBveu37nQ/7sJC2JpjcLTAAMQ1E0r6bScL
+	 Z6BNUwcqUN02A==
+Message-ID: <sashiko-outbox-290178@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: gadget: configfs: protect cdev.configs with
+ gi->lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wencong Xu" <xuwencong2003@foxmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <tencent_BA2A4918ED55FFB056326109EB005BAFB10A@qq.com>
+References: <tencent_BA2A4918ED55FFB056326109EB005BAFB10A@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -78,106 +60,58 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Mon, 28 Dec 2026 09:10:41 +0000
 
-In drivers/usb/gadget/configfs.c, gadget_dev_desc_UDC_store() acquires
-gi->lock before calling usb_gadget_register_driver() and
-configfs_composite_bind(), which iterates over gi->cdev.configs.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: gadget: configfs: leak of ci_name on error paths in
+  config_desc_make()
+--
 
-However, configuration directory creation and removal modify
-gi->cdev.configs without holding gi->lock:
+commit c4860140af4497b9d8a27b9289ceb0e6626be2ae
+Author: Wencong Xu <xuwencong2003@foxmail.com>
 
-1. config_desc_make() calls usb_add_config_only(&gi->cdev, &cfg->c)
-   without taking gi->lock or checking whether the gadget is already
-   bound to a UDC.
-2. config_desc_drop() drops the item reference directly, and
-   gadget_config_attr_release() executes list_del(&cfg->c.list),
-   kfree(cfg->c.label), and kfree(cfg) without holding gi->lock.
+usb: gadget: configfs: protect cdev.configs with gi->lock
 
-When userspace removes a configuration directory (rmdir configs/c.1)
-concurrently with writing to UDC, gadget_config_attr_release() can unlink
-cfg->c.list and free cfg->c.label and cfg while configfs_composite_bind()
-is traversing gi->cdev.configs, triggering a slab-use-after-free in
-string() / vsnprintf() (and unsynchronized list corruption):
+This commit acquires gi->lock around usb_add_config_only() in
+config_desc_make() and rejects adding configurations while bound to a
+UDC.  It also moves cfg->c.list removal under gi->lock in
+config_desc_drop() after unregistering the gadget if bound.
 
-  BUG: KASAN: slab-use-after-free in string+0x15c/0x210
-  Read of size 1 at addr ffff888017d3d420 by task fuzz_bin/25705
-  Call Trace:
-   string+0x15c/0x210
-   vsnprintf+0x61d/0xa80
-   _printk+0x7f/0xb0
-   configfs_composite_bind+0xb40/0xbe0
-   gadget_bind_driver+0x1d0/0x5b0
-   usb_gadget_register_driver_owner+0x92/0x1a0
-   gadget_dev_desc_UDC_store+0x15a/0x1f0
-  Allocated by task 25704:
-   kstrdup+0x3e/0xd0
-   config_desc_make+0x1aa/0x410
-   configfs_mkdir+0x321/0x6a0
+> diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
+> index cd574a6698e40..f10b4f961b142 100644
+> --- a/drivers/usb/gadget/configfs.c
+> +++ b/drivers/usb/gadget/configfs.c
 
-Follow the same locking pattern used by function_make()/function_drop()
-and config_usb_cfg_unlink():
+[ ... ]
 
-1. Acquire gi->lock in config_desc_make(), reject adding a new config
-   with -EBUSY while the gadget is bound to a UDC (preventing
-   unsynchronized list modification while composite_setup() may traverse
-   cdev.configs in interrupt context), and protect usb_add_config_only().
-2. Acquire gi->lock in config_desc_drop(), unbind the gadget first if it
-   is still bound, and unlink cfg->c.list before releasing gi->lock and
-   calling config_item_put(item). Remove the now-redundant unlocked
-   list_del() from gadget_config_attr_release().
+> @@ -748,7 +747,14 @@ static struct config_group *config_desc_make(
+>  			&gadget_config_name_strings_type);
+>  	configfs_add_default_group(&cfg->strings_group, &cfg->group);
+> =20
+> +	mutex_lock(&gi->lock);
+> +	if (gi->composite.gadget_driver.udc_name) {
+> +		ret =3D -EBUSY;
+> +		mutex_unlock(&gi->lock);
+> +		goto err;
+> +	}
+>  	ret =3D usb_add_config_only(&gi->cdev, &cfg->c);
+> +	mutex_unlock(&gi->lock);
+>  	if (ret)
+>  		goto err;
 
-Fixes: 88af8bbe4ef7 ("usb: gadget: the start of the configfs interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wencong Xu <xuwencong2003@foxmail.com>
----
-Tested on Linux 6.18.68 (KASAN + UBSAN + Lockdep): concurrent configfs
-mkdir/rmdir + UDC bind/unbind and fault-injection stress runs cleanly
-with no KASAN, UBSAN, WARN, or lockdep issues, and mkdir under configs/
-while bound returns -EBUSY as expected.
+[Severity: Medium]
+Can this leak cfg->group.cg_item.ci_name when mkdir fails with -EBUSY?
 
- drivers/usb/gadget/configfs.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+config_desc_make() allows names up to MAX_NAME_LEN - 1 (39 bytes) and
+calls config_group_init_type_name() before taking gi->lock.  For names
+of 20 bytes or more (CONFIGFS_ITEM_NAME_LEN), config_item_set_name()
+allocates ci_name with kvasprintf(), which the err label never frees.
 
-diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -418,7 +418,6 @@ static void gadget_config_attr_release(s
- 	struct config_usb_cfg *cfg = to_config_usb_cfg(item);
- 
- 	WARN_ON(!list_empty(&cfg->c.functions));
--	list_del(&cfg->c.list);
- 	kfree(cfg->c.label);
- 	kfree(cfg);
- }
-@@ -748,7 +747,14 @@ static struct config_group *config_desc_
- 			&gadget_config_name_strings_type);
- 	configfs_add_default_group(&cfg->strings_group, &cfg->group);
- 
-+	mutex_lock(&gi->lock);
-+	if (gi->composite.gadget_driver.udc_name) {
-+		ret = -EBUSY;
-+		mutex_unlock(&gi->lock);
-+		goto err;
-+	}
- 	ret = usb_add_config_only(&gi->cdev, &cfg->c);
-+	mutex_unlock(&gi->lock);
- 	if (ret)
- 		goto err;
- 
-@@ -763,6 +769,15 @@ static void config_desc_drop(
- 		struct config_group *group,
- 		struct config_item *item)
- {
-+	struct config_usb_cfg *cfg = to_config_usb_cfg(item);
-+	struct gadget_info *gi = container_of(group, struct gadget_info,
-+					      configs_group);
-+
-+	mutex_lock(&gi->lock);
-+	if (gi->composite.gadget_driver.udc_name)
-+		unregister_gadget(gi);
-+	list_del(&cfg->c.list);
-+	mutex_unlock(&gi->lock);
- 	config_item_put(item);
- }
- 
+Moving config_group_init_type_name() and configfs_add_default_group()
+after usb_add_config_only() succeeds would avoid the leak on both this
+path and the usb_add_config_only() error path.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_BA2A4918ED5=
+5FFB056326109EB005BAFB10A@qq.com?part=3D1
