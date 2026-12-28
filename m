@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798448307;
-	b=U7Na1C0OInCoGD4epCu/nAmo5k0JDFSg1Y3pipdJ61McU46bQmW0hAabiiPYM+xIhE0L
-	 KwOYLMODLnPr81SI1SqMGk2h7qfTWQXJYLEyS2PS/2/IIW9X0AUdANSxkKreyTATvURqA
-	 usWSX1Ax5yZ9Qwt9psIaorCy7F17QvtytsoKQnap+8QiGeUD+gAJpPhBb7PXYrLoA572P
-	 cFQceTf9dzuSvi2IMWueUn5ZqtsBqhrIMFSj9IvW1sR0npocIe44qJ/bbijhKQByDM8n9
-	 wimfdS1Xvu5qkgtZSxIiwADtMzP1GHKjIes02Fr4hGDrcaUdrP/rDVIanXW+lGoVgdw==
+	t=1798448424;
+	b=WhrQY6uZ3p+/Oyt1XZcONKDcRbtNak/OjvllN7zK2PMh2qXeo9o6UGE8zkIKhzfmY5SU
+	 hw6l+LE2Fcnq3+tZWFF9QqI3+/ei28q6Q0b4m/74fAIFUvjZEKOvP56J/qyD7GTLdoc/L
+	 AYZSNKPvEyjTE4zpHqpqWG8XkAEoeaSAIhox4NcNdVN+0M+vE0HhFvGfI4DWt/RsRCQUo
+	 bba4A0hoIW+6rfGSY/f+Z//QZ4A8SZ3wVqT1TkJk1FoVy/ofXlCwEcloZCfJNKllLtWrJ
+	 XhUVAaFfmIKRCshhtwKptas/ezvbEp/f5pelGnhLn8ceFTGBPigKflo6GIMnWlBxjcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448307;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DZViY2Ub1jRTzVGouWJhs98+ec/P39mQF4heLHuV6Gw=;
-	b=aQ/Y7yaboTFrwgaADzg4T6RpVh0x0XF13xj8Pn4zRhL7RDJ7317sz17qqSYxPC9LZ5FN
-	 6d7MHw2NW2FR5zFbTEtWVT/TzujKShIVRZ8TiTfVg/wPbLpoOZlG4Qv8iL1U1eq9IopWE
-	 l8a+q5eBPJwbDI2Wd9POH4EfIPy7lJwQlSAkLE9Kjs5+jNJHFzI751Aizj9oQyt64GWuK
-	 6OueQ5r0fvJQeel++RgXbWnKNMMfIjSVSwmH4CtL/pLXlPwni4wrBEvfE+5PDjZKB7bYI
-	 U/CqnBBhNTjpM3C+bt97hdq4md9Bkv9qo7u7csqhHqYiA72g04lQdrSu2UX828kg6ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798448424;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=cTSgmsIPdBqOH8owqIx02S8u6qHMHAks7PNxRski104=;
+	b=i06HTSPFSS5xjT8r15ubcQd1r3TlOvxxBX6FOJow93Iwoyp+QPdVPc00pEIZNJHxG6z3
+	 07ZcjGobmh2/cTAZbYAZKpmYTFllc9yvCjKcaJ+ioD/7P6cBhXsIxXAg1F9C2nWG1AAsi
+	 wHPQbXHn50fM/8Z9Qv8ugyrOlGmro7izLIAge5Clu34VOKEBMAVDxyTpKeETlSz3f4Dfj
+	 nLDhbX7Bl5XF72RJsMhBdRBTeVlLqDGlAV4DcASXOoxAQQWJYs6wGPmzoKsc+4bg/pE0l
+	 YW/BAUnewwAnLIuft1rtRJskkd4DM86mOiVbGPL0YGZkFVmKgfpbBbGddirW23UEl/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jBlu9i5u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Dr0LwzQ0;
+	arc=none smtp.remote-ip=203.205.221.190
+Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF27D606A31F;
-	Mon, 28 Dec 2026 08:58:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B33606A31F;
+	Mon, 28 Dec 2026 09:00:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5B33606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jBlu9i5u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B5031F000D9;
-	Mon, 28 Dec 2026 08:58:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798448306;
-	bh=DZViY2Ub1jRTzVGouWJhs98+ec/P39mQF4heLHuV6Gw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jBlu9i5uxsCHhEXZwC/qJwRaGsMfSbcsGnDsP4yUFDf2kdiuwlh2QWMjTqnKaq1m3
-	 T8zBFNNHiSlNCFZzpu3tx6F6D63FmMR3RG1S7wFUIAkTgOufy7Wnl5rY9d8DlXq9pd
-	 5RNeRoQuo3/WEIWo9EsoF+KMM6/m5NqPOamQyhJhQTMa8DX9RclKcJ2yZfC5NYzSKc
-	 N3XLfY1FJMOKmpomlVsg6HiJVm/y41nLvNyESM/ZYDf2HoZzXNwuZD8nkcLcNsYFEz
-	 L6MZ+4Jrq0+TBLC+aNYvto3ZSzl4XfV4hFZkp0V62QBcwiHviB8rsmtx6suxTrSalH
-	 sMSDw3P0MKnLw==
-Message-ID: <sashiko-outbox-290168@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] usb: typec: qcom-pmic-typec: drop the software
- CC debounce
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vladislav Poplavskiy" <vladislav.poplavskiy2004@gmail.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261228084245.30213-3-vladislav.poplavskiy2004@gmail.com>
-References: <20261228084245.30213-1-vladislav.poplavskiy2004@gmail.com>
- <20261228084245.30213-3-vladislav.poplavskiy2004@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Dr0LwzQ0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798448419;
+	bh=cTSgmsIPdBqOH8owqIx02S8u6qHMHAks7PNxRski104=;
+	h=From:To:Cc:Subject:Date;
+	b=Dr0LwzQ0FCn4eTuwr8cSpLZl8m5YlQx9GbiHtHhK2FaBpHNsYarvebSfT0zReZCwa
+	 o5/3BzCIKOTij4HUVbLmkWzszOorS12cvQk00nkDsA3pD4Ji6p1rG0h17gZozJjbR2
+	 VyaV2Suht/sFZRGCm3Ze4/G0RdnzjS4VoSwhgOgQ=
+Received: from [127.0.1.1] ([36.110.14.157])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 108E4AE; Mon, 28 Dec 2026 17:00:16 +0800
+X-QQ-mid: xmsmtpt1798448416t3p21h53n
+Message-ID: <tencent_BA2A4918ED55FFB056326109EB005BAFB10A@qq.com>
+X-QQ-XMAILINFO: MDbayGdXPuoevy8UFEq8kqo+fXbqwiDMbchOWK72fGDQC4xZf6VYYQmGoH1vK/
+	 axTcErJwzU6riq6DurxgoEbmS01E30wcv1n3eoxL5ADuH5oBCLpSCTl0S+wDP6I0KyMxGuCuev2P
+	 BR+hNDNnqL6zsSuUJj4kOXdtcCBv/wOMyD1r4bpDVwAoQcV1QUZmz5a3KLCqEpxwxmgtA2/6xY4T
+	 xuK8Jx431l5HvZh4vtFQYuTrHKBliB1jcAapCpZ3wNqelNt3LirDeY1qyyl7GRYsZnX23sU6pQwJ
+	 ICgBPcAXxVVtio/xQvgymkcRiwh9JTELk2+mwBiJ3S6vtQzQvlGwdJVtBsq73m4dIdazO0qBc0XQ
+	 uwhJXmqu7+dKKYK7g/4TMynlp+vmjBRa5qkge7hvAlmKfbfsRFXKb6KyAqnQ/VHh7uxTCBneQhHx
+	 qYpQotQ+lu46lBmfgJGLohDA2aDoYikJfbeqo9dqoUrS8Ps+ZeINBHnZNuPmke7X8gMSncXJk4Z2
+	 GuKNEF137H3Pz3giy8y6SD1vPEiFYf9z4f/NarofAVCy85gz9BTxhZV77OBe4HCz3unjGeJUl520
+	 MzTGBjQKuq1tx1U1BEBegN8mgzokiIO36ckoP+TI0yj5Q6WZ0lNR8FZmQ9ShsFriUu8zOi3rcv1j
+	 dza7NQYsoqye6M8iddm1TgldMC12zXVK9kSAEcn5wC7Ql8bDCxjsbMc4bFR8iWmt6KOnsfQqnj/S
+	 XvpXtfK/ilGZ1NWMZ7pOpXikAj/t49TGnC+WXCKlJQQMLQbQ+bGVY46bJmeYkXvxMwOIH+qR74io
+	 myD7kwQ4GcivgzALbCxUqYvvlKSnBvqFb4jkggWVfpN6RQ4xs4IZkldmWx1A1iScIagcGgBXZbBn
+	 rEQpPGuDlS2vXjUY0saLYjMqlb0EF1pBckVcOyv5zhcZxnUKdl3wrgwU/H+dk6Ikif8esP9340vz
+	 H00Y8fVYyZbw7rQ1K2hKtAKOUTIvNnk2bWfX7wSvGQovwvO92y2YI17+9dxU/AlLk0vZ4FmLtftY
+	 VYLDVmXDvqomPiVn6nmMAbD6oILfA=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Wencong Xu <xuwencong2003@foxmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH] usb: gadget: configfs: protect cdev.configs with gi->lock
+Date: Mon, 28 Dec 2026 17:00:14 +0800
+X-OQ-MSGID: <179844841489.3247028.1969957060160509887@foxmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,61 +78,106 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 08:58:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: typec: qcom-pmic-typec drops CC updates due to unhandled
-  debounce IRQ
---
+In drivers/usb/gadget/configfs.c, gadget_dev_desc_UDC_store() acquires
+gi->lock before calling usb_gadget_register_driver() and
+configfs_composite_bind(), which iterates over gi->cdev.configs.
 
-commit a1772c6159c26c3a8b6159a350a1287f0522256d
-Author: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+However, configuration directory creation and removal modify
+gi->cdev.configs without holding gi->lock:
 
-usb: typec: qcom-pmic-typec: drop the software CC debounce
+1. config_desc_make() calls usb_add_config_only(&gi->cdev, &cfg->c)
+   without taking gi->lock or checking whether the gadget is already
+   bound to a UDC.
+2. config_desc_drop() drops the item reference directly, and
+   gadget_config_attr_release() executes list_del(&cfg->c.list),
+   kfree(cfg->c.label), and kfree(cfg) without holding gi->lock.
 
-This commit removes the 2 ms software CC debounce work and interrupt filter
-from qcom_pmic_typec_port, relying on the TYPEC_DEBOUNCE_DONE check in
-qcom_pmic_typec_port_get_cc() instead.
+When userspace removes a configuration directory (rmdir configs/c.1)
+concurrently with writing to UDC, gadget_config_attr_release() can unlink
+cfg->c.list and free cfg->c.label and cfg while configfs_composite_bind()
+is traversing gi->cdev.configs, triggering a slab-use-after-free in
+string() / vsnprintf() (and unsynchronized list corruption):
 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers=
-/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> index ea2376e681543..b5d9ef4d24b6d 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+  BUG: KASAN: slab-use-after-free in string+0x15c/0x210
+  Read of size 1 at addr ffff888017d3d420 by task fuzz_bin/25705
+  Call Trace:
+   string+0x15c/0x210
+   vsnprintf+0x61d/0xa80
+   _printk+0x7f/0xb0
+   configfs_composite_bind+0xb40/0xbe0
+   gadget_bind_driver+0x1d0/0x5b0
+   usb_gadget_register_driver_owner+0x92/0x1a0
+   gadget_dev_desc_UDC_store+0x15a/0x1f0
+  Allocated by task 25704:
+   kstrdup+0x3e/0xd0
+   config_desc_make+0x1aa/0x410
+   configfs_mkdir+0x321/0x6a0
 
-[ ... ]
+Follow the same locking pattern used by function_make()/function_drop()
+and config_usb_cfg_unlink():
 
-> @@ -257,8 +241,7 @@ static irqreturn_t pmic_typec_port_isr(int irq, void =
-*dev_id)
->  		break;
->  	case PMIC_TYPEC_CC_STATE_IRQ:
->  	case PMIC_TYPEC_ATTACH_DETACH_IRQ:
-> -		if (!pmic_typec_port->debouncing_cc)
-> -			cc_change =3D true;
-> +		cc_change =3D true;
->  		break;
->  	}
+1. Acquire gi->lock in config_desc_make(), reject adding a new config
+   with -EBUSY while the gadget is bound to a UDC (preventing
+   unsynchronized list modification while composite_setup() may traverse
+   cdev.configs in interrupt context), and protect usb_add_config_only().
+2. Acquire gi->lock in config_desc_drop(), unbind the gadget first if it
+   is still bound, and unlink cfg->c.list before releasing gi->lock and
+   calling config_item_put(item). Remove the now-redundant unlocked
+   list_del() from gadget_config_attr_release().
 
-[Severity: Medium]
-Can TCPM now drop CC state updates when hardware debounce is still in
-progress?
+Fixes: 88af8bbe4ef7 ("usb: gadget: the start of the configfs interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wencong Xu <xuwencong2003@foxmail.com>
+---
+Tested on Linux 6.18.68 (KASAN + UBSAN + Lockdep): concurrent configfs
+mkdir/rmdir + UDC bind/unbind and fault-injection stress runs cleanly
+with no KASAN, UBSAN, WARN, or lockdep issues, and mkdir under configs/
+while bound returns -EBUSY as expected.
 
-When PMIC_TYPEC_CC_STATE_IRQ or PMIC_TYPEC_ATTACH_DETACH_IRQ fires before
-TYPEC_DEBOUNCE_DONE is set, qcom_pmic_typec_port_get_cc() returns -EBUSY.
-tcpm_pd_event_handler() then discards TCPM_CC_EVENT without retrying, so
-TCPM relies on another tcpm_cc_change() once debounce completes.
+ drivers/usb/gadget/configfs.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-qcom_pmic_typec_port_start() enables TYPEC_DEBOUNCE_DONE_INT_EN, which is
-routed to or-rid-detect-change (IRQ 0), but qcom_pmic_typec_port_probe()
-discards platform_get_irq(pdev, 0), pm8150b_port_res omits it, and
-pmic_typec_port_isr() never handles PMIC_TYPEC_OR_RID_IRQ.
+diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -418,7 +418,6 @@ static void gadget_config_attr_release(s
+ 	struct config_usb_cfg *cfg = to_config_usb_cfg(item);
+ 
+ 	WARN_ON(!list_empty(&cfg->c.functions));
+-	list_del(&cfg->c.list);
+ 	kfree(cfg->c.label);
+ 	kfree(cfg);
+ }
+@@ -748,7 +747,14 @@ static struct config_group *config_desc_
+ 			&gadget_config_name_strings_type);
+ 	configfs_add_default_group(&cfg->strings_group, &cfg->group);
+ 
++	mutex_lock(&gi->lock);
++	if (gi->composite.gadget_driver.udc_name) {
++		ret = -EBUSY;
++		mutex_unlock(&gi->lock);
++		goto err;
++	}
+ 	ret = usb_add_config_only(&gi->cdev, &cfg->c);
++	mutex_unlock(&gi->lock);
+ 	if (ret)
+ 		goto err;
+ 
+@@ -763,6 +769,15 @@ static void config_desc_drop(
+ 		struct config_group *group,
+ 		struct config_item *item)
+ {
++	struct config_usb_cfg *cfg = to_config_usb_cfg(item);
++	struct gadget_info *gi = container_of(group, struct gadget_info,
++					      configs_group);
++
++	mutex_lock(&gi->lock);
++	if (gi->composite.gadget_driver.udc_name)
++		unregister_gadget(gi);
++	list_del(&cfg->c.list);
++	mutex_unlock(&gi->lock);
+ 	config_item_put(item);
+ }
+ 
 
-Without that interrupt, the port can stay stuck with stale CC state until
-an unrelated CC event or replug occurs.  Requesting and handling
-PMIC_TYPEC_OR_RID_IRQ (or scheduling a follow-up check on -EBUSY) would
-avoid losing the transition.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228084245.3021=
-3-1-vladislav.poplavskiy2004@gmail.com?part=3D2
