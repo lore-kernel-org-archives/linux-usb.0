@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798432035;
-	b=wFFsaT05QmDzeC4TTvqApHqJrv9uaXlbIqyI2Nr66JDAeU7KvmkxoWJMTL9JAv42GiGc
-	 3lV1HgYavcEkoYjPbL1KBInzlV6+8y8xad+G77JVL10bXDOWtAjhoKUC8CYHpAP1DdL1i
-	 T4n36KL3PvBBT/Ez1aSoozCqerrzsjxd1c70X571K8LvGmaMaBlrdCfatXNXghSu2qlmO
-	 JTPEuBUawOb1GzVjHEZ9D7jYfj6uiaXS/JiV7y4HHo9T7V9tl/1VSyhyb12bLLVhKjdPt
-	 QddgzC7S1VcIcEaIOUj+Fwlcz+WuJ4kWa571H7AL9oRr56TB0jwCl6Uh2F+FivBZyHw==
+	t=1798432060;
+	b=zyQ+8LxvDkJ8G4p1GJmJ75vuqZCqEHSNLE7NBhLDKE+V2O7UzLGSvipbMWXWYDYfNSXV
+	 Xsqa+3Mv+Qk1m1l3pAhGGDqaSxeLnJpldtP2vcUo76ArxTELVriPg5A4ZSdnjk7BvCNb7
+	 8T/Kt1h5SlFDLsiNkzrRtXVq4y4Bv8zqvbLAFJ4otvaND/k4UtifbxHhqbxUqlkfpfwYz
+	 +7v78UesA5Tw08G4ZMNrk85YmsVpQfNCUYoXBnWpGbwtbGaKwT69mnoTOsXMmaRcUJLQO
+	 4cCQ0p8tZ4d9DgEul+mD9Zjohuibj/EjjAD/3VF2kjYIDyHXJE1Qese44J2Y8bb3qew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798432035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798432060;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=WlX1IXoJUYKfS/QJJa1jlNjJHE/0aCixBvTBESr4iik=;
-	b=fZZRC0gjmuNKl9iW0w8GGTHhC65p5e97K2o0Hyd8CBVAZWgq9y0MY89HYvrBaFwZdSyV
-	 IpfY0m9eBelr8wEzCc6Opm9MLxEu3vO4ZwcsUKjC2YMzl6iyOAJwduuZFTguYks2IJHDV
-	 1IXkHrIRCuYEe6th9Y93sAZL6sTQyfFMvX3r5jBREMWI1o6htau8K/g01SE5RWy24y3gc
-	 Yqz5Vnb9RudiRBO6078HJwlGbKjqV5q4htWhjf5uuXaMdOW5FPGgG6HDUyRTNRJg/0/ZY
-	 nOiE6l7oUXon+A2wEC432oicv472sWZNzgYIDe72u0t5KpJvB4ZK/xJ5EfQaT2hVK6g==
+	bh=sWAow9h/B6vF0AEqKmJQH5Y6SRrY+oSSb0PlwJPguBo=;
+	b=CJ1EMlOYRTP3kxeBbxvC25zznmSU/cXeOKb+0fpnf4vAoDA4H5eWF4fyqSzB+huGCx8p
+	 eJmqLZE5rYPyRHFqGpclkKOcpHeCjNbFCGnqz6kHJt8kKstDrdAWwKoXMP23Jg3uWbxq2
+	 QPMJ09Npw1Pz4IE7heVjzBhcDdCrywC9284ME2vlAWoy7zYXpYIJQpSlgwWYvne093cAW
+	 htAGB8mN6YX/UCiB6+tZtiFCInlDwOa3CWKCgRkdebHGCwmZd18j4ze0K68cFduD3/dqI
+	 e2IPNZ459AiB9ZmXVLGueDbu260fH9UcNf+9H0ZIAvXIIzwvWXnWSzLuKKs+BRN6IAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=seznam.cz;
 	spf=pass smtp.mailfrom=seznam.cz;
-	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=qGBqqyJh;
-	arc=none smtp.remote-ip=77.75.76.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
+	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=IydodGVR;
+	arc=none smtp.remote-ip=77.75.78.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4787606A31F;
-	Mon, 28 Dec 2026 04:27:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4787606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD4F606A31F;
+	Mon, 28 Dec 2026 04:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DD4F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=qGBqqyJh
+	dkim=pass (2048-bit key) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=IydodGVR
 Received: from email.seznam.cz
-	by smtpc-mxd-6d8fb8bb44-lmf29
-	(smtpc-mxd-6d8fb8bb44-lmf29 [2a02:598:96:8a00::1200:713])
-	id 3fe8f08e8f9ec2de39ffc0d3;
-	Mon, 28 Dec 2026 05:26:48 +0100 (CET)
+	by smtpc-mxd-6bbcf5698-nhqn5
+	(smtpc-mxd-6bbcf5698-nhqn5 [2a02:598:64:8a00::1000:a12])
+	id 38b4124f88c2201f3ea32212;
+	Mon, 28 Dec 2026 05:27:13 +0100 (CET)
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
-	t=1798432008; bh=WlX1IXoJUYKfS/QJJa1jlNjJHE/0aCixBvTBESr4iik=;
+	t=1798432033; bh=sWAow9h/B6vF0AEqKmJQH5Y6SRrY+oSSb0PlwJPguBo=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	b=qGBqqyJhRg0JKDjnDjYaR/Jap90xMHjel9hFeIXEOcBpDOaQ0xr1wGk5tRqnjJ6T3
-	 unvnKnPSDCC3JrDCWHncJXTn4zlSPlvdOVnF+mdnpwRu7YSoOWJ2tsrczSk3w7oMYI
-	 +9PQaXj/w6fltkZkQ7RHdcxOQhn0y4GkeCDNrWeId/54aAtOPvHe5xsJSLQSyMmRim
-	 rMiHVqmOk8ld46iGE399D+Xe+4PI3Pb9ZMn+4BdiPcUrGfZoriU25Zu8UIvHWC32Ug
-	 UNUp6mxj5wtwBS0caeyFcnqJDDvo6V4Rs/4e83MQ4yXrls5dahWFnrbiFyYCkyQ/mF
-	 bBxnho0wQLhUA==
+	b=IydodGVRSYJ5RFllHaiwwnRg2B/TK4PXaAOul6iRe7PYqRC1qiyohKlBuAiEH2AYr
+	 lQUezylkKSOiCJSazKZb4S0X1/2kRsiXyF3tU/wp98o0iuCWrrEEcWbJGwFX91DHrU
+	 f4PvZHR6/p5qCD9fPLhcoBmWn2O9pojA+k4oIKybGVmFXioXTAk755zwRpxblCtswZ
+	 zt4k1+gWPTz/bUsvoExhDWNHnk3dRQv6Z13thx1/uKIUbW0NIKc5eiQ9jsjky5JNEW
+	 pg1FUstWzD9hCil45+c9gW7iTUbqOhaFgbhvE75y+Laxqihow2V8GYRI05ipJh9/8r
+	 R2Gl2ks6u8FOA==
 Received: from NETHERITE-LOPATA ([5.104.23.254])
 	by smtpd-relay-5dfd47847-ckfw6 (szn-email-smtpd/2.1.9) with ESMTPSA
-	id 397a5f33-eb70-429b-a3e1-770fa743a0ab;
-	Mon, 28 Dec 2026 05:26:21 +0100
+	id a3e976b6-fcd7-4367-a70a-292c9656fb66;
+	Mon, 28 Dec 2026 05:26:22 +0100
 From: =?UTF-8?q?Tom=C3=A1=C5=A1=20Proch=C3=A1zka?= <tomas.prochazka1884@seznam.cz>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Alan Stern <stern@rowland.harvard.edu>,
@@ -63,9 +63,9 @@ Cc: Alan Stern <stern@rowland.harvard.edu>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-usb@vger.kernel.org,
 	linux-doc@vger.kernel.org
-Subject: [PATCH v2 1/2] USB: core: add USB_QUIRK_REREAD_DESCRIPTORS
-Date: Mon, 28 Dec 2026 05:25:57 +0100
-Message-ID: <20261228042558.2838408-2-tomas.prochazka1884@seznam.cz>
+Subject: [PATCH v2 2/2] USB: quirks: re-read descriptors for ShanWan pads and Xbox 360 clones
+Date: Mon, 28 Dec 2026 05:25:58 +0100
+Message-ID: <20261228042558.2838408-3-tomas.prochazka1884@seznam.cz>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228042558.2838408-1-tomas.prochazka1884@seznam.cz>
 References: <20261228042558.2838408-1-tomas.prochazka1884@seznam.cz>
@@ -81,144 +81,69 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-usb_enumerate_device() reads the configuration descriptors first and the
-manufacturer, product and serial number strings after them, meaning that
-a string descriptor is the last descriptor the device is asked for
-before SET_CONFIGURATION. Some game pads choose their operating mode
-based on how the host enumerates them, and end up in a mode with fewer
-features in that case. For example, ShanWan gamepads (2563:0575) end up
-in a HID-only mode without rumble support instead of Xbox 360 mode.
+ShanWan game pads (tested with a "ZD-V+ Wired Gaming Controller") start
+as 2563:0575 and re-enumerate in a mode that depends on how the host
+talked to them. If a string descriptor is the last descriptor read
+before SET_CONFIGURATION, the pad falls back to Android mode
+(2563:0526), which is HID-only and has no rumble. If not, it switches to
+an Xbox 360 compatible mode (045e:028e, bcdDevice 1.10) that xpad drives
+with rumble. In that mode, too, it switches to 2563:0526 in the same
+case.
 
-In my captures of Windows 11 with such a pad in its Xbox 360 mode,
-Windows reads the device descriptor, the first 9 bytes of the
-configuration descriptor and then the full configuration descriptor
-again after the strings, still before SET_CONFIGURATION.
+Results of plugging the pad in from power-off repeatedly, with single
+quirks toggled off through usbcore.quirks:
 
-Add a quirk that does the same after the strings are read. The
-descriptors have already been read and checked at that point, so the
-results are discarded, and a failure is only logged at debug level.
+  quirks                        pad ends up in
+  both entries (default)        Xbox 360 mode (045e:028e)  19/20
+  2563:0575 without re-reading  Android mode (2563:0526)   10/10
+  045e:028e without re-reading  Android mode (2563:0526)   10/10
 
-descriptors_changed() also reads the serial number string after the
-configuration descriptors when a device is reset, so re-read the
-descriptors there too if it did.
+In the one outlier, the pad got stuck at 2563:0575 after sending a
+corrupted HID report descriptor, a rare problem that is unrelated to the
+descriptor requests and appears to be a bug in the controller.
 
-Suggested-by: Michal Pecio <michal.pecio@gmail.com>
+Add USB_QUIRK_REREAD_DESCRIPTORS to the existing 2563:0575 entry from
+commit f3988e68fc08 ("usb: quirks: Add ShanWan gamepad to quirk list"),
+and add it for 045e:028e limited to bcdDevice 1.10, which Xbox 360
+controller clones from several manufacturers report (e.g. ShanWan,
+CHIPUNION, Xiaoji/GameSir and ZhiXu). The one log of a genuine
+Microsoft wired controller I could find shows bcdDevice 1.14. The quirk
+is also needed under 045e:028e itself, because the pad decides again
+after it re-enumerates with that ID. Other devices that match only get
+three extra descriptor requests during enumeration, and on reset if they
+have a serial number.
+
 Signed-off-by: Tomáš Procházka <tomas.prochazka1884@seznam.cz>
 ---
- .../admin-guide/kernel-parameters.txt         |  3 ++
- drivers/usb/core/hub.c                        | 38 +++++++++++++++++++
- drivers/usb/core/quirks.c                     |  3 ++
- include/linux/usb/quirks.h                    |  8 ++++
- 4 files changed, 52 insertions(+)
+ drivers/usb/core/quirks.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 62868c746143..2e02cda119cf 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -8238,6 +8238,9 @@ Kernel parameters
- 					9-bytes configuration descriptor request.
- 					Ask for 255-bytes request instead to mirror
- 					Windows' behavior);
-+				s = USB_QUIRK_REREAD_DESCRIPTORS (Read the
-+					device and configuration descriptors
-+					again after the strings, like Windows);
- 			Example: quirks=0781:5580:bk,0a5c:5834:gij
- 
- 	usbhid.mousepoll=
-diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 64c5e671515c..42fe8f569ddc 100644
---- a/drivers/usb/core/hub.c
-+++ b/drivers/usb/core/hub.c
-@@ -2521,6 +2521,41 @@ static int usb_enumerate_device_otg(struct usb_device *udev)
- }
- 
- 
-+/*
-+ * At least one device (ShanWan gamepads) picks a mode depending on whether
-+ * a string descriptor was the last descriptor read before SET_CONFIGURATION.
-+ * Windows reads the device and configuration descriptors again after the
-+ * strings, so do the same.
-+ * The descriptors have already been read and checked, so the results are
-+ * not used.
-+ */
-+static void usb_reread_descriptors(struct usb_device *udev)
-+{
-+	unsigned int len = le16_to_cpu(udev->config[0].desc.wTotalLength);
-+	u8 *buf;
-+	int ret;
-+
-+	if (!(udev->quirks & USB_QUIRK_REREAD_DESCRIPTORS))
-+		return;
-+
-+	buf = kmalloc(max_t(unsigned int, len, USB_DT_DEVICE_SIZE), GFP_NOIO);
-+	if (!buf)
-+		return;
-+
-+	ret = usb_get_descriptor(udev, USB_DT_DEVICE, 0, buf,
-+				 USB_DT_DEVICE_SIZE);
-+	if (ret >= 0)
-+		ret = usb_get_descriptor(udev, USB_DT_CONFIG, 0, buf,
-+					 USB_DT_CONFIG_SIZE);
-+	if (ret >= 0)
-+		ret = usb_get_descriptor(udev, USB_DT_CONFIG, 0, buf, len);
-+	if (ret < 0)
-+		dev_dbg(&udev->dev, "re-reading descriptors failed: %d\n",
-+			ret);
-+
-+	kfree(buf);
-+}
-+
- /**
-  * usb_enumerate_device - Read device configs/intfs/otg (usbcore-internal)
-  * @udev: newly addressed device (in ADDRESS state)
-@@ -2554,6 +2589,7 @@ static int usb_enumerate_device(struct usb_device *udev)
- 	udev->manufacturer = usb_cache_string(udev,
- 					      udev->descriptor.iManufacturer);
- 	udev->serial = usb_cache_string(udev, udev->descriptor.iSerialNumber);
-+	usb_reread_descriptors(udev);
- 
- 	err = usb_enumerate_device_otg(udev);
- 	if (err < 0)
-@@ -5400,6 +5436,8 @@ static int descriptors_changed(struct usb_device *udev,
- 			dev_dbg(&udev->dev, "serial string changed\n");
- 			changed = 1;
- 		}
-+		if (!changed)
-+			usb_reread_descriptors(udev);
- 	}
- 
- 	kfree(buf);
 diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
-index 20669ade1e8b..85db950eed1e 100644
+index 85db950eed1e..d4b21dba1f5c 100644
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
-@@ -146,6 +146,9 @@ static int quirks_param_set(const char *value, const struct kernel_param *kp)
- 			case 'r':
- 				flags |= USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE;
- 				break;
-+			case 's':
-+				flags |= USB_QUIRK_REREAD_DESCRIPTORS;
-+				break;
- 			/* Ignore unrecognized flag characters */
- 			}
- 		}
-diff --git a/include/linux/usb/quirks.h b/include/linux/usb/quirks.h
-index a4043b33c2c2..bdc7c6e89513 100644
---- a/include/linux/usb/quirks.h
-+++ b/include/linux/usb/quirks.h
-@@ -84,4 +84,12 @@
- /* Use a 255 bytes config descriptor request mirroring windows behavior */
- #define USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE	BIT(19)
+@@ -238,6 +238,10 @@ static const struct usb_device_id usb_quirk_list[] = {
+ 	/* Microsoft Wireless Laser Mouse 6000 Receiver */
+ 	{ USB_DEVICE(0x045e, 0x00e1), .driver_info = USB_QUIRK_RESET_RESUME },
  
-+/*
-+ * Read the device and configuration descriptors again after the strings,
-+ * like Windows does, for devices (such as ShanWan gamepads) that pick a mode
-+ * depending on whether a string descriptor was the last descriptor read
-+ * before SET_CONFIGURATION.
-+ */
-+#define USB_QUIRK_REREAD_DESCRIPTORS		BIT(20)
++	/* Xbox 360 controller clones, such as ShanWan pads in XInput mode */
++	{ USB_DEVICE_VER(0x045e, 0x028e, 0x0110, 0x0110),
++	  .driver_info = USB_QUIRK_REREAD_DESCRIPTORS },
 +
- #endif /* __LINUX_USB_QUIRKS_H */
+ 	/* Microsoft LifeCam-VX700 v2.0 */
+ 	{ USB_DEVICE(0x045e, 0x0770), .driver_info = USB_QUIRK_RESET_RESUME },
+ 
+@@ -637,7 +641,9 @@ static const struct usb_device_id usb_quirk_list[] = {
+ 	{ USB_DEVICE(0x2386, 0x350e), .driver_info = USB_QUIRK_NO_LPM },
+ 
+ 	/* ShanWan Wireless Gamepad */
+-	{ USB_DEVICE(0x2563, 0x0575), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
++	{ USB_DEVICE(0x2563, 0x0575), .driver_info =
++			USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE |
++			USB_QUIRK_REREAD_DESCRIPTORS },
+ 
+ 	/* UGREEN 35871 - BOS descriptor fetch hangs at SuperSpeed Plus */
+ 	{ USB_DEVICE(0x2b89, 0x5871), .driver_info = USB_QUIRK_NO_BOS },
 -- 
 2.98.0
 
