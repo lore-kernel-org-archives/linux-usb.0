@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467130;
-	b=M88QuEiwJgrXwimMpfUOYdrrO1H6ceM4UAZ+Ls2PlqfeSFV8h/vzG2fB60w6XVetq5GB
-	 nSp6tr2DNxanfsxky3JeRZPHCRD3VnCmQOgPs9PSEy5Zkz3koWOAbQr2xY5RDxa2bSo0m
-	 eYUnjyC4YxyzOGQbNnpPAKqxjAFNzlW3nVs4ysE2OrDYPb7eooiZ11YcOvDY1lS+vOqJZ
-	 y15YicniHLexrUQWeevRfh2Dh6BU6iqHCufWCnaGHqvNWO2c8el5n2uQMDD0LqnE1TFiQ
-	 ytY7gt69rEpd3clvP037gbFNX1TiNAp3Vd73ReSwmAwwZC5wNaxQ5t0uErpLH2W2cHQ==
+	t=1798469614;
+	b=aI2zgc7irpXzCc0RlQcTKupDhbpykmObNRadr3N8qYpPNT35HKzCqMQr1Ac823DKl2YV
+	 IdH3Umap7ekSKTWz3xSGrIDf4wfEUQfljM/9XFrgnToqc19zRJUlOnNQH9lxvrhPKJT0q
+	 AmzFTy3PWOwLAcBHJ//0AhSJh+WMjngNq0w5+6s0TeuxKg+EQuiGdoTj6gzzHCKzhaWCJ
+	 bYWyRC5h8gjf7Ui8qeOXaVHNmSUvP7Iy8hqyIeid05YP/apBuxAAjRe2XNnbxuesG/Q8g
+	 reiv0eqkVQAxA41T5BOUVhSnjlE3BnVMMME5ytMdSnYB6qF/stdi7d3C9lJIBydw42A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467130;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Up4BAQ3plHOTwKBHvLUMste8SAHHvR9Wq2fC9vvlDLc=;
-	b=F3jKdfaQiJIAmZcBT1Pm+VdxOtR3z0XKahei7T+ipKe5eUVOJeicrZigHw+tpyNVHkQ3
-	 f0kmiRSvNdhig32XUexhS5AdUld0J0GT1IydgsZU6awxJ4Wxr1XVgXtcvW5tuB5ui+1ZU
-	 5YP5D2QCf4ENMjKjrT00HAjHPlxW9ThFf/2/V3VDtlza4h3jsRYvpOeTcEIF7jCER7+jv
-	 9eSzB5kUuXF0G6SMIhr9E/azQnzkj1QYUCwX+y2t+h9KDpqAqMO4R3euYe1CaPH9Sl7p6
-	 Hc2Crcx2MxVUxuCTOuTyZocZRK2HkopLDddPgKsDRh3AZxAfhilJjX8HcL8Jy7fWyWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469614;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status;
+	bh=cOuFYldg+0nwu+9eCozrrXcTVknwerc5QR6w5qXHDME=;
+	b=daxmYZRzF/iP/d+K3ogwV4kxVRvAM79yZuoCLS77YdalRK8xih6bdtPYrUHs89Xv3U+V
+	 tKFrKca2TWRscKSH++fIymhPin8xLpfPDio3urYXDZeF33a6i7Db67F9D7BQRrNSt+GSQ
+	 swPA73xI1BaVpmUXO6gflo2HPdRTOQshQgI47fi2HxZAtLgxjVhHneH/u/E7eVpIaGSWp
+	 cWNrbtV8U9bTvpI4Ohug2BKEybd4y6QnZJT1CRc1cIxeZfU0Ah+HN4CePZtuP0IWPvbZZ
+	 vl6CDhQZFDrqD07IUwyZ6/doaGuZv4Sr5PScP4/eZIKBaIoBGXGU0KzCg20Kvp+DXkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c88XwxVR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=autochips.com;
+	spf=pass smtp.mailfrom=autochips.com;
+	arc=none smtp.remote-ip=160.236.53.25
+Received: from mail-m1602365325.xmail.ntesmail.com (mail-m1602365325.xmail.ntesmail.com [160.236.53.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3659E606A31F;
-	Mon, 28 Dec 2026 14:12:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c88XwxVR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89A691F000D9;
-	Mon, 28 Dec 2026 14:12:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798467129;
-	bh=Up4BAQ3plHOTwKBHvLUMste8SAHHvR9Wq2fC9vvlDLc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c88XwxVROZkVwyjP+j+dihfvST36coBnUaE/PTn4C8RdTe8qP1lvoil6rfM+91HZf
-	 Iq6Ch0X9ZKtnuI0FJUQTnaVjSuWOB5iVDwhWFQ8NX5c5T8htpyXWN+yZ6hlgqIQj/0
-	 zGCZiEdqDBoq+wr694Zctuv0XIySPQU4PV5UOPfTvSerN4PKOAfqleONVeIOTa8UoE
-	 eGrr5VKyL2CSyCyE2DFndH1cmops43BAnjWc7vX1DSItrfb9PtZkRyD6ASfdi5q2QR
-	 sizZfI6Fcp1bwh0rP5phWhN1vY+tqn/J1lVWI6Dlj+8appjp+JS37uJh/p4AChBulW
-	 bLwQVKnqD/4Yg==
-Message-ID: <sashiko-outbox-290513@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 1/6] usb: dwc3: qcom: Keep wakeup IRQ enable/disable
- balanced on failed resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Faisal Hassan" <faisal.hassan@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228135115.2721732-2-faisal.hassan@oss.qualcomm.com>
-References: <20261228135115.2721732-1-faisal.hassan@oss.qualcomm.com>
- <20261228135115.2721732-2-faisal.hassan@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A4B606A687;
+	Mon, 28 Dec 2026 14:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97A4B606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=autochips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=autochips.com
+Received: from H20F120008.autochips.inc (unknown [223.244.89.246])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 727d9ec41;
+	Mon, 28 Dec 2026 22:53:18 +0800 (GMT+08:00)
+From: Yongchao Wu <yongchao.wu@autochips.com>
+To: Pawel Laszczak <pawell@cadence.com>,
+	Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yongchao Wu <yongchao.wu@autochips.com>
+Subject: [PATCH] usb: gadget: cdns2: fix DMA leaks on start failure and remove
+Date: Mon, 28 Dec 2026 22:53:11 +0800
+Message-ID: <20261228145312.184861-1-yongchao.wu@autochips.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,85 +53,61 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 14:12:09 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2bd243d6b03a8kunmf2c82d96603423
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTExMVklMS0hCQhkfGE5LHVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSU9PVUNCVUlPTVlXWRYaDxIVHRRZQVlPS0hVSk
+	tISkxNTVVKS0tVSkJLS1kG
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: dwc3: qcom: dwc3_qcom_suspend() overwrites usb2_speed
-  when armed
-- [Low] usb: dwc3: qcom: missing Fixes trailer for commit a4333c3a6ba9
---
+In cdns2_gadget_start(), error paths after cdns2_init_eps() skip
+cdns2_free_all_eps(), leaving the EP0 TRB segment allocated when
+dma_pool_destroy() runs and leaking the DMA pool memory. Add a
+free_eps label to release endpoint TRBs on those error paths.
 
-commit 322287a38f0eb7badffe38cd52500672848fcf51
-Author: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+In cdns2_gadget_remove(), free the 8-byte coherent EP0 buffer
+allocated in cdns2_gadget_start() with dma_free_coherent(), covering
+both device removal and IRQ request failure in cdns2_gadget_init().
 
-> usb: dwc3: qcom: Keep wakeup IRQ enable/disable balanced on failed resume
->
-> dwc3_qcom_resume() disables the wakeup interrupts before enabling the
-> clocks. If clk_bulk_prepare_enable() fails, it returns with them
-> disabled. The next suspend returns early on is_suspended without
-> re-enabling them, and the next resume disables them again, so every
-> failed resume leaves the disable depth one level deeper and host-mode
-> wakeup is lost for good.
->
-> Re-enabling them on the error path is not safe either: the
-> level-triggered ss_phy interrupt can stay asserted, and the handler
-> can't make progress while the controller is not resumed, so it would
-> fire continuously.
->
-> Track whether the wakeup interrupts are armed and make enabling and
-> disabling them idempotent. A failed resume now leaves them disarmed and
-> balanced. They stay disarmed until a later resume succeeds, after which
-> the next suspend arms them again.
->
-> Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-> Reviewed-by: Peter Chen <peter.chen@oss.qualcomm.com>
-> Reviewed-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+Fixes: 3eb1f1efe204 ("usb: cdns2: Add main part of Cadence USBHS driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yongchao Wu <yongchao.wu@autochips.com>
+---
+ drivers/usb/gadget/udc/cdns2/cdns2-gadget.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-[Severity: Low]
-This fixes a bug in the original wakeup interrupt handling in
-dwc3_qcom_resume().  Should this include:
+diff --git a/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c b/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
+index 8719f1f86..b23f320c2 100644
+--- a/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
++++ b/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
+@@ -2336,7 +2336,7 @@ static int cdns2_gadget_start(struct cdns2_device *pdev)
+ 	pdev->zlp_buf = kzalloc(CDNS2_EP_ZLP_BUF_SIZE, GFP_KERNEL);
+ 	if (!pdev->zlp_buf) {
+ 		ret = -ENOMEM;
+-		goto destroy_dma_pool;
++		goto free_eps;
+ 	}
+ 
+ 	/* Allocate memory for setup packet buffer. */
+@@ -2363,6 +2363,8 @@ static int cdns2_gadget_start(struct cdns2_device *pdev)
+ 			  pdev->ep0_preq.request.dma);
+ free_zlp_buf:
+ 	kfree(pdev->zlp_buf);
++free_eps:
++	cdns2_free_all_eps(pdev);
+ destroy_dma_pool:
+ 	dma_pool_destroy(pdev->eps_dma_pool);
+ put_gadget:
+@@ -2418,6 +2420,8 @@ void cdns2_gadget_remove(struct cdns2_device *pdev)
+ 	pm_runtime_put_autosuspend(pdev->dev);
+ 
+ 	usb_del_gadget(&pdev->gadget);
++	dma_free_coherent(pdev->dev, 8, pdev->ep0_preq.request.buf,
++			  pdev->ep0_preq.request.dma);
+ 	cdns2_free_all_eps(pdev);
+ 
+ 	dma_pool_destroy(pdev->eps_dma_pool);
+-- 
+2.43.0
 
-  Fixes: a4333c3a6ba9 ("usb: dwc3: Add Qualcomm DWC3 glue driver")
-
-> diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-> index d9f7bfcdc0cd3..d17bdb218c97c 100644
-> --- a/drivers/usb/dwc3/dwc3-qcom.c
-> +++ b/drivers/usb/dwc3/dwc3-qcom.c
-
-[ ... ]
-
->  static void dwc3_qcom_enable_interrupts(struct dwc3_qcom *qcom)
->  {
->  	int i;
-> =20
-> +	if (qcom->wakeup_irqs_armed)
-> +		return;
-> +
->  	for (i =3D 0; i < qcom->num_ports; i++)
->  		dwc3_qcom_enable_port_interrupts(qcom, i);
-> +
-> +	qcom->wakeup_irqs_armed =3D true;
->  }
-
-[Severity: Medium]
-Can this leave port->usb2_speed out of sync with the armed DP/DM wakeup
-IRQs?
-
-dwc3_qcom_suspend() overwrites ports[i].usb2_speed before calling
-dwc3_qcom_enable_interrupts().  If a resume during __dwc3_set_mode()
-skipped disarming IRQs because dwc->xhci was cleared, a later host suspend
-with a different USB2 speed updates usb2_speed while returning early here.
-
-On the next host resume, dwc3_qcom_disable_port_interrupts() branches on
-the new usb2_speed and calls disable_irq_wake() and disable_irq_nosync()
-on a DP/DM IRQ that was never enabled, triggering an unbalanced wake
-disable warning in irq_set_irq_wake() while leaking the old DP/DM IRQ.
-
-Moving the dwc3_qcom_read_usb2_speed() loop into
-dwc3_qcom_enable_interrupts() after the wakeup_irqs_armed check would keep
-port->usb2_speed consistent with the armed IRQ set.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228135115.2721=
-732-1-faisal.hassan@oss.qualcomm.com?part=3D1
