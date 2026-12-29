@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798539977;
-	b=ADYRCyV4PXcHDIZlgvgWupHkixkzvMty6g2ZWBIHeAcAp4QLHG2duAuOPBML5sRnCKIx
-	 /q6Y+8Ur4an/SozS4kJjGmBs+A5eDFyK9EzBMo2NObYwyyhFDo3y75FgAbHb5eUpnyoTR
-	 NQKDL/OF6jNXdpukaRWunQM+wpy2XNAXyw2hqKZu9NNFuHEXfzhdLOMtqtZsSOM67LypY
-	 0pzXpiP0Ohg6FtcwbrG9IOlLR73EHV4NJJcsDZhVRx0BS7jzgoZUaB6BIAFRBAu+q1iFF
-	 WV3VpTo9KWYHfqUB4UmvOcxvEvdCbXaYr/nTIYeUfg/DyN4IYruGDdsNuPXr9Luh/Dg==
+	t=1798542102;
+	b=QWAqTxfZ+hmCJbJRGSbHQi4dqrJAGFdRpgZsoCTib8Uu/1Gy2q3hjrcsgx6cPCem2BbC
+	 aOsZozA/SAEHJ0/tcsgZCpNv15K/omU1ZUJ1xPyeReOuqo92dFuPoxmm4jj+rOtPSqKHS
+	 /Hx3YNHphs7bg2Q6rv6i+Is3S02e8xnnl6HJJz2THYrf90C+BrNsJyxrBjQCz/H5PXWAQ
+	 w4yk/SJ8crdzvQU14dncUVfGSR1Ijf3OOAlgIGTlTv/XsaJDhv1on/kgeZgxp37PLvtKp
+	 A6qfVywTan3gIjAYXALAcol+vsWh7695OvQT2Tk0SkxqSjsokGJw39f71m4RWnRegDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539977;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SAPnIw4RT9tSbI5m63DOV9+9Wn3jK3XdOI6yXNYCL6c=;
-	b=3GDAcCAbJD/2guE+JMIxAkokWtGcbsSrOeObFgU42tvZGL+dm/g8GuKmWBf6XNVgD/BX
-	 5FcY7/bIaM+6plppiMjRc4OeIB5UwX7hYaw5zf5oa4eaH1gw5GRgRUHyVp81dX9+j8rzS
-	 ttHZufSilGTomynTWQj09vP3wCH/T7eWrz76nVZfa0br70LHE49DbPYsU9XqCI2BtyIcI
-	 uKJrrkTWDy+ybOjq566MeyaVqdtGKdnPrB+PyY/1CSs4HLHkhJcwgZU/Cqj2HxPqi2n8L
-	 Wr2y2/GmYWo9tAVJdTsCkYf97LsSFOeyyBFEXJvpXGLxmeyyVuxmyVbz5ANUNqqUYKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542102;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=j7OdYB9DxjzWFZ49PRM5eRiOkIilhSpvpWkxNKLkEjo=;
+	b=klntTWpRHdeHsdFYk+dfxzSZ9BsRJ1jReaRAgOBG1Am4SLo3oINUefLmsYkTTdOCuzcK
+	 EyGrDE9YIvsIeMdBhsHX8rBaQFom837yT2hfCqJvOO0KWyfEu7m6FxQNg9J6osL/HWMxy
+	 Loxvl3qGpfAjOpt235OP54PFgOfSOlVt8VAzvnyzY3aPW7Rxtmc1m6AwDp4wLKmAloRZ5
+	 a249QuqXJq1/o15psFr/Gs+hhqEay4xJe+T7Y6Gm4tob05frVuye409kn6mGjYe8/VOAH
+	 IN40Hk9TXRVVb3vhbL3YHu/YPoaFAUFsryDhKb8ht6lWxpvpTvr2d7aqeqXx63fFqGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fmu9O+Js;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=JwZvB+1Z;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48649606A685
-	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 10:26:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BC7606A31F;
+	Tue, 29 Dec 2026 11:01:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02BC7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fmu9O+Js
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4C291F000D9;
-	Tue, 29 Dec 2026 10:26:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798539976;
-	bh=SAPnIw4RT9tSbI5m63DOV9+9Wn3jK3XdOI6yXNYCL6c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fmu9O+JsAtfme6gqBw7MPGOziA35XezDleJWxmP3SACAk2YMO/N8IhyXvp0UX9Vyo
-	 U30jZ3zcuBVe4rfRwaDvXlsgg2Mx6s0ojPTtsvnzUVxpOJ9GoSw+Jy3+xjo+vz0DrR
-	 /muSQ27a7laQKFHUkgUV1mi0nDXvze3PgklvTgZxcHr+sRoAfTMtlNeAtYLM7MwFsp
-	 EmWyMagx0Hm41dsxh7KKwQSQpYIN6BXldCeok/hNR97gVDlxgB6aHTMHiUAYxntgwG
-	 +ADewoPsaX/QvmdArWeO9mqrAZb5sSaIQ5Gi1Wx/XEyF6KeWv3JCXWv24uUj0gx+YO
-	 9kdJ8jso5UX4g==
-Message-ID: <sashiko-outbox-291349@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/2] usb: typec: Add wakeup support for pmic-typec
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rakesh Kota" <rakesh.kota@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261229-add_wakeup_support_pmic_typec-v2-0-12278a46ea38@oss.qualcomm.com>
-References: <20261229-add_wakeup_support_pmic_typec-v2-0-12278a46ea38@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=JwZvB+1Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798542095;
+	bh=j7OdYB9DxjzWFZ49PRM5eRiOkIilhSpvpWkxNKLkEjo=;
+	h=From:To:Cc:Subject:Date;
+	b=JwZvB+1ZNCYWbk+1XHipo6iQNKKZO8In7qMereQKP0kPa5Ap3Ux3Mirw2Jv30/NcT
+	 1iSsuvEl6Lj7r4cowzuLtNdrHjyAn8BK114R9AtbLReidtqBymtivivAqw39rK3V+Z
+	 DNCdialf3P1KhYDNg2L4MCFTcJqdioych5/H6b9A=
+Received: from [127.0.1.1] ([240e:604:761::646:697f])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 61390F8; Tue, 29 Dec 2026 19:01:33 +0800
+X-QQ-mid: xmsmtpt1798542093tovjphs4c
+Message-ID: <tencent_6B529C115DF522AB259395701FB0DD9AAB06@qq.com>
+X-QQ-XMAILINFO: Mh8zSn5h7V45cqlpHqlyobADfc98UBaivv04ECNVJTdf9HmWre/D00f3yk9Cd0
+	 ugc6w5ii7yJwU96yPLMtyVIrV7r521xv2KoozKIBSSaiCSz4zZsk/EpbewE7x4ac4FdNDQg6Jybp
+	 TTgOoGq3EVh3+oA/FVuEdoY4Sc24/2Xj8dPVXnnRHkKpTRU8S+UYxiwIiF+G+ikA+aI+pW01dVXc
+	 YoQV/5TVTezwJn9EnR+h6BCsrK7OLc03VyoTLZfsckPX/j2FBGIMD5eERKgkJcAxpyJjHfBQjx0x
+	 ZU30iyP/EdXsBVoMN1q8He2iSSPPbMxDQgG5Nc/AJ+dXG8GQ73Fx4gwy//dPleQP/2Azs2syfgGu
+	 aJI80X3tFu4FIKWwJ5ozWM31h9G98KgQs7UTcu6Z5CKgnSMOnrsCB7y1sRvZxcbbax8jCJBVwklU
+	 Tu2VWJLObGCbvNecmBJy/w4EjfTKXhy6kVt/Jl79yvBPP22z78DUlpJbSnF1JTYGOGKrdhJmuq7J
+	 IXyMUJW6zsN23WvV/ZK/yNMvxSX7s7jpAwRtH2c2m8LZ1F/7BgW8WE4cCKmSOBP09O43lKdj9gQk
+	 ufcbF+/RpBZd0yqeUTxIedQdntnagm1Te/hqbwifpjZahheX1AKVZq/DLrM/05gEtupDcw/0J59p
+	 ddGKJUXKiUWZcb2/ckM0XK4lPOQkJlubQPdz/Y+BB/xT0a1pMycAY2PFjJyQcbXebdzk5oJgZcpM
+	 eNNP3V6eJUeaxwY8RV4CIkl5/ykSQANI9+64mJ61/wIGMlZmrNAv4kMXQRjarG3dRTDDNOX4pJTU
+	 z18rv5O8EHX4O7+IYJGJsvHKyVuE1UlLPuAe1uZqjVOKwGmbM+110Id3+XsBQa+xseSHCx9tRvnF
+	 DpB/XKPRsBf4kiT7lepabsOB/G/TElYpa+7z2ooH1u9EtPVxbIE0xo6qjHPKjIUrRSM1lDl9wVKG
+	 4/KZL9OdtRRi6KNDHpZ058kN1q6+jsVyg32CwnZhuNpLTXbcMF4ksWoySP+1JMQ7qYIKysp9F/fQ
+	 ZgAYnYaNFiKSNC6yaV0ySKJkvR/5cYdyAHLOixqwjKkoABrk6NjkS3G2iIHEgTEQ2RbW7P1A==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Wencong Xu <xuwencong2003@foxmail.com>
+To: Keisuke Tsukuda <tkdkei@outlook.jp>
+Cc: Haoli Zhang <26031212468@stu.xidian.edu.cn>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: gadget: configfs: protect cdev.configs with gi->lock
+Date: Tue, 29 Dec 2026 19:01:31 +0800
+X-OQ-MSGID: <179854209126.3396141.5659562537130905438@foxmail.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
@@ -59,16 +80,21 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 10:26:16 +0000
 
-Sashiko has finished reviewing this 2-patch series:
+Hi Keisuke,
 
-- Patch 1: no issues found.
-- Patch 2 ("usb: typec: qcom-pmic-typec: support waking system f..."): 5
-  potential issues (4 Medium, 1 Low)
+Thanks for pointing this out!
 
-A detailed review has been sent as a separate reply to patch 2.
+I checked Haoli's v4 1/2 [1] and confirmed it completely covers the
+config_desc_make() / config_desc_drop() / gadget_config_attr_release()
+race I hit in configfs_composite_bind(), and also handles dynamic UDC
+reprobe via bind_lock.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-add_wakeup=
-_support_pmic_typec-v2-0-12278a46ea38@oss.qualcomm.com
+I'll drop this standalone patch in favor of Haoli's series.
+
+[1] https://lore.kernel.org/r/20261216135805.479819-2-26031212468@stu.xidian.=
+edu.cn
+
+Thanks,
+Wencong Xu
+
