@@ -1,47 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798552797;
-	b=40JhmJT/y2PctnfuisPJ8wRn5417gthrW+VOpMl8BJBthGXk7be9PFI/Vc2iZla6cLHq
-	 PNtilZq+ogPBKXbJotE/CnAv9dzDqVjeCrTnRqGXNH+SOynlDPIEoNQqBWgCAHKP/CqFN
-	 g5nbQYoTfZBgPlh+WzKvOMPxII4zRyCQ5N47qiIEAc9mgd5CVVgrlQHQhOZksIRRWN0Mp
-	 zU/VnHRZ/3JBPXb3Z2cVzNXwWTcB7l1JH7leYEfarctYIW9v9tTfhDchOC6YKBvlmNEYE
-	 k6bDXJ8pciz1COBrVXt5lK7sj3ycyFAd9tub9PA3QrgLldL79/gkFiwFBbhO1ONaY1Q==
+	t=1798554277;
+	b=aqlC9Ra/dO5dX+DdSdCNSi11q5Z8+p8vQWpSB3gqZQ3tq1wZtE5pdCKHZxpcdqu2EwVD
+	 ufw//0yc0qIrUeWkeW6I+z30QzJQHxEB1Ngosz+N4sFMFHL7s/reN0uPhmxKD2vtjesci
+	 egXiC5kUNttkNgYKmLtiVj9ga+Q0SyGnb+or+m2oG/dJMQnPJe/cPFJdlV0QevED+a0MS
+	 reisXbH/taR11aIvOi2fLrZd2m8R/WtDKtq11+8Dg1rH0do4j8VwrGr0Dm0FY4Zj0z8gb
+	 UBHPCxw2xx+z99VsKAsiz+zZUad/xaryeCEYayGx6utofcaF74lzf0RoYll9QAwxcGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798552797;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CqTz8RQPyNpEvKTxlMrbh8L4XZ8nAe7BkK9bmsSb21U=;
-	b=NlXtPpi5RDMlTe5qKWWIoJS8/OPQ728fS67Ou12y7t3ED93r4WPxkU/h1K6F/VN06diJ
-	 SlPEMMp3Rd0+df6ZhFqBoHk1cvQHd9/6oYoZtr35xlYXz9o08YoCPSkgqdLoqdQmH7bA8
-	 XEPF0uYjEYAnyjOxLNUEWLurAVNObMVk5gtkzO7OxNfD6pKQ6k5KjvCLXnjdIzbMOWuyR
-	 mqjI5WTIPObz8JeGNq/kfpdgC5i2vU8jB2Jl5RFM0N3UQsh5x3l1HMHpZqbL5QDSBL3dl
-	 /kNOUhx8orLEuNrSOtjhQ1OZhTV+mw9WeDyqfbHJzSvVaEYmWdLAigLiW7h//15cJeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554277;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=;
+	b=WygBBUb+UxeDH0q1q+VtA+sHnPb887y6Si1nALdyeoAD2SiQtdIqrvB/pACnfPwzT638
+	 tqJdP2tuO9se+YmBdcmSwYb5daMvsJBX7+rGQ0Iv3fZk20jciFwe7c4hXKVx3r92eKT69
+	 fm3IUzeArdhm5aljY+iCyBb6L6sANHaofFvVMsfr9O7EcYpApWPaC/ezDNvh2nprFIrRA
+	 IA2Y9k8yMVIhnd9e4ME+NLpIfkaeu4ek8SgnrxuVQtDyBjq2WVCZWU7SSBoXn3kD1RkAQ
+	 +r5jkv4+F6U4MO0QknV2zVjJBoYKugBiaBFRCiGWv4BKY/4a/+dNbHGGJ3wAatRzJsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhZN05Pq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="DS6ug/x+";
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A71606A31F;
-	Tue, 29 Dec 2026 13:59:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908D4606A31F
+	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 14:24:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 908D4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhZN05Pq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 337911F000E7;
-	Tue, 29 Dec 2026 13:59:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798552797;
-	bh=CqTz8RQPyNpEvKTxlMrbh8L4XZ8nAe7BkK9bmsSb21U=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GhZN05PqbV5lCs7tPY77lu8as0KMSZHfBMk3i4w0b6ABVARPnBhozEadzNezPcNnc
-	 l371UCf7Lf9iI7V573YHV5Ir8jinus96ujL4VjSO85WnDUc1VBHkCujR8LwkSa69i7
-	 bZTTRfT6rQ7/DxLKf9qrtiUhIf0FdalcSCPicby2NYRwQZIGD8XMGbPxR1E5eRjcKt
-	 f29II1sdUm6El5JOQKZSKGRVo8kLcO7OfaJYIJ3cqPYuyU9Wp/blZbW0gSsXDBNUpj
-	 Gy0KvfFzYW7n4oDlnfKwQG0Fu3sc7ARhmDGcC4MNndZ/MZf2ZyvmRyMJa3ndk3vJEq
-	 MJi1a1nXQbI+g==
-Message-ID: <7edc28af-9788-46f7-9753-a9e08b229c1c@kernel.org>
-Date: Tue, 29 Dec 2026 07:59:55 -0600
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DS6ug/x+
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1cd844d8719so1411775c88.1
+        for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 06:24:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1798554275; x=1799159075; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=;
+        b=DS6ug/x+xQakaBCSvrD3HQ/9XPNwQf8gBAS5dCjV9F4aYSVjj+riz2pyz4+rCmzePl
+         ZjRFdVGMaEcmyH8aceTjEkLtBYWeC5IQLCsLTH4x+NRHOOCYTctPpEJPDBYYbbQZPm/9
+         Q8qhW3wAGG4/L4ydrPR2XU0cH8WLtv40Gx43k=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798554275; x=1799159075;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=;
+        b=BQLhnZFwBNxH6S0vi5BHMkkxRfpKKZvhX2v5nNuKL/GRN8HUYA/IMwfT5VrivknIUl
+         C9JoNEIP1r37qFGGk3lFyOF3D3jU+Vv45uVU++5NPgjRNVueqc289p/aUJ/zHKx/lygb
+         pZrccLtIqVadZlyJe+WOHaAL1nEu4RsEy1Loq04jHLl6Gr5n3LXysQw+ePxazjQAJpiw
+         xBBobtfk4ZSE22+IU5TQlyWktXAUMProN6vY/cqEZg5+5DaBPnZxAxyFDZs3z1R2G06b
+         zJXpRoXve8zt73buLiPC1Gmh7e4dU2TlFxuldNbpw1wIrQsQkuavkMWsQFAmpmGbUnxe
+         55Aw==
+X-Gm-Message-State: AB4q+uEYcX+r4ddI009Dm3/1Rf19o0wTvgYrOBZFp8pAO+WRW2Z3UaSF
+	AbSJFvwwUMG8bGS23vBpGxHEzZk1QP8b8RhdkJgcqrHE+pvNXYiV20HA1tkV4LFZIA==
+X-Gm-Gg: AZFdTZfnkPDkEDbhXbuJggaS+8z2+j1Wd+sOi9Xf4qQ5nzez3zH2dKguXb5kG3Zf4ge
+	wYsww4ky8jxyFdy8VuOzYEvyQXODBpReK+2Kn0kjjjVKLj5b+aPpowmiS+0SA78AQsSUDaWpk4X
+	oBuOkJWunH90ZtYCEzjHIXsK8Ijj7IxOQpbWfUmzvf3B1PaK1aavkZSJUhx/6F6mPPmmsl7nq6B
+	egX+J1qth6q63sHFozj6y9CNJZAZcKJ79wZwEYrJQBkq2cTofL+LR312nXnlsB4Q1CXIgRz9x7k
+	vla7QjBlkq9UgpskChbmk0b4jvXSp/+9UQbACgB7C4tJEYIjBB5IOJXLROYcBQ3eFNsRfLS8uVu
+	U52fTnIZrBndpDvSzaE28g4a+D8CzzXGTywRNcIp4kkb8jHs6AgqrWyFIuLweG5tyELTbpC2x4J
+	0UTygUbOyn5IawD3fl6cByYVO0jSz4n47WdcMOnsF/HFDpFlnq+HRi+4AKDHYCb9U6qUT5XmVc4
+	hLX/YkTRzNzI7s3q2a7cyXhD5zAvH/ZTdFyQ+zPzRLD+2gprnkBLDO5xL6A3M9t1feQj98VwMbh
+	AY6qn+a2mDA7zfokWUk2U6XZr67V921HGxwkZcS6X31eWETOhSqcXMb9JlBrwAHedMETm7fU84C
+	D+AQ5ZYAmHym+OLXjT0Cn0AhYISDn2OBVg/tuV2XW
+X-Received: by 2002:a05:701a:cc94:20b0:1b7:8093:dd0b with SMTP id a92af1059eb24-1c9b2109cbamr19987769c88.1.1798554275323;
+        Tue, 29 Dec 2026 06:24:35 -0800 (PST)
+Received: from fshao-cloudtop.c.googlers.com (244.140.236.35.bc.googleusercontent.com. [35.236.140.244])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm80935728c88.2.2026.12.29.06.24.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 06:24:34 -0800 (PST)
+From: Fei Shao <fshao@chromium.org>
+Date: Tue, 29 Dec 2026 22:24:10 +0800
+Subject: [PATCH] usb: xhci-mtk: re-enable host on suspend failure
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -51,65 +87,64 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] PCI/PME: Allow quirks to disable PME interrupts
- while suspended
-To: Lukas Wunner <lukas@wunner.de>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
- <20261228-amd-usb4-rp-no-msi-v3-2-d97ed5239f2a@kernel.org>
- <azOW5OYA3l3Qord1@wunner.de>
-Content-Language: en-US
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <azOW5OYA3l3Qord1@wunner.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-b4-xhci-mtk-rollback-port-power-v1-1-5e2dd1d8af9b@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAInCM2sC/yXNQQ6CMBCF4auQWTuJTImNXsW4aMsgI0jJtCgJ4
+ e5W3bzk2/xvg8QqnOBSbaD8kiRxKqgPFYTeTXdGaYuBjnSqiQh9g2sfBJ95QI3j6F0YcI6ay7x
+ ZsTG2tfZsvHEdlMqs3Mn6e7je/k6Lf3DI3yzs+wcRvMupgwAAAA==
+X-Change-ID: 20261222-b4-xhci-mtk-rollback-port-power-437d7793b3af
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Mathias Nyman <mathias.nyman@intel.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Fei Shao <fshao@chromium.org>
+X-Mailer: b4 0.16.0
 
+If xhci_mtk_host_disable() fails, it returns an error without unwinding
+the host controller and port power-down. Because xhci_mtk_suspend()
+aborts on that error, the PM core skips xhci_mtk_resume() and leaves
+them powered down, causing subsequent xHCI commands to time out and
+attached USB devices to be lost.
 
+Explicitly call xhci_mtk_host_enable() in the suspend error path to
+restore the host state before restarting root-hub polling, and skip
+restarting polling if re-enabling fails.
 
-On 12/29/26 5:17 AM, Lukas Wunner wrote:
-> On Mon, Dec 28, 2026 at 03:44:34PM -0600, Mario Limonciello (AMD) wrote:
->> Add a per-device no_d3_pme_irq flag to struct pci_dev and runtime PM
->> callbacks to pcie_pme_driver so PCI quirks can keep native PCIe PME
->> enabled while a Root Port is in D0 (preserving in-band PM_PME handling
->> from downstream devices) while disabling PMEIE and clearing
->> PCI_EXP_RTSTA_PME across runtime suspend and system suspend.
-> [...]
->>   drivers/pci/pci-driver.c   |   8 +-
->>   drivers/pci/pci.c          |   2 +-
->>   drivers/pci/pci.h          |   1 +
->>   drivers/pci/pcie/pme.c     | 198 ++++++++++++++++++++++++++++++++++++++++-----
->>   drivers/pci/pcie/portdrv.c |   9 +++
->>   drivers/pci/pcie/portdrv.h |   3 +
->>   include/linux/pci.h        |   1 +
->>   7 files changed, 202 insertions(+), 20 deletions(-)
-> 
-> 192 additional LoC?  This looks extremely intrusive for a quirk.
-> If you have the need to change registers on suspend and resume,
-> you can always use a suspend_late / resume_early fixup.  Have you
-> considered that as an alternative to adding another flag to struct
-> pci_dev?
-> 
-> Thanks,
-> 
-> Lukas
+Fixes: 82dad9fb68fb ("usb: xhci-mtk: check return value in suspend/resume hooks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fei Shao <fshao@chromium.org>
+---
+ drivers/usb/host/xhci-mtk.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-It's all the extra suspend_noirq / d3_abort / pci_target_state machinery 
-that was reacting to the request to make PME still work in D0.
+diff --git a/drivers/usb/host/xhci-mtk.c b/drivers/usb/host/xhci-mtk.c
+index 45ec1e98c287..37a19c4a4a8f 100644
+--- a/drivers/usb/host/xhci-mtk.c
++++ b/drivers/usb/host/xhci-mtk.c
+@@ -763,13 +763,15 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
+ 
+ 	ret = xhci_mtk_host_disable(mtk);
+ 	if (ret)
+-		goto restart_poll_rh;
++		goto enable_host;
+ 
+ 	clk_bulk_disable_unprepare(BULK_CLKS_NUM, mtk->clks);
+ 	usb_wakeup_set(mtk, true);
+ 	return 0;
+ 
+-restart_poll_rh:
++enable_host:
++	if (xhci_mtk_host_enable(mtk))
++		return ret;
+ 	xhci_dbg(xhci, "%s: restart port polling\n", __func__);
+ 	if (shared_hcd) {
+ 		set_bit(HCD_FLAG_POLL_RH, &shared_hcd->flags);
 
-To the potential other areas for quirks:
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261222-b4-xhci-mtk-rollback-port-power-437d7793b3af
 
-pci_fixup_suspend_late -> Not called on runtime suspend
-pci_pm_suspend_noirq -> Called after pci_prepare_to_sleep (so port is 
-already in D3)
-
-pci_fixup_suspend + pci_fixup_resume_early -> both runtime PM and system 
-PM in D0, but modifying PCI_EXP_RTCTL_PMEIE state machine ends up being 
-wrong.  It could race with pcie_pm_work_fn.
-
-If we drop the flag on the pci_dev it's going to have an ACPI lookup 
-(for the fwnode) on the hot path.
