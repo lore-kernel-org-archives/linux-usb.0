@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516926;
-	b=ut4ge671GPH+uA0lURaZZpJCTD/Gp922IkMGw5eBVG/Q1XD4A0shyEGs7zbCkeZkLPGn
-	 ibx6iBYuAuA4gke+y2ZiguTWPViqk8pK70uThpSbzjx8PIJPATfkml/Ivp6skvNhCUbSV
-	 D+deBNOhg/xxjHkU9u6IYXlwcb4f41HhB3jR8tP0uCdtZ4Qmu6sc8B9+sDTDE4wdHwoE6
-	 NBShu5H7VWeyi25dqFkxN3exjQOf8ZFCnOSHVkjRNGncFZyymjzCKHP5tpm9/jMqnHQA2
-	 0oB/nlnzC4xk7E0cNxe0CPbpt5WKxHxPsoimcg8MbNGLiTcaKtbeOBSKb7UHvGDYruQ==
+	t=1798519265;
+	b=EHoT0eCK26R+mcvv19tdxkuRi6k0lYBJbOUKHztlfnwuGo6Zv63m/c67qTgbLM3H1/Gb
+	 ODFW1iq+Z9fD8+3dzq6IHtfYUIOE92177Bsv2rdp6Glluqdoyi0d05uHu6wj3UrzwWD7Z
+	 7trtWHUIuOnzKYGvykpxoPKTF7KfMEtSYhew+HT/pWeceHairD5s+qZM1BzxAhGN54phi
+	 bzu6QZEKBmdM4r1DHzCPt3XPhy/KMjc7ywoBaUucEEkuG+IwUc82CTnJN/BiMSuANX5fA
+	 HTRjckQGLyVqoXtQxsDZZpXBi1+pt7jE/ivQfJrGGssxA9mxJzp7ZyggGdhCZ/1zRXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516926;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=psbg3QtuL7UEAQ3vkroDUOC2GUE3UwpgVL/zvi398es=;
-	b=vQfprAYCNM+RPvzJuxlH54NpuOyUVYIQU6tO2XvMKsMHWKgsdqQzvE3ML/+1qPfoqrlk
-	 fwVfiq5kzSg50rFrg1LaSm2Mj8eiYPg0JqhkjpyLQW9DEDKBrsJVwc+gI0eNKUk92rdpN
-	 pgz5OdEh11nixYZAASoeCnnW+qfImRMxDpsfHcnSZ+c5B/iquKcVV2zSwMxErN5vozNvo
-	 lDaxvvsvgpGW+wNWExbSpb1se/LFH0gyaKWXxpXklm4Yjq0YEXPNOsC0NIZEsDIamaEIh
-	 6xY7b/VY60biFku0vp89vPbaxOgiGxvaXcY21uvKPU7DEP9iIO7uF2OdqogTeaoXBGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798519265;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=e53iUKdv3WuS9UfZNATQdG98A4V9JiOMqPxT1nsOP6M=;
+	b=JkdRdtbaCPZVhq4m4NqusMLv6MBsF8XlJpYHxzrHGWBEwLIABQoFZEhXBOfCjCfaj1db
+	 3wihWxR1cNZHHZWHbf2dMJFSCl90D+MRjPPXZlRZmFtyN/8tUnzhvGZcgOUOU5k7Bd0Te
+	 7t+wu177l7IMO8geLDl+L71dNAtrO8jDV6odOqFq3aCs+Anqk/PaByuHZYheQlzPd0+WF
+	 9dHkXjv6xnZqpziw/ogNVgGGSFhQT93vzAwAD0Gcnk1EZ/4EFZh4X7e6WahI6gh9Phra1
+	 pyB1Vst4o0jqt+dle+eBeV+sWaXiMhZJx3s/sw+RZBOjVO17N/bvj6SIrhF13bBgY/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fnokBZo/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GkiNweSs;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746EB606A31F
-	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 04:02:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDDC606A330
+	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 04:41:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CDDC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnokBZo/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7D41F000DA;
-	Tue, 29 Dec 2026 04:02:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798516926;
-	bh=psbg3QtuL7UEAQ3vkroDUOC2GUE3UwpgVL/zvi398es=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=fnokBZo/fv9zAMYE1PWzRUhBZmQM3g0Z8isIrGF16o6yDJfU1qE9G45cCsjpDsR+o
-	 vl785U3b/3CGvCNYE0JmbQKL1h7/ch4RKnYERzsC7S4ak9yKA/wFK3XEa4F/jpa1Ij
-	 l7cdV/5CklEi41SWQtqKRNqY03wFDynNxvkK0lhCRFzQ0O9YL2xFufOEBJrST3dleJ
-	 ErhrGXWgLalhiJCRe6RZsrODGCe9h8c0H0H4aBxjIVMVKLiaNvjLt+QJr6sRh4D71L
-	 0l5P0CG+p1zavMZ+xSj8+V55hLMZWnlSs4dbWxqN7zaXRR/8UiUssomcqHvc9zJ8Uk
-	 AJFAUpWZIecMw==
-Message-ID: <sashiko-outbox-291138@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC] USB: Gadget: Fix race inherent in the Gadget API
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alan Stern" <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org
-In-Reply-To: <c7390760-1bf9-4592-8f56-9ca1a6608c46@rowland.harvard.edu>
-References: <c7390760-1bf9-4592-8f56-9ca1a6608c46@rowland.harvard.edu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GkiNweSs
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38af265f23cso13048427eec.1
+        for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 20:41:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798519264; x=1799124064; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e53iUKdv3WuS9UfZNATQdG98A4V9JiOMqPxT1nsOP6M=;
+        b=GkiNweSsxN6zh2d6H/yHJBiO8ZIUaCyiG2g/wPHrK7PWHWCrvqmPdtqE2fwe4s5O+s
+         KUBEyKEtSpUEWtYCzbwNiKByxAYho6gYYK137zerwLUZlHGd4SDw06E0f1o7y/g2srsn
+         /AnDyySyb2Bx07GxWwu5/UTk9IAC+MEnAzy7BtXjHI5tTdBFBcYtYbWvueIvgJldieCS
+         f3qGmWpvUXiq/YSeR9C2mUs6Xb/HkbY3a5zYaLYhcmFjuYDIoMdPnigRvXNNkWEtPnFj
+         S0r9BH1kExcdAZnXVbkCrok8N7a8xEUR7C1ANDBrC//+7YJQe1w9VReO7fa4SJvtBRl2
+         rWvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798519264; x=1799124064;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e53iUKdv3WuS9UfZNATQdG98A4V9JiOMqPxT1nsOP6M=;
+        b=sgtpcAByyC/Zb4BMAKQKEv6OmNAXHl+S6BJslRQczmUIAHt/SCkfiM6AAe6BSoi7ll
+         n7d0SP0X4ccTC9GIg7PBDYEyetvRNF661oNICi0173dsFUlQ3OVJ5FMz+y0dlmR9p+fp
+         3uCLhHKyFWgAKpjgmclpni1LAeNeflMKVnP67jJ7Kz0WqpH9fohwOQzTeV/d9hL5+iJR
+         NeovSzr6cpP4TLmGuH1SGdWDmNYQthdEjfNhiMQt3ikgXzI0/nI6keJTUBcSZKvT0+RY
+         JlAmdwAufo1zMHfQzeYCaFAzHPFLwxFQ5Rrm33IjjuOGz+nivbWoPwjQOl6RMLzDT/bq
+         8PSw==
+X-Forwarded-Encrypted: i=1; AL+hErGRHK9bVG5w6oQly+HEAl05c1v9oMesTzfnkbIH9FXgPwXyvLcOwF9a7BNEHoxrR2ntfgU8jkUK/0I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKGkv/m7DtDNMz7pi6z1iz+JrmjWtAgn+IWOg4LrSCvY8FSkX5
+	yDI4sNNt2GV5l7CJ3rC9ZNpSaliVf56q9gHDwwfflzW31hqlu162fREW
+X-Gm-Gg: AZFdTZeBNy1NZUmh4QVQIuTBpYn7pHbBwprb5zZxz/XleeSQ3Q5Bl6jU+Zjm06w2TiF
+	c66Y0UQz9Su7cWsyXOQpG2lNLGGSZXlb7tzLoXxchJ9qgQpNEi23p7Lf8ppNM0Rr59rG5BvoNoS
+	GJBJ3gMvK0VMrRA0nXVMKcbVIlzBTm8NHiD+ZKjitEs8y4hgsV9IXha6V55pmEXd0bTL7R1hEuJ
+	cAwKhU9nfOcmCGioT7VbXu2tilfq0Vt2GDAWMyMnMK3O2tQvgFPdkGrY4tmW6DTr0xjLJdpc3q7
+	DZaLsSrm3U+9MSgRysP2tv9k6XlXBW73jXZMDDwnYaBxEr5A2G+KUWHeyX05XA6wND4l3CntKc5
+	BgDF/Ybh/vI79+mk1tsfJBDwf7zjpwd6Chq2r1L37CoCP0DUIhylPDsYBDvf+BCQPESkQVpDT+F
+	PwP2FN15YoKJCaq++02Z/3GBjHoIm+NiOJgk9GQAZg5KE+VRCsPuIUacH9USQRqTmXbfqpnhb8b
+	NJr2lt+qCy/9ETKDr78dTdxDHtCjAFdYBE4nL38Sig5DayuOpnO0fD20moGE7lCsAQ7h/QhcBJn
+	ApESKNnyxBR+QMMMQ6x+oT0a3ymLb9YvzWUL3T7zsNPaCoHKTegYSK2nIMmiozHmw6p56iD7ToC
+	r852yqJMHdrxlfveTy2GgKkuZ+AcTwCtCTIM/y83oE227CHGiyeJo4A==
+X-Received: by 2002:a05:7300:80d6:b0:387:474a:c46c with SMTP id 5a478bee46e88-38b1834725fmr32354445eec.12.1798519263930;
+        Mon, 28 Dec 2026 20:41:03 -0800 (PST)
+Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm33102586eec.6.2026.12.28.20.41.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 20:41:03 -0800 (PST)
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+To: jikos@kernel.org,
+	bentiss@kernel.org
+Cc: linux-input@vger.kernel.org,
+	kernel@lists.opengamingcollective.org,
+	linux-usb@vger.kernel.org,
+	pgriffais@valvesoftware.com,
+	derekjohn.clark@gmail.com,
+	kenhou@kenhou.net,
+	green.koala2979@fastmail.com
+Subject: [PATCH v6 0/9] MSI Claw suspend, resume and ROM commit fixes
+Date: Mon, 28 Dec 2026 20:40:47 -0800
+Message-ID: <20261229044056.600035-1-derekjohn.clark@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,413 +101,182 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 04:02:05 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] commit: missing mandatory Signed-off-by trailer
-- [High] usb: gadget: concurrent shared dev->req mutation in ep0_write()
-  and ep0_read()
-- [High] usb: gadget: ep0_read() mishandles usb_ep_queue() -EIDRM
-  leaving ep0_complete
-- [Medium] usb: gadget: gadgetfs_setup_with_id() overwrites
-  dev->setup_id prematurely
-- [Medium] usb: gadget: dummy_hcd: dummy_queue() mutates req before
-  -EIDRM rejection
-- [Medium] usb: gadget: dummy_hcd: late ep0_last_id increment in
-  dummy_timer()
-- [Medium] usb: gadget: dummy_hcd: stop_activity() does not invalidate
-  ep0_last_id
-- [Medium] usb: gadget: delayed EP0 stalls via usb_ep_set_halt() lack
-  setup_id check
-- [Medium] usb: gadget: dummy_hcd: TOCTOU NULL deref of dum->driver in
-  dummy_queue()
-- [Low] usb: gadget: dummy_hcd: unlocked dum->ep0_last_id read in
-  dummy_timer()
---
+The Claw's configuration driver talks to the MCU over a single control
+interface with one command outstanding at a time. Suspend and resume break
+that assumption in three places:
+  - A resume that resets the device leaves the driver holding state the
+    MCU has thrown away.
+  - A reply can still be in flight when we suspend, and a store issued
+    against the suspending interface waits its full timeout before it
+    fails.
+  - An RGB write issued while suspended is dropped after the driver has
+    already stored the new value, so sysfs reports a setting the MCU
+    never received.
 
-commit 88fd189851f42547759637a84d6e9db1f0242bf4
-Author: Alan Stern <stern@rowland.harvard.edu>
+On top of that, three other issues exist:
+  - Four write paths end with SYNC_TO_ROM, which wears on the internal
+    flash for changes that only need to live in the MCU's working copy.
+  - The RGB family reads and writes its state with the wrong lock or no
+    lock at all.
+  - The RGB work item sits on the deprecated system_wq.
 
-> USB: Gadget: Fix race inherent in the Gadget API
->
-> Linux's Gadget API has a nasty race built into it: queuing a delayed
-> response to a SETUP packet can race with reception of a new SETUP
-> packet.  Graphically:
->
->         UDC driver                      Gadget driver
->         ----------                      -------------
->         SETUP packet #1 arrives
->
->         Call gadget driver's ->setup()
->                                         ->setup() callback returns
->                                             USB_GADGET_DELAYED_STATUS
->                                         ...
->                                         Driver prepares its response
->                                         ...
->         SETUP packet #2 arrives
->
->         Call gadget driver's ->setup()  Call usb_ep_queue() with response
->                                             to SETUP #1
->
-> With concurrent execution of the last two steps, there's no way to
-> guarantee that the response to SETUP #1 won't be sent to the host as if
-> it were the response to SETUP #2.
->
-> There's no way to fix this race by modifying only the UDC drivers or
-> only the gadget drivers.  Both need to be changed.
->
-> The fix shown here works as follows.  A UDC driver will assign a new ID
-> number to each SETUP packet it receives, and a gadget driver will
-> include this ID when it queues a response to the SETUP.  Then the UDC
-> driver can immediately discard responses that contain an earlier ID than
-> the most recent one (which would prevent the response in the diagram
-> above from being accepted).
->
-> The approach for implementing this involves two steps.  In the first
-> step, a new .setup_id field is added to struct usb_request and a new
-> ->setup_with_id() callback is added to struct usb_gadget_driver().
->
->         An updated UDC driver will invoke the ->setup_with_id()
->         callback if it is present in the gadget driver; otherwise it
->         will invoke ->setup() as before.
->
->         Similarly, an updated gadget driver will have a ->setup()
->         callback that merely calls the ->setup_with_id() routine with
->         an ID number of 0.
->
->         Lastly, an updated UDC driver will check the .setup_id value in
->         each request queued for ep0, and it will reject the request if
->         the gadget driver does have a ->setup_with_id() callback and the
->         ID value is out of date.
->
-> In this way we can have a mixture of updated and non-updated drivers on
-> both sides.  When all the drivers have been updated, the old ->setup()
-> callbacks can be removed and ->setup_with_id() can be renamed to
-> ->setup().
->
-> A initial implementation is shown below.  It is in fact three separate
-> patches combined together: one updating gadget.h with the new field
-> members, one updating dummy-hcd to implement the new approach, and one
-> updating gadgetfs.  The last two should be used as guidelines for
-> updating all existing UDC and gadget drivers, something an LLM ought to
-> be able to carry out fairly easily (although the composite driver is
-> likely to require human attention).
->
-> Warning: As of now, this is completely untested.  I'd like to get some
-> review comments (including Sashiko's) and see if any alterations are
-> justified before running real tests.
->
-> Alan Stern
->
-> Not-signed-off-by: Alan Stern <stern@rowland.harvard.edu>
+This series fixes the above problems in 9 patches:
 
-[Severity: High]
-This patch has a Not-signed-off-by trailer instead of the mandatory
-Signed-off-by trailer.  Before merging (once split and tested), a valid
-Signed-off-by: Alan Stern <stern@rowland.harvard.edu> trailer is required.
+Patch 1: Queue the RGB work item on system_dfl_wq
+Patch 2: Protect the RGB state with frame_lock
+Patch 3: Keep RGB state in driver memory
+Patch 4: Track queued RGB state with a dirty flag and generation
+Patch 5: Add a commit attribute for MCU settings
+Patch 6: Re-init on reset during resume
+Patch 7: Drain in-flight MCU traffic before suspend
+Patch 8: Defer RGB updates while the MCU is suspended
+Patch 9: Add sysfs entries for hid-msi
 
-> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legac=
-y/inode.c
-> index a2b4ea01cb4a7..b817dbef08e9f 100644
-> --- a/drivers/usb/gadget/legacy/inode.c
-> +++ b/drivers/usb/gadget/legacy/inode.c
+This revision was built and run on an MSI Claw 8 AI+ and on an MSI Claw
+A8 on hid for-next.
 
-[ ... ]
+This series applies to hid for-next as it stands. Kenhou Iijima's guard
+against delayed 0x06 ACKs [1] touches the same command paths and is at
+v7; it needs a small context refresh to sit on this series, which I
+raised on his thread. Ana Veto raises a uevent when the MCU changes the
+mode by itself [2], and stacks behind both. The reset-resume re-init in
+patch 6 relies on the USB core quirk merged into usb-next [3].
 
-> @@ -1037,6 +1038,7 @@ static int setup_req (struct usb_ep *ep, struct usb=
-_request *req, u16 len)
->  	req->complete =3D ep0_complete;
->  	req->length =3D len;
->  	req->zero =3D 0;
-> +	req->setup_id =3D dev->setup_id;
->  	return 0;
->  }
+This series kept returning to the same two problems across multiple
+revisions:
 
-[Severity: High]
-Can ep0_read() leave req->complete set to ep0_complete when usb_ep_queue()
-rejects a superseded request with -EIDRM, causing an invalid kfree() on a
-later in-kernel USB_REQ_GET_DESCRIPTOR?
+1. An RGB write that raced suspend, a reset, or a commit could be
+accepted and then never reach the MCU, so sysfs reported a setting the
+device never got.
+2. A ROM commit could fire while an RGB update was in flight and write
+half-updated state to flash.
 
-When ep0_read() handles a 0-length OUT acknowledgement, setup_req() sets
-req->complete =3D ep0_complete and req->setup_id =3D dev->setup_id before
-ep0_read() drops dev->lock for usb_ep_queue().  If a new SETUP arrives
-first, dummy_queue() returns -EIDRM without running req->complete, and
-unlike ep0_write(), ep0_read() does not call clean_req() on failure.
+Each earlier revision fixed one surface and left the other open. This
+revision fixes both, but accepts some best-effort limitations:
+  - A failed RGB write is retried a bounded number of times and then
+    given up on, so a stalled MCU cannot spin forever.
+  - Commit returns -EAGAIN while such a write is still pending, and
+    again if a store lands while the flash copy is in flight.
+  - A commit waits for an RGB update in flight so flash never sees a
+    half composed frame.
+  - Fully serializing RGB state is not possible due to the lock order
+    required by the LED core.
 
-On a subsequent in-kernel USB_REQ_GET_DESCRIPTOR, gadgetfs_setup_with_id()
-sets req->buf to dev->dev or dev->config without resetting req->complete.
-When that transfer completes, ep0_complete() calls clean_req() ->
-kfree(req->buf), freeing an interior pointer into dev->buf (dev->dev) or
-prematurely freeing dev->buf (dev->config, double-freed in dev_release()).
+LLM Disclosure: I used a local LLM agent for this series. It worked
+interactively from my instructions. I used it to discover and validate
+the bugs, to brainstorm options for resolving them, and to fold the
+review findings against the previous version into these commits.
 
-On that same error path, ep0_read() also unconditionally sets dev->state to
-STATE_DEV_CONNECTED (potentially clobbering STATE_DEV_UNBOUND or
-STATE_DEV_UNCONNECTED), calls usb_gadget_vbus_draw(), and leaves
-dev->setup_abort set so the next ep0_read() returns a second -EIDRM.
+[1] https://lore.kernel.org/linux-input/20261219155933.21417-1-kenhou@kenhou.net/
+[2] https://lore.kernel.org/linux-input/20261219230347.56003-1-green.koala2979@fastmail.com/
+[3] https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git/commit/?h=usb-next&id=ba41ab8822cfdd9a9ee1c4e5772a7c4ea5cfc4bd
 
-[ ... ]
+---
+v6:
+ - Queue the RGB work item on system_dfl_wq instead of system_unbound_wq.
+ - Read RGB state under frame_lock in the worker and the publish path.
+ - Clamp RGB speed and brightness to their min/max ranges on MCU read.
+ - Stamp each RGB submission with a frame generation so an old submission
+   cannot clear a newer one.
+ - Clear stale dirty flag under frame_lock, when no newer write has landed.
+ - Re-read MCU state after a timed-out profile read so commit report is live.
+ - Writing the reset attribute now re-reads the MCU.
+ - Button and rumble reads and writes return -EAGAIN while re-reads run.
+ - Refuse a mode switch when a reset lands while the new mode is being sent.
+ - Emit interface uevents on state changes instead of on every retry.
+ - Check and increment resync under frame_lock.
+ - Clear the resync flag only when no new reset bumped its generation.
+ - Drop the redundant re-init log line and the dead is_reset local.
+ - Report -EBUSY for profile reads interrupted by suspend.
+ - When an RGB write races suspend, queue and wait for resume. Override if
+   a new state is written before resume completes.
+ - Prevent a suspended MCU from re-arming profile re-read from RGB queue.
+ - Correct the ABI entries so only RGB writes are described as queued.
+v5: https://lore.kernel.org/linux-input/cover.1797555152.git.derekjohn.clark@gmail.com/
+ - Hold resync flag under mode_lock and frame_lock, re-checked every store.
+ - Return -EAGAIN during resync commit so flash never sees stale profile.
+ - Stop a resync from overwriting an RGB value the user queued.
+ - Hold a pending update off an MCU that is resetting.
+ - Reload the stored flash profile on reset, not factory defaults.
+ - Restore the effect and enabled defaults only when no update is pending.
+ - Clear the resync flag only after the LED class is published.
+ - Serialize a failed RGB read against the reply under cmd_lock.
+ - Fresh retry budget on a new store and on resume, no burn on suspend.
+ - Clear the dirty flag on give-up so commit stops failing for good.
+ - Ignore a brightness store while the LED class is unregistering.
+ - Re-arm setup and send a uevent when the commit attribute lands late.
+ - Drop an orphan label reported by the kernel test robot at W=1.
+ - Correct ABI entries.
+v4: https://lore.kernel.org/all/20261215181251.742256-1-derekjohn.clark@gmail.com/
+ - The USB reset-resume quirk was merged into usb-next [3], so it is
+   dropped from this series.
+ - An RGB write now sets a pending flag and a generation counter when the
+   value is stored, so a write that races suspend, a reset, or a commit is
+   replayed instead of lost, and a commit that races a queued update is
+   refused.
+ - The commit attribute now lands before the suspend deferral, so the
+   pending check exists from the moment the attribute does.
+ - A failed RGB write is retried a bounded number of times and then given
+   up on instead of spinning or being dropped.
+ - All reads of the suspend flag are marked, and the ABI entries now match
+   the errors the driver actually returns.
+v3: https://lore.kernel.org/all/20261211030844.1379480-1-derekjohn.clark@gmail.com/
+ - Disable the RGB work item when draining it in claw_remove, so an in-
+   flight LED core callback cannot re-arm the timer after the drain.
+ - Clamp the brightness the LED core hands to the driver, and add the Fixes
+   tag the brightness change was missing.
+ - Refuse RGB stores with -EAGAIN during a resync, clear the pending
+   profile flag when an RGB read fails, publish the re-synced profile to
+   the LED class, and keep a pending user value for rgb_enabled.
+ - Sample the RGB generation before frames are composed, set the pending
+   flag in the same lock section as the counter, and stop replay paths from
+   forcing an extra write pass.
+ - Emit the change uevent once a re-sync finishes instead of on every
+   retry, and do not burn a retry when suspend closes the gate.
+ - Drain cfg_resume before the suspend gate closes so an in-flight resume
+   cannot reopen it.
+ - Correct the ABI entries: -EINVAL instead of unsupported on reads,
+ - EAGAIN on writes only, true or false values for reset and commit, the
+   (not set) read sentinel, the full button mapping value list, and the
+   errors and cached reads of the RGB attributes.
+v2: https://lore.kernel.org/all/cover.1796595081.git.derekjohn.clark@gmail.com/
+ - Rename apply to commit.
+ - Keep the requested RGB state in driver memory instead of reading it back
+   from the LED class.
+ - Drop the brightness_set_blocking change.
+ - Retry a failed resync three times and refuse mode writes while one is
+   running.
+ - Serialize the RGB read against writes under rom_mutex.
+ - Restore rgb_enabled after a reset.
+ - Close the suspend gate before the work items are cancelled.
+ - Track pending RGB updates with a generation counter and refuse a commit
+   while one is queued.
+ - Return -EAGAIN from the commit file and the two mode attributes when the
+   MCU cannot take the write.
+ - Document every attribute the driver exposes and add an F: line to
+   MAINTAINERS.
+v1: https://lore.kernel.org/all/20261204001846.3801336-1-derekjohn.clark@gmail.com/
 
-> @@ -1484,6 +1486,7 @@ gadgetfs_setup (struct usb_gadget *gadget, const st=
-ruct usb_ctrlrequest *ctrl)
->  	}
-> =20
->  	spin_lock (&dev->lock);
-> +	dev->setup_id =3D id;
->  	dev->setup_abort =3D 0;
->  	if (dev->state =3D=3D STATE_DEV_UNCONNECTED) {
->  		if (gadget_is_dualspeed(gadget)
+Derek J. Clark (9):
+  HID: hid-msi: Queue the RGB work item on system_dfl_wq
+  HID: hid-msi: Protect the RGB state with frame_lock
+  HID: hid-msi: Keep RGB state in driver memory
+  HID: hid-msi: Track queued RGB state with a dirty flag and sequence
+    counter
+  HID: hid-msi: Add a commit attribute for MCU settings
+  HID: hid-msi: Re-init on reset during resume
+  HID: hid-msi: Drain in-flight MCU traffic before suspend
+  HID: hid-msi: Defer RGB updates while the MCU is suspended
+  Docs/ABI: Add sysfs entries for hid-msi
 
-[Severity: Medium]
-Can overwriting dev->setup_id unconditionally here defeat stale-response
-rejection when an in-kernel SETUP arrives while a delegated SETUP is pendin=
-g?
+ .../ABI/testing/sysfs-driver-hid-msi          | 303 +++++++
+ MAINTAINERS                                   |   1 +
+ drivers/hid/hid-msi.c                         | 773 +++++++++++++++---
+ 3 files changed, 942 insertions(+), 135 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-hid-msi
 
-If SETUP #1 (id 1) is delegated into dev->event[] while dev->state is still
-STATE_DEV_CONNECTED, and the host then sends an in-kernel request such as
-USB_REQ_GET_DESCRIPTOR (id 2), dev->setup_id is overwritten with 2 while
-SETUP #1 stays queued.  When userspace later reads SETUP #1 and replies,
-setup_req() tags req->setup_id with 2, so dummy_queue() accepts it.
+-- 
+2.56.1
 
-Similarly, if userspace already read SETUP #1 (dev->state =3D=3D STATE_DEV_=
-SETUP),
-ep0_poll() clears dev->setup_abort without leaving STATE_DEV_SETUP, letting
-a subsequent ep0_write() or ep0_read() submit SETUP #1's response with
-SETUP #2's id.
-
-In-kernel responses should use the local id parameter directly, while
-delegated GADGETFS_SETUP events should carry their own setup_id (or be
-invalidated when superseded).
-
-[ ... ]
-
-> @@ -1664,6 +1667,7 @@ gadgetfs_setup (struct usb_gadget *gadget, const st=
-ruct usb_ctrlrequest *ctrl)
->  	if (value >=3D 0 && dev->state !=3D STATE_DEV_SETUP) {
->  		req->length =3D value;
->  		req->zero =3D value < w_length;
-> +		req->setup_id =3D dev->setup_id;
-> =20
->  		++dev->udc_usage;
->  		spin_unlock (&dev->lock);
-
-[Severity: High]
-Because gadgetfs shares a single dev->req across ep0_write(), ep0_read(),
-and gadgetfs_setup_with_id(), can a concurrent SETUP #2 overwrite
-dev->req->buf and dev->req->setup_id while ep0_write() has dropped dev->loc=
-k?
-
-CPU0 (ep0_write)                  CPU1 (gadgetfs_setup_with_id)
-spin_lock_irq(&dev->lock)
-setup_req(..., dev->req, len)
-  dev->req->setup_id =3D 1
-dev->state =3D STATE_DEV_CONNECTED
-spin_unlock_irq(&dev->lock)
-                                  spin_lock(&dev->lock)
-                                  dev->setup_id =3D 2
-                                  req->buf =3D dev->dev  (18 bytes)
-                                  req->setup_id =3D 2
-                                  spin_unlock(&dev->lock)
-                                  usb_ep_queue(ep0, dev->req, ...)
-copy_from_user(dev->req->buf,
-               buf, len)          <-- slab out-of-bounds write
-usb_ep_queue(ep0, dev->req, ...)  <-- submits with setup_id =3D=3D 2
-
-In this window, dev->req->setup_id is overwritten with 2 so dummy_queue()
-does not reject the stale submission, copy_from_user() can write up to
-RBUF_SIZE bytes into the 18-byte dev->dev tail of dev->buf, and clean_req()
-on completion or error calls kfree() on dev->dev (invalid interior pointer)
-or dev->config (use-after-free and double free in dev_release()).
-
-The same shared dev->req overwrite and double-queue race occurs in
-ep0_read() if a delegated OUT-with-data SETUP #2 arrives while dev->lock is
-dropped before usb_ep_queue().
-
-[ ... ]
-
-> diff --git a/drivers/usb/gadget/udc/dummy_hcd.c b/drivers/usb/gadget/udc/=
-dummy_hcd.c
-> index bbfbd287b8a06..07811cc192d08 100644
-> --- a/drivers/usb/gadget/udc/dummy_hcd.c
-> +++ b/drivers/usb/gadget/udc/dummy_hcd.c
-> @@ -297,6 +297,7 @@ struct dummy {
->  	struct dummy_ep			ep[DUMMY_ENDPOINTS];
->  	int				address;
->  	int				callback_usage;
-> +	unsigned int			ep0_last_id;
->  	struct usb_gadget		gadget;
->  	struct usb_gadget_driver	*driver;
->  	struct dummy_request		fifo_req;
-
-[Severity: Medium]
-Should stop_activity() also increment dum->ep0_last_id so delayed ep0
-responses from before a bus reset, disconnect, or UDC stop are rejected?
-
-After a bus reset completes and dummy_hub_control() sets
-USB_PORT_STAT_ENABLE, is_enabled(dum_hcd) is true while dum->ep0_last_id
-still matches the pre-reset SETUP packet, so a late pre-reset response
-submitted before the first post-reset SETUP is accepted onto
-dum->ep[0].queue.  A concurrent dummy_queue() that passed the unlocked
-is_enabled() check before stop_activity() can likewise enqueue a stale
-request onto ep0 after stop_activity() drops dum->lock.
-
-[ ... ]
-
-> @@ -774,6 +775,13 @@ static int dummy_queue(struct usb_ep *_ep, struct us=
-b_request *_req,
->  	_req->actual =3D 0;
->  	spin_lock_irqsave(&dum->lock, flags);
-> =20
-> +	/* Reject submissions for a superseded control transfer */
-> +	if (ep =3D=3D &dum->ep[0] && dum->driver->setup_with_id &&
-> +			_req->setup_id !=3D dum->ep0_last_id) {
-> +		spin_unlock_irqrestore(&dum->lock, flags);
-> +		return -EIDRM;
-> +	}
-> +
->  	/* implement an emulated single-request FIFO */
->  	if (ep->desc && (ep->desc->bEndpointAddress & USB_DIR_IN) &&
->  			!dum->fifo_req_busy &&
-
-[Severity: Medium]
-Can dum->driver->setup_with_id cause a NULL pointer dereference if
-dummy_udc_stop() clears dum->driver after the unlocked check earlier in
-dummy_queue()?
-
-CPU0 (dummy_queue)                CPU1 (soft_connect_store)
-if (!dum->driver || ...)          usb_gadget_udc_stop_locked()
-                                    dummy_udc_stop()
-                                      spin_lock_irq(&dum->lock)
-                                      dum->driver =3D NULL
-                                      spin_unlock_irq(&dum->lock)
-spin_lock_irqsave(&dum->lock, ...)
-dum->driver->setup_with_id        <-- NULL pointer dereference
-
-Writing "disconnect" to sysfs soft_connect invokes dummy_udc_stop() while
-the gadget driver is still bound and able to call usb_ep_queue() (for
-example from gadgetfs ep0_write()).  Checking !dum->driver ||
-!is_enabled(dum_hcd) under dum->lock closes this race.
-
-[Severity: Medium]
-Should _req->status =3D -EINPROGRESS and _req->actual =3D 0 be set after the
--EIDRM check under dum->lock?
-
-Right now dummy_queue() overwrites both fields before rejecting a superseded
-request, leaving an unqueued request whose completion callback will never
-run marked -EINPROGRESS (and clobbering unread _req->actual if a gadget
-driver shares a single ep0 usb_request).
-
-[ ... ]
-
-> @@ -1962,6 +1970,7 @@ static enum hrtimer_restart dummy_timer(struct hrti=
-mer *t)
->  				ep->already_seen =3D 0;
->  				goto restart;
->  			}
-> +			++dum->ep0_last_id;
-> =20
->  			/* gadget driver never sees set_address or operations
->  			 * on standard feature flags.  some hardware doesn't
-
-[Severity: Medium]
-Is incrementing dum->ep0_last_id after the stale-request drain loop too
-late?
-
-CPU0 (dummy_timer)                CPU1
-list_for_each_entry(req, ...)
-  dummy_giveback()
-    spin_unlock(&dum->lock)
-                                  dummy_queue(ep0, old_req)
-                                    _req->setup_id =3D=3D dum->ep0_last_id
-                                    list_add_tail(...) <-- stale req queued
-    spin_lock(&dum->lock)
-  goto restart
-
-Because dummy_giveback() drops dum->lock before ++dum->ep0_last_id runs, a
-concurrent or re-entrant dummy_queue() with the superseded setup_id is
-accepted instead of failing with -EIDRM.  In addition, if the new control
-URB is unlinked during that unlock window, goto restart jumps to return_urb
-and clears ep->setup_stage without ever incrementing dum->ep0_last_id.
-
-Incrementing dum->ep0_last_id when ep->setup_stage =3D 1 is set for the new
-control URB under dum->lock avoids both problems.
-
-[ ... ]
-
-> @@ -1980,8 +1989,14 @@ static enum hrtimer_restart dummy_timer(struct hrt=
-imer *t)
->  			if (value > 0) {
->  				++dum->callback_usage;
->  				spin_unlock(&dum->lock);
-> -				value =3D dum->driver->setup(&dum->gadget,
-> -						&setup);
-> +				if (dum->driver->setup_with_id)
-> +					value =3D dum->driver->setup_with_id(
-> +							&dum->gadget,
-> +							&setup,
-> +							dum->ep0_last_id);
-> +				else
-> +					value =3D dum->driver->setup(&dum->gadget,
-> +							&setup);
->  				spin_lock(&dum->lock);
->  				--dum->callback_usage;
-
-[Severity: Low]
-Can reading dum->ep0_last_id after spin_unlock(&dum->lock) race with a
-concurrent increment from the sibling HCD's hrtimer when is_super_speed=3D1?
-
-Because find_endpoint() checks is_active() on the HCD matching
-dum->gadget.speed rather than the calling dum_hcd, both hs_hcd->timer and
-ss_hcd->timer can enter the ep0 setup path concurrently during a speed
-switch, causing a data race on dum->ep0_last_id and passing the newer id to
-setup_with_id().  Saving dum->ep0_last_id into a local variable before
-unlocking avoids this.
-
-> diff --git a/include/linux/usb/gadget.h b/include/linux/usb/gadget.h
-> index 8285b19a25e02..dfa0cd064d12c 100644
-> --- a/include/linux/usb/gadget.h
-> +++ b/include/linux/usb/gadget.h
-
-[ ... ]
-
-> @@ -771,6 +781,9 @@ struct usb_gadget_driver {
->  	void			(*unbind)(struct usb_gadget *);
->  	int			(*setup)(struct usb_gadget *,
->  					const struct usb_ctrlrequest *);
-> +	int			(*setup_with_id)(struct usb_gadget *,
-> +					const struct usb_ctrlrequest *,
-> +					unsigned int id);
->  	void			(*disconnect)(struct usb_gadget *);
->  	void			(*suspend)(struct usb_gadget *);
->  	void			(*resume)(struct usb_gadget *);
-
-[Severity: Medium]
-Does this API still leave deferred ep0 protocol stalls via
-usb_ep_set_halt(ep0) vulnerable to the same superseded-SETUP race?
-
-Deferred-setup drivers such as gadgetfs complete a control request either by
-queueing a usb_request or by calling usb_ep_set_halt(ep0) (in ep0_read() and
-ep0_write()).  Since usb_ep_set_halt() carries no setup_id, a delayed stall
-for SETUP #1 can halt SETUP #2:
-
-CPU0 (ep0_read / ep0_write)       CPU1 (dummy_timer)
-spin_lock_irq(&dev->lock)
-                                  ++dum->ep0_last_id  (now 2)
-                                  ep->setup_stage =3D 0; ep->halted =3D 0
-                                  spin_unlock(&dum->lock)
-                                  gadgetfs_setup_with_id(..., 2)
-                                    spin_lock(&dev->lock)  (waits)
-usb_ep_set_halt(ep0)
-  dum->ep[0].halted =3D 1
-spin_unlock_irq(&dev->lock)
-                                    ... returns >=3D 0
-                                  if (ep->halted && !ep->setup_stage)
-                                    status =3D -EPIPE  <-- stalls SETUP #2
-
-To close the race for stalls before rolling this interface out to all UDC
-and gadget drivers, deferred ep0 stalls would also need to carry and
-validate setup_id.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/c7390760-1bf9-4592-=
-8f56-9ca1a6608c46@rowland.harvard.edu?part=3D1
