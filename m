@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798515761;
-	b=LlJ4repZmVZ2oxsXf6VEEH/t6daCPRuoLyOLhIyvAFOGYBKGZ1QXN9w5aUQv0AxDRBZu
-	 CQU702gaVERw6JRddICgAVBUvtJ671I3vunSfEvoe9/0G0lm2pgkfwOCSAI800X3n8NB0
-	 FMdpo9qhy64t2czUQ7/tPQv288u/t41oU8fudQQECOh+1QYTnK6bnZ4Kx6rjGSjrjIlJg
-	 YxYBiNWLV5D3ZzpGjubFcm9x/3ULQHOiTzzetQvTa16PSrRZwwur6+eanYFB9QmhD5sjc
-	 RZtQcxdWc6/QbJEfBELFyZT+ANZaoWyiT1IzQrZjM84OlOi+ns1LMNm5ML33mqCvymw==
+	t=1798515967;
+	b=zQTA8G85YYmGI8sHV+rP+oHvXVCCfkp0OW8H74ENqDLanK8Xzu16k6VuSYaI6KdjusP3
+	 kspKvdXS5mIe9pfEKjIoYtS9W062RyDLGdxUpq6SoaXisW6XtmnVrZ06nNy5NUmG7xxfk
+	 ZxDgQfQG2B5aKygpW8Zp61pxnZ6Nrq8If1ZRnLdGOpZ48s15tkP6IuxL8UwSLqfTHBz5E
+	 YdPcTqBZJDmWjhsDYWu0jb2jYI91dXoGJjMJ5Ysp+yokFtlW0F5AUPkdTMIY+CoMictIZ
+	 7UaRblB3NgCym+ERujKEv3UqF+20X8beB0D/OGBT6AwjxTXT332BglweUCMSnRyb6jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798515761;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=pRcaSjr4agexch7d0gwFrqXBPYLSxan0FAigVrgo75I=;
-	b=zWVLcP34F35KYeEBAFYsFHITLmzA+SLhQHEqyTqVCgrA6WppiFpAPR/agIn5Rh4ewl+f
-	 oJp0rFQvPO9xEJ9CxcyZ7+77Aum53UvJzTL6jGF0RIDhBU7LM907Z8xLilMqjBBHOeY6C
-	 tep2Hv9KrZ36hayVvox02m6OF0pL93yxoGtOkuBXSnFb7bWuLPZTqfLRMrLINk05r7GsE
-	 Jxz6wkGhu9iIN2MYGLVEsnTkFu+DQUOsxDkhuxOn7NXPYSzWXufrhwF1Dt1uyr39Mb8uB
-	 ztiv7BEWyg/gn82+IE160on2Ary6TU+c/lJD+yyisn1rIG0tL3rO1lZNjejQasSEE7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798515967;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iJsgYpAGS85oyft+/r33Tc9svRXw1aVzxd6I10RbQCM=;
+	b=tHnwbmpY6UvWRg7t8ANNlh51HyEifci22FlHZjW/hGBaSn9bo1Rh1Z9CsZmC5eUoMtKg
+	 T/tX/Exsc8IRZWr1sq35rAdUhH8cKgkxwEYknO7pmKD2/i3ejUip9WZFcRx1xzqqqxAOw
+	 0dpj6kp1DkyHWs2FNG3MPlFcbqVuk2ZVdkys+GPwTWC0I4pmcxfMtl0p2OHAqVd4o86Z7
+	 eUU6LUl9lgDTpZ0+BYTNbf9B1J6By9IEoz+fp6l0dmlITuwGe2DqGuITzBOK/FdE6lA2v
+	 1AT3KceMxbLEtNwqI9AMxlP8ybltDADEORfO+w6BWrPpoeC7hhDUH19WRWqXJzM0pgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=cgWp1+MT;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjV8nKOq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9502A606A335
-	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 03:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9502A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5BF606A31F;
+	Tue, 29 Dec 2026 03:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=cgWp1+MT
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-56081eabcefso49118891cf.0
-        for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 19:42:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798515759; x=1799120559; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pRcaSjr4agexch7d0gwFrqXBPYLSxan0FAigVrgo75I=;
-        b=cgWp1+MTTtY/EzX2+EibMwuEjxC2jHlNxlzA9M7e3OVlLOCUlEdVCeHSTdGuU+heOq
-         i02xHQaKblg+sXbZKO2f5gkyTu7ok6pjT+4cq2hu8a36A+iUyWHf6iCR2jkQuRiDXaFZ
-         mW5TSM7z70mzvoFwDQlcxtc4zQSPmNOtMUYDZj4XepAKdyeYe6xwnRZnVpffgLJm5k+/
-         AeHsBnrTAf/xJK085Tu/sI4OKx0r8xoupP7yp8LvstlJxK/TEjfmkltC0fJvXMRazqBp
-         ay4K4ea84PlWSL8Rv4smBJw2XvVS9PWL8VAB41OtL0E/xEtVuM6bOfCpaweLKyROiZOz
-         chZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798515759; x=1799120559;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pRcaSjr4agexch7d0gwFrqXBPYLSxan0FAigVrgo75I=;
-        b=blOSWJjuutG9l6Jf7itmXqoE/U7OxLg36Njosbtt1R8Ei7DnyHY0gHib3V4FnNJ94V
-         UMqGOdN2yv1R7NgP32Qerq9jwI/DmKgw0/juoPhPomTZ+pIzXgiZPf26euj3COYZMICV
-         k2Vr4EubN7I487kRspBgVZ5gtbi44tSF8mE8M/F0kIgYjbTg9KP3seDlcoHAF1CCT59X
-         lmq6Ax7Zr0dm41HgMkxVzNAIZm01Bz3nsxFt1I3CawPGqJCcH8JOUpbeuiLp2ULy471W
-         X3WZEAciGpTln9N1OZJvQawRV04q6rhH93Uk7Cn27+84gJEpPfGwjnRnGSSXeXzFS+6O
-         MrIg==
-X-Forwarded-Encrypted: i=1; AL+hErEqkU98+hGt1T+RDlFoN+KfpGpY3IrygiqZq0NP2gMXyKE5V515KqZvF3N2LOha3A6C+Ykz7/8cf+o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXFbJBfUfgaAHlARCKTW8notaJ4dNNfUdcAi6/ips2r5oLbHaZ
-	pF0iL+Coqif6qle/WAx9RZFdsiMok96EPaMHKdz/n/wWny/KoLRTUYfiEOd9AiwnFA==
-X-Gm-Gg: AZFdTZcl+uJCWNrqCwwTvoI5dY9ZJlkqMmPtbXtmC8gR8AEJCCv13hIfuP08FRk06pm
-	4JMv+A8dZ+8ULGpoeE/bW4ltJx4R+KmZJ/wUIDYYnTUQ2pZzluqFl62kHN/3wiTPZrr90FB33Nt
-	rmmHYU4EKPRhVlbp1AkGJ3KBWHVB9R8wDGJlFCCRc3LHrynAbYn4awCtoQe4n0R38C4GdhuiwQt
-	9SYLUihR0/U+pBphGeb3oTmXgR4C9PDwCxAWRyfaTRe1hWpmZ43HZyugpEFPpL4fc2f8arAwWgc
-	2oApdcnAQWLTGd0pmTgZcGu8hjyknZ/73YQv/6tqIzIYKgTKVWQk78YEtbGx/6hkf8UZWWkwKzZ
-	jlTp7/f5EH4fbKHkxWp5ckD2/Rmu49ZMf0rDU9mcsFke5pp1PrY4wuRsQ4R/MFhwYKJdCMCSodM
-	U8+/YogB34tF2LCU48PB0/rU+OsQx8HBAhauYFniYoF0QPPk8vMxweMB47fCbtjl0pYvQ/22Nu4
-	MUJY8eOa97lDbnjQbYSlJE2j6ER2tYfPPHJ8bljWYKUR6n9JJfpHPKib74p5zu2/Gedla9RHYmi
-	nM9xomwsnXal49db2LW8yUHTaoqbqiaDMu63+y4e+XOcebQs/Zc=
-X-Received: by 2002:ac8:5f51:0:b0:560:7951:384d with SMTP id d75a77b69052e-5608f478454mr356669341cf.33.1798515759411;
-        Mon, 28 Dec 2026 19:42:39 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm243056861cf.2.2026.12.28.19.42.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 19:42:38 -0800 (PST)
-Date: Mon, 28 Dec 2026 22:42:36 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v13 0/5] usb: gadget: gadgetfs: fix ep0 request lifetime
- and control races
-Message-ID: <0ce843b4-5fba-4656-a481-8a6e0e26afc3@rowland.harvard.edu>
-References: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjV8nKOq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA851F000D9;
+	Tue, 29 Dec 2026 03:46:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798515967;
+	bh=iJsgYpAGS85oyft+/r33Tc9svRXw1aVzxd6I10RbQCM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SjV8nKOqOZZ8R45Me7AB6+LMFXwh4eEwkVjWx3oRJA9PokybIPOSelRBq6GGzRHMM
+	 fkCU+pr42i/V9TIaQCA0RJvyzkQxBEjr2Jdunga6kJlM6Ei7V2MdViliydCElWFZcY
+	 US4kQa6IPCjFRJ8MFTEBayXjJqouNYK47NuwFg6EcaT7HPhMeajzi4znHue5JWxZXV
+	 SFaTuFa/JDcodDvHgqGQ5EtoHnoVcQuZEqA25+FO6y/j6lo6inhxS+KItxsGIvAe++
+	 cvhH9Q6Xnhc6xuSa2v5DPAi6jl8Gi8oruFI8mm27bzIaXmT8wnwao4by3vSuMzqpBe
+	 fpEGKJ+ni2hnw==
+Message-ID: <sashiko-outbox-291133@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v19 3/3] usb: roles: add USB High Speed connector
+ multiplexer driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261229032908.1239380-4-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261229032908.1239380-4-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,62 +61,235 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
+Date: Tue, 29 Dec 2026 03:46:06 +0000
 
-On Mon, Dec 28, 2026 at 08:32:53PM +0900, Jing Lin via B4 Relay wrote:
-> This series fixes the ep0 request lifetime on unbind, setup_abort state
-> races, lost completed control-OUT transfers and control-IN copy races,
-> event counter underflow, and the const cast in gadgetfs_setup().
-> 
-> 1/5 tracks active ep0 requests with separate dev->req (data stages) and
->     dev->status_req (0-length transfers), removes dynamic ep0 request
->     buffer allocation and clean_req(), unlocks dev->lock around
->     usb_ep_set_halt() (guarding UDCs without ep0 set_halt), protects
->     dev->gadget_registered under dev->lock, and dequeues and waits (with
->     a 1-second timeout) before freeing ep0 requests in gadgetfs_unbind().
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] usb: roles: cached ctrl_role in usb_hs_mux_probe() drops role
+  updates
+- [High] usb: roles: usb_hs_mux_set_role() switches mux before
+  controller teardown
+- [Medium] usb: roles: usb_hs_mux_rollback() restores disconnected port
+  role and seq
+- [Medium] usb: roles: failed rollback mux select blocks USB_ROLE_NONE
+  in usb_hs_mux
+- [Medium] usb: roles: usb_hs_mux_probe() registers switches before mux
+  selection
+- [Low] usb: roles: name[64] truncates port suffix in usb_hs_mux_probe()
+--
 
-This patch is getting more and more complicated.  Not to mention that 
-it's ridiculous to track 0-length ep0 requests specially just because 
-some UDC drivers are deficient.
+commit fbe958beea00863b25761c0975d9d74e33407e46
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-I think this entire series should be put on hold for the time being, and 
-you should devote your efforts to fixing the following problems in the 
-UDC drivers and the gadget core.
+usb: roles: add USB High Speed connector multiplexer driver
 
-First, all UDC drivers should call the completion handlers for all ep0 
-requests, with no exceptions.  Without this guarantee, it is completely 
-impossible for gadget drivers to obey the restriction in the kerneldoc 
-for usb_ep_free_request() that the request must not be queued.  (If the 
-requests's length is 0 then it's not really necessary for the request to 
-be complete when the completion handler runs, so long as the UDC driver 
-won't try to access the request structure any more -- but it would be 
-nice to wait until the transfer is complete.)
+This commit adds a driver for a two-port USB High Speed data-line
+multiplexer that exposes a USB role switch per connector and forwards
+the winning connector's role to the controller's role switch.
 
-Another thing is that some UDC drivers may not implement the 
-->set_halt() callback.  This is also unacceptable; all gadgets must be 
-able to halt endpoints (ep0 at least). That's a requirement of the USB 
-spec.
+> diff --git a/drivers/usb/roles/usb-hs-mux.c b/drivers/usb/roles/usb-hs-mu=
+x.c
+> new file mode 100644
+> index 0000000000000..0cfe6fe301dc3
+> --- /dev/null
+> +++ b/drivers/usb/roles/usb-hs-mux.c
 
-One more thing: all UDC drivers should allow ep0 requests to be 
-cancelled.  This may be less feasible than the other changes, so I would 
-not give it as high a priority as them.
+[ ... ]
 
-Finally, we need to fix the race in the gadget API between queuing a 
-delayed response to a SETUP packet and the SETUP being superseded by a 
-newer one.  I have worked up an initial approach for how to do this, 
-with implementations for dummy_hcd.c and inode.c.  Ultimately this 
-approach will have to be implemented in every UDC driver and every 
-gadget and function driver.  To a large extent this should be doable by 
-an LLM, although the composite driver will prove more difficult -- it 
-has many of the same races as gadgetfs and some others of its own, since 
-it doesn't protect all of its key activities with a lock.
+> +static void usb_hs_mux_rollback(struct usb_hs_mux *mux,
+> +				struct usb_hs_mux_port *port,
+> +				enum usb_role old_role, u64 old_seq,
+> +				int old_desired, int old_active)
+> +{
+> +	unsigned long flags;
+> +
+> +	if (mux->active_port !=3D old_active) {
+> +		if (mux->active_port >=3D 0)
+> +			mux_control_deselect(mux->mux);
+> +		mux->active_port =3D -1;
+> +		if (old_active >=3D 0 &&
+> +		    !mux_control_select(mux->mux,
+> +					mux->ports[old_active].state))
+> +			mux->active_port =3D old_active;
+> +	}
 
-I will post the new approach in a separate email message (starting a new 
-thread).
+[Severity: Medium]
+Can a failed rollback mux_control_select() leave mux->active_port at -1
+and block later USB_ROLE_NONE teardowns?
 
-Once all these changes are in place, the patches in your series should 
-become much simpler.
+If a fatal signal is pending (causing down_killable() in
+mux_control_select_delay() to return -EINTR) or the mux bus is failing,
+both the initial select and the rollback select fail.  That silently
+leaves mux->active_port at -1 while restoring port->role and leaving
+mux->ctrl_role active.
 
-Alan Stern
+On a later USB_ROLE_NONE call for the active port, selected !=3D -1 still
+enters the mux_control_select() path in usb_hs_mux_set_role() and aborts
+before turning off mux->ctrl_sw.  A role update on the idle peer port
+also fails if re-selecting the active port fails.
+
+> +
+> +	spin_lock_irqsave(&mux->state_lock, flags);
+> +	port->role =3D old_role;
+> +	port->seq =3D old_seq;
+> +	mux->desired_port =3D old_desired;
+> +	spin_unlock_irqrestore(&mux->state_lock, flags);
+> +}
+
+[Severity: Medium]
+Should usb_hs_mux_rollback() restore port->role and port->seq when the
+caller is reporting USB_ROLE_NONE?
+
+If connector 0 disconnects while connector 1 is waiting, and either
+mux_control_select() or usb_role_switch_set_role() fails during the
+handoff, rolling back restores connector 0's old active role and earliest
+sequence number.
+
+Connector drivers such as usb_conn_detect_cable() and tcpm_reset_port()
+treat USB_ROLE_NONE as a one-shot disconnect and do not retry on error.
+Connector 0 then stays stuck as a phantom active port in
+usb_hs_mux_pick(), starving connector 1 until connector 0 is plugged and
+unplugged again.
+
+[ ... ]
+
+> +	/* Move the data path before the role so a new role sees its connector.=
+ */
+> +	old_active =3D mux->active_port;
+> +	if (selected !=3D mux->active_port) {
+> +		if (mux->active_port >=3D 0)
+> +			mux_control_deselect(mux->mux);
+> +		mux->active_port =3D -1;
+> +
+> +		ret =3D mux_control_select(mux->mux, mux->ports[selected].state);
+> +		if (ret) {
+> +			dev_err_ratelimited(mux->dev,
+> +					    "failed to select connector %d: %d\n",
+> +					    selected, ret);
+> +			usb_hs_mux_rollback(mux, port, old_role, old_seq,
+> +					    old_desired, old_active);
+> +			mutex_unlock(&mux->lock);
+> +			return ret;
+> +		}
+> +		mux->active_port =3D selected;
+> +	}
+> +
+> +	/* A same-role move only flips the mux, not the controller. */
+> +	if (selected_role !=3D mux->ctrl_role) {
+> +		ret =3D usb_role_switch_set_role(mux->ctrl_sw, selected_role);
+
+[Severity: High]
+Does switching the mux before tearing down the controller bridge a live
+controller onto the other connector?
+
+When the active connector disconnects and the other is waiting in the
+opposite role, mux_control_select() routes D+/D- to the peer before
+mux->ctrl_sw is notified.  Controllers such as dwc3 queue mode changes
+asynchronously with a 100 ms soft-reset delay, leaving a live host or
+gadget bridged onto the peer connector in the wrong role.
+
+On a same-role handoff, skipping usb_role_switch_set_role() altogether
+means UDC drivers like dwc2 and dwc3-qcom never see USB_ROLE_NONE to
+drop VBUS override or assert soft-disconnect, hot-switching the first
+host's gadget session onto the second host.  In host mode with a default
+MUX_IDLE_AS_IS gpio-mux, the lines flip without an SE0 disconnect period.
+
+When switching away from an active connector, transitioning mux->ctrl_sw
+to USB_ROLE_NONE first before flipping the mux and applying the new role
+avoids both problems.
+
+[ ... ]
+
+> +	/* Match the role the controller is already running. */
+> +	mux->ctrl_role =3D usb_role_switch_get_role(mux->ctrl_sw);
+
+[Severity: High]
+Can caching mux->ctrl_role at probe drop required role notifications on
+first attach?
+
+dwc3_setup_role_switch() initializes its default mode without running
+glue notifiers, while dwc3_usb_role_switch_get() already returns
+USB_ROLE_DEVICE or USB_ROLE_HOST.  On the first attach in that role,
+selected_role =3D=3D mux->ctrl_role skips usb_role_switch_set_role(), so
+glue callbacks such as dwc3_qcom_vbus_override_enable() or
+dwc3_imx_pre_set_role() never run and enumeration fails.
+
+Controllers that omit .get and initialize hardware after registration,
+such as dwc2, report USB_ROLE_NONE at probe, causing later USB_ROLE_NONE
+teardowns to be skipped.  Sysfs role changes on ctrl_sw also leave
+mux->ctrl_role stale and drop matching connector updates.
+
+In addition, selecting connector 0 unconditionally during probe severs
+D+/D- if the controller was already active on connector 1 from early
+boot.
+
+> +
+> +	/* Hold the lock so a found switch cannot call in before both are ready=
+. */
+> +	mutex_lock(&mux->lock);
+> +
+> +	for (i =3D 0; i < USB_HS_MUX_PORTS; i++) {
+> +		snprintf(name, sizeof(name), "%s-port%d", dev_name(dev), i);
+
+[Severity: Low]
+Can the 64-byte stack buffer name[] truncate the "-port%d" suffix?
+
+Because usb-hs-mux DT nodes have no reg property, of_device_make_bus_id()
+concatenates parent node names with ':'.  When dev_name(dev) is 58 bytes
+or longer, both ports truncate to the same name and registering port 1
+fails with -EEXIST.  Allocating the name with kasprintf() avoids this.
+
+> +		desc.name =3D name;
+> +		desc.fwnode =3D mux->ports[i].fwnode;
+> +		desc.set =3D usb_hs_mux_set_role;
+> +		desc.get =3D usb_hs_mux_get_role;
+> +		desc.driver_data =3D &mux->ports[i];
+> +		mux->ports[i].sw =3D usb_role_switch_register(dev, &desc);
+> +		if (IS_ERR(mux->ports[i].sw)) {
+> +			ret =3D PTR_ERR(mux->ports[i].sw);
+> +			mux->ports[i].sw =3D NULL;
+> +			mutex_unlock(&mux->lock);
+> +			goto err;
+> +		}
+> +	}
+> +
+> +	/* Mux state cannot be read back, so start on connector 0. */
+> +	ret =3D mux_control_select(mux->mux, 0);
+> +	if (ret) {
+> +		mutex_unlock(&mux->lock);
+> +		return dev_err_probe(dev, ret,
+> +				     "failed to select initial connector\n");
+> +	}
+
+[Severity: Medium]
+Can a connector driver acquire a published role switch here before
+mux_control_select() fails and unregisters it?
+
+Holding mux->lock only delays usb_hs_mux_set_role(); it does not block
+usb_role_switch_get() from finding the switch in role_class and pinning
+sw->module:
+
+CPU0                              CPU1
+usb_hs_mux_probe()
+  mutex_lock(&mux->lock)
+  usb_role_switch_register(...)
+  mux_control_select(mux, 0)
+    ... (sleeps)                  usb_conn_probe()
+                                    usb_role_switch_get()
+                                    (succeeds, pins module)
+    -> returns error
+  mutex_unlock(&mux->lock)
+  usb_hs_mux_cleanup()
+    usb_role_switch_unregister()
+                                  usb_conn_detect_cable()
+                                    usb_role_switch_set_role()
+                                      -> -EOPNOTSUPP  <-- stranded
+
+The consumer is left bound to an unregistered switch whose role updates
+all fail with -EOPNOTSUPP, while pinning the usb-hs-mux module despite
+probe failure.  Selecting connector 0 before registering the role switches
+avoids publishing them prematurely.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229032908.1239=
+380-1-xiaqinghuan@mail.ustc.edu.cn?part=3D3
