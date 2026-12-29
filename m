@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573454;
-	b=0NwCNOOmenTkzfVqT5Q2uDCA14l9CUOP0zfJK30aCit7MqRcCiKHbt9kdWm9oI8/KY7E
-	 woufxPXvNcVjyevTpJFVHaBvGNLUpc1g9TrABfgSIbALLD6gVnM0BVG0ZbsKW9rgNmsZv
-	 fsapwDb0CoUNHwFWgprkS2Z271jZps6fML+DNjickBOAHr2Z+4G9YZUvQh8vb/VQftJn8
-	 r/G4Mco2kRxfobTxnOEx/aHU7GXNagNiLWFmDNbwaX8hSLef4ScsyMYyBw0O17jOJVRVx
-	 g3LHdQMPFCHF3I4Sdic5oA2xPAUaP65Iwp886Oqs4xfWtTKPy5rNvjpGXAwZhSnWCAg==
+	t=1798579809;
+	b=KUxB92zzsZlyfn6yneTgxBmcySVCA6kOHD79xJKCXG5BQj183Ci5mgcDInb0xE7mDl/m
+	 th/Dn+OOzVsBk1QPJjYiFO/HkyOoJMLkVKi8mMtpW9JkIvu448Z7Huy1usaYNVYzl+F/S
+	 v/bqhmx3vnhcnBKcQr5CujLrpwDtQRNsQmrCTIwJn4fF3C5dzKg2DthmMpx25tu1lcAEl
+	 1AcLKgmi9AWb/G+w0KRJy3DlMzD5pmwXvUg5FxbdwuCjcSgulF3nkWbeMkPl6doxb5K1U
+	 Bvw3kjYTBKdq0VWzj5D6hD0zorMpNXoK7e5SouIIrrobqSKxnzzklj4NshrXBoUArdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573454;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Rd7P2kq+7VDpPGbOabicnsw/1br9EyElAHwFtJH0e5c=;
-	b=lm52JzpYf4qvCmT8YCDdB+INni1brmdGepgSpkCYJe5sG0GF+pE+wIj+mnVpI4Df7d+R
-	 jGcmIpP/GZdXB6iP39sGvAm8FrSDhtW+qoboLlT9wYyYVaKpSc2VAU2xaGqrfCrucUVAn
-	 p/c0H07cCVumJ7PF/hXLY43UdY1wtoxvU9Kg5Hto9JJshoi1m3afhec6olXRyE9IQJbMk
-	 K54VQaTUk1ak8IEjfebln7cNtEap4+PpuQAPwGIJFZWSIrbexI5n7BeBG1/evVZ1L3BHP
-	 Fvvxi+uIutKds5h+gJV+Hnr7dQC984p+Biq8T/MqIs7525XtpU4jT3JRqXRMwLxbIsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798579809;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=kCpygAxCWvDSwPQ/zUKbp1a7/e6vLq7FA0yQZQhLpL4=;
+	b=22pxYkwBeFgFN1EEFyZ30kjHjCpQ0lCLyMAye7CFWi7u+A39OA8EeZARfobm4r7fWELZ
+	 eG5hnN93RF+nwyygfZmKOEY9qDnHKVaU2RoHKUDWz1o6fhEqxyftlgomFDzDgawcxh7wh
+	 CIEXL68E09ylt4FbInjksiQ5WtR32SwItvWVAM++2GEjWxjrR+hwsv26RD+1UYnNnUvTS
+	 gdsoXw/qK087ryEWwJFyFkAA2DsuMcL9ZJZcJXPv0LTTCsRpClNxHEXBEYEeboLEXn6BW
+	 YfYbVZmNHdMaYoHantnBd79u1FqCU0PlLx+wVHIDDAK3qeO4jzWeKMnb4fJaGWpkFBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzpbV562;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETi1x3b1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21804606A335
-	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 19:44:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D7E606A68A;
+	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzpbV562
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D41A1F000DA;
-	Tue, 29 Dec 2026 19:44:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETi1x3b1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494951F000DB;
+	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798573453;
-	bh=Rd7P2kq+7VDpPGbOabicnsw/1br9EyElAHwFtJH0e5c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YzpbV562NkAuTuKma7Peoh1hriQlPRw8MXJleaZfl/AoEtqf+QYth4jTD5Msk3PGZ
-	 MY9fLs7OUQM5kG/vRdAaGhwp19o5+7vnkk693U1N+pQ5ECUIzGOfW+okZEBg49ig0h
-	 dA/hJz/0wIm7PTPzF3PaVQ2N5RlcUbZuWriQYOfq842ldq8CWhUCocORRFs8MNX9oz
-	 jIJ94tVeYmEO5KoPwgk7PIdkAiW9LMqW9kH1vyQBxLPs+oz0wGZNix+oBciSxIyxMY
-	 es/WkUNUCiK1w7/eKQJDF26+0Ui4mleDMGRpyOlR60PXpELFZ72fyI8q2rQB2AvwZ/
-	 vtH59HFhneu7g==
-Message-ID: <sashiko-outbox-292022@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_fs: fix transfer buffer leak on early
- errors
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261229193910.71634-1-bugs@stellman-greene.com>
-References: <20261229193910.71634-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798579809;
+	bh=kCpygAxCWvDSwPQ/zUKbp1a7/e6vLq7FA0yQZQhLpL4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=ETi1x3b1+BR2qnIHD/RDhoMug18qjhfnu+CCDwmjD1czm79drX3jxwR1iFg8yRDNj
+	 ZH19SV86e49nfAKTn0h7d4ihn4J8aGIn+6eOXG73U6ux2b87cZ/YveUTvD/FJVpAJZ
+	 HudchfcXrst6tzTrZIkq3JQqLc7jB5QN9kjjWBhfjK/gU56/XcgWpMtMdIvXXeZzjQ
+	 Qx8rwkD3jehE3qEoh/mhcGQLv7q9CnpHY/qvuA/qrsOvDxVo8ayPhlETXF0HxlrSY5
+	 tWzURtIzGpKblHRZzw2/ZzJEXHb2jrwX/OzGaQun3pSoUCmfxfScwaz+xuDrv6POPP
+	 2vjVJN/8VPUiQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D102380820F;
+	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,46 +53,50 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 19:44:13 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net: usb: lan78xx: reject RX frames shorter than
+ an
+ ethernet header
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179857980778.3068366.10710824982506329204.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 21:30:07 +0000
+References: <20261218193514.1371508-1-xmei5@asu.edu>
+In-Reply-To: <20261218193514.1371508-1-xmei5@asu.edu>
+To: Xiang Mei <xmei5@asu.edu>
+Cc: Thangaraj.S@microchip.com, UNGLinuxDriver@microchip.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ co+aeef9ea503bbb0ee@bugs.sh, stable@vger.kernel.org
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: gadget: f_fs: redundant io_data->buf assignments in
-  ffs_epfile_io()
---
+Hello:
 
-commit ab312f16cf675032f2e6f2124b8da1ce3df739d8
-Author: Andrew Stellman <astellman@stellman-greene.com>
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-usb: gadget: f_fs: fix transfer buffer leak on early errors
+On Fri, 18 Dec 2026 12:35:14 -0700 you wrote:
+> lan78xx_rx() splits one URB into frames and rejects a frame shorter than
+> the FCS, but never checks that it can also hold an ethernet header.  A
+> device reporting ETH_FCS_LEN <= size < ETH_HLEN + ETH_FCS_LEN yields
+> frame_len = 0..13, and eth_type_trans() then reads a full 14-byte header
+> out of that skb: eth_skb_pull_mac() takes its ethhdr pointer before the
+> pull, which skb_pull_inline() refuses.  The head comes from
+> net_hotdata.skb_small_head_cache, so the bytes past the frame are
+> uninitialised slab memory inside the object - an in-bounds read KASAN
+> cannot see.  They reach userspace as sockaddr_ll.sll_addr and
+> sll_protocol, eight bytes per frame to any AF_PACKET listener, and the USB
+> core probes VID 0x0424/PID 0x7801 with no capability check.
+> 
+> [...]
 
-This commit assigns io_data->buf right after ffs_alloc_buffer() in
-ffs_epfile_io() so that ffs_free_buffer() frees the transfer buffer on
-early error paths.
+Here is the summary with links:
+  - [net,v2] net: usb: lan78xx: reject RX frames shorter than an ethernet header
+    https://git.kernel.org/netdev/net/c/b6418ef8019b
 
-> diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/func=
-tion/f_fs.c
-> index d003f85156b0e..f700ea34bc7cd 100644
-> --- a/drivers/usb/gadget/function/f_fs.c
-> +++ b/drivers/usb/gadget/function/f_fs.c
-> @@ -1101,6 +1101,7 @@ static ssize_t ffs_epfile_io(struct ffs_io_data *io=
-_data)
->  			ret =3D -ENOMEM;
->  			goto error_mutex;
->  		}
-> +		io_data->buf =3D data;
->  		if (!io_data->read &&
->  		    !copy_from_iter_full(data, data_len, &io_data->data)) {
->  			ret =3D -EFAULT;
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[Severity: Low]
-Now that io_data->buf is set right after ffs_alloc_buffer(), can the two
-later io_data->buf =3D data assignments in ffs_epfile_io() be removed?
 
-Since the if (halt) branch always exits via goto error_lock, every path
-reaching either the synchronous (!io_data->aio) or asynchronous submission
-path has already assigned io_data->buf, making both later stores redundant.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229193910.7163=
-4-1-bugs@stellman-greene.com?part=3D1
