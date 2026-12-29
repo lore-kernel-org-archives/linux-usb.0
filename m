@@ -1,86 +1,171 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548731;
-	b=PvONnDe6G7gVBCawn3O7x/a3GiwMiP0VZS0koNEZvWOfGXEQ2LxAlVzu0GA8729NN8pA
-	 D/d9a2b6hoTClJOsl3+mG9jenMZncMS2hID/6nNKvFcB2e3Eo4vHpN5te6Bd+yPUWDLtW
-	 KN0FNzUUeTQk1EOEheNH3exB7qYwgY0WgNw5AjB1IrzoEdYKoo/tDL3RCB3kTKOnC/Arq
-	 /TQ79DSLCg3luTSnoGpMG5VQpIjQUdN0PRYiDIzOxX6f7tOgVE6JG63/tvmJ/4/0pSrzj
-	 qFncWdBgFQ0kjRj4vcPuJ62jkkhlzaOM/5eVyF7Ttxu1GQ8EAZnBgscuI7J15aqmZlg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548731;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=t5SM+tLml6EvT1yIUkOxKmWJ/ECinHX7Ax+Bfxc7gfU=;
-	b=HWFfRtelu+ueEEV1kpYuWvpb83uGPi2PG4NOIUKPB+wyv/8ndZcqcCo2l3wJzr4doD6T
-	 O9gsxUQ2reonxLiDMg/pVKIcUV1wEJovXXufK6Z9Ro5PzYorxc7CfnpK+bqMdTx7FEPGk
-	 BWULqshwQ1VMRyFcLuONmqDqiNIx9dKUWyYyIkljdeWvv/zC6kOb5TS5drLic/l1uD/Fr
-	 ZREIC8VuR2tJeWQy6G4zKlBnbNSZiC85A7ky713YT1sa42juDkYp6KURr8TwwjWfC81W6
-	 sluMsP0KqieH3diOJ81M3YnjMUBxemNvhc+jxFvP1+gDV14zu/DJjl2c9Sd4LiEmrAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DYPXMKc9;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.39.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798550201;
+	b=Pg+JwJuLe7kFmoPXRSNC/vgkG10Hwi3MuXTFTJPKLGiHE2reWJOosD7izyfaIk8R3f67
+	 IKjpj0J8+zxJlJTt7VAqXczdg3UYJ6WM+p6drDfAqweCiA3P924afxNZgerXXAv+WlNKO
+	 0sIb+WTcusnkqwbxxldZONWyX7G83fZZ1d/N/jeeXe5nS8vhVbEt7H92hTEtQRSqKOoyc
+	 2VIzOX8ykW9cEjyQ+kE8E+PdiWRyk7tJteTrcQ5rXuYHgdPIfL53Yz6olqlvscWxcPHtO
+	 BWE1s8YOnuzIsx0QWPowS08M0PlffJmrp0KvTi0nHlHRgZLITehCAyjiMDPun8byLAw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798550201;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=u5jFR5txhsEe60vIZOc8ZNTVLCx4YUZewmWk8IB77E8=;
+	b=rzuUabew0ic1oX2HML1Tb8qOnFUntxAqIdE529QFFvhQxgThI7AOhlJZktMAQzS3m9QU
+	 2UuXnuelaRnuT2OD9bn2MU651CDeFioLXzlC2qm+H7ns/+dQqmJYLIUPcDDwuNgjQrmXM
+	 sLxSKP/vHBDCKiNrouNJxT+W1w/oxHzckayuhoyzGfAonChyziAdXeaXW+p7I4OgFm4tx
+	 JN9hTkpIQ3T9HU6mnES5Cy90vkVsl6yvhledBvVBW/waf4+bv+IVwRpGReyXAflzWqC9Q
+	 yrmvNnTqzjlVFDOdr+RvxdnCLm1NeV8K/a+q4H0n33cTCTQRJfj7Lt8Bu54Xary7QlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=rQ26U2co;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.39.32
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazolkn19011032.outbound.protection.outlook.com [52.103.39.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 612F9606A330
-	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 12:52:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612F9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB302606A330;
+	Tue, 29 Dec 2026 13:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB302606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DYPXMKc9
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so38014935e9.1
-        for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 04:52:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798548730; x=1799153530; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t5SM+tLml6EvT1yIUkOxKmWJ/ECinHX7Ax+Bfxc7gfU=;
-        b=DYPXMKc9kz2dBPsJSGAYG24fGwno4uOGO4pr+pV7gp4nAq4LiXtDvtBWih4++5ZEpo
-         w4bDMz6mLK11KgyJIvzd+FknXPAFtYuG9Ro6SLxMw95kHIahByLu3BZ6wi9uzNhUQrgG
-         XHpfJZ0e0V8rKvaWGs2S1u5CoLM6qId/lxmqUxV1MN9YkzySEoKfzUkgGd/4sGTFPl4V
-         fbkDflkhdLPBfXjnKY5sjJlZc2bJxdtQ5jzgw+fMLGFr98m6KFYd/L+It8/eIG8jySxi
-         J5SI6CB6QPmkobve7eUSdHdTSc56tP4MD6bhoqtAElVWk7IVYAJ8GjTrMBueZA2Y5Rg2
-         RBCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798548730; x=1799153530;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t5SM+tLml6EvT1yIUkOxKmWJ/ECinHX7Ax+Bfxc7gfU=;
-        b=csA27IIulUjlnORN5LShYr4LQ33KZamycA9DMogd3PRpvHeoAQcsQ8aN+ov09sk02N
-         1yfdSfDhJlZ2q4q4AmnfqAzk3CO3sRVDE+S70d5LGvRKViGe55jaOsdXk56+AgT/uUkW
-         oTb6nUNdOlgS/NMTtyjh8KnjZEdL2K7hkPRYsvw4H1h/8ayXFMS4sJBgSoCEaUUBolFY
-         OQvm29IWmU10kmPQ7UDqaIARi1vj6SSV4F37zo61EMbtcCx9avVGsyexmdObkzlC818V
-         rjs1C/LJtFJ9JUzIZuJdyU1IS8TM6yJHdfAnWiMvM6Mm+pTZ2CHC0q6XowiUT+8xOL34
-         +Iog==
-X-Forwarded-Encrypted: i=1; AL+hErFfF2lY10SQhW5dU2vXI+ebBMmYg5XcYFi94/2iNYzBccIxnYHs56VIM3so6+VV9IbHOvYGhCdy5ik=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBIMM3xQlFgAr2KMrDtyRYNAstW8o3JXnKd7PTlM4NnEhJKox4
-	eqywMrDOaQoz5d3Xp5kyCMdm6ls/XAAzsNpSLcp0SxGWdbBleGNsKqfQTNIa4FyMeo8=
-X-Gm-Gg: AZFdTZdA1NW5M/T9YohpvLW0VjN0e21iDhfIR8gHG/559b9Gu45uds8EmSsjCDI21zE
-	O3XnHdmDFCW4E3cHyxBhCFn5IfAGdc+jy/+Y0CQM4wTCCieHnt0HcAsqfR2Iz85e1owY766QRUR
-	WBRmXtrnfwXWZmVxsAGXr5xJy8H1vVfhBmC84v9vGOuf/erbxHzBIYvJpsBMgwMdmgH1UZfI1lt
-	R6DPl8vcx5dVLYno2V7qAMS6hVy/s79cztIAu+lpGvCiatg1JgVP9zcX9U+pNnx7P/PsE00PWtC
-	UbtFs4Jn0Goz/WCzWW5QNGMQ+KEiOAVST3q/V+7tsyKgKncWukdhsR1Fp+7nHFsuGADLoaduzMy
-	GtOIIpCJBnc0fZ8ND+9bonJ/3wTc8Rmrk1SvH+/bAhI/9+VkuSE/mPJE2TIF8K4vAfEPpJGJBgm
-	Igk92Xzf9si7xUp1AcVrtsvlz58yiMtTwZ1HlkBOY0Uk5/WmgtENR80WVybYS9k08RUgH1hhsUR
-	oSZHnOzf9diYBarbHfq3tWnbYzSgpggSKJIcCqTNGzZXVREtDYD2RqQWFOpagiYNg26CwUjNxbi
-	uEQjpsGMpnuI5N2Sr2RsdxEiN4iaYUISSOIV9t9IDA2ovuAHngfgvV4HuQ/X76aL
-X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr390246885e9.13.1798548729541;
-        Tue, 29 Dec 2026 04:52:09 -0800 (PST)
-Received: from [192.168.0.167] ([109.77.140.252])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm710061025e9.8.2026.12.29.04.52.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 04:52:09 -0800 (PST)
-Message-ID: <3f0e7651-7067-487c-b775-52a2423ac9e9@linaro.org>
-Date: Tue, 29 Dec 2026 12:52:08 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=rQ26U2co
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sAViN/+qIAhNI//ZBx5tKkL4fJUUUCPHbs8rU1cqJxtRIGNhnPPzmL43FppkYxt1tMXkR04ROrO9es3LA4jQw23uv9yuTdEQmz6JoZUi3Ihdzh8yd4UXk7RYDuSY8glvW7i02663krdJGPv037rnV1vpOlOdPaQnkq3IxFgSjXqvNqd/TNIMSmsA+RakQg90SdsdNxCqVs8Wkk6OORsYfHhuZBbZhh7IERtIQSl9uY6+eTzj6Egpb1U3CVYE0lG4AK/W6UtDx7V+EWR30KeWcACUVBKnwd56HFWHJuViRBlRrzWqGBGvl++FW6jwSN/UrkVgBHzRu+eEb6hxQzm8Pw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=u5jFR5txhsEe60vIZOc8ZNTVLCx4YUZewmWk8IB77E8=;
+ b=E8J2rr5QbUXeo462gnGJRqopzZ/3nARinlE8tykkldRF4i36FZQBLNp2IKBrRTRLD7HkpD0QPKtWCtXO4vygMYEHjecfo/JR5tir+xrYNIrOt2Vp4OkLtuYt/oTkQJ6ENTwIm/xuNiGUS/alM1sZHpz0BNvOu3UsO9YlVMos2o+NGpmxexrvOQIqDX//g6Sir0hj7HXUX+AO3I8e31gnAUhHOWUv913tN+0mwNgvBFiRHWNkkZoah6YqQbMiFmdkS7zwGi3NtJFPVT4PfXL6fuEFPGokfvSZnZs2d64uJZFFbIDzNVgVJLa1zRBd/xjXTusfCbkKBiHMC9JoPEDIig==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=u5jFR5txhsEe60vIZOc8ZNTVLCx4YUZewmWk8IB77E8=;
+ b=rQ26U2co9czoVdVAwWvi0IZotSas4aUHbS8mHWxWsIpPbB+B0ijWUsFt4bQSMvDyRviwvnvVu1YC0DfcotA0ZCHcq4pFGcTXmiTmyg5OqOHYBSLtaKj7rRMJ3WL4qsgVR5Y7UnZ3vvYozU22Bh+oLR9kB3lkyoYRKwzL+ZorvNvOjRh2EjzsIV5izGAv451nCa4HER00oE1GqP1yGC8lIgIA1IEBDkj0pedZ3IlDhSK7/5L/Cye3W1ph5F0tAuKC2aLkfi/XRQY3stX0T9sw4E3gBd+0S0v88ER+ghqeMZ1+8CR2K0XPF0fWFLreU+0byJrOl4uv2//fXRFbX4IJTw==
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
+ by MMZP194MB579803.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 29 Dec
+ 2026 13:16:38 +0000
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 13:16:38 +0000
+From: James Sawyer <jamessawyer@outlook.com>
+To: Keisuke Tsukuda <tkdkei@outlook.jp>
+CC: Neill Kapron <nkapron@google.com>, Greg Kroah-Hartman
+	<gregkh@linuxfoundation.org>, Laurent Pinchart
+	<laurent.pinchart@ideasonboard.com>, "linux-usb@vger.kernel.org"
+	<linux-usb@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] usb: gadget: uvc: do not make configfs attributes
+ world-writable
+Thread-Topic: [PATCH] usb: gadget: uvc: do not make configfs attributes
+ world-writable
+Thread-Index: AQHdl5bV0fAdFSqfgECuoryyVWOWGA==
+Date: Tue, 29 Dec 2026 13:16:38 +0000
+Message-ID:
+ <DU4P194MB2971E474E104D5A2EEBF60F6A721A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References:
+ <20261223-usb-uvc-configfs-perm-v1-1-19644ca4a51f@jamessawyer.co.uk>
+ <20261228091743.21909-1-tkdkei@outlook.jp>
+In-Reply-To: <20261228091743.21909-1-tkdkei@outlook.jp>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: DU4P194MB2971:EE_|MMZP194MB579803:EE_
+x-ms-publictraffictype: Email
+client-request-id: 2237d43a-3681-4ede-abe5-5d271e0c557d
+request-id: 20174db8-305d-4338-d51d-08df65adf86a
+x-ms-office365-filtering-correlation-id: 20174db8-305d-4338-d51d-08df65adf86a
+x-ms-exchange-slblob-mailprops:
+ hQngCdii+CaXRI1QpKWdRyX2ytSc3g6j2rGY9VvJbempNag3K950WCOt7cuNvLT3UF9TAi5YfAwpV+DeNf086oE5UpNMBI9siX9ENXjjM8Uxo9t69zodBnPjiOSmq6eMuy9onkOBP4RLb948g+G4pZwuf+AdYyfoDL85429zFZXEmqEmX1X2Zv4Ph6IQlpu12viQzwCMjks1PfHPkMmVv8IyJtl+KfYM6YxitqHbKUq5KdOCH1vq/28pmvjKqrS3JiW2hbtrTAEh9wi5ouE31VfaKZsaGqMfaXbpfZNEG9GWLArvIt99J5llUzfdxFsMnB6UlODER2CinGrOK6PrgL0j9kVvTjhfn2uPiZaHjM9/SJGH9KvKbuZXl8Opz/Job8bcCVHDCKP6jpDE/5AXa6ZGPmO7weWMgjdqFcX8Klvp891taZwFcvYqgYKYwTJ/426cX6jTBtaAuPX29sUvwmTSa0/f0NPeGMcSKqwbT4PQLIIRQFgiS7Ns3/kqhpx0IsP6kmyPWMK4vCYgGN+8Qtc4oISpeyOpflUVQZyM902AbQa1GoYn76WHvA8yVPWpJSymqGeoN2L4qKp6Iz9kV80BCOaEieSVosBb2nVYIvmQMY3mq5jl9BnI5rxlD+AGIuQxQlEawjs0ZErNLm2sLac6yLdG0hVSosIlFOOoce4zsjURsDyf6w==
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|24121999003|25031999004|22091999003|4140399003|25010399006|15080799012|24021099003|55001999006|37011999003|261223233016899003|39105399006|22141099003|38102599003|31061999003|8062599012|8060799015|19110799012|3412199025|440099028|102099032|40105399003;
+x-microsoft-antispam-message-info:
+ =?utf-8?B?WlA0NFVTYTNFalhJcGZBTTJIeGpvTDF4WlE5amROTkRtS1FHWFpMZmFaSlg0?=
+ =?utf-8?B?OXVtMkgwTGwwZ0QvemdQbks1NHd3ZVhTNytNSWFwS21pdHhXRE0vVURNbVJJ?=
+ =?utf-8?B?OTVkTkdqTzlKQ0JlSERrL1d2VHVlZHR6WE44TkNxNyt3NnV5aW5xNEFNek0z?=
+ =?utf-8?B?dzQwOXhXVm5vRjllendaYWc3WTlNY1RRSlh5N3RnQkdqTUNxNVdxcVpHb2pv?=
+ =?utf-8?B?d3NsVkxMQUcvb0tBLzRMQll0SEIxR29HaHhubDluMmNZaU5Eang4WHM4eDZ0?=
+ =?utf-8?B?dEhwalVPOGJjUDFzSkJmZlRhVTFHL014b2dETnZnWks1YUw1T045WDJCWUc3?=
+ =?utf-8?B?T3RUVHdxWlZSWW9OUjdIRHp4UlRFVDFleG5QT0hIMHBxVExqMjI5STlneFhY?=
+ =?utf-8?B?bVFkRjFEL1VrMTBEVjYyenFJckNBbW9QQnhMa1FiSDNXcmRyVGNiQVJPbWxV?=
+ =?utf-8?B?Z2JpVXJHOXdXa3d5S09uNkhPaUNrR2tpNUNhRjNxRkNJZlJVckZDa1BOMlRj?=
+ =?utf-8?B?d3I5MEs4dDVWclFIckJBeENhNEFOUUlkZ0hsVzFKR2ZYMFJJbzJHVjJJR0R2?=
+ =?utf-8?B?bFdTK2J4VXRFQURxa1FPOHBKSC9DU3BHYUF0ZFhzdzIzUS9XdlJaR0pMbktX?=
+ =?utf-8?B?UGxlUDRYQmcwVjlWRldTb3Bsc0VRdnYrV3BFMmJrYUVhZjc2dDVHMEtIWGFy?=
+ =?utf-8?B?c3E3WkdXNFAxcy8vVEZhVEFBYnVuTGppNnN5M0NCWnhEakhwOFBZWTN5VmU1?=
+ =?utf-8?B?Z2VoT2dYb3pEaE5xK25ITUIxSjFCSkVkdnpwUTd4OVNBeGZTMVRLWVRqT09T?=
+ =?utf-8?B?eXpaNHMxMDlYeEJadTF3Yk5IMXJ5M1JuQVJqTHhGc295bmlFV1BJRWhxeUpv?=
+ =?utf-8?B?eGtCNzV4ejY2ZEh6Tm1LclpZODZzdzIzVEFlUU5mWHpKcEFTTU5DNDhBakti?=
+ =?utf-8?B?Wll6ZmtjT2h6SEdzL25IaGxkOWdTVUNONUVRQm8zWDV0MXpub21sMlU5WEZY?=
+ =?utf-8?B?TnkvcU96N1JPMGdiY01NTVVBZUR1YnN0U3l5MWVZcnhjeEhuRTByVHdTSTM3?=
+ =?utf-8?B?c3N2N1pMb3gya0d4VjlkcFVEZVU0OWQ5SXhHa1A1TWhXNVdaRHFvb3pzM1Vo?=
+ =?utf-8?B?c3pucWJjUkNhVEQ1cnZDSUlVVnYzOFBranFVZGRzdlJicUE5VnpvUkNYNGZp?=
+ =?utf-8?B?OTJEMU43RUJ3WHNSTjdTS0NDdHNib2EvWDlGLzN0cllYTmYwZEh6WDhsQmw5?=
+ =?utf-8?B?WFdKMS81RkVNdzBESi9YSWlQZTljeEUza1FEemNpM1VNNzRTKzVFQ1RpODNC?=
+ =?utf-8?B?YmZuLytJU1h6bk4wWTlCSlFNbkU4YklBTTgxMUN3N1VsR1lWZDFyVHV4d25J?=
+ =?utf-8?B?WlY5K0FoeXZWUHBIeHZablptYUN3Rk4wNk55ekNrV3Iwd0dVMFhVZXNSRXN0?=
+ =?utf-8?B?RUVIYXhXTS9OUTJWa3J3aXhSUUhGMER4bWFRMUdWd2M5TWpjYS95bFI0NjlI?=
+ =?utf-8?B?ejdrNEhWbis1V2c4SUdrekg3Y1NSY3puTWsrb0FGc1AxeWY1QXBJY25RU0w0?=
+ =?utf-8?B?RE1pdz09?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?OTIvWjNkY214VmpYb2lxdi9sMDJHZkNKVXVWNmQ0SlV3VVJaSG9UbEFuREh3?=
+ =?utf-8?B?NXBuYXVwcHZ1YjloSEY5d2I2UStqZWltL0dHdjVFNmIxd1lnRzk0RWhqL3Zz?=
+ =?utf-8?B?RUlaT1RGUG9XS2RpTDc4NjJMSG5RYk5Edi9kbjloc1E3VFRHcFlBTm10bnRM?=
+ =?utf-8?B?TWR3WUFPQ2swUUhkMDlEL1d6ME93VFM3cDBPbEhvT1YyMzNmTUc2R1FSa0Qy?=
+ =?utf-8?B?VkdTNnNxekZYVmpVZWdnODdWcURvUUFxa3RpNlFqRUxMbUlObGcxL1BKaFA1?=
+ =?utf-8?B?UzZYSWVnQnNLdFBkTkJtZ2xMeTlmMHNHNTdUOUdnc0Y5cFhycUlkaEsyRjNu?=
+ =?utf-8?B?WU42MXIrZHBSQWJFeUNPaFpacjYxWEg0TjR6cjREYWh5eFR0Slk1UERrZ0s0?=
+ =?utf-8?B?RVlnN1JyNTZPajN4ZzQ4Ym5uWFFlYitBUm9MOWtFU3NyZnY3SFl4cEE5Tnd6?=
+ =?utf-8?B?S3hDdGpaclRVelNNK21Ub3JqYlVJZ0RrN1hqTGx3eURnbEJhcUF5bDFzUGRl?=
+ =?utf-8?B?M3VUYXk3aVBMdjZnWDVEMDR6NGZhV1NFS29TWVFhYlRkdFhaMmdrOHNiYnhM?=
+ =?utf-8?B?eGZtZmhQVFFxMFAyQlRpMVVuNDZxOEhUNmJaU2hIMnFjWUtpRXFCUkZ6bW1x?=
+ =?utf-8?B?VDN1akE0YzI4QnNrODFvT2JKNVRVYzgxanJ5cDRtVVAwM1lQRUZKeEo4VjBO?=
+ =?utf-8?B?SUVTMHhhcmMvSWFWaUJaejRwaHRPdmt5TUVISTJJVHV4QWZSb28wMVRaSWRJ?=
+ =?utf-8?B?NHEzZEJzV1VxcE9OOTBnUDR4RzFZaHVwa3FaQlV0bXdGNE9OWTlVZFY2NWc4?=
+ =?utf-8?B?UDMxSHJ2ekw1KytaKzhCektmc0RvVnRSZHZwMDd2L25MdU4wRW5XRFp0aXho?=
+ =?utf-8?B?Tmo4TG5vUWlCYlozNnR3T1A2NmovU2hhNHJBYkdxWTBiYkpRKzZkTG1qRkw1?=
+ =?utf-8?B?K3dqcE1KblhSRllqR2c3WUVTMVZMMXQ4Vm5CVkVucmtCcWlCaHZCaDBMMndp?=
+ =?utf-8?B?WGtMcjhPbko4cWZWYm5kWkZ1TEluK3JNcCtBN204cXhseGU5TVJsWE5aR0cr?=
+ =?utf-8?B?aHBLRkhCamtabExYSjQrOFlzVXpodVo2TVkxNnZIcXlKS1p5Q01jRm9lODNI?=
+ =?utf-8?B?RFcwUnQ0cWJyc2w3YmdpbnRBb0RwZml5OUU2Qi9XMXk0bERkdkRkaUJ1SENO?=
+ =?utf-8?B?TlVHSXg5WFZoOVhxY1RiRHdqQ2EwNGpOMnk5V3dpUlA2YytaTFZGN3lGMzM0?=
+ =?utf-8?B?TXRQWVNjTGhaNC9rVzRRSE9QNjZ4aUFQZHlXc0RYRDkvbFYrNi91ek1YZ3cv?=
+ =?utf-8?B?Lzh6dGYyZW82a1hGNUkwUUN4ckhLUjh4Vjl0WXFFRnRURFR6S3VVYUpiR2J3?=
+ =?utf-8?B?M1p1VjZ1ZnAvUVora2t2WUR1anluSFBhQjQ4NU1ZL1E4eklYN2xQN2ZvNlVY?=
+ =?utf-8?B?bDcrY3FmN1ovUkJWbnNZTFdYS0cya0s0UUJDWE5IVUFBaCtkbVJ2MkU0ZU95?=
+ =?utf-8?B?REZZTzNlYkF3TFArOEVXR25Pc1l4aW8yT2NQL0FCNXdObHVLMW85RHBlTWJh?=
+ =?utf-8?B?OGQ0dHBaOXJRRmhqWlNpSFY2ei80SWx0ZWtGdlhhV1NZMlNJaU5GVTlKYjBj?=
+ =?utf-8?B?UllMS1RNOU1YRWFGWkdTbGp1bk91Tm53WWVzTTRGdVQ4Rnk2YlVVTDNnQXJG?=
+ =?utf-8?B?TFZxR3RiTXIxZXhjTHp3TStIbHlyVjF6NTN5RmFZQzROallQM0FGZ3pERUUv?=
+ =?utf-8?B?VUNWMi91RUo5eVNKT3V3RWhjbUN5c01YYmFQRDRIZk9yWXF4UmpzalcvTU9z?=
+ =?utf-8?B?TmRzYVdxNUdaMyt0a2pkZ3JGSjRKTndoL2NBRmtOOGQzS3dSR3R1aFQwek5V?=
+ =?utf-8?Q?JsZet3MohuI4d?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <BFD99E426937BB4EA7BC1EDFF137682D@EURP194.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -90,222 +175,23 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 4/5] usb: typec: qcom-pmic-typec: pdphy: turn the PHY
- off with RX
-To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-References: <20261228084245.50421-1-vladislav.poplavskiy2004@gmail.com>
- <20261228084245.50421-5-vladislav.poplavskiy2004@gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261228084245.50421-5-vladislav.poplavskiy2004@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 20174db8-305d-4338-d51d-08df65adf86a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 13:16:38.1216
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZP194MB579803
 
-On 28/12/2026 08:43, Vladislav Poplavskiy wrote:
-> After a Hard Reset the PM8150B can miss the source capabilities and
-> leave a Xiaomi Pad 6 at 5 V. The PHY raises neither msg-rx nor
-> msg-rx-discarded.
-> 
-> The driver enables the PHY once at probe and keeps it running. The
-> downstream driver closes and reopens it for every PD session.
-> 
-> Disable the PHY when TCPM turns RX off and enable it when TCPM turns RX
-> on. TCPM turns RX off for a Hard Reset, so the next session starts with
-> a fresh PHY. As a sink, TCPM enables RX again after a Soft Reset without
-> turning it off first, so the PHY keeps running.
-> 
-> Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
-> Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-> ---
->   .../typec/tcpm/qcom/qcom_pmic_typec_pdphy.c   | 58 ++++++++-----------
->   1 file changed, 25 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> index 07eedf2..69ab10c 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> @@ -124,7 +124,7 @@ err:
->   	dev_err(dev, "pd_reset_on error\n");
->   }
->   
-> -static void qcom_pmic_typec_pdphy_reset_off(struct pmic_typec_pdphy *pmic_typec_pdphy)
-> +static int qcom_pmic_typec_pdphy_reset_off(struct pmic_typec_pdphy *pmic_typec_pdphy)
->   {
->   	struct device *dev = pmic_typec_pdphy->dev;
->   	int ret;
-> @@ -134,6 +134,8 @@ static void qcom_pmic_typec_pdphy_reset_off(struct pmic_typec_pdphy *pmic_typec_
->   			   FRAME_FILTER_EN_SOP | FRAME_FILTER_EN_HARD_RESET);
->   	if (ret)
->   		dev_err(dev, "pd_reset_off error\n");
-> +
-> +	return ret;
->   }
-
-This is a change which is sneaking in under the radar. Capturing and 
-acting on the result code of qcom_pmic_typec_pdphy_reset_off() is != 
-"turn the PHY off with RX"
-
->   static void qcom_pmic_typec_pdphy_sig_reset_work(struct work_struct *work)
-> @@ -404,25 +406,6 @@ static irqreturn_t qcom_pmic_typec_pdphy_isr(int irq, void *dev_id)
->   	return IRQ_HANDLED;
->   }
->   
-> -static int qcom_pmic_typec_pdphy_set_pd_rx(struct tcpc_dev *tcpc, bool on)
-> -{
-> -	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
-> -	struct pmic_typec_pdphy *pmic_typec_pdphy = tcpm->pmic_typec_pdphy;
-> -	unsigned long flags;
-> -	int ret;
-> -
-> -	spin_lock_irqsave(&pmic_typec_pdphy->lock, flags);
-> -
-> -	ret = regmap_write(pmic_typec_pdphy->regmap,
-> -			   pmic_typec_pdphy->base + USB_PDPHY_RX_ACKNOWLEDGE_REG, !on);
-> -
-> -	spin_unlock_irqrestore(&pmic_typec_pdphy->lock, flags);
-> -
-> -	dev_dbg(pmic_typec_pdphy->dev, "set_pd_rx: %s\n", str_on_off(on));
-> -
-> -	return ret;
-> -}
-> -
->   static int qcom_pmic_typec_pdphy_set_roles(struct tcpc_dev *tcpc, bool attached,
->   					   enum typec_role power_role,
->   					   enum typec_data_role data_role)
-> @@ -462,18 +445,18 @@ static int qcom_pmic_typec_pdphy_enable(struct pmic_typec_pdphy *pmic_typec_pdph
->   	if (ret)
->   		goto done;
->   
-> -	ret = regmap_write(pmic_typec_pdphy->regmap,
-> -			   pmic_typec_pdphy->base + USB_PDPHY_EN_CONTROL_REG, 0);
-> +	ret = regmap_update_bits(pmic_typec_pdphy->regmap,
-> +				 pmic_typec_pdphy->base + USB_PDPHY_EN_CONTROL_REG,
-> +				 CONTROL_ENABLE, CONTROL_ENABLE);
->   	if (ret)
->   		goto done;
->   
->   	ret = regmap_write(pmic_typec_pdphy->regmap,
-> -			   pmic_typec_pdphy->base + USB_PDPHY_EN_CONTROL_REG,
-> -			   CONTROL_ENABLE);
-> +			   pmic_typec_pdphy->base + USB_PDPHY_RX_ACKNOWLEDGE_REG, 0);
->   	if (ret)
->   		goto done;
->   
-> -	qcom_pmic_typec_pdphy_reset_off(pmic_typec_pdphy);
-> +	ret = qcom_pmic_typec_pdphy_reset_off(pmic_typec_pdphy);
->   done:
->   	if (ret)
->   		dev_err(dev, "pdphy_enable fail %d\n", ret);
-> @@ -493,17 +476,25 @@ static int qcom_pmic_typec_pdphy_disable(struct pmic_typec_pdphy *pmic_typec_pdp
->   	return ret;
->   }
->   
-> -static int pmic_typec_pdphy_reset(struct pmic_typec_pdphy *pmic_typec_pdphy)
-> +static int qcom_pmic_typec_pdphy_set_pd_rx(struct tcpc_dev *tcpc, bool on)
->   {
-> +	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
-> +	struct pmic_typec_pdphy *pmic_typec_pdphy = tcpm->pmic_typec_pdphy;
-> +	unsigned long flags;
->   	int ret;
->   
-> -	ret = qcom_pmic_typec_pdphy_disable(pmic_typec_pdphy);
-> -	if (ret)
-> -		goto done;
-> +	spin_lock_irqsave(&pmic_typec_pdphy->lock, flags);
-> +
-> +	/* TCPM can repeat "on" after a Soft Reset. That leaves the PHY running. */
-> +	if (on)
-> +		ret = qcom_pmic_typec_pdphy_enable(pmic_typec_pdphy);
-> +	else
-> +		ret = qcom_pmic_typec_pdphy_disable(pmic_typec_pdphy);
-> +
-> +	spin_unlock_irqrestore(&pmic_typec_pdphy->lock, flags);
-> +
-> +	dev_dbg(pmic_typec_pdphy->dev, "set_pd_rx: %s\n", str_on_off(on));
->   
-> -	usleep_range(400, 500);
-> -	ret = qcom_pmic_typec_pdphy_enable(pmic_typec_pdphy);
-> -done:
->   	return ret;
->   }
->   
-> @@ -520,7 +511,8 @@ static int qcom_pmic_typec_pdphy_start(struct pmic_typec *tcpm,
->   
->   	pmic_typec_pdphy->tcpm_port = tcpm_port;
->   
-> -	ret = pmic_typec_pdphy_reset(pmic_typec_pdphy);
-> +	/* set_pd_rx() enables the PHY for each PD session. */
-> +	ret = qcom_pmic_typec_pdphy_disable(pmic_typec_pdphy);
->   	if (ret)
->   		goto err_disable_vdd_pdhy;
-
-This seems a bit suspicious to me but, I'll not comment further as I 
-can't apply this to have a proper look.
-
-0 tcpm-probe-fix % git show
-commit ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7 (HEAD -> tcpm-probe-fix, 
-usb-next/usb-testing, usb-next/usb-next, usb-next/usb-linus, 
-usb-next/main, usb-next/HEAD)
-Merge: 2f51b68ea3e15 60a37fefc2cf6
-Author: Linus Torvalds <torvalds@linux-foundation.org>
-Date:   Mon Dec 28 09:56:02 2026 -0800
-
-141 tcpm-probe-fix % b4 am 
-20261228084245.50421-1-vladislav.poplavskiy2004@gmail.com
-Looking up 
-https://lore.kernel.org/all/20261228084245.50421-1-vladislav.poplavskiy2004@gmail.com/
-Analyzing 7 messages in the thread
-Analyzing 21 code-review messages
-Checking attestation on all messages, may take a moment...
----
-   ✓ [PATCH v5 1/5] usb: typec: qcom-pmic-typec: keep the sink attached 
-during Hard Reset
-   ✓ [PATCH v5 2/5] usb: typec: qcom-pmic-typec: pdphy: fix the Hard 
-Reset frame type
-   ✓ [PATCH v5 3/5] usb: typec: qcom-pmic-typec: start the PD PHY before 
-the port
-   ✓ [PATCH v5 4/5] usb: typec: qcom-pmic-typec: pdphy: turn the PHY off 
-with RX
-   ✓ [PATCH v5 5/5] usb: typec: qcom-pmic-typec: support wakeup on 
-attach and detach
-   ---
-   ✓ Signed: DKIM/gmail.com
----
-Total patches: 5
----
-Cover: 
-./v5_20261228_vladislav_poplavskiy2004_usb_typec_qcom_pmic_typec_fix_hard_reset_recovery_and_support_w.cover
-  Link: 
-https://patch.msgid.link/20261228084245.50421-1-vladislav.poplavskiy2004@gmail.com
-        git am 
-./v5_20261228_vladislav_poplavskiy2004_usb_typec_qcom_pmic_typec_fix_hard_reset_recovery_and_support_w.mbx
-(venv)
-deckard@sagittarius-a ~/Development/worktree/bod-media-committers
-0 tcpm-probe-fix % git am --3way 
-./v5_20261228_vladislav_poplavskiy2004_usb_typec_qcom_pmic_typec_fix_hard_reset_recovery_and_support_w.mbx
-Applying: usb: typec: qcom-pmic-typec: keep the sink attached during 
-Hard Reset
-Applying: usb: typec: qcom-pmic-typec: pdphy: fix the Hard Reset frame type
-Applying: usb: typec: qcom-pmic-typec: start the PD PHY before the port
-Applying: usb: typec: qcom-pmic-typec: pdphy: turn the PHY off with RX
-Applying: usb: typec: qcom-pmic-typec: support wakeup on attach and detach
-error: sha1 information is lacking or useless 
-(drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c).
-error: could not build fake ancestor
-Patch failed at 0005 usb: typec: qcom-pmic-typec: support wakeup on 
-attach and detach
-hint: Use 'git am --show-current-patch=diff' to see the failed patch
-hint: When you have resolved this problem, run "git am --continue".
-hint: If you prefer to skip this patch, run "git am --skip" instead.
-hint: To restore the original branch and stop patching, run "git am 
---abort".
-hint: Disable this message with "git config set advice.mergeConflict false"
-(venv)
->   
-
+SGkgS2Vpc3VrZSwNCg0KT24gTW9uLCBEZWMgMjgsIDIwMjYgYXQgMDk6MTc6NDlBTSArMDAwMCwg
+S2Vpc3VrZSBUc3VrdWRhIHdyb3RlOg0KPiBPbmUgc21hbGwgZGV0YWlsOiB0aGUgc3RyZWFtaW5n
+IGhlYWRlciBhdHRyaWJ1dGVzIHVzZSBVVkNfQVRUUl9STygpLCBzbw0KPiB0aGV5IGFyZSBub3Qg
+YWZmZWN0ZWQgYnkgdGhpcyBjaGFuZ2UuDQoNCllvdSBhcmUgcmlnaHQsIHRoZSBjaGFuZ2Vsb2cg
+aXMgd3JvbmcgdGhlcmUuIEkgd2lsbCBmaXggaXQgaW4gdjIgYW5kIGFkZA0KeW91ciB0YWdzLiBU
+aGUgY29kZSB3aWxsIG5vdCBjaGFuZ2UuDQoNClRoYW5rIHlvdSBmb3IgdGVzdGluZyBpdCBvbiBo
+YXJkd2FyZS4NCg0KQW4gQUkgYXNzaXN0YW50IChDbGF1ZGUpIGhlbHBlZCB3aXRoIHRoaXMgbWFp
+bC4NCg0KSmFtZXMNCg==
