@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585042;
-	b=2BnjrXDEDdgUm92WeoOF+Y9hKhbSbos8tvzqioN5n+TD9+XH0TcllZktXHyyi72SZn0u
-	 XcMrGiS1csXetMkYrZJa7qN56BBN0K6STLNa3lrcPg7F36HXY8kGGDV2bkkWVs2Dix5jt
-	 p5n+lKT9zmdqXNozrZ2q5UvsQjJw5Cae8YoS8M5Mi7LHzObPHRExkUSRKJTtdTMxv+em1
-	 Keqov90/i1KjFfD9IGayiRdpsZr9QkKIGLEBTaOaJPtZFLWIn1t+3VMng+7Ic5CdPlzqv
-	 w2JAZ+glodhmP7dhHL0IcEBB1rplL/TJs4Up0SvC713fd2AmUoR7M+BQlwf2r1RLXsA==
+	t=1798585544;
+	b=sH8Xsio9BMf23TWTfrPWa6WjgBTGlmewuCtxDbpQkcDvRbIGw+etPySrvw/WltA5MiIP
+	 FOzXTAm1Tqvoce+1esWSCG6Jh+dH5D1CDeBxNxuJH9L6bQxOw1ZIJ6tLLpikpu15oxB/0
+	 a3xU92rn0rZ7aHjyGQi0PDllZHV9FbSfkAKpqgsTckduJ4FLCJXu/+ZxwgwLITcT36lLc
+	 Lc9n4H0o05EnOoYImK9o92OYUz+F0FEqokbxDokcyUFNXL7aHJg2eLax6O3iljtCHSOm9
+	 tQAaly1IGK2M2AVGvqQDEhWF1pTgHGlpDX/uOS4GVFc7kS3+D6kqXskbQO1Ieie04Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585042;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kjRT3Kesl+6jufHC/2E+jpqgQG+s4r17br4g6+l8oqI=;
-	b=lE8fQRFS/xRiCACHZN0CnaEQC/ixVuB4og/EDpyb3SBQu+iz9Aes6zVlkmylrlVg4vFQ
-	 C3289souBSIjUGaCVe84LSIyYN/bI2K/M9uw4edZ2PpPGnL6RSFvvGiaRg48GtGFuS4Di
-	 Vfq+El8xsZdLD7ApqAv/12CDJYxkkT1rUBl2tBjX5OV9ZxD21sw2ovmcPG5k3QgRGLf0e
-	 a2yui0rqvKaJKSz4MkfoYCcZIYffgUImz3xUj9M+e+eOtsRNvyRx1ztz4o+mRONhvxEpP
-	 IdDVnZF65hEPPsukQHCVemstEwDG3LQdic4LPwQf10E59vzgzXxqQ/6qAk9wHVNDclA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585544;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=IMqendxp46CktDwjlUo6r86M0Y2Q1tN9BjMBhTLeWnU=;
+	b=joeU95pK67wbE0s1TuVA4XNGeVtys8CWZha7TdQVMDMAhCsvL2ilg/lkmtuzJxTBZKzd
+	 Rd2UpSrRdter8LlAEY5DjywDn15+CcssdYRIhOyH6h4zaNNoSxlgbFlt73fOBFjRba9Gx
+	 WWZj8hgJq/wC8aeOu6/HvPSIOvO2K5SJXQnZV/lXMj0Senbyk1u+BjIrn9O+PamKfgG7x
+	 97C5EvjbGHj0nbqilV/wB8BiyExfM/r6NxCRmkZPLn0PcWdaNI5OmwILNfsJ7G6vmaZ9N
+	 2GoH0RUBRIisCUePVHFbMeJPKEQmx51nOsI4216erj2UQb+vbCwXM7aYtFpLmmRuK4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQO4Hvq5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6dIIUVp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6DC606A31F;
-	Tue, 29 Dec 2026 22:57:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999B3606A31F;
+	Tue, 29 Dec 2026 23:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQO4Hvq5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F317A1F000DA;
-	Tue, 29 Dec 2026 22:57:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6dIIUVp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3631F1F000D9;
+	Tue, 29 Dec 2026 23:05:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798585042;
-	bh=kjRT3Kesl+6jufHC/2E+jpqgQG+s4r17br4g6+l8oqI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UQO4Hvq57AxL/EXFllug3ifL8F/gSmff1bXRTcyUwiBsOi4JuTj39wSx+pl1WrZQu
-	 jqeJcQ16bSVAkEmGO7CwcjTo+/SjW1UuaLabFVovVIjDo+U5h6kOSM0zvmpJq3zl6H
-	 /KyZCrnE33NMlDMwI2p/OOume0ZqukcSmAFT4A9sdCGowDS0DlSZejxfxrzatLTHZr
-	 HNuA4nc1s8DrCrZ/tSYGn0tV79PLumVbMMkmiE9MFFly78AWxOYUtcRgx9ffSyCADY
-	 XK2lqtcGJ9jpKXwTSNNP62sjqqlKWr59W8mtjyGxOcCAu6RF4zpnNO1JmZsTv7wXOc
-	 W5b6sQ7Uc3CYg==
-Date: Tue, 29 Dec 2026 16:57:20 -0600
-From: Rob Herring <robh@kernel.org>
-To: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	krishna.kurapati@oss.qualcomm.com, peter.chen@oss.qualcomm.com,
-	krzysztof.kozlowski@oss.qualcomm.com, conor+dt@kernel.org,
-	krzk+dt@kernel.org, p.zabel@pengutronix.de,
-	wesley.cheng@oss.qualcomm.com,
-	Sriram Dash <sriram.dash@oss.qualcomm.com>
-Subject: Re: [PATCH v7 2/6] dt-bindings: usb: Add qcom,sa8255p-dwc3 for
- firmware-managed resources
-Message-ID: <20261229225720.GA3951628-robh@kernel.org>
-References: <20261228135115.2721732-1-faisal.hassan@oss.qualcomm.com>
- <20261228135115.2721732-3-faisal.hassan@oss.qualcomm.com>
+	s=k20260515; t=1798585544;
+	bh=IMqendxp46CktDwjlUo6r86M0Y2Q1tN9BjMBhTLeWnU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=X6dIIUVpZAjRNdkFVHNFYpqX4kXdQnq2o9gCkzEIajsX01iNtaxs53m30SZrZyJQe
+	 hEYmgl3CE83U5XwgqgZIqE6B8GrVE7LYWpitU4TBLKeJpDiRDYUjJ6wk7K8oPhKXZI
+	 rJS1dkZBn+ZRCk2YK8uV3jauiRZug577Pu6mv51L+C4vExrJo/V1KHGd+j62op1/Fm
+	 QDVbCRaB7eQ4bg2bDf+0Uog0dhitBnIF3HBoWRDaOCXNgJ+U0ov3Du1KriQQ1KNw9O
+	 Y/K8FrrBgI8/z45jeWUySRXfFR9bu2nSG+tCFoNzNHJ+ldCAwXvfmQng5B2eZAhnZ/
+	 TjkjNmKnP8nlg==
+From: Jakub Kicinski <kuba@kernel.org>
+To: marek@vanilla.pl
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	bjorn@mork.no,
+	netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	pabeni@redhat.com
+Subject: Re: [PATCH net] net: usb: qmi_wwan: add ASKEY WWHC050 with Qualcomm ID
+Date: Tue, 29 Dec 2026 15:05:19 -0800
+Message-ID: <20261229230518.2448952-2-kuba@kernel.org>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261218234326.2473304-1-marek@vanilla.pl>
+References: <20261218234326.2473304-1-marek@vanilla.pl>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,134 +64,77 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228135115.2721732-3-faisal.hassan@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 07:21:11PM +0530, Faisal Hassan wrote:
-> On Qualcomm automotive SoC sa8255p, platform resources like clocks,
-> interconnects, resets, regulators and GDSC are abstracted and managed
-> collectively by firmware.
-> 
-> Add a new binding file for firmware-managed USB controllers where
-> access to these resources is exposed as two power domains:
-> - Power domain: Controls power supply (GDSC) to the USB controller
-> - Bus domain: Controls clocks and interconnects for data transfer
-> 
-> Controllers with a SuperSpeed PHY have a USB3 PHY and the ss_phy_irq
-> interrupt, and high-speed only controllers have neither, so both shapes
-> are described. High-speed only controllers also select the UTMI clock
-> as the PIPE clock. The resets are optional, as firmware resets the
-> controller when its power domain is cycled.
-> 
-> The binding makes power-domains and power-domain-names properties mandatory
-> for firmware-managed platforms. Clocks and interconnects are managed by
-> firmware through these power domains and are therefore not described.
-> 
-> Co-developed-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
-> Signed-off-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
-> Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-> ---
->  .../bindings/usb/qcom,sa8255p-dwc3.yaml       | 187 ++++++++++++++++++
->  1 file changed, 187 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
-> new file mode 100644
-> index 000000000000..7a622a97ae6f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
-> @@ -0,0 +1,187 @@
-> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/usb/qcom,sa8255p-dwc3.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm SA8255P USB3 Controller with Firmware-Managed Resources
-> +
-> +maintainers:
-> +  - Wesley Cheng <wesley.cheng@oss.qualcomm.com>
-> +  - Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-> +
-> +description:
+This is an AI-generated review of your patch. The human sending this
+email says "AI says the commit message is ambiguous, could you respin
+and either change the code or update the commit msg?"
+---
+net: usb: qmi_wwan: add ASKEY WWHC050 with Qualcomm ID
 
-If you have paragraphs, you need '>' modifier.
+This adds a products[] entry for the ASKEY WWHC050 (Qualcomm MDM9635) LTE
+module when it enumerates with the generic Qualcomm 05c6:9026 ID. The entry
+binds interface 6 (RMNET) with the "set DTR" quirk. The commit message says
+the module forwards no traffic unless DTR is set.
 
-> +  USB controller on Qualcomm SA8255P automotive SoC where platform resources
-> +  such as clocks, interconnects, resets, regulators and the GDSC are
-> +  abstracted and managed collectively by firmware through SCMI (System
-> +  Control and Management Interface).
-> +
-> +  Access to these firmware-managed resources is exposed as two power
-> +  domains, one gating the power supply (GDSC) to the controller, and one
-> +  gating the clocks and interconnects used for data transfer.
-> +  Both are SCMI power domains that are only switched on and off, and
-> +  neither carries performance levels.
-> +
-> +  Controllers with a SuperSpeed PHY have a USB3 PHY and the ss_phy_irq
-> +  interrupt. High-speed only controllers have neither.
-> +
-> +properties:
-> +  compatible:
-> +    const: qcom,sa8255p-dwc3
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    minItems: 5
-> +    maxItems: 6
-> +
-> +  interrupt-names:
-> +    minItems: 5
-> +    items:
-> +      - const: dwc_usb3
-> +      - const: pwr_event
-> +      - const: hs_phy_irq
-> +      - const: dp_hs_phy_irq
-> +      - const: dm_hs_phy_irq
-> +      - const: ss_phy_irq
-> +
-> +  power-domains:
-> +    items:
-> +      - description: Power supply (GDSC) of the controller
-> +      - description: Clocks and interconnects used for data transfer
-> +
-> +  power-domain-names:
-> +    items:
-> +      - const: power
-> +      - const: bus
-> +
-> +  resets:
-> +    description:
-> +      Controller reset. Optional, as firmware resets the controller when
-> +      its power domain is cycled and may not expose the reset to Linux.
-> +    maxItems: 1
-> +
-> +  iommus:
-> +    maxItems: 1
-> +
-> +  phys:
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  phy-names:
-> +    minItems: 1
-> +    items:
-> +      - const: usb2-phy
-> +      - const: usb3-phy
-> +
-> +  dma-coherent: true
-> +
-> +  qcom,select-utmi-as-pipe-clk:
-> +    description:
-> +      If present, disable USB3 pipe_clk requirement.
-> +      Used when dwc3 operates without SSPHY and only
-> +      HS/FS/LS modes are supported.
+> diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
+> index e9873dc1d531e..ee7924d15248a 100644
+> --- a/drivers/net/usb/qmi_wwan.c
+> +++ b/drivers/net/usb/qmi_wwan.c
+> @@ -1126,6 +1126,7 @@ static const struct usb_device_id products[] = {
+>  	{QMI_FIXED_INTF(0x05c6, 0x9022, 2)},
+>  	{QMI_QUIRK_SET_DTR(0x05c6, 0x9025, 4)},	/* Alcatel-sbell ASB TL131 TDD LTE (China Mobile) */
+>  	{QMI_FIXED_INTF(0x05c6, 0x9026, 3)},
+> +	{QMI_QUIRK_SET_DTR(0x05c6, 0x9026, 6)},	/* ASKEY WWHC050 (Qualcomm ID) */
 
-Wrap lines at 80 char.
+[Severity: Low]
+This isn't a bug, but does the DTR quirk change anything for this device?
 
-Can't you just check if there is a usb3-phy entry?
+The only difference between qmi_wwan_info_quirk_dtr and qmi_wwan_info is
+.data = QMI_WWAN_QUIRK_DTR. That flag is only read in qmi_wwan_bind():
 
-Rob
+drivers/net/usb/qmi_wwan.c:qmi_wwan_bind() {
+    ...
+	 * There are also chipsets with the same "set DTR" requirement
+	 * but without USB3 support.  Devices based on these chips
+	 * need a quirk flag in the device ID table.
+	 */
+	if (dev->driver_info->data & QMI_WWAN_QUIRK_DTR ||
+	    le16_to_cpu(dev->udev->descriptor.bcdUSB) >= 0x0201) {
+		qmi_wwan_manage_power(dev, 1);
+		qmi_wwan_change_dtr(dev, true);
+	}
+    ...
+}
+
+The descriptor dump in the commit message shows:
+
+    D:  Ver= 2.10 Cls=00(>ifc ) Sub=00 Prot=00 MxPS=64 #Cfgs=  1
+
+That means bcdUSB is 0x0210, so the bcdUSB check is already true. A plain
+QMI_FIXED_INTF(0x05c6, 0x9026, 6) entry would also call
+qmi_wwan_change_dtr(dev, true) when interface 6 binds.
+
+Because of that, this part of the commit message doesn't seem to explain
+the choice of macro on current kernels:
+
+    The RMNET interface needs DTR set. Without it the data call connects
+    and ARP and DHCP towards the module work, but no traffic is forwarded
+    to or from the network.
+
+Was the failure without DTR seen on an older kernel without the bcdUSB
+check, or did it have a different cause?
+
+The same module under its ASKEY ID is also listed without the quirk:
+
+	{QMI_FIXED_INTF(0x1690, 0x7588, 4)},    /* ASKEY WWHC050 */
+
+Would QMI_FIXED_INTF() be the better fit here, so both entries for this
+module are handled the same way? If the quirk is meant to cover firmware
+that reports bcdUSB 2.00, could the commit message say so instead?
+
+>  	{QMI_FIXED_INTF(0x05c6, 0x902e, 5)},
+>  	{QMI_FIXED_INTF(0x05c6, 0x9031, 5)},
+>  	{QMI_FIXED_INTF(0x05c6, 0x9032, 4)},
+-- 
+pw-bot: cr
