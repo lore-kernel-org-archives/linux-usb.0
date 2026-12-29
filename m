@@ -1,78 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584856;
-	b=y+T0NaFoSi+nzIp8iOg7Lp5S1KiiAT9OXkLfsc8Wm3i1oT3K13HDYtI2fWwzmgzwpywQ
-	 3JFgAmIMhnu+3Ga+5ZxSwsjQChoHIBfprPybVrsYI32CJcWFLQwRp48bNa4hK8TZw9l2k
-	 CsR9rqn8BEOCjAQXS3cNsVBAaR9qY9nkTxL6pG/8L7tlPXB0M2rEHsEwmEX7HioWgfxCv
-	 BYZWnbONzLmyCxg9dr2tBYoRcvHoguHksqBYZYljcwgprNTPn0LHkgF7vB81cUvjvjbB8
-	 AB3Do3Gbqri38q2ieZEd4oMq1bQfe3KrC3ypG2eCnt5qDPDM6pCvrJEtHDWzWhXcm8A==
+	t=1798585042;
+	b=2BnjrXDEDdgUm92WeoOF+Y9hKhbSbos8tvzqioN5n+TD9+XH0TcllZktXHyyi72SZn0u
+	 XcMrGiS1csXetMkYrZJa7qN56BBN0K6STLNa3lrcPg7F36HXY8kGGDV2bkkWVs2Dix5jt
+	 p5n+lKT9zmdqXNozrZ2q5UvsQjJw5Cae8YoS8M5Mi7LHzObPHRExkUSRKJTtdTMxv+em1
+	 Keqov90/i1KjFfD9IGayiRdpsZr9QkKIGLEBTaOaJPtZFLWIn1t+3VMng+7Ic5CdPlzqv
+	 w2JAZ+glodhmP7dhHL0IcEBB1rplL/TJs4Up0SvC713fd2AmUoR7M+BQlwf2r1RLXsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584856;
-	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
-	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
-	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
-	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
-	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=ZuckVe2elNWuomFNQcg30zGc+U9mSxwSiqWIOlPCfEA=;
-	b=aulBbxkUAUHYkh3LJVxhqat3AEiTJhB+GkbPdx434h6v8zaSjQqYBlGl1hvUZA8XrAzH
-	 fpK/AFFCAWDeRe4xbpVIiaRrPrGGmiV5IlMe+VfD+a0TheWyHnVn8SV9KRDq/AmgTl/ka
-	 3g5bWrKh/9msgwOZWunNXGs9TNJPTfBENxdzL9OdLRBFAEIF146RMe/PITDZZh4maUFi+
-	 k/KjVgm25SUF0SgKMWwMvp5k9C4lcTws6ynktMthLNpSWGUdmVafpCi6DC2+zF8aesT9p
-	 Aj8nJY3F+OdAsWzSzxvwLLjRCNb18gjd7ekhX96eiRW8d2C23dxzNB9Vmln76MbdMrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585042;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kjRT3Kesl+6jufHC/2E+jpqgQG+s4r17br4g6+l8oqI=;
+	b=lE8fQRFS/xRiCACHZN0CnaEQC/ixVuB4og/EDpyb3SBQu+iz9Aes6zVlkmylrlVg4vFQ
+	 C3289souBSIjUGaCVe84LSIyYN/bI2K/M9uw4edZ2PpPGnL6RSFvvGiaRg48GtGFuS4Di
+	 Vfq+El8xsZdLD7ApqAv/12CDJYxkkT1rUBl2tBjX5OV9ZxD21sw2ovmcPG5k3QgRGLf0e
+	 a2yui0rqvKaJKSz4MkfoYCcZIYffgUImz3xUj9M+e+eOtsRNvyRx1ztz4o+mRONhvxEpP
+	 IdDVnZF65hEPPsukQHCVemstEwDG3LQdic4LPwQf10E59vzgzXxqQ/6qAk9wHVNDclA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Plf4NRCw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQO4Hvq5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A36606A31F
-	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 22:54:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6DC606A31F;
+	Tue, 29 Dec 2026 22:57:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Plf4NRCw
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 7F4921F000DA
-	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 22:54:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQO4Hvq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F317A1F000DA;
+	Tue, 29 Dec 2026 22:57:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584856;
-	bh=ZuckVe2elNWuomFNQcg30zGc+U9mSxwSiqWIOlPCfEA=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=Plf4NRCwORmyPOZN9Z/vQLwmNLeyD6wFh7vkNqoSzNJx5NmZYQ83P6BDnZCrm1tjH
-	 Pbaqjr14ibRnKWsI+F7buc7UeJKAesMASoqfL59oZGXijEHl/8O/8xId/KhDhicLym
-	 NWhTfkLx1g0KKNpW2MCb0wcqGkulBrBE4mFw2Phqxzs34ntG7kxQt0Ms0Pd73poce1
-	 3mxOq1yIeSZ63Dd4+QCfbJWZ0VV86cLHwU/uvR0ZDPBI6/J9d5GR0mH7ZlszjB9pxy
-	 NeRvXvhtbUn0B5yYhbbbWJu51N8RkRg3toU+ylZJ4uSYPqq25WgJfP5g0dpW3tX0id
-	 QEgBa4in0IgKQ==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 760FF240069F; Tue, 29 Dec 2026 22:54:16 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: linux-usb@vger.kernel.org
-Subject: [Bug 221340] uas driver hangs and causes usb reset
-Date: Tue, 29 Dec 2026 22:54:16 +0000
-X-Bugzilla-Reason: None
-X-Bugzilla-Type: changed
-X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
-X-Bugzilla-Product: Drivers
-X-Bugzilla-Component: USB
-X-Bugzilla-Version: 2.5
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: DaisyTheFoxxo@proton.me
-X-Bugzilla-Status: NEW
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: 
-Message-ID: <bug-221340-208809-zslp7mmx4D@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-221340-208809@https.bugzilla.kernel.org/>
-References: <bug-221340-208809@https.bugzilla.kernel.org/>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+	s=k20260515; t=1798585042;
+	bh=kjRT3Kesl+6jufHC/2E+jpqgQG+s4r17br4g6+l8oqI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UQO4Hvq57AxL/EXFllug3ifL8F/gSmff1bXRTcyUwiBsOi4JuTj39wSx+pl1WrZQu
+	 jqeJcQ16bSVAkEmGO7CwcjTo+/SjW1UuaLabFVovVIjDo+U5h6kOSM0zvmpJq3zl6H
+	 /KyZCrnE33NMlDMwI2p/OOume0ZqukcSmAFT4A9sdCGowDS0DlSZejxfxrzatLTHZr
+	 HNuA4nc1s8DrCrZ/tSYGn0tV79PLumVbMMkmiE9MFFly78AWxOYUtcRgx9ffSyCADY
+	 XK2lqtcGJ9jpKXwTSNNP62sjqqlKWr59W8mtjyGxOcCAu6RF4zpnNO1JmZsTv7wXOc
+	 W5b6sQ7Uc3CYg==
+Date: Tue, 29 Dec 2026 16:57:20 -0600
+From: Rob Herring <robh@kernel.org>
+To: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	krishna.kurapati@oss.qualcomm.com, peter.chen@oss.qualcomm.com,
+	krzysztof.kozlowski@oss.qualcomm.com, conor+dt@kernel.org,
+	krzk+dt@kernel.org, p.zabel@pengutronix.de,
+	wesley.cheng@oss.qualcomm.com,
+	Sriram Dash <sriram.dash@oss.qualcomm.com>
+Subject: Re: [PATCH v7 2/6] dt-bindings: usb: Add qcom,sa8255p-dwc3 for
+ firmware-managed resources
+Message-ID: <20261229225720.GA3951628-robh@kernel.org>
+References: <20261228135115.2721732-1-faisal.hassan@oss.qualcomm.com>
+ <20261228135115.2721732-3-faisal.hassan@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -82,16 +64,134 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228135115.2721732-3-faisal.hassan@oss.qualcomm.com>
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D221340
+On Mon, Dec 28, 2026 at 07:21:11PM +0530, Faisal Hassan wrote:
+> On Qualcomm automotive SoC sa8255p, platform resources like clocks,
+> interconnects, resets, regulators and GDSC are abstracted and managed
+> collectively by firmware.
+> 
+> Add a new binding file for firmware-managed USB controllers where
+> access to these resources is exposed as two power domains:
+> - Power domain: Controls power supply (GDSC) to the USB controller
+> - Bus domain: Controls clocks and interconnects for data transfer
+> 
+> Controllers with a SuperSpeed PHY have a USB3 PHY and the ss_phy_irq
+> interrupt, and high-speed only controllers have neither, so both shapes
+> are described. High-speed only controllers also select the UTMI clock
+> as the PIPE clock. The resets are optional, as firmware resets the
+> controller when its power domain is cycled.
+> 
+> The binding makes power-domains and power-domain-names properties mandatory
+> for firmware-managed platforms. Clocks and interconnects are managed by
+> firmware through these power domains and are therefore not described.
+> 
+> Co-developed-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
+> Signed-off-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
+> Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+> ---
+>  .../bindings/usb/qcom,sa8255p-dwc3.yaml       | 187 ++++++++++++++++++
+>  1 file changed, 187 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
+> new file mode 100644
+> index 000000000000..7a622a97ae6f
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
+> @@ -0,0 +1,187 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/usb/qcom,sa8255p-dwc3.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm SA8255P USB3 Controller with Firmware-Managed Resources
+> +
+> +maintainers:
+> +  - Wesley Cheng <wesley.cheng@oss.qualcomm.com>
+> +  - Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+> +
+> +description:
 
---- Comment #21 from DaisyTheFoxxo@proton.me ---
-Been a while and I'm still having this bug on v7.4. Though, I've isolated t=
-he
-issue further and found that this bug happens on all SABERENT drive adapters
-(Happened on SATA to USB and NVMe to USB adapters so far. Both from SABEREN=
-T).
+If you have paragraphs, you need '>' modifier.
 
---=20
-You are receiving this mail because:
-You are watching the assignee of the bug.=
+> +  USB controller on Qualcomm SA8255P automotive SoC where platform resources
+> +  such as clocks, interconnects, resets, regulators and the GDSC are
+> +  abstracted and managed collectively by firmware through SCMI (System
+> +  Control and Management Interface).
+> +
+> +  Access to these firmware-managed resources is exposed as two power
+> +  domains, one gating the power supply (GDSC) to the controller, and one
+> +  gating the clocks and interconnects used for data transfer.
+> +  Both are SCMI power domains that are only switched on and off, and
+> +  neither carries performance levels.
+> +
+> +  Controllers with a SuperSpeed PHY have a USB3 PHY and the ss_phy_irq
+> +  interrupt. High-speed only controllers have neither.
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,sa8255p-dwc3
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    minItems: 5
+> +    maxItems: 6
+> +
+> +  interrupt-names:
+> +    minItems: 5
+> +    items:
+> +      - const: dwc_usb3
+> +      - const: pwr_event
+> +      - const: hs_phy_irq
+> +      - const: dp_hs_phy_irq
+> +      - const: dm_hs_phy_irq
+> +      - const: ss_phy_irq
+> +
+> +  power-domains:
+> +    items:
+> +      - description: Power supply (GDSC) of the controller
+> +      - description: Clocks and interconnects used for data transfer
+> +
+> +  power-domain-names:
+> +    items:
+> +      - const: power
+> +      - const: bus
+> +
+> +  resets:
+> +    description:
+> +      Controller reset. Optional, as firmware resets the controller when
+> +      its power domain is cycled and may not expose the reset to Linux.
+> +    maxItems: 1
+> +
+> +  iommus:
+> +    maxItems: 1
+> +
+> +  phys:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  phy-names:
+> +    minItems: 1
+> +    items:
+> +      - const: usb2-phy
+> +      - const: usb3-phy
+> +
+> +  dma-coherent: true
+> +
+> +  qcom,select-utmi-as-pipe-clk:
+> +    description:
+> +      If present, disable USB3 pipe_clk requirement.
+> +      Used when dwc3 operates without SSPHY and only
+> +      HS/FS/LS modes are supported.
+
+Wrap lines at 80 char.
+
+Can't you just check if there is a usb3-phy entry?
+
+Rob
