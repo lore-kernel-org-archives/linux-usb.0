@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798538959;
-	b=3kxgl+Ue68H8FBFMI4lvlAUUndza7VVGP4yqbVJ5w4WXio3lwvBrettabzbK8++vVbXx
-	 66p3O9E9sHrrf3cW0cagewJNwIaU+jQUdSs+a83XHZvEspgA4t0Kue50XTPCDui1I2mC8
-	 ro7AfFYlTcJqhkC9usr/9Q9pRgeBSCQRo3VuvvdZ0GxV0yp4/7H2cGSJxAhdl+dzCf7J5
-	 65QyYayvsJhCd8tqAdGOMSc+fSouATVuxeVbQYSVMU6O0Gazqx24zloXDwo0ghlH1fIa1
-	 JVw8BYTJnnRppgeGTfd1VsP2HCRWLE+Sk3k1vBnalgzDD2qMw0RaSP6xiYgTnWQpsdw==
+	t=1798539290;
+	b=dA6oDPPFzZpIOUYwlm+jqBAYE2m29XhavEqZUSlRCalbeJQa+Sw/ijZY7S67gqxLhRih
+	 sIC1s6U5vF82YNWkiR5hfErylgrsHxHyDEwVvokTrzh3xCWuJbrMUFUClJ3Ctii7d8Q25
+	 BNUWumySTJ0MdIIzOxFe9yyR5JiPwUabc/5V5wEZJ8SscdJUs1PsxKT2ajsHRenPGigel
+	 hovH3bJqwc8HwSEEsOmb6OP0NngZ2jpQjY3+TjOaRMk6RmZCHQ1MJ1KURgRlFqrptTCcM
+	 ne+NIVe5e1pRL1GCed933MMm0n+BEUub7+JFs8TLXOTSLRGIk5qQzA9I01uKsOQrOAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798538959;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Ul3EG5RxAU33cc2CUXtyUPlu1rEk8xmUG9UursbpR1c=;
-	b=kwaqSdTNhDVFmWJCH9Q1m+OQE5cNkED6eKJ6yXVcsXYBx+h8R/uMgWIR+zQymvv1dX6H
-	 rP+NW4pvjkieXXZheCQztT40qhMKH6WsPscj/K9QSJ3a8K5zshGpntHIVaGhMv+BO1cuQ
-	 ygqTEtCL9fakV6VSIFdqDC7tW6H8QyutCFBp7vwggjslbbliEKW4rdw3tPjM8cljfomKL
-	 BJNH9fG3ET2K6hGO/3kzxJQrA88iXv8nvb/6uSbAsyiCKWNaFQjR91hKB02KzHg6XCkDG
-	 0WAmIqh6JXro1xwK0nUqIrb+HSJeJttTVEvYI9HQGgpvVinL4fO90kOB8V05H0u0C4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798539290;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=H0/A1/6HpuyMGvr+1R3pbYTWg8ICZYcoQztUoPKfdn0=;
+	b=KAZeZ8YVGSQ49M84OyQn99nNtmxP8p6KE9ZwzF6ZjC2xxT++52u8TOWgWRHE0aOcUuRb
+	 Kt1RW45QY5uLzaPFa+7nZ2aVn7zgy8I3d1Cf9knuqVZx41SYcn/0DzO5CAViaOkr6DjyG
+	 1lYhRLK5YIRrm97FkHOi4uoU1vSECVEJROah2DrjmWl0SDHnMyYVyj0uXMaa2NO/7VK23
+	 zShYFzzu6gDv1Q0gF88qnDCvjgjkG+aJKUS+c23A+PXcu7EWAO4wMI3MUc9saPc/Kq/nA
+	 9sF8F+Zs2Qj0BtKFt8wG//w4+sSARZjIj8RPKwXk5ITOg/YG31qQ8mlpWFnO3YGGbdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUfpPmT6;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IWlJIvKA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C97606A330
-	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 10:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07C97606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C11606A31F;
+	Tue, 29 Dec 2026 10:14:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUfpPmT6
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so2873763a91.2
-        for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 02:09:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798538958; x=1799143758; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ul3EG5RxAU33cc2CUXtyUPlu1rEk8xmUG9UursbpR1c=;
-        b=xUfpPmT64tRHEkYRidHvh/vYUWFp5SlxeEY9H8yBYqBRTZEIpTKoJRiA/tATtk0O5R
-         IBbkpcrj7O5hPKCcd5TeAZSnccB5rHiceeJ2JYmIrJti8KhFcqJqtER18FIVeUQA4+st
-         Qk76tlYiWnZExeAo648pJ0s0/Wm0fNCf55SXWzUQwaMW2LhBUUABUByDC8+0CtXES6WS
-         PzQViyuEeZf7t6PaYx5ztl/N6Zx56x9dnNKanAVIkezoXXuznQwcrB5UF7E07Fh5frs2
-         hRQIZxIs5MADvNaJAEeEjA5UHasyOs2zz6WV0Lwgw3zi5s72RMAoJb+eBLuPXUI4Zbbr
-         FIAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798538958; x=1799143758;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ul3EG5RxAU33cc2CUXtyUPlu1rEk8xmUG9UursbpR1c=;
-        b=XvdgF6Xny7cOL0LbxyMHwjBEXiwNTgh/anOoqqe2RSqvY+XNEYp8YTekbMolueTytv
-         0IbDVlQGClK6Of7gSMJleN4sgtLh8RFOlcEbVr9aofg1xZgVgUxN1ScVfquIgtUylyXq
-         O1CvmQK6bIPd5D663sv1Ogy1bgrV9ZT/EJNoinA/JQ5bynw+KZIfxHCB2BXGWkL2fiAE
-         Xw9l+mgkOsJDnj0a9ZbHBrO0yXlZjjDJfZayCW5rDY7WElTUtQVPPrdojkb3WwuHZlFg
-         fLUPYp4XSs+lZozNNjtyyZ4oyqd/EjL5iL28i1DM5rtqqeUdI4wNiDUbLRLtj+55zYj0
-         UoKg==
-X-Gm-Message-State: AB4q+uFUNwSacNimSk4tIgBq3LjwgBcY/FOWrmM+26+VZw3+J0Bn6onp
-	QBgIm2ayBzJsD84ETjk/dneyxiPASt9RcORdKuaVsHf1LLtNqpLRYopw
-X-Gm-Gg: AZFdTZeXQOjArqWZYRjRLAJfQAvwOSlmLzCLaJM21+yvm9rd/HqiidqLIjtmFIPXS5C
-	bl6iLqAASnXLi+HhFiFYNdPZfos0qn8z326PLeIOB1oMcRz/jD0V42FAqBOiRQ/j8a4rHtjoKF2
-	qxvxWeQfLDGZNGNA5097WRbGUKELor8T/eGxsR9UdF6hjPVUxC8yGoL5UPUnINYkEH5kD2cbvo9
-	nEgRqYyBPC15dkVPLag3vxbRAJ1yfFuySIrPZdAzuExwaSPzRkMHxT6KVKrHdqDEvESBb5UrUAx
-	G0YcwVlmYwTexZGM54OgxUCOtnuXgWVU8Ed/48yON/5zN5Uwtky9CSiblTBdohQ15f68mNQcog/
-	ncKWbnx+u+M42p6L9bQ+x8iOnhJ1UrJRv5ykBtkH2HktmGX+3QoZtxKgme0AUbeYMN/iNBf6ntp
-	jFWX1EMBR/a91h1uRT85ggu3+76Fz1Nr+YxQSpwXYeMB0ZmpsXnO2LxRIcg3jdn5Y2fEWlQavye
-	3QPMzq9T9srOkICeGjHaI6WP44MF0j4IhIv33ZbRJbFKMuBEe3u92RRAc3vvs1Nws1q1kUdazRr
-	Nyi9HebbMIceziL9hTwvR4X+VJPFbB52sJ1hOdmUa1VcUZMGVrJ5QiOG99N7fMbb
-X-Received: by 2002:a17:90b:4cc4:b0:3b3:b92a:aff9 with SMTP id 98e67ed59e1d1-3bbbb8e29c7mr18017164a91.56.1798538958089;
-        Tue, 29 Dec 2026 02:09:18 -0800 (PST)
-Received: from dell (n220246052102.netvigator.com. [220.246.52.102])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm47756567a91.5.2026.12.29.02.09.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 02:09:17 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IWlJIvKA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4277E1F000D9;
+	Tue, 29 Dec 2026 10:14:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798539289;
+	bh=H0/A1/6HpuyMGvr+1R3pbYTWg8ICZYcoQztUoPKfdn0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IWlJIvKA7q8j8y1TJPUT6Xb7IucC/1jr3dlN+/ys31FGapA1VTlSqG8wCNJ+fXin8
+	 SCRFxUWLWTcaK0Kdnp++oEGFDjib+1AvjuHCtS4s8bQhFQjk1Ju3BJo3vdQsNKoA7k
+	 54wgq0NTeEH8Eot6gGgkD8dOec1H4f1fspsv/xmM=
+Date: Tue, 29 Dec 2026 11:15:23 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Saranya R <saranya.r@oss.qualcomm.com>
+Cc: Thinh.Nguyen@synopsys.com, linux-usb@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] usb: xhci: dbc: remove sysfs groups before stopping DbC
-Date: Tue, 29 Dec 2026 18:09:07 +0800
-Message-ID: <20261229100907.2935134-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Subject: Re: [PATCH v3] usb: dwc3: gadget: Fix spurious suspend event during
+ HS link training
+Message-ID: <2026122912-gradually-unknown-f726@gregkh>
+References: <20261207095840.3960284-1-saranya.r@oss.qualcomm.com>
+ <20261228100827.1165696-1-saranya.r@oss.qualcomm.com>
+ <2026122850-placard-wreath-eaad@gregkh>
+ <CAAw7ZUfpnX+uoxP463bdipKGsPjypyn0FqdF+ZLPav-Ktco2_g@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,71 +58,37 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAAw7ZUfpnX+uoxP463bdipKGsPjypyn0FqdF+ZLPav-Ktco2_g@mail.gmail.com>
 
-xhci_dbc_remove() stops DbC and drops dbc->enable_mutex before removing
-the sysfs attribute groups.  A concurrent write to the "dbc" sysfs file
-can acquire enable_mutex and call xhci_dbc_start() before
-sysfs_remove_groups() runs, re-enabling hardware and re-queuing
-dbc->event_work right before kfree(dbc).
+On Tue, Dec 29, 2026 at 02:37:00PM +0530, Saranya R wrote:
+> On Mon, Dec 28, 2026 at 4:21 PM Greg KH <gregkh@linuxfoundation.org> wrote:
+> >
+> > On Mon, Dec 28, 2026 at 03:38:27PM +0530, Saranya R wrote:
+> > > Greg,
+> > > added cc stable on patch v3,
+> > > Please help to merge this change into mainline kernel.
+> >
+> > There is no context here at all :(
+> 
+> Greg,
+> 
+> Please find the missing context - This patch fixes a spurious suspend
+> event during HS link training in the dwc3 gadget driver.
+> Patch v3 (with Cc: stable added) -
+> https://lore.kernel.org/all/20261207095840.3960284-1-saranya.r@oss.qualcomm.com/
+> It's already Acked-by Thinh. Please pick this up for the mainline.
 
-In addition, dbc_poll_interval_ms_store() modifies dbc->poll_interval and
-unconditionally schedules dbc->event_work without holding enable_mutex or
-checking dbc->state.  When DbC is already in DS_DISABLED, xhci_dbc_stop()
-returns early without cancelling event_work, leaving the work item active
-across kfree(dbc).
+This is long gone from my queue.  Thinh acked v2, and v3 was sent
+without that, AND it seemed to have sashiko issues.  Which is why I
+deleted it from my queue.
 
-Remove dbc_dev_groups before acquiring enable_mutex and calling
-xhci_dbc_stop() in xhci_dbc_remove(), and serialize
-dbc_poll_interval_ms_store() with enable_mutex so it only schedules
-event_work while DbC is enabled.
+So please send a new version, and get Thinh's ack on that, AND most
+importantly, wait for the -rc1 merge window to be over, as I can't do
+anything until after that happens for obvious reasons.
 
-Fixes: 534675942e90 ("xhci: dbc: refactor xhci_dbc_init()")
-Fixes: de3edd47a18f ("xhci: dbc: Allow users to modify DbC poll interval via sysfs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Notes:
-  Found by code review; compile-tested with W=1 (not tested on physical xHCI DbC hardware).
+thanks,
 
- drivers/usb/host/xhci-dbgcap.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
-index 60ab1cb..a54aedb 100644
---- a/drivers/usb/host/xhci-dbgcap.c
-+++ b/drivers/usb/host/xhci-dbgcap.c
-@@ -1484,9 +1484,11 @@ static ssize_t dbc_poll_interval_ms_store(struct device *dev,
- 	xhci = hcd_to_xhci(dev_get_drvdata(dev));
- 	dbc = xhci->dbc;
- 
-+	mutex_lock(&dbc->enable_mutex);
- 	dbc->poll_interval = value;
--
--	mod_delayed_work(system_percpu_wq, &dbc->event_work, 0);
-+	if (dbc->state != DS_DISABLED)
-+		mod_delayed_work(system_percpu_wq, &dbc->event_work, 0);
-+	mutex_unlock(&dbc->enable_mutex);
- 
- 	return size;
- }
-@@ -1559,12 +1561,12 @@ void xhci_dbc_remove(struct xhci_dbc *dbc)
- {
- 	if (!dbc)
- 		return;
-+	/* remove sysfs files before stopping so callbacks cannot restart DbC */
-+	sysfs_remove_groups(&dbc->dev->kobj, dbc_dev_groups);
- 	/* stop hw, stop wq and call dbc->ops->stop() */
- 	mutex_lock(&dbc->enable_mutex);
- 	xhci_dbc_stop(dbc);
- 	mutex_unlock(&dbc->enable_mutex);
--	/* remove sysfs files */
--	sysfs_remove_groups(&dbc->dev->kobj, dbc_dev_groups);
- 
- 	kfree(dbc);
- }
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
-
+greg k-h
