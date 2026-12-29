@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798510321;
-	b=J1TLWefv+7BPxo75CFIjiRvIKz6VUKrOyvqnajolVp3GTommIwABdHm7yX0CNkQ0521p
-	 qh3JZGAP72s9eAlf3gVAaW3vvLon3zOjpLKjFK7pER1m1H/xuoBp3MR5AZ7fcyxqYQrX+
-	 62lkP6otnyo9NRkoKo1Mazpf9HMCfvlHs1wteJ0kiw9IssEq0uJ8sYsz+lLzdUYJvSU9V
-	 3z7j47M9fxMuBbdYWAe1kSD4YQ6ZB+1R48+MjupQoWB+jnhEE93pjK7ew9p4D+LykQ7QT
-	 BAYzZApHylrbvcFHdywZSf4p+2p8TaYxBZraSTdT4Huloy6HdmZX/F/dpGDJTAQD6GQ==
+	b=KRc8w12Jcvv1WC+s43gXUiroFi1h+TZ/cJa3U6GRdVsEHmGqaWYUhwi6a/AycJz/OPQ0
+	 WrJN96fzhqWA7gQjsO9VDEqSneVCli8gLuPLp1DE/S1q50m2PW+oa0vy6c0KnOczn9UF0
+	 GJxAio9P5LW10MRZBC309cUwav3BIr8O+acWeXmWTtXRJTQfYirPdwmLME6rgYvIaWJgx
+	 dOfl2ntxleVvjlB2n5s+wWJ3pRqkAKE8HS965qLjlDabZGGzW4QrKNKmd36m0m6PjLUdL
+	 uysaB8p66LH4CvCEruDhb4ITCCGe1uWNuzJCt9tSBxKQE4HtvQc9KODDpzKbP3PM/fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798510321;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jFAjPPXWvC5r/9jjHRSCcyAtW3DowXRhVc4wt5v0XPo=;
-	b=Y3+hJevnWZUofgnwF4ujHxsc+w+1z1TuumgxrGS/NkJp8ULH0D9Foit4l/6I7w8UlEhM
-	 OWfR+AKTZSvxwNu282a4V9GIcQ4Tye44FWBrEGY2g1vXAyNhsQIWBUrmuQ6MipIFqeL6a
-	 5HTbPj7NE56tVqsav2BQp2ehKDPAYGq+hSi0Zy31wkUJTlhDfJwFbGhdy+sSL5tXwShOl
-	 nhZ4VeELyTFiLDt7slLCAzIekk9UScM7/yPDJAt7kXoHyccqB4DpPncJTAZxj56wJJFA2
-	 ms1VWEls2fYisJhLe0JLXk4QD0oLv0ChF7txdvPpyexmAYAtjUJ/Z1jtvT+/LmqC2Hw==
+	bh=YqDUMasl3IFWcpDeFzZ3HMeD3eRXLzBh/E7txuDshpQ=;
+	b=2hP4FD6VGYAcBV1lzUO8OkoOSqa7J+18iwcGWy88vBO8DVA2/iyZsycrt8e0VkrWwpex
+	 GmkUzEDNOOYhejpfvkjVAdI6HX2UDoxQu3uDsWPU1LJ16gASATGylubk73cSqEfM1veQC
+	 Ilxce1NYG4/sCUglkXttbQrtXyldegKMF02dDaXAsV3tGcIByeSgEflLhzqM1nh5r+MG4
+	 hTmW9YpjOaevMHWs8gzbByn62hZf+MCyPU50aqDhlF2DYTwUe/lmGJlModD+jk2HzQNcB
+	 BfndHGEk0LvX3mxIMm38tZoaLyQpnv1yt+kcEqwONHA+Uxt72kUmiq8vblrMFhsT10Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQg0Ha9i;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFGgHn4C;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E71606A335
-	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 02:12:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E71606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC40606A683
+	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 02:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC40606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQg0Ha9i
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f7309e15a4so47886045ad.3
-        for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 18:12:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFGgHn4C
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f721f49a7eso32136235ad.1
+        for <linux-usb@vger.kernel.org>; Mon, 28 Dec 2026 18:12:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798510320; x=1799115120; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jFAjPPXWvC5r/9jjHRSCcyAtW3DowXRhVc4wt5v0XPo=;
-        b=EQg0Ha9iNlB3dONRqf1trPj9vvnbAHZgk6/Z45+/DX65g0TkJQxYLrtcmJud91EAcn
-         0cg5MARPx+GVgRXDxCtgqYygNSvPJ2sqpEJgW38D1jfUdooGjZszRHWNns0MBYP3yb3q
-         jNr+f1dCXORwMldWPINNpT0IP4SuRKvaKrtmIlR/PvF0OWE3uOyL2uAH5VMB8I/Gs2+1
-         zVk2HW+WB44G+JXv+fClanvQI6I0moxuSEsXChBXvB1C4IlgYxb97Cw+PV16ewVlan4p
-         f+5EXQoUApW1mcJaCuntO4QGCPi1oYrqseOK0p6g3nzGyu97nMVe8jcx9NtOara2slrT
-         PdoA==
+        bh=YqDUMasl3IFWcpDeFzZ3HMeD3eRXLzBh/E7txuDshpQ=;
+        b=UFGgHn4CK9FRuSPvpeOxIT10l8R8ZLeyHd9ksMhM6eGDFD7weUgli1q2p1Rt0a2ts/
+         mQS3e6PO3g5sPDQdQ9RM2+7nNmL06OUs6pWmZDyWulXcYpcDtZwJPpEBTME+PqCLVgDA
+         s5cgfd8+Z4E2D5JrnZzDUay2bSvd7iuip4x3hXH9OM4aYqGnMu9j60iNGhZTMUeybfwX
+         v3dv3ofXBcGMpogZJMajDTyGEtcpG0kvNOWhzf8HXWvsgKwuen+ywOdYrOAFETX9+7FZ
+         jqgIs7FsF+fsPTBzRYd6vebMGCytqO5X4pGHaxBBNYyK9KgRk/J7JXkQECoCm38nvzrQ
+         7CSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798510320; x=1799115120;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jFAjPPXWvC5r/9jjHRSCcyAtW3DowXRhVc4wt5v0XPo=;
-        b=P2q12kQiM6CI6TWs2Aexti7SZDwhNXnagzq4nO/mg9fQGswGpXYEdEZ+iG8LPL1KA8
-         uVZWWfkm4XZenTP2VVO+0pfErIJpJCK901k5zcns0whXjl7stDik87WsUuBtfoEylN7Q
-         ZRQm1SokHsFqQTSlbqn+YxNuBxUXwrDaF56YcYTlHPyFhVEFwkw0KHOPiSu9InS1daQi
-         5ra6u1Dk7A6ZmO/exp4avercmAK1UYBFfDrmdJ8CjwXmudYsOEX1lo+TY4ANS/xzbU2m
-         V4A9sM32y3qqTDX0kfAJvA8KBov1JudlXIAMi2l7ZWSyvFEXe5pcMArpxH7onziG5GRi
-         BqGw==
-X-Gm-Message-State: AB4q+uG8eIR1uli8pB+++jWluFN5dV789V4v2OMyU/N8VJDWE+v2SIKq
-	2jnuQjAqRtosLaZewm08KKOL+twDuym0vqdN6FAQkzbdifuNp+0ROe1JH+sL20hI4n61
-X-Gm-Gg: AZFdTZdxtIL6nHULcFn7fx9aLN5RJMwrWaJ+DiTGbbJ4mVyk1EF0AmKDa7ULR5ZEupH
-	kZkyuB9jZx3FRx0mDZno7dkd91DDCqPOjlm716xf9F0MPlMTrdhnQJFWEBeGWp24T0qMNPgHIYg
-	2h1THRAhkFxyUpFGDXWrqHBXEyIh32KuxxUO+DpoOAMdYh2IZn+Hdez0MzF6AsDPR+gzMsvPYcl
-	9sP7kVL4qq7uYdNj7qH8MG8mY6qVj/as4srNaP+hi4Poj3XVYE0zaD349RoNO84ckLvAsfDqvMF
-	uW9UQkcYmGCfgpwroVXqSw/gYtvLIcvg0gsFmy9bro8Dlanw8eY1gQfeDd/+FFJBT/EGcG7DrTz
-	lsbZNMoR5Qwi6ekxPUPIr1FyHzQVDEbrT1Yn3wt7OI2daQYfJL7XG0Lc5hGMYTxitrCLAK3YD+G
-	6VoXb3NiHewf/yOVsSH5aT4ope1X+78fVpBmFCoPKM48DkozL6l7fCfjwbMTIrxuwn71juzTaIA
-	MGSt1h2/hxXtr7bqeHfuWzWlrKpPok+EFwA9f9qMJ1gK/3MqfnCCL3Ijpo1jc4cdvrsUVpD6dbq
-	mSy5W1CDWB6YeyAIou5yTRpuvwH1FSqFhy71etU/0UV/Hb/rhUdUyc/tMIqz5wh7C3kOQR/0Sbk
-	tHUF/OWnWNWBPFxfypyUpiURslWuuXUt5KkeSpXx4rXBvu8w=
-X-Received: by 2002:a17:902:ef4e:b0:2f7:2ea6:e6e2 with SMTP id d9443c01a7336-2f7723002d3mr169995155ad.15.1798510320056;
+        bh=YqDUMasl3IFWcpDeFzZ3HMeD3eRXLzBh/E7txuDshpQ=;
+        b=AJb61vF6MN5+kn2atRQr5W9T0FlZeXSVqGxAM9Y99vEljBdd+icfYmcjLVQ9en+neO
+         oX8U0HcI45GF4nVZUf8X0gE+mwNvNtXUxGC33h7SNyWRwRKNieB8EbXiOD6KylMaSl+x
+         5L6C7wrSDco7QxVuP4dCpkDXpJm3oOvXmQUV1VRIXEnDUY9q2mMcuZqdNY08iOydSHqp
+         8R8Oguik2jwI/BfdgrOX+VqF0dDtEUXUlISA3eHMDQcgGx8AsY5J6TnpZYn1+YscYseN
+         Q46R9CZbqbYClSytVAsMUuApsBYxiaxNe80D6vP2jcYHC2sFsapxS53SJU3c2nQFRN4I
+         37nQ==
+X-Gm-Message-State: AB4q+uGcWZbP/jn72cluxOBgIZLVo22Ts1qJoehF7GQ80Td7WF0GRXiM
+	w8SoveGocKoqzH5HsGIRj+WgUc/VYpFFbwPtsUKGiLm2zu36BQ/L1sg7d76IFLFJAYCD
+X-Gm-Gg: AZFdTZf1Zc4re5sTgbblfOfWsbK7Ypeq8mXGtOVTtiSJYb7y/Hz9HNRea9lSQPkKZ5S
+	67l+ghzBzgWDC08sEwK7/0Muple2PPw3XvBeqDIxm8MNBngwLRPi+JDcQpUZjhL9eovAxnLPc3M
+	3D49D1NLwCihvo9XWmG1UsJ5DP2YvsdsOjLEawJZ646GKZ/3BQAatXaamyrYlJn9u/sdmwFngij
+	SZZSMwDAOfXMGw+Cs+J8AK4Y91JB7xUmT5HUQzZFW/mBEwLK79D/N/wr7eJQH2Ba+MRdcnxW1VM
+	FDqVBS45deE0t7EQJadDDq8sAwbopmZVYgvV9FpX73BDIEstqyTWhzK8Au5e9getJzpOk3MCl2i
+	kOgsGI6C/V872bfOSvo/BHwJ8glegA3gke6lR20uBgjuShqnHSY+z9/Hqj03C4RR81WBdFKIJzG
+	B68Er2wnA3rLmYZVag8CAlAooKfJDMWKQRqWHJFmuIuSoGrskoEbMweuHipZY5rV4CRIgoFeWmG
+	+EoxRdkmffhe5VmwxPWu365X/aznl7JU+QzwWEWSuz71SwAJ3ZUCbkEsz3FS5BBytAo43KQ9qpH
+	23zUXEPVsjbCAn4CzyOFCwrQxjic7Q0zGFDfS95l35Vz8Z0TadKnZURWfxmJzqmEipmKO1Mh6fo
+	phZ2kQOel2q28PvCrh1+vioI/bjLIh5aVFBGDiX7ht4gyne8=
+X-Received: by 2002:a17:903:3d10:b0:2f5:2b17:7354 with SMTP id d9443c01a7336-2f7723a4ca9mr179689435ad.43.1798510320458;
         Mon, 28 Dec 2026 18:12:00 -0800 (PST)
 Received: from codespaces-14eeeb.x5gaokixv0mufkyoda4j2zltif.xx.internal.cloudapp.net ([4.155.74.50])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f84fadcdeesm4302195ad.71.2026.12.28.18.11.59
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f84fadcdeesm4302195ad.71.2026.12.28.18.12.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 18:11:59 -0800 (PST)
+        Mon, 28 Dec 2026 18:12:00 -0800 (PST)
 From: Ibrahim Zein <zeroxjacks@gmail.com>
 To: linux-usb@vger.kernel.org
 Cc: nkapron@google.com,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 1/2] usb: gadget: f_printer: queue the write request before the UDC owns it
-Date: Tue, 29 Dec 2026 02:11:57 +0000
-Message-ID: <20261229021158.1243-2-zeroxjacks@gmail.com>
+Subject: [PATCH 2/2] usb: gadget: f_printer: leave the queued writes to their completion handlers
+Date: Tue, 29 Dec 2026 02:11:58 +0000
+Message-ID: <20261229021158.1243-3-zeroxjacks@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261229021158.1243-1-zeroxjacks@gmail.com>
 References: <179841219812.1023.10450969136779101254@gmail.com>
@@ -100,115 +100,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-printer_write() links the request onto tx_reqs_active and then drops
-dev->lock to call usb_ep_queue().  A host SOFT_RESET that runs in that
-window calls printer_soft_reset(), which moves the request from
-tx_reqs_active back to tx_reqs; the write then queues a request that is
-already on the free list, and the next writer takes the same request off
-that list again.  With CONFIG_DEBUG_LIST the guest reports list_add
-double add in printer_write() within seconds of the reset loop starting.
+printer_soft_reset() drains tx_reqs_active into tx_reqs while the UDC may
+still complete those same requests.  A queued request is now on no list,
+so the drain has nothing to move for the write side: usb_ep_disable()
+completes every outstanding request with -ESHUTDOWN, and tx_complete()
+returns each one to tx_reqs.  Drop the drain.
 
-Keep the request on no list while the UDC owns it, and count it instead.
-tx_in_flight is raised under dev->lock before the queue and lowered by
-tx_complete(), which is now the only thing that puts the request back on
-tx_reqs.  fsync() waits for the count to reach zero rather than for the
-active list to empty, and the queue failure path adds the request back to
-the free list instead of moving it off a list it is no longer on.
+A write that reaches usb_ep_queue() while the endpoint is disabled gets
+-ESHUTDOWN and puts its request back on the free list, so the window
+between the disable and the enable needs no list surgery.
 
 Signed-off-by: Ibrahim Zein <zeroxjacks@gmail.com>
 ---
- drivers/usb/gadget/function/f_printer.c | 29 +++++++++++++++----------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ drivers/usb/gadget/function/f_printer.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index 62726eb44..800c92bc0 100644
+index 800c92bc0..873c3e33a 100644
 --- a/drivers/usb/gadget/function/f_printer.c
 +++ b/drivers/usb/gadget/function/f_printer.c
-@@ -83,7 +83,7 @@ struct printer_dev {
- 	/* wait until there is data to be read. */
- 	wait_queue_head_t	rx_wait;
- 	struct list_head	tx_reqs;	/* List of free TX structs */
--	struct list_head	tx_reqs_active; /* List of Active TX xfers */
-+	unsigned int		tx_in_flight; /* TX requests the UDC has not completed */
- 	/* Wait until there are write buffers available to use. */
- 	wait_queue_head_t	tx_wait;
- 	/* Wait until all write buffers have been sent. */
-@@ -333,13 +333,14 @@ static void tx_complete(struct usb_ep *ep, struct usb_request *req)
+@@ -1195,12 +1195,12 @@ static void printer_soft_reset(struct printer_dev *dev)
+ 		list_add(&req->list, &dev->rx_reqs);
  	}
  
- 	spin_lock(&dev->lock);
--	/* Take the request struct off the active list and put it on the
--	 * free list.
+-	while (likely(!(list_empty(&dev->tx_reqs_active)))) {
+-		req = container_of(dev->tx_reqs_active.next,
+-				struct usb_request, list);
+-		list_del_init(&req->list);
+-		list_add(&req->list, &dev->tx_reqs);
+-	}
 +	/*
-+	 * The request is on no list while the UDC owns it.  Put it back on the
-+	 * free list and account for the completion; the last one wakes fsync.
- 	 */
--	list_del_init(&req->list);
-+	dev->tx_in_flight--;
- 	list_add(&req->list, &dev->tx_reqs);
- 	wake_up_interruptible(&dev->tx_wait);
--	if (likely(list_empty(&dev->tx_reqs_active)))
-+	if (likely(!dev->tx_in_flight))
- 		wake_up_interruptible(&dev->tx_flush_wait);
++	 * The queued write requests are on no list while the UDC owns them,
++	 * and usb_ep_disable() above completes every one of them: tx_complete()
++	 * puts each back on tx_reqs.  Draining a list here would race a write
++	 * that is between the unlock and usb_ep_queue().
++	 */
  
- 	spin_unlock(&dev->lock);
-@@ -815,14 +816,21 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
- 			 */
- 			req->zero = ((len % dev->in_ep->maxpacket) == 0);
- 
--		list_add(&req->list, &dev->tx_reqs_active);
-+		/*
-+		 * The request is on no list while the UDC owns it, so a soft
-+		 * reset that runs between the unlock and the queue cannot move
-+		 * it to the free list under us, and the completion handler is
-+		 * the only thing that returns it.
-+		 */
-+		dev->tx_in_flight++;
- 
- 		/* here, we unlock, and only unlock, to avoid deadlock. */
- 		spin_unlock(&dev->lock);
- 		value = usb_ep_queue(dev->in_ep, req, GFP_ATOMIC);
- 		spin_lock(&dev->lock);
- 		if (value) {
--			list_move(&req->list, &dev->tx_reqs);
-+			dev->tx_in_flight--;
-+			list_add(&req->list, &dev->tx_reqs);
- 			spin_unlock_irqrestore(&dev->lock, flags);
- 			mutex_unlock(&dev->lock_printer_io);
- 			kfree(kbuf);
-@@ -872,13 +880,13 @@ printer_fsync(struct file *fd, loff_t start, loff_t end, int datasync)
- 		return -ENODEV;
- 	}
- 
--	tx_list_empty = (likely(list_empty(&dev->tx_reqs_active)));
-+	tx_list_empty = (likely(!dev->tx_in_flight));
- 	spin_unlock_irqrestore(&dev->lock, flags);
- 
- 	if (!tx_list_empty) {
- 		/* Sleep until all data has been sent */
- 		wait_event_interruptible(dev->tx_flush_wait,
--				(likely(list_empty(&dev->tx_reqs_active))));
-+				(likely(!dev->tx_in_flight)));
- 	}
- 	inode_unlock(inode);
- 
-@@ -1734,7 +1742,7 @@ static void printer_func_unbind(struct usb_configuration *c,
- 	cdev_del(&dev->printer_cdev);
- 
- 	/* we must already have been disconnected ... no i/o may be active */
--	WARN_ON(!list_empty(&dev->tx_reqs_active));
-+	WARN_ON(dev->tx_in_flight);
- 	WARN_ON(!list_empty(&dev->rx_reqs_active));
- 
- 	/*
-@@ -1810,7 +1818,6 @@ static struct usb_function *gprinter_alloc(struct usb_function_instance *fi)
- 	INIT_LIST_HEAD(&dev->rx_reqs);
- 	INIT_LIST_HEAD(&dev->rx_buffers);
- 	INIT_LIST_HEAD(&dev->rx_copy);
--	INIT_LIST_HEAD(&dev->tx_reqs_active);
- 	INIT_LIST_HEAD(&dev->rx_reqs_active);
- 
- 	spin_lock_init(&dev->lock);
+ 	if (usb_ep_enable(dev->in_ep))
+ 		DBG(dev, "Failed to enable USB in_ep\n");
 -- 
 2.56.0
 
