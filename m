@@ -1,49 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798579809;
-	b=KUxB92zzsZlyfn6yneTgxBmcySVCA6kOHD79xJKCXG5BQj183Ci5mgcDInb0xE7mDl/m
-	 th/Dn+OOzVsBk1QPJjYiFO/HkyOoJMLkVKi8mMtpW9JkIvu448Z7Huy1usaYNVYzl+F/S
-	 v/bqhmx3vnhcnBKcQr5CujLrpwDtQRNsQmrCTIwJn4fF3C5dzKg2DthmMpx25tu1lcAEl
-	 1AcLKgmi9AWb/G+w0KRJy3DlMzD5pmwXvUg5FxbdwuCjcSgulF3nkWbeMkPl6doxb5K1U
-	 Bvw3kjYTBKdq0VWzj5D6hD0zorMpNXoK7e5SouIIrrobqSKxnzzklj4NshrXBoUArdA==
+	t=1798584856;
+	b=y+T0NaFoSi+nzIp8iOg7Lp5S1KiiAT9OXkLfsc8Wm3i1oT3K13HDYtI2fWwzmgzwpywQ
+	 3JFgAmIMhnu+3Ga+5ZxSwsjQChoHIBfprPybVrsYI32CJcWFLQwRp48bNa4hK8TZw9l2k
+	 CsR9rqn8BEOCjAQXS3cNsVBAaR9qY9nkTxL6pG/8L7tlPXB0M2rEHsEwmEX7HioWgfxCv
+	 BYZWnbONzLmyCxg9dr2tBYoRcvHoguHksqBYZYljcwgprNTPn0LHkgF7vB81cUvjvjbB8
+	 AB3Do3Gbqri38q2ieZEd4oMq1bQfe3KrC3ypG2eCnt5qDPDM6pCvrJEtHDWzWhXcm8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798579809;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=kCpygAxCWvDSwPQ/zUKbp1a7/e6vLq7FA0yQZQhLpL4=;
-	b=22pxYkwBeFgFN1EEFyZ30kjHjCpQ0lCLyMAye7CFWi7u+A39OA8EeZARfobm4r7fWELZ
-	 eG5hnN93RF+nwyygfZmKOEY9qDnHKVaU2RoHKUDWz1o6fhEqxyftlgomFDzDgawcxh7wh
-	 CIEXL68E09ylt4FbInjksiQ5WtR32SwItvWVAM++2GEjWxjrR+hwsv26RD+1UYnNnUvTS
-	 gdsoXw/qK087ryEWwJFyFkAA2DsuMcL9ZJZcJXPv0LTTCsRpClNxHEXBEYEeboLEXn6BW
-	 YfYbVZmNHdMaYoHantnBd79u1FqCU0PlLx+wVHIDDAK3qeO4jzWeKMnb4fJaGWpkFBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584856;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=ZuckVe2elNWuomFNQcg30zGc+U9mSxwSiqWIOlPCfEA=;
+	b=aulBbxkUAUHYkh3LJVxhqat3AEiTJhB+GkbPdx434h6v8zaSjQqYBlGl1hvUZA8XrAzH
+	 fpK/AFFCAWDeRe4xbpVIiaRrPrGGmiV5IlMe+VfD+a0TheWyHnVn8SV9KRDq/AmgTl/ka
+	 3g5bWrKh/9msgwOZWunNXGs9TNJPTfBENxdzL9OdLRBFAEIF146RMe/PITDZZh4maUFi+
+	 k/KjVgm25SUF0SgKMWwMvp5k9C4lcTws6ynktMthLNpSWGUdmVafpCi6DC2+zF8aesT9p
+	 Aj8nJY3F+OdAsWzSzxvwLLjRCNb18gjd7ekhX96eiRW8d2C23dxzNB9Vmln76MbdMrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETi1x3b1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Plf4NRCw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D7E606A68A;
-	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A36606A31F
+	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 22:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETi1x3b1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494951F000DB;
-	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Plf4NRCw
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 7F4921F000DA
+	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 22:54:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798579809;
-	bh=kCpygAxCWvDSwPQ/zUKbp1a7/e6vLq7FA0yQZQhLpL4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ETi1x3b1+BR2qnIHD/RDhoMug18qjhfnu+CCDwmjD1czm79drX3jxwR1iFg8yRDNj
-	 ZH19SV86e49nfAKTn0h7d4ihn4J8aGIn+6eOXG73U6ux2b87cZ/YveUTvD/FJVpAJZ
-	 HudchfcXrst6tzTrZIkq3JQqLc7jB5QN9kjjWBhfjK/gU56/XcgWpMtMdIvXXeZzjQ
-	 Qx8rwkD3jehE3qEoh/mhcGQLv7q9CnpHY/qvuA/qrsOvDxVo8ayPhlETXF0HxlrSY5
-	 tWzURtIzGpKblHRZzw2/ZzJEXHb2jrwX/OzGaQun3pSoUCmfxfScwaz+xuDrv6POPP
-	 2vjVJN/8VPUiQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D102380820F;
-	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798584856;
+	bh=ZuckVe2elNWuomFNQcg30zGc+U9mSxwSiqWIOlPCfEA=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=Plf4NRCwORmyPOZN9Z/vQLwmNLeyD6wFh7vkNqoSzNJx5NmZYQ83P6BDnZCrm1tjH
+	 Pbaqjr14ibRnKWsI+F7buc7UeJKAesMASoqfL59oZGXijEHl/8O/8xId/KhDhicLym
+	 NWhTfkLx1g0KKNpW2MCb0wcqGkulBrBE4mFw2Phqxzs34ntG7kxQt0Ms0Pd73poce1
+	 3mxOq1yIeSZ63Dd4+QCfbJWZ0VV86cLHwU/uvR0ZDPBI6/J9d5GR0mH7ZlszjB9pxy
+	 NeRvXvhtbUn0B5yYhbbbWJu51N8RkRg3toU+ylZJ4uSYPqq25WgJfP5g0dpW3tX0id
+	 QEgBa4in0IgKQ==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 760FF240069F; Tue, 29 Dec 2026 22:54:16 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-usb@vger.kernel.org
+Subject: [Bug 221340] uas driver hangs and causes usb reset
+Date: Tue, 29 Dec 2026 22:54:16 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: USB
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: DaisyTheFoxxo@proton.me
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: 
+Message-ID: <bug-221340-208809-zslp7mmx4D@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-221340-208809@https.bugzilla.kernel.org/>
+References: <bug-221340-208809@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -53,50 +82,16 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: usb: lan78xx: reject RX frames shorter than
- an
- ethernet header
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179857980778.3068366.10710824982506329204.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 21:30:07 +0000
-References: <20261218193514.1371508-1-xmei5@asu.edu>
-In-Reply-To: <20261218193514.1371508-1-xmei5@asu.edu>
-To: Xiang Mei <xmei5@asu.edu>
-Cc: Thangaraj.S@microchip.com, UNGLinuxDriver@microchip.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- co+aeef9ea503bbb0ee@bugs.sh, stable@vger.kernel.org
 
-Hello:
+https://bugzilla.kernel.org/show_bug.cgi?id=3D221340
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+--- Comment #21 from DaisyTheFoxxo@proton.me ---
+Been a while and I'm still having this bug on v7.4. Though, I've isolated t=
+he
+issue further and found that this bug happens on all SABERENT drive adapters
+(Happened on SATA to USB and NVMe to USB adapters so far. Both from SABEREN=
+T).
 
-On Fri, 18 Dec 2026 12:35:14 -0700 you wrote:
-> lan78xx_rx() splits one URB into frames and rejects a frame shorter than
-> the FCS, but never checks that it can also hold an ethernet header.  A
-> device reporting ETH_FCS_LEN <= size < ETH_HLEN + ETH_FCS_LEN yields
-> frame_len = 0..13, and eth_type_trans() then reads a full 14-byte header
-> out of that skb: eth_skb_pull_mac() takes its ethhdr pointer before the
-> pull, which skb_pull_inline() refuses.  The head comes from
-> net_hotdata.skb_small_head_cache, so the bytes past the frame are
-> uninitialised slab memory inside the object - an in-bounds read KASAN
-> cannot see.  They reach userspace as sockaddr_ll.sll_addr and
-> sll_protocol, eight bytes per frame to any AF_PACKET listener, and the USB
-> core probes VID 0x0424/PID 0x7801 with no capability check.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net,v2] net: usb: lan78xx: reject RX frames shorter than an ethernet header
-    https://git.kernel.org/netdev/net/c/b6418ef8019b
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
