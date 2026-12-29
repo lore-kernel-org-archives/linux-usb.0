@@ -1,91 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533626;
-	b=gXm/wr5HXwtumqCMEQaVWhE7WTsxZDFpbn/offvhac1tOfF53vpF0w5vOYrla7CQwM65
-	 CTbg2l5Ea/af02WKL72mNVcLx/EHyK1AwdGwZuThWqw91ZOFgayMtbvWvzo+3EQroXj94
-	 n/WwCXTb/E1Ehuq5WNLkyQyQQzugDAfvx12yE8sShoqE1MJYqrORZTPwCR30qaRsiIPLj
-	 7hSF8Z9MBHJUC3E0j5Q9yYwKcXgK8uffGIuEOpqavoc+X8SlOpY4mr40e3v0Mt5ufsN5/
-	 J0aCw013zU0sZRoJ24CY5zLHqlalxGaeQ+7z73XzqVQsnNn3Gk/Tx8cbo6ehB+hTV7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533626;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
-	bh=Ia8ewOCsMyY22JMowu6i62VnuZXdcyqWAx4ArVO5x08=;
-	b=jDQVUFXcbwMYLirRlMu139IvcMT5hawTF4EEnrAO21FrJg+OfsWCMZqvkjnZ9lpCY4+f
-	 8lpUifEk0wyp9DFq1yh8z5Xm1I1rHCzMLl1hoOXtR1tZq9mAhf0XzbhOr11nOy/KfUGSW
-	 73jtTAyHDoraUlfv+o/vLQLPGqzU/CvbcJjmo4SChN7Lf37nHseUt2o4oiBwDZ1TteDWh
-	 s445yBxRgm4Cx7ksXc9rEpOhK2qnkHT0N0QWnYcjBxhjwzVn3WP4+MZvhxg0PKNJM+wS/
-	 UfugCh8iRtU0TI8xCbETziNar8gSbInnMdYlhUbmaamth1nKWHBswezSEOQnZUEi5+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qtsSTjb;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798534463;
+	b=Vpnr+BjGABMnLS95TKVQWYROV8BY/xLBWGodKjUIefAQWVgViT1IIcNGoWnMUcplbH9U
+	 ufWiHGHktUd/AcplEPIqPshdjs9xuXyP5HQ4+doV6lf4dbFSAZqUvylJ2c70oGyj185y8
+	 8655y/cWCoWuoKTHCgVIMLNvLyUkIxkeE6XP0HVpYQ0wkyhRONI/VXV7jxuMUe+iRW4U2
+	 0Xandc+4Z2DN5Xh11wXn0VNPNiqdnib4OWGZWPgWrOxWbjV+yzC1TDkL1ixo8ZW32owAw
+	 GAqzRt3iDC3IGDjW2s0SMmJjT7xB7x2VPY+s7vVnKZ13+to+5UGlnA5TrlFD9sZlhqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534463;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2THeJ90pcasB63HxizYl09W1mEjrINsg2SNu9Oc3zBg=;
+	b=Ys4kj8Jj3chnk4mVO6qGNVsXZLxkv72Mk7c1GbavbgFBVZ3IhTERWXO7zEQzJcr8ufD0
+	 u5zXNkB80Ko0+gnLcE7Y9k49xAgdSDY4f2444pTayt8xbH6ThxignHJCmwvPz7E52EhBe
+	 jm4Rdfmku1WuAH4/Tpej1D7UsUprlqyMDx3v36oNqr47riWnSsro5dNGTrhLNPHgDOnV5
+	 Jf7RKiplXVilouYFoM+Us3qseheqUVcn7q1UCY6vtn2owycT04MjFnjRxEdPSbLiAJXk1
+	 Feqq+M1x+9xW9C8dyhzNO9/baskxHhS/4G5bFk3rW1vMQq8ZT1P+kAwM7xB2U/a69Dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lo8PpO+C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171F9606A696;
+	Tue, 29 Dec 2026 08:54:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lo8PpO+C
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798534462;
+	b=tLvcKI3RLbfsee/d7p4X6q2y0b+pPkSdY2G9NsYkdNoirYaj3/9wkUVbl2Ti+72zYeXp
+	 zgO+b60mCo5fmANyaKYz+kbg1gT0rDE8ko0woNbhCwQ8CZ+DuSJq+wrFO9YgRgTDru4TG
+	 lpAmWT5QFbxdAMKhhorp+uSAnMl/GY0DhMkExQTvfybOzUalPcJfKWiFItphFVZmlpGK3
+	 RY8Qhgc/8gg+41YgGcuRjpKO4s6DXESkVroA3FbMB9prnr/g2zNPmNCWAdBCNYrwD0gl2
+	 3qwZLKtlWKf286Y8hBg+vD8LJnwUDsGoI5pWFnEk3kFccY0MY+1Irt6mlu3oEMvOMTA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798534462;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2THeJ90pcasB63HxizYl09W1mEjrINsg2SNu9Oc3zBg=;
+	b=Jst0yBuu16XFJ9kgfMOilV0/susfDIHVBs5XAgH8YEysjJnXJYnw6pXK4Jc6imy1eAef
+	 gzQBVgfohxaS4jptZvhi1CjQVHEalYls+Ch3fAqs/apgSfi5/I8kc/IzUwkRKupLZjH+h
+	 Wrlsgx0aW1uPt7PIGUvHHsuaOZ+VP+p812i9AiuO32cX3etqJqKaWfOIjCCJ8TTm37UwK
+	 2fztPLW5iMuB17T76iNFtKBCtFzpsmrQ+1TjcnzXgJmlYWgQ6S1fDTXfjfu7ZjeyeWJ7s
+	 qw7M1jTbUMMXf3pOhz2CNL279d/DRTNcMVz31nzbmhxsoPsuwzIDKaFzvP3zmJKv8gg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712B1606A31F
-	for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 08:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 712B1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qtsSTjb
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efb90d8790so3823176f8f.0
-        for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 00:40:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798533625; x=1799138425; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:subject
-         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ia8ewOCsMyY22JMowu6i62VnuZXdcyqWAx4ArVO5x08=;
-        b=0qtsSTjbaCSxRBsBhlTDCKdPfajFq83Stu1GKUytNPsPPKYBp8kAbUL2DJW8agj5/+
-         bu/+Ai4HTUOA3t7Tqh1VtL20qd5NYrgwXZf+B1JBg1vBTFxF4ak73h1ZUPtScxf0RfA0
-         L3gsbfZMHCVDXpCPu+UWd9sHFF+8DB2eg3Ien0ObuTUnd803xkqgdxsheni/769gYmfO
-         q/xPnfkBjQG4ByKAUY4AMw4MAZ2Su3VmxuPfRgp6szeu3PwNhgcZalWH6wiWFLieKBz5
-         TuyzUrbemijBm15GdDbHWrSDGDUZ48WNxJdCH2YPJ21nHrSFoNu7l/KrmUg55NeqZbqr
-         wyiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798533625; x=1799138425;
-        h=content-type:mime-version:references:in-reply-to:message-id:subject
-         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ia8ewOCsMyY22JMowu6i62VnuZXdcyqWAx4ArVO5x08=;
-        b=p0pjvxMJdW2+jZ37tHRjURQZpumgRM3MQ2XlFLUObqbn6D/X15RFm1FYnNbbRKe1Lq
-         2ZaFv9Cx9BSO0OROG85GtR5pT2ujQpWO5vT+wJaAQrVvHGnE41fkZyLV4FZ/u+ijTmme
-         4BwNTFsD2yca+Ggpug0WEE+8/gM0tNtJF8C2tGk0CDESb1y5cUvemeV3fOp8NTyhmnPi
-         2r90oe/rp7i0otjFn+EGN+TN7PPe0NgyF4vbEHlxi68ke8PwOi4714H56YLaybrufZ+V
-         H5rfjbcSSG9Q8cI89IkfrObq4iRuDoB2XtSpmByw77fKqHUXldJJ/8CoHNDsDUY+YKhV
-         rAUA==
-X-Gm-Message-State: AB4q+uED+UYDUmQrqfAc7fsIMz413FZnPTqemyBMHZTr3SKlYCbjMT5a
-	ToZrFAZ1JJXntcqa8cb8rL3HxL/8YPGNaSfOrGead/0WKd0yl7lO82XO
-X-Gm-Gg: AZFdTZeXP7O6OzEngksm2czAFPmGYRfqx5brU/n4AZJAH2g7kNgXwBzVcKcMuJFA9nt
-	/VbByHLvoIk0shTk2etBtQa8Xx/MF5wheVvIQYck9/8YdratxCWMHrUkCQQkU+pb5ZEEtPeD3ek
-	05qWrU/sao5OfMWSIevY1amX6FXhsQ9V73jolQr7SEpFFosIR2bRpvu6if/4B0QBc8YuvtbMUnc
-	i9gcpEcs4sjE53P/5QrAr2VPiHnRSQ4ccNcgWodjStyR1Ie+aid4sV4W3q/Qk1ZsLqZcY1Fk8YJ
-	HThpPjcR5Q1I1MiuzXpN7xlHg4v7UigUJpXzkGsDozNno5PgLBI6mY2ddy/GOHjWOx5VaxR8hWw
-	es6udQqkGHArBMboFt9OFBbdTS5h39wX7pYEY4l9KHKbXty1TkdyYnKUaG0sKtkxTx6R6/cUpfE
-	gR1mKXY0EgvesHolOvwT/kLttGJOppiP5RARUPzkJhMwiAIkiLpkJxv8jIedoF5qxbxFVuLiFy6
-	utAOASLvKRLnK94kNh6aG5WVkyK21LG8hYRZ3f16TRy9msYMcbsmB/bTbRpj2jSH1EOQRWKXGZl
-	fn2YaLRwCG7e5SEA9wclhSHyHZfP+dSjsBaM6eGbe8yN53yb6BNhYqLjuws8kPI=
-X-Received: by 2002:a05:600c:198b:b0:4bd:d50f:5342 with SMTP id 5b1f17b1804b1-4bdd50f5b43mr415344295e9.15.1798533624669;
-        Tue, 29 Dec 2026 00:40:24 -0800 (PST)
-Received: from foxbook (bff176.neoplus.adsl.tpnet.pl. [83.28.43.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm42902912f8f.51.2026.12.29.00.40.23
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Tue, 29 Dec 2026 00:40:24 -0800 (PST)
-Date: Tue, 29 Dec 2026 09:42:15 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: El le <seraph353@gmail.com>
-Cc: linux-usb@vger.kernel.org, Mathias Nyman
- <mathias.nyman@linux.intel.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>
-Subject: Re: xhci: PROM21 ep0 control-transfer timeouts after dequeue rework
-Message-ID: <20261229094215.11544b29.michal.pecio@gmail.com>
-In-Reply-To: <CAK2_H_L2OiYRhcO6G8wqK89YMvqYM4ifJv6R6pQS-AA8hmT4pA@mail.gmail.com>
-References: <CAK2_H_L2OiYRhcO6G8wqK89YMvqYM4ifJv6R6pQS-AA8hmT4pA@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 667BF1F008B0;
+	Tue, 29 Dec 2026 08:54:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798534462;
+	bh=2THeJ90pcasB63HxizYl09W1mEjrINsg2SNu9Oc3zBg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lo8PpO+CNYthR1Z8b94sRoFe1JkeY505evK9lauXjZM1ate9B53xxLg2UVyRjFe3e
+	 kFzap/BJ0qh6SOzgEWJriwxMEIL97/z7Pql/PJJlv7OCReQsIVza/tCHfX9nG7YWnn
+	 wxIOKXWlyv/1GmC8bWD5bv6ve3Ja3GqYHMyTOJ35JtLJ/yYAaBLzxjiHcdaODt9pKp
+	 BYKqp952H+b9K6CtRpzZ78G9KWBMTspKDVbr9VzWn++ksYQ/Za3GyUTVrysQnF/7VV
+	 7T6LOoVS37GzfsE/PyItZW00FUJfFLpRh9e8z1ItahdnJkHJij42TySBgtrk+mKXqA
+	 V7Qzk/WLXAIKQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EB24B585AC;
+	Tue, 29 Dec 2026 08:54:21 +0000 (UTC)
+From: Maksim Kukuruza via B4 Relay <devnull+cyeteam.proton.me@kernel.org>
+Date: Tue, 29 Dec 2026 12:54:22 +0400
+Subject: [PATCH net] net: usb: r8152: Avoid adding an empty RX fragment
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -95,319 +82,90 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="MP_/Ce6h5aR5z0_VuKnNYneiKqq"
-
---MP_/Ce6h5aR5z0_VuKnNYneiKqq
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-r8152-empty-rx-frag-v1-1-0a07934d8b4a@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQqDMBAFf0Xe2YVkwWL7K+LB2tVuoVE2sSjiv
+ zetxxmY2RHFVCJuxQ6Tj0adQgZfFuifXRiF9JEZ7Pjima9kta+Y5D2njWylwbqRnHMeuZhNBl3
+ /twZBEtpTxuX+kj79PjiOL3oSGRZ0AAAA
+X-Change-ID: 20261229-r8152-empty-rx-frag-0001
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Hayes Wang <hayeswang@realtek.com>, linux-usb@vger.kernel.org, 
+ netdev@vger.kernel.org, Maksim Kukuruza <cyeteam@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798534461; l=2187;
+ i=cyeteam@proton.me; s=proton; h=from:subject:message-id;
+ bh=6Xh1DNoZFeO0TW9JS2+L82vd/DwiwrJDcpiBrUYzcrs=;
+ b=gRvMIhMyTYvO6Sc3BWHlDt0Nb3LG3B/XFETIYeeflG63h+smvJA+F5LKzDwaOxZ3NgWyRH3fA
+ OkIX2dOZYDBCI65Z0YjHdC5yMrjS+2dWo9jnfjaXrGquFqTqsuKdulB
+X-Developer-Key: i=cyeteam@proton.me; a=ed25519;
+ pk=uUJG+WREb5BxI+5gcvuWh+gdI+boUQNjJ4NhBkL1ptI=
+X-Endpoint-Received: by B4 Relay for cyeteam@proton.me/proton with
+ auth_id=1847
+X-Original-From: Maksim Kukuruza <cyeteam@proton.me>
+Reply-To: cyeteam@proton.me
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-On Tue, 29 Dec 2026 03:08:20 +0000, El le wrote: 
-> reporting a mainline xHCI regression affecting AMD Promontory-21
-> (PROM21) controllers, isolated to a single commit and confirmed by
-> reverting that commit on affected hardware. The commit is from the
-> v7.3-cycle cancel/dequeue rework; reverting it eliminates the problem
-> completely.
-> [...]
-> In the v7.2->v7.3 rework, xhci_move_dequeue_past_td() was replaced by
-> xhci_move_deq_to_next_td() (commit
-> 7c0c31c66a7f9daace156bac427aafb2f4bbb5fc, "xhci: move dequeue to next
-> valid td instead of past cancelled one"). The old code located the
-> hardware's actual stop position via xhci_get_hw_deq() and moved the
-> dequeue forward from there; the new code points the dequeue at the
-> software td_list head (or the enqueue pointer on an empty ring)
-> without validating against the hardware position. The commit message
-> itself notes it resurrects a previously-rejected simplification over a
-> "potential, somewhat theoretical issue of moving dequeue backwards".
+From: Maksim Kukuruza <cyeteam@proton.me>
 
-Hi,
+When an aggregate runs past the NAPI budget, rx_bottom() copies
+tp->rx_copybreak bytes into a fresh skb so the driver can queue it in
+tp->rx_queue. If a spare aggregate is available and the frame is exactly
+tp->rx_copybreak bytes long after stripping FCS, that copy consumes the
+whole frame and leaves len at zero.
 
-This shouldn't be possible, it looks like a HW bug or a problem really
-caused by something else. Could you apply the attached patch on v7.4,
-disconnect other not essential USB devices to reduce log noise,
-reproduce the issue again and send resulting dmesg?
+Commit 788d30daa8f9 ("r8152: use napi_gro_frags") removed the remaining
+length check before skb_add_rx_frag() and get_page(). As a result,
+rx_bottom() attaches a zero-length fragment and holds an extra page
+reference on agg->page until the skb is freed.
 
-Regards,
-Michal
+Only attach the fragment and take the page reference when len is non-zero.
+Leave the strict tp->rx_copybreak > len check alone, since a frame of
+rx_copybreak bytes still belongs on the napi_gro_frags() path when NAPI
+budget is left.
 
---MP_/Ce6h5aR5z0_VuKnNYneiKqq
-Content-Type: text/x-patch
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename=xhci-epinfo74.patch
+I checked the extracted branch in a host C test built with GCC and Clang
+for 255, 256, and 257 byte frames across budget and spare-buffer states,
+including allocation failure, and build-tested r8152 with GCC and Clang at
+W=1. This was not tested on USB hardware.
 
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index fe9972177b88..1b2762d8673a 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -429,6 +429,8 @@ static unsigned int xhci_ring_expansion_needed(struct xhci_hcd *xhci, struct xhc
- /* Ring the host controller doorbell after placing a command on the ring */
- void xhci_ring_cmd_db(struct xhci_hcd *xhci)
- {
-+	xhci_ep_info(xhci, 0, -1, "xhci_ring_cmd_db cmd_ring_state %d\n", xhci->cmd_ring_state);
-+
- 	if (!(xhci->cmd_ring_state & CMD_RING_STATE_RUNNING))
- 		return;
- 
-@@ -571,6 +573,10 @@ void xhci_ring_ep_doorbell(struct xhci_hcd *xhci,
- 			EP_CLEARING_TT | EP_DROP_PENDING))
- 		return;
- 
-+	struct xhci_ep_ctx *ep_ctx = xhci_get_ep_ctx(xhci, xhci->devs[slot_id]->out_ctx, ep_index);
-+	if (!ep_index || GET_EP_CTX_STATE(READ_ONCE(ep_ctx)) != EP_STATE_RUNNING)
-+		xhci_ep_info(xhci, slot_id, ep_index, "ring_ep_doorbell stream %d\n", stream_id);
-+
- 	trace_xhci_ring_ep_doorbell(slot_id, DB_VALUE(ep_index, stream_id));
- 
- 	writel(DB_VALUE(ep_index, stream_id), db_addr);
-@@ -751,6 +757,8 @@ static int xhci_move_deq_to_next_td(struct xhci_hcd *xhci,
- 
- 	if (stream_id)
- 		trb_sct = SCT_FOR_TRB(SCT_PRI_TR);
-+	xhci_ep_info(xhci, ep->vdev->slot_id, ep->ep_index, "queue_set_tr_deq stream %d addr %.8llx\n",
-+			stream_id, (u64) addr);
- 	ret = queue_command(xhci, cmd,
- 		lower_32_bits(addr) | trb_sct | new_cycle,
- 		upper_32_bits(addr),
-@@ -1287,8 +1295,6 @@ static void xhci_handle_cmd_stop_ep(struct xhci_hcd *xhci, int slot_id,
- 			 * If the halt happened before Stop Endpoint failed, its transfer event
- 			 * should have already been handled and Reset Endpoint should be pending.
- 			 */
--			if (ep->ep_state & EP_HALTED)
--				goto reset_done;
- 
- 			if (ep->ep_state & EP_HAS_STREAMS) {
- 				reset_type = EP_SOFT_RESET;
-@@ -1298,6 +1304,12 @@ static void xhci_handle_cmd_stop_ep(struct xhci_hcd *xhci, int slot_id,
- 				if (td)
- 					td->status = -EPROTO;
- 			}
-+			xhci_ep_info(xhci, slot_id, ep_index, "handle_cmd_stop_ep stalled TD found %d handled %d\n",
-+					!!td, !!(ep->ep_state & EP_HALTED));
-+
-+			if (ep->ep_state & EP_HALTED)
-+				goto reset_done;
-+
- 			/* reset ep, reset handler cleans up cancelled tds */
- 			err = xhci_handle_halted_endpoint(xhci, ep, td, reset_type);
- 			xhci_dbg(xhci, "Stop ep completion resetting ep, status %d\n", err);
-@@ -1917,6 +1929,10 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
- 	}
- 
- 	cmd_type = TRB_FIELD_TO_TYPE(le32_to_cpu(cmd_trb->generic.field[3]));
-+	int ep_index = TRB_TO_EP_INDEX(le32_to_cpu(cmd_trb->generic.field[3]));
-+	xhci_ep_info(xhci, slot_id, ep_index, "handle_cmd_completion cmd_type %d comp_code %d\n",
-+			cmd_type, cmd_comp_code);
-+
- 	switch (cmd_type) {
- 	case TRB_ENABLE_SLOT:
- 		xhci_handle_cmd_enable_slot(slot_id, cmd, cmd_comp_code);
-@@ -2105,6 +2121,7 @@ static void handle_port_status(struct xhci_hcd *xhci, union xhci_trb *event)
- 	portsc = xhci_portsc_readl(port);
- 	pls = portsc & PORT_PLS_MASK;
- 
-+	xhci_ep_info(xhci, 0, -1, "handle_port_status port %d portsc %08x\n", port_id, portsc);
- 	xhci_dbg(xhci, "Port change event, %d-%d, id %d, portsc: 0x%x\n",
- 		 hcd->self.busnum, hcd_portnum + 1, port_id, portsc);
- 
-@@ -2714,6 +2731,10 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 	trb_comp_code = GET_COMP_CODE(le32_to_cpu(event->transfer_len));
- 	ep_trb_dma = le64_to_cpu(event->buffer);
- 
-+	if (!ep_index || trb_comp_code != COMP_SUCCESS && trb_comp_code != COMP_SHORT_PACKET)
-+		xhci_ep_info(xhci, slot_id, ep_index, "handle_tx_event comp_code %d trb_dma %.8llx\n",
-+				trb_comp_code, (u64) ep_trb_dma);
-+
- 	ep = xhci_get_virt_ep(xhci, slot_id, ep_index);
- 	if (!ep) {
- 		xhci_err(xhci, "ERROR Invalid Transfer event\n");
-@@ -2736,6 +2757,18 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 	/* find the transfer trb this events points to */
- 	ep_trb = xhci_dma_to_trb(ep_ring->deq_seg, ep_trb_dma, NULL);
- 
-+	if (!ep_index || trb_comp_code != COMP_SUCCESS && trb_comp_code != COMP_SHORT_PACKET) {
-+		u32 remaining, ep_trb_len;
-+
-+		remaining = EVENT_TRB_LEN(le32_to_cpu(event->transfer_len));
-+		ep_trb_len = ep_trb ?
-+				TRB_LEN(le32_to_cpu(ep_trb->generic.field[2])) :
-+				~0;
-+
-+		xhci_ep_info(xhci, slot_id, ep_index, "handle_tx_event stream_id %d trb_len %u resid %d\n",
-+				ep_ring->stream_id, ep_trb_len, remaining);
-+	}
-+
- 	/* Look for common error cases */
- 	switch (trb_comp_code) {
- 	/* Skip codes that require special handling depending on
-@@ -4450,6 +4483,18 @@ static int queue_command(struct xhci_hcd *xhci, struct xhci_command *cmd,
- int xhci_queue_slot_control(struct xhci_hcd *xhci, struct xhci_command *cmd,
- 		u32 trb_type, u32 slot_id)
- {
-+	char *type = "wtf";
-+
-+	switch (trb_type) {
-+	case TRB_ENABLE_SLOT:
-+		type = "enable";
-+		break;
-+	case TRB_DISABLE_SLOT:
-+		type = "disable";
-+		break;
-+	}
-+	xhci_ep_info(xhci, slot_id, -1, "queue_%s_slot\n", type);
-+
- 	return queue_command(xhci, cmd, 0, 0, 0,
- 			TRB_TYPE(trb_type) | SLOT_ID_FOR_TRB(slot_id), false);
- }
-@@ -4458,6 +4503,9 @@ int xhci_queue_slot_control(struct xhci_hcd *xhci, struct xhci_command *cmd,
- int xhci_queue_address_device(struct xhci_hcd *xhci, struct xhci_command *cmd,
- 		dma_addr_t in_ctx_ptr, u32 slot_id, enum xhci_setup_dev setup)
- {
-+	xhci_ep_info(xhci, slot_id, -1, "queue_address_device bsr %d\n",
-+			setup == SETUP_CONTEXT_ONLY);
-+
- 	return queue_command(xhci, cmd, lower_32_bits(in_ctx_ptr),
- 			upper_32_bits(in_ctx_ptr), 0,
- 			TRB_TYPE(TRB_ADDR_DEV) | SLOT_ID_FOR_TRB(slot_id)
-@@ -4474,6 +4522,8 @@ int xhci_queue_vendor_command(struct xhci_hcd *xhci, struct xhci_command *cmd,
- int xhci_queue_reset_device(struct xhci_hcd *xhci, struct xhci_command *cmd,
- 		u32 slot_id)
- {
-+	xhci_ep_info(xhci, slot_id, -1, "queue_reset_device\n");
-+
- 	return queue_command(xhci, cmd, 0, 0, 0,
- 			TRB_TYPE(TRB_RESET_DEV) | SLOT_ID_FOR_TRB(slot_id),
- 			false);
-@@ -4484,6 +4534,8 @@ int xhci_queue_configure_endpoint(struct xhci_hcd *xhci,
- 		struct xhci_command *cmd, dma_addr_t in_ctx_ptr,
- 		u32 slot_id, bool command_must_succeed)
- {
-+	xhci_ep_info(xhci, slot_id, -1, "queue_configure_endpoint in_ctx %.8llx\n", (u64) in_ctx_ptr);
-+
- 	return queue_command(xhci, cmd, lower_32_bits(in_ctx_ptr),
- 			upper_32_bits(in_ctx_ptr), 0,
- 			TRB_TYPE(TRB_CONFIG_EP) | SLOT_ID_FOR_TRB(slot_id),
-@@ -4505,6 +4557,8 @@ int xhci_queue_get_port_bw(struct xhci_hcd *xhci,
- int xhci_queue_evaluate_context(struct xhci_hcd *xhci, struct xhci_command *cmd,
- 		dma_addr_t in_ctx_ptr, u32 slot_id, bool command_must_succeed)
- {
-+	xhci_ep_info(xhci, slot_id, -1, "queue_evaluate_context in_ctx %.8llx\n", (u64) in_ctx_ptr);
-+
- 	return queue_command(xhci, cmd, lower_32_bits(in_ctx_ptr),
- 			upper_32_bits(in_ctx_ptr), 0,
- 			TRB_TYPE(TRB_EVAL_CONTEXT) | SLOT_ID_FOR_TRB(slot_id),
-@@ -4523,6 +4577,8 @@ int xhci_queue_stop_endpoint(struct xhci_hcd *xhci, struct xhci_command *cmd,
- 	u32 type = TRB_TYPE(TRB_STOP_RING);
- 	u32 trb_suspend = SUSPEND_PORT_FOR_TRB(suspend);
- 
-+	xhci_ep_info(xhci, slot_id, ep_index, "queue_stop_endpoint suspend %d\n", suspend);
-+
- 	return queue_command(xhci, cmd, 0, 0, 0,
- 			trb_slot_id | trb_ep_index | type | trb_suspend, false);
- }
-@@ -4535,6 +4591,9 @@ int xhci_queue_reset_ep(struct xhci_hcd *xhci, struct xhci_command *cmd,
- 	u32 trb_ep_index = EP_INDEX_FOR_TRB(ep_index);
- 	u32 type = TRB_TYPE(TRB_RESET_EP);
- 
-+	xhci_ep_info(xhci, slot_id, ep_index, "queue_reset_endpoint tsp %d\n",
-+			reset_type == EP_SOFT_RESET);
-+
- 	if (reset_type == EP_SOFT_RESET)
- 		type |= TRB_TSP;
- 
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 0cd408d10d0f..215348d0d6a5 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -1865,6 +1865,9 @@ static int xhci_urb_dequeue(struct usb_hcd *hcd, struct urb *urb, int status)
- 
- 	for (; i < urb_priv->num_tds; i++) {
- 		td = &urb_priv->td[i];
-+		xhci_ep_info(xhci, urb->dev->slot_id, ep_index, "xhci_urb_dequeue cancel TD at %.8llx stream %d\n",
-+				(u64) xhci_trb_virt_to_dma(urb_priv->td[i].start_seg, urb_priv->td[i].start_trb),
-+				urb->stream_id);
- 		/* TD can already be on cancelled list if ep halted on it */
- 		if (list_empty(&td->cancelled_td_list)) {
- 			td->cancel_status = TD_DIRTY;
-@@ -1981,6 +1984,7 @@ int xhci_drop_endpoint(struct usb_hcd *hcd, struct usb_device *udev,
- 	u32 drop_flag;
- 	u32 new_add_flags, new_drop_flags;
- 	int ret;
-+	int td_num = -1;
- 
- 	ret = xhci_check_args(hcd, udev, ep, 1, true, __func__);
- 	if (ret <= 0)
-@@ -2007,7 +2011,13 @@ int xhci_drop_endpoint(struct usb_hcd *hcd, struct usb_device *udev,
- 	}
- 
- 	ep_index = xhci_get_endpoint_index(&ep->desc);
-+	struct xhci_virt_ep *vep = &xhci->devs[udev->slot_id]->eps[ep_index];
-+	if (vep && vep->ring)
-+		td_num = list_count_nodes(&vep->ring->td_list);
- 	ep_ctx = xhci_get_ep_ctx(xhci, out_ctx, ep_index);
-+	xhci_ep_info(xhci, udev->slot_id, ep_index, "xhci_drop_endpoint ctx_state %d td_num %d\n",
-+			GET_EP_CTX_STATE(ep_ctx), td_num);
-+
- 	/* If the HC already knows the endpoint is disabled,
- 	 * or the HCD has noted it is disabled, ignore this request
- 	 */
-@@ -2099,6 +2109,8 @@ int xhci_add_endpoint(struct usb_hcd *hcd, struct usb_device *udev,
- 	}
- 
- 	ep_index = xhci_get_endpoint_index(&ep->desc);
-+	xhci_ep_info(xhci, udev->slot_id, ep_index, "xhci_add_endpoint\n");
-+
- 	/* If this endpoint is already in use, and the upper layers are trying
- 	 * to add it again without dropping it, reject the addition.
- 	 */
-@@ -3376,6 +3388,8 @@ static void xhci_endpoint_reset(struct usb_hcd *hcd,
- 
- 	ep = &vdev->eps[ep_index];
- 
-+	xhci_ep_info(xhci, udev->slot_id, ep_index, "xhci_endpoint_reset\n");
-+
- 	/* Bail out if toggle is already being cleared by a endpoint reset */
- 	spin_lock_irqsave(&xhci->lock, flags);
- 	if (ep->ep_state & EP_HARD_CLEAR_TOGGLE) {
-diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 20bd72fa9f00..e02f39e1053e 100644
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -1747,6 +1747,36 @@ static inline bool xhci_has_one_roothub(struct xhci_hcd *xhci)
- #define xhci_info(xhci, fmt, args...) \
- 	dev_info(xhci_to_hcd(xhci)->self.controller , fmt , ## args)
- 
-+#define xhci_ep_info(xhci, slot_id, ep_index, fmt, args...)				\
-+	do {										\
-+		int _slot_id = slot_id;							\
-+		int _ep_index = ep_index;						\
-+		int ep_state = 0xfff;							\
-+		int ctx_state = 0xf;							\
-+		u64 ep_deq = 0xffffffff;						\
-+		u64 ctx_deq = 0xffffffff;						\
-+		u64 ep_enq = 0xffffffff;						\
-+		if (_slot_id > 0 && _slot_id <= xhci->max_slots &&			\
-+				_ep_index >= 0 && _ep_index < 32 &&			\
-+				xhci->devs[_slot_id]) {					\
-+			struct xhci_virt_device *vdev = xhci->devs[_slot_id];		\
-+			struct xhci_virt_ep *ep = vdev->eps + _ep_index;		\
-+			struct xhci_ep_ctx *ep_ctx =					\
-+				xhci_get_ep_ctx(xhci, vdev->out_ctx, _ep_index);	\
-+			if (ep->ring) {							\
-+				ep_deq = xhci_trb_virt_to_dma(ep->ring->deq_seg,	\
-+								ep->ring->dequeue);	\
-+				ep_enq = xhci_trb_virt_to_dma(ep->ring->enq_seg,	\
-+								ep->ring->enqueue);	\
-+			}								\
-+			ep_state = ep->ep_state;					\
-+			ctx_state = GET_EP_CTX_STATE(READ_ONCE(ep_ctx));		\
-+			ctx_deq = le64_to_cpu(READ_ONCE(ep_ctx->deq));			\
-+		}									\
-+		xhci_info(xhci, "%d/%d (%.3x/%x) [%.8llx/%.8llx/%.8llx] " fmt,		\
-+				_slot_id, _ep_index, ep_state, ctx_state,		\
-+				ep_deq, ctx_deq, ep_enq, ## args);			\
-+	} while (0);
- /*
-  * Registers should always be accessed with double word or quad word accesses.
-  *
+OpenAI Codex assisted with the patch, host test, and commit message.
 
---MP_/Ce6h5aR5z0_VuKnNYneiKqq--
+Fixes: 788d30daa8f9 ("r8152: use napi_gro_frags")
+Signed-off-by: Maksim Kukuruza <cyeteam@proton.me>
+---
+ drivers/net/usb/r8152.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+index 0cbcee527..6bf3b3bb4 100644
+--- a/drivers/net/usb/r8152.c
++++ b/drivers/net/usb/r8152.c
+@@ -3080,10 +3080,12 @@ static int rx_bottom(struct r8152 *tp, int budget)
+ 								       netdev);
+ 				}
+ 
+-				skb_add_rx_frag(skb, 0, agg->page,
+-						agg_offset(agg, rx_data),
+-						len, SKB_DATA_ALIGN(len));
+-				get_page(agg->page);
++				if (len) {
++					skb_add_rx_frag(skb, 0, agg->page,
++							agg_offset(agg, rx_data),
++							len, SKB_DATA_ALIGN(len));
++					get_page(agg->page);
++				}
+ 			} else {
+ 				memcpy(skb->data, rx_data, len);
+ 				skb_put(skb, len);
+
+---
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+change-id: 20261229-r8152-empty-rx-frag-0001
+
+Best regards,
+--  
+Maksim Kukuruza <cyeteam@proton.me>
+
+
