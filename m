@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636723;
-	b=zMAQaJbai6cT2bT/xHIFj5v0XF8I/bD95ifrDfr12QPqA/HwUSFIEPWt7dS8JBDDmUvB
-	 TYzD65aJSk9ltbBPiqjgDJKyNu6Hy8H9BL//WheESdvvTjhGceEEHo9zU7e5bzV4RRCkP
-	 ulycbKYP+PAKukxR84tuX372xPQQw0jMfyvbetZ/sgBDDZB7xHmZWeDRA8uUA97HrLQys
-	 nexNqGz03VYxchbb/ZSbx/pBUSIIirikaPdH268evcvt2Gn+cvqnw3Bb9zlp4hvgelRKY
-	 Mh1eij9oFUFI8Ot3xhDi9HVMuRSdYZB7CBWBFXgKTYUVTVub75Of4c3s6Klprnupr0g==
+	t=1798636883;
+	b=nz8/x13dqksYO9bnYJRl+TAFYaBxzwqvPNvZNctQdcbSD9I9431huVKU6vo1z0NszZ/o
+	 WUyutxuSExXnwLD+9U2FtXgiDSXYl0oduSInLvkKKiv0kCmG/TykWxItcWGJGl58IaqY0
+	 k/MyinfqsRPKx19iq63s5z07i6HlzfHzFlCe8DDw5/GZ0NW10hCo1evhKWrSpC5vUe9mf
+	 AjGfbjnuwSnOUlk1uwue3UaQBfKaxgKrc7UlrKIPxv5QPc/yd2QeejXmIgHk1+AsTEhwM
+	 wECka5ZDjNx1C31mXiW8CMjIQE3EIYthXgEcpUbYi10c/ZtSiYvwAIEzKHGSHcyYbgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636723;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2WPm0cABESL3FGqd+tNKoqVaxpUDyFOKhQF7w1yn5TU=;
-	b=aDIlyzdmJdM0WbaV77lyk3lRGfusjz7k8XrRwlYlNNqmrKjLWigy6K7QREDDof95Pt+W
-	 ZyicCU/3GFLyEdj1YrXgUmaHdsLh2CduaYsDDAI3PXTMOyofELXgka9XneHZONXWSc4He
-	 twReWxBEi8ZJ/CgdYNWQCvbXGowKvZGzvW5/IUunoWkqyLBPePu0vHE9ZIxE3ej2raqh2
-	 aQchDnqboNb1FoI9+9FpJMvB/wsZ8BE+uoc5ncPAsafWDyPUq6U7qHldSPY4Nhtf9QZNW
-	 3XDomDK9jUOnGIjk/NZN7lB/8vRXmSsYMDktoszwY34V0dGmVyRU/sKgRznCuvwbNeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636883;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0OghexN8oYvkSfVrO+5ajKwkV5xPB9lYhdzzWHTKQwU=;
+	b=KA0UUQvAfmY9Wk4CoOilplf7YPsoMOtmMtM+Ca707zErnSekD1nQ8oj9S5pLxvSHfK7E
+	 vOByGDtJ4oRz6Tpyx4vRD3zu6ttbrJhEA42xvBlFu56w0bCtf/R1QLFy80mBhT8baBJKx
+	 n2MgiS/pLAz2mFGYLKF7kp+N8dY53YvuOtargEGpL1gKp/Wi7elNoSCgYpsFd++lYDYM3
+	 0eegcOXcqt0cWZkVNp6wQTaklZzjBNINmmryUr7wuyxE0piRfZbVd9WJ97W2MnfcB+7m4
+	 ik3mg4Y1Nen12tx6i7ym4VAn08FXKaoN9Z0it9tNCeWsa9dvut0CI8SrAmxQOP/BhHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schinagl.nl;
-	spf=pass smtp.mailfrom=schinagl.nl;
-	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=iCWoM4An;
-	arc=none smtp.remote-ip=185.238.129.13
-Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QC0k95PP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C67CB606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 13:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C67CB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79F6606A31F
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 13:21:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=iCWoM4An
-Received: from localhost (7of9.are-b.org [127.0.0.1])
-	by 7of9.schinagl.nl (Postfix) with ESMTP id 6DE4B22DFC0C;
-	Wed, 30 Dec 2026 14:18:38 +0100 (CET)
-X-Virus-Scanned: amavisd-new at schinagl.nl
-Received: from 7of9.schinagl.nl ([127.0.0.1])
-	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
-	with LMTP id nwFzB-LEx95Y; Wed, 30 Dec 2026 14:18:37 +0100 (CET)
-Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
-	by 7of9.schinagl.nl (Postfix) with ESMTPSA id B971622DFC09;
-	Wed, 30 Dec 2026 14:18:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
-	t=1798636717;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NGHU1AbOYF9MNxFKZMHhOvSREPGgd9Fk1L9xcOPuBpQ=;
-	b=iCWoM4AnjKY5bRHmZt89hj4WGYhvER1KAefh+qic/lrAHCOrA7eM/5peWzQHpdI7ZUV6Sw
-	1kQnMDDtX0HJ73T+HW2ZkzTB8jg7csHlZ2NbgB/TOahqjGAex05ilpa+WNEjPcrwpIeYwm
-	55PIhNsI4M+NqvcCl0VtXndgRRf0U0P32X3o9gaa7K45E41jNmnbW+QR7B49KEFdrSn2FE
-	LmN/zkblO4pLOakwWUCvtG+O8a0a1kxfZlnZ/24rI6i949LzMGEm0Q8KVx/+ueN7uG2DkY
-	klbjS9REU4hqA/m966nf6QywqkOcXJdbPr7A8dmY/cqH9Wj7A42AA6xlK9HVMw==
-From: Oliver Schinagl <oliver+list@schinagl.nl>
-To: sashiko-bot@kernel.org
-Cc: Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	oliver@schinagl.nl
-Subject: Re: [PATCH v2] usb: xhci-pci: Power off Apple SD card reader across system sleep
-Date: Wed, 30 Dec 2026 14:18:32 +0100
-Message-ID: <20261230131832.52660-1-oliver+list@schinagl.nl>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <sashiko-outbox-292778@kernel.org>
-References: <sashiko-outbox-292778@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QC0k95PP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8CA1F000D9;
+	Wed, 30 Dec 2026 13:21:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798636883;
+	bh=0OghexN8oYvkSfVrO+5ajKwkV5xPB9lYhdzzWHTKQwU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QC0k95PPAhIfpoZ1w1iJM+pP+hzW631x9rf+lgnSKr+/2aLjwc+2n9+BvEHDmIDIg
+	 ip20anLi5glUO1IMT2G5+921ovDd+AFWc4s2WZsbhDdLaclU+/kP/IvgnS9VQr2ukv
+	 wCRYG+TuNM8G2EQqevd4fP1r901QGktj8zbsJRPAknkOblukswIATevMg8C9zrVbg/
+	 Yl7CV46cW6kN1al69uRsKhJmwqoE5ImDvHfNebMEN+HHVn+wlVrdNvps5CYL5Plhbk
+	 OmGPalSP7qTSDhwTi9u5fQ2SeMg+/cJo/woPeEpeCgr+zjolZpEZQvu3cQu6sr3eYM
+	 Iw5NarSje+ozg==
+Message-ID: <sashiko-outbox-292852@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] usb: gadget: u_audio: fix use-after-free and leaks
+ in stream start path
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joshua Crofts" <crofts@kernel.org>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261230-usb-gadget-audio-fix-v2-1-3be97d5fadd8@kernel.org>
+References: <20261230-usb-gadget-audio-fix-v2-1-3be97d5fadd8@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -78,110 +60,83 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 30 Dec 2026 13:21:23 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] usb: gadget: u_audio: stop-then-restart races with in-flight
+  completions
+--
 
-Thanks for the review. Most of these are valid, two of them are bugs
-introduced in v2, so please don't pick up v2 as is.
+commit dca911d493055fe7f224923eb587b049bdabb207
+Author: Joshua Crofts <crofts@kernel.org>
 
-On Wed, Dec 30, 2026 at 12:10:30 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Does reading pdev->dev.power.runtime_status break builds with CONFIG_PM=
-=3Dn?
+usb: gadget: u_audio: fix use-after-free and leaks in stream start path
 
-Yes. runtime_status only exists with CONFIG_PM, and xhci_pci_suspend()
-is still compiled without it. I only built with CONFIG_PM=3Dy.
+This commit stops an already-enabled audio stream before restarting it in
+u_audio_start_capture() and u_audio_start_playback(), sets prm->ep_enabled
+only after usb_ep_enable() succeeds, and unwinds endpoints and requests on
+allocation failures.
 
-> [Severity: Medium]
-> Is it safe to write PORTSC here after xhci_suspend() has already run?
+> diff --git a/drivers/usb/gadget/function/u_audio.c b/drivers/usb/gadget/f=
+unction/u_audio.c
+> index 9459e8e11384e..f87cfb958a574 100644
+> --- a/drivers/usb/gadget/function/u_audio.c
+> +++ b/drivers/usb/gadget/function/u_audio.c
+> @@ -599,6 +599,9 @@ int u_audio_start_capture(struct g_audio *audio_dev)
+>  	int req_len, i, ret;
+> =20
+>  	prm =3D &uac->c_prm;
+> +	if (prm->ep_enabled)
+> +		u_audio_stop_capture(audio_dev);
+> +
+>  	dev_dbg(dev, "start capture with rate %d\n", prm->srate);
+>  	ep =3D audio_dev->out_ep;
+>  	ret =3D config_ep_by_speed(gadget, &audio_dev->func, ep);
 
-No. v3 clears wake on disconnect before xhci_suspend(), and only if the
-controller is still accessible.
+[Severity: High]
+Can stopping and immediately restarting the stream here race with an
+in-flight completion callback and cause a use-after-free on req?
 
-> [Severity: Medium]
-> Can powering off the reader during hibernation freeze break thaw?
+usb_ep_disable() does not wait for completion callbacks already running on
+another CPU, and usb_ep_dequeue() can complete asynchronously.  On a
+duplicate SET_INTERFACE(alt=3D1), stopping and re-enabling the endpoint in =
+the
+same call lets a running completion re-queue a freed request:
 
-Yes. v2 powered the reader off in the freeze phase as well, which v1
-did not do, and it isn't needed: restore power cycles the reader
-anyway. v3 leaves it powered during freeze.
-
-> [Severity: Low]
-> What happens if a wakeup races with xhci_pci_suspend() during system
-> sleep?
-
-SPWR(0) followed straight by SPWR(1) is fine on this machine: an
-immediate off/on recovered the reader every time I tried. The 50 ms on
-hibernation restore is only a margin. I'd rather not add a delay to
-this path without a machine that needs it.
-
-> [Severity: Low]
-> Should xhci_portsc_writel() be followed by a readback to flush the post=
-ed
-> PCI MMIO write before SPWR(0) cuts power?
-
-Yes, added in v3.
-
-> [Severity: Low]
-> Can this unconditional write to apple_sdcard_off data-race with readers
-> of sibling bitfields in struct xhci_hcd?
-
-Yes. v3 makes it a separate bool and only clears it when it is set.
-
-Mathias, Greg: the first and third point come from the same thing, and
-I'd like your opinion before sending v3, as the fix is bigger than this
-patch. pci_suspend() can't tell system suspend, hibernation freeze and
-runtime suspend apart, because it only gets do_wakeup, while
-pci_resume() already gets the pm_message_t. v2 worked around that by
-looking at runtime_status, which is what broke.
-
-What I'm testing now is a two patch series. The first patch passes the
-message to pci_suspend() as well:
-
-  include/linux/usb/hcd.h:
-  -	int	(*pci_suspend)(struct usb_hcd *hcd, bool do_wakeup);
-  +	int	(*pci_suspend)(struct usb_hcd *hcd, pm_message_t msg,
-  +			       bool do_wakeup);
-
-  drivers/usb/core/hcd-pci.c, suspend_common():
-  -		retval =3D hcd->driver->pci_suspend(hcd, do_wakeup);
-  +		retval =3D hcd->driver->pci_suspend(hcd, msg, do_wakeup);
-
-uhci-pci and xhci-pci only change their signature. ehci-pci and
-ohci-pci share ehci_suspend() and ohci_suspend() with about twenty
-platform drivers, so rather than touching those they get small
-wrappers, like the existing ehci_pci_resume() and ohci_pci_resume():
-
-  static int ehci_pci_suspend(struct usb_hcd *hcd, pm_message_t msg,
-  			    bool do_wakeup)
-  {
-  	return ehci_suspend(hcd, do_wakeup);
-  }
-
-That's 6 files and about 25 lines, with no functional change. The
-SD card reader patch then only needs:
-
-  sdcard_off =3D (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
-  	     msg.event =3D=3D PM_EVENT_SUSPEND;
-
-  if (sdcard_off && HCD_HW_ACCESSIBLE(hcd))
-  	xhci_apple_sdcard_disable_wake(xhci, pdev);
-
-  ret =3D xhci_suspend(xhci, do_wakeup);
+CPU0                                    CPU1
+                                        u_audio_iso_complete(ep, req_old)
+                                          if (!prm->ep_enabled) /* false */
+u_audio_start_capture()
+  u_audio_stop_capture()
+    free_ep()
+      usb_ep_dequeue(ep, req_old) /* !=3D 0 */
+      usb_ep_free_request(ep, req_old)
+      prm->ep_enabled =3D false
+      usb_ep_disable(ep)
+  usb_ep_enable(ep)
+  prm->ep_enabled =3D true
   ...
-  if (!ret && sdcard_off) {
-  	xhci_apple_sdcard_power(pdev, false);
-  	xhci->apple_sdcard_off =3D true;
-  }
+                                          usb_ep_queue(ep, req_old, ...)
+                                            <-- use-after-free
 
-PM_EVENT_SUSPEND covers system suspend and the hibernation poweroff
-phase, not freeze or runtime suspend (PM_EVENT_AUTO_SUSPEND).
+Because ep is already re-enabled when CPU1 calls usb_ep_queue(), the UDC can
+accept the freed or reallocated req_old instead of rejecting it with
+-ESHUTDOWN, corrupting the request list.  The same race applies to req_fback
+in u_audio_iso_fback_complete() and to u_audio_start_playback().
 
-The alternative is to keep everything in xhci-pci.c and wrap the
-runtime_status check in a CONFIG_PM helper. That fixes the build, but
-it still looks at PM core internals and doesn't fix the freeze case.
+An asynchronously dequeued -ECONNRESET completion that checks prm->ep_enabl=
+ed
+(or prm->fb_ep_enabled) after the restart flips it back to true also skips
+freeing req_old and re-queues it alongside the new requests, aliasing
+prm->rbuf.
 
-Is the hcd-pci change acceptable, or would you rather see this solved
-differently?
+In u_audio_start_playback(), overwriting prm->pitch, uac->p_framesize,
+uac->p_interval, and uac->p_residue_mil right after u_audio_stop_playback()
+also races with a running u_audio_iso_complete(), which accesses those fiel=
+ds
+under snd_pcm_stream_lock().
 
-Olliver
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-usb-gadget=
+-audio-fix-v2-1-3be97d5fadd8@kernel.org?part=3D1
