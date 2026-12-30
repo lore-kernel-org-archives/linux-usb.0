@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647993;
-	b=5S+Z4yzsCwhJ01r1WB7wtLl2Rl2Ncwv5rLcgSbcBltN14HDuCjcl45GFcphV7bDLVG2W
-	 TsuipiLi4ptW8JSVkCSs+6XwGGRoLTTOSp5CIPWdUVo9mZxK0oW8OHylNopqfMy/1EFLM
-	 YlP0NF9Bqt0Y2uYvn3eDFfsBqRyB61WuXot7XWyYetPRrUzINDpXthWIlN7kjZhpgRN4G
-	 NccGeG3RRxgf04aOrbz095fyeU9CMMT8Ebu5/3DcpWufz0E2vI2PtfWjOjCbyU9/aGT1j
-	 uqjuKaJ76sei2YrLgd3Wfyab9OOARSnErtByd+5mnFmq0STeRmvXH6pYsrjw2pG+3NQ==
+	t=1798648045;
+	b=ZXjw2AY0iWSPRg+QvxzNfp+SK9bo3lhODvAlnM4zcdVp7tdrmYe6a5Ergxcs3sTVWiHy
+	 XF19y5MhxVPRMLwKztQFSxGZQ0tfMgYjF9CNtpISN8Tm2qdRsXt1bnSGUwNNsyzRxRJr7
+	 Q5Nf3X38xMqsRr1kpA9+/5vrlFzrV1tFEObcc8DZUQ14fE3RT8Aa1Idhse8oIxw3qFHI7
+	 /HoB+aQacVQ1IhnTp+bXuf+PuFTZne98JvqD3IBhRcjBNmGQV0GR1cfy4T++ixh3FOAQI
+	 CX1CynW6X0wuqSqzhZTKhWOQnNixIEi7CrQZb3h5+5bbqISDeF8eyA1fAp7juLnTYog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648045;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jI/Dp1JV/FU6xDUQ/Kf6mgws8NUr2l5tMMpj+Icm93U=;
-	b=HdTZJTFSgoWMt7m1XN1AVwNBwsw3iofuAEBBIey3ygdi2Us+xIYs9LmwLg9uFGIkwxOT
-	 ckAztc7y24LxETZXIrbKlY8uHkU6w/UZcqfh1P9xizu3fu05BNuKUUJZXwRtQ1umcl8Zx
-	 UaCbWPYv3mFJbPUR/lOpuVlIJTQepjnTB5DT+MvoMsOmfbe1RQ8McuLmF5PMD8Ggjg2IN
-	 2iqo5l6waQRFghJfHwa8Qy+ikZtQfMpl4uLCaAJwBpsBOiB+dWwTYj3OTcOh+4fiF14Pk
-	 PwkNljy2Y2QCQQKShuthUfNqGa/XWe9RYWy19MYA26De6aSXUTjg/QC0RU9oU98uztw==
+	bh=cAoNfJK3Pqvyn5825BEE1FMaw19/rMNOGsrrEwhXJeE=;
+	b=U5h/fteRRmE5gIOiTbYz89yuA2ydqZwJwXwe0MJgqCoeU2BeqBXBqZ7LiDLaaUWzDhPY
+	 vO5N6CUFyMJaQ0FQgeIC/2nVb8tNGh3BKZnR31O/6t0g0gZ0+dTTcGQbZoRkazO7fjrZg
+	 nxxIYYrHXUnescitwg5LdM5mnfWDd5QZAfqIIVvQuaOAkZXBw9r+NWy39z677yQihUgQw
+	 IeHCCKv99jOtUcunh6Z1DVmWXx6wJXo1NZHvqW5ohnTp5ZVkiO80w2ql9cGdJ99Jt9ygp
+	 8FxF3kBU1empy0sOa+tpscg6Wll069TRDO6DXy4pBTIMZdCdos8hGqFHKfRyjvDNT+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BW/YwcXC";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ipx4ShA1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC710606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 16:26:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D367606A683
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 16:27:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BW/YwcXC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5284E1F000DE;
-	Wed, 30 Dec 2026 16:26:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ipx4ShA1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283921F000DD;
+	Wed, 30 Dec 2026 16:27:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647993;
-	bh=jI/Dp1JV/FU6xDUQ/Kf6mgws8NUr2l5tMMpj+Icm93U=;
+	s=k20260515; t=1798648045;
+	bh=cAoNfJK3Pqvyn5825BEE1FMaw19/rMNOGsrrEwhXJeE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BW/YwcXCjhxmYY9YnQ4cdo+zfV6srFEio3mG/0y1FIFlm5Q7BKuNAr057qjUkWBuN
-	 +/ucxAOcpgaezwc904q8xH3mU3Sk62FO0+O5d6iJ+2BC+jfrP6P99MpB2FUkH/5xUw
-	 kX4aWZSKC/lH0VzPgavbRQ6RpecLXe0nLtgivCYgziAoyoJnDh9rShIJCGIXcXUxJy
-	 4GH1Ejd36A+vv1vg6OI53I5uiqhMwB7Ra6fSjVuhkmtUs7ChibeVWWRlkOqtOAr+K5
-	 iAjDKTcifGzkT2mWHmceJT8/Zp2JYAISecwjNs7hnpnk0QUhtjcDhSJ+TIRjw29bG6
-	 baswCvXPLa77A==
-Message-ID: <sashiko-outbox-293065@kernel.org>
+	b=Ipx4ShA1p42EF3DAYEHdlvxfBwtJRvgv/31a9jHCEKkK+3Wfm6lVq1bGL0MW9Dl3h
+	 R6xyZnshotBOVHFTfQ/yPcHNztO5UR0MgcO1t1KU9XGV8js4GiMpfR2rkxLItizq8T
+	 aAR3GWXQ1yR6VxawTc+2HbTWi5ZxtSDvfd79h0PxeBAa5Q210mftRE5hXrUJgETsre
+	 6lohZD2SJRxfepcbK3TvrVBhujfxm8BySY5QwOPhbEp4tGteJj6p/m72DHliPY0Q+F
+	 /HCrLEdm0IJu/WEGav/GLDLHh0oTLpYz1z9F/6/ksJSxnt8fRf21h2eeOPt/3Xm6js
+	 4iSGPp6RiMHWg==
+Message-ID: <sashiko-outbox-293066@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] usb: gadget: uvc: drop req_lock around
- usb_ep_queue()
+Subject: Re: [PATCH 3/4] usb: dwc3: gadget: fix the return value when an
+ isoc start fails
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261230161227.2525169-5-sashal@kernel.org>
+In-Reply-To: <20261230161227.2525169-4-sashal@kernel.org>
 References: <20261230161227.2525169-1-sashal@kernel.org>
- <20261230161227.2525169-5-sashal@kernel.org>
+ <20261230161227.2525169-4-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,94 +61,68 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 16:26:32 +0000
+Date: Wed, 30 Dec 2026 16:27:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: gadget: uvc: UAF in trace_usb_ep_queue() without UDC
-  core fix
-- [Medium] usb: gadget: uvc: redundant req_lock cycle in
-  uvcg_video_usb_req_queue()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: dwc3: wrong request removed or earlier requests stranded
+  on -EFAULT
 --
 
-commit 896e14f567eea382ed9ef62e77c7a6363cb2d39a
+commit 9e5a7882e8728f7d7f5de98558ea7e1a9a33ec99
 Author: Sasha Levin <sashal@kernel.org>
 
-usb: gadget: uvc: drop req_lock around usb_ep_queue()
+usb: dwc3: gadget: fix the return value when an isoc start fails
 
-This commit drops video->req_lock around uvcg_video_ep_queue() in
-uvcg_video_usb_req_queue() to avoid a recursive lock deadlock when a UDC
-completes a request synchronously inside usb_ep_queue(), and moves the
-queued request accounting and tracing before the usb_ep_queue() call.
+This commit changes __dwc3_gadget_ep_queue() to return 0 when starting an
+isochronous transfer fails, except on -EFAULT where it deletes and unmaps
+the queued request before returning the error.
 
-> diff --git a/drivers/usb/gadget/function/uvc_video.c b/drivers/usb/gadget=
-/function/uvc_video.c
-> index 4c74b2f841af1..6379a0df343c1 100644
-> --- a/drivers/usb/gadget/function/uvc_video.c
-> +++ b/drivers/usb/gadget/function/uvc_video.c
-
-[ ... ]
-
-> @@ -320,7 +325,16 @@ static int uvcg_video_usb_req_queue(struct uvc_video=
- *video,
->  			req->no_interrupt =3D 1;
->  		}
->  		video->req_int_count++;
-> -		return uvcg_video_ep_queue(video, req);
+> diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+> index 9164698fffd8a..d82d7d2103c7f 100644
+> --- a/drivers/usb/dwc3/gadget.c
+> +++ b/drivers/usb/dwc3/gadget.c
+> @@ -2071,8 +2071,21 @@ static int __dwc3_gadget_ep_queue(struct dwc3_ep *=
+dep, struct dwc3_request *req)
+>  	 */
+>  	if (usb_endpoint_xfer_isoc(dep->endpoint.desc)) {
+>  		if (!(dep->flags & DWC3_EP_TRANSFER_STARTED)) {
+> +			int ret =3D 0;
 > +
-> +		/*
-> +		 * Some UDCs give a request back from within usb_ep_queue(),
-> +		 * and uvc_video_complete() takes req_lock.
-> +		 */
-> +		spin_unlock(&video->req_lock);
-> +		ret =3D uvcg_video_ep_queue(video, req);
+>  			if ((dep->flags & DWC3_EP_PENDING_REQUEST))
+> -				return __dwc3_gadget_start_isoc(dep);
+> +				ret =3D __dwc3_gadget_start_isoc(dep);
+> +
+> +			/*
+> +			 * dwc3 has taken @req, and may have given it back if
+> +			 * the start failed. After a failed DMA mapping it is
+> +			 * still pending: take it back and report the error.
+> +			 */
+> +			if (ret =3D=3D -EFAULT) {
+> +				dwc3_gadget_del_and_unmap_request(dep, req, ret);
+> +				req->status =3D DWC3_REQUEST_STATUS_COMPLETED;
+> +				return ret;
+> +			}
 
 [Severity: Medium]
-Does dropping video->req_lock here expose a use-after-free in
-trace_usb_ep_queue() without the UDC core fix?
+Can this remove the wrong request or strand earlier requests on
+dep->started_list when dep->pending_list already has an entry ahead of req?
 
-In this tree, usb_ep_queue() in drivers/usb/gadget/udc/core.c still calls
-trace_usb_ep_queue(ep, req, ret) after ep->ops->queue() returns, which
-dereferences req fields in udc_log_req.  The prerequisite commit "usb:
-gadget: udc: fix use-after-free in the usb_ep_queue() trace event" noted
-in the commit message is not present yet.
+DWC3_EP_PENDING_REQUEST stays set until endpoint disable. After an
+isochronous transfer stops, an earlier request R1 queued while
+DWC3_EP_END_TRANSFER_PENDING is set stays on dep->pending_list because
+dwc3_gadget_endpoint_command_complete() does not kick isoc endpoints.
 
-CPU0                                CPU1
-uvcg_video_usb_req_queue()
-  spin_unlock(&video->req_lock)
-  usb_ep_queue()
-    ep->ops->queue()
-                                    uvcg_video_disable()
-                                      spin_lock_irqsave(&video->req_lock)
-                                      video->is_enabled =3D false
-                                      spin_unlock_irqrestore(...)
-      uvc_video_complete()
-        if (!video->is_enabled)
-          uvc_video_free_request()
-    trace_usb_ep_queue(ep, req, ret)  <-- use-after-free
+When req is then queued, dwc3_prepare_trbs() maps dep->pending_list in FIFO
+order starting with R1. If R1 fails DMA mapping with -EFAULT, this removes
+and rejects req instead, leaving R1 stuck at the head of dep->pending_list
+holding its runtime PM reference and breaking every later queue.
 
-With the udc:usb_ep_queue tracepoint enabled, this reads freed slab memory
-when stream teardown races with request completion.  Should the UDC core
-fix be applied before this patch?
-
-> +		spin_lock(&video->req_lock);
-> +
-> +		return ret;
-
-[Severity: Medium]
-Is re-acquiring video->req_lock here avoidable on the streaming hot path?
-
-uvcg_video_pump() immediately calls spin_unlock_irqrestore(&video->req_lock,
-flags) after uvcg_video_usb_req_queue() returns, and uvcg_video_hw_submit()
-does the same on the normal ret =3D=3D 0 path.  That adds an empty lock cyc=
-le
-on every queued request, contending with uvc_video_complete() IRQs, while
-spin_unlock() leaves local IRQs disabled across usb_ep_queue().
-
-Dropping video->req_lock with spin_unlock_irqrestore() before calling
-uvcg_video_ep_queue() and re-acquiring it only on the ret < 0 error path
-in uvcg_video_hw_submit() would avoid both.
+If R1 maps and moves to dep->started_list before req fails mapping,
+__dwc3_gadget_kick_transfer() returns -EFAULT without starting the transfer.
+Removing req strands R1 on dep->started_list with DWC3_EP_TRANSFER_STARTED
+clear, so dwc3_gadget_ep_dequeue() cannot stop or clean it up.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230161227.2525=
-169-1-sashal@kernel.org?part=3D4
+169-1-sashal@kernel.org?part=3D3
