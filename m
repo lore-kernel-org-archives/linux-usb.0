@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620412;
-	b=PhAuUVjA3x2ehfTLgQUmt3toGyqPtSnHw9lYY2FRXDqK0OSwG+ottSNgZM0324p9tjyh
-	 zZd8vb8GAEApDvYkMMXe64HJk23F5FxenS7/90LtsTy4rsiyjmYj9aaMuVn5nQNdUbpc+
-	 nUhbHiKXXCoHoINOtdvTB5/yWZYoW7L56bO/4vs/81aR2Zjo7WxN3sLASK/vhGT1Fo3gx
-	 uG59/W/zkfy+CrSs9DfxWHLeoD3QIavtUUfoDk0FnUvdLi6RARwKkMf7iaOK9/5z7eRiT
-	 N7GBJBpQnH5EqJ+BSldKg6ZElpthQWKMA9PrnVMhmx1mv7KdAlBeMNKblyQlfgNssHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620412;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9sWB58tg+8KkM4lNq2Lx7O5IDVJTMQiIhdm80Fm/xf4=;
-	b=SkDXYOPwwdj1PNf1NoBFyjyxwdSKslO3/s1HIlllQGE7bzKGSmy5OHAD4oBap7uSxo+1
-	 LWmNXjkwLJfmpH8q0xpKo9S4waluZm/MyhZqrW7YWtsD3vRv1qmahPG6gkwYXckVKj+eA
-	 OHHMI9ea5DJsfR5QT62+PaQKOky0MvFzU775zTSrMd1iFh/0G2ueBPcbXvVeL94MjrJjF
-	 qDyf5fjG0voa+390WtJK/V40YMngBqun9WxXKRP+cCI7osKovin+DREsaPOBjnk9KthaH
-	 93wOzZoDNeUCr4RtpF8FeYxgPX/fBsX5EouV68rF1jk496kCAPfNDEDfIPMzczsIHJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHNcHrk4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798620482;
+	b=DpyHEIhQwPj4IjmmfoAuJQImNrvvPDKfuceIwU982z2intcyL23CEcVpH65LZtjvdWjU
+	 jm9RDIV0qieyX3s9P3knhVzDk+D38982EPxd6ZOL8trZhGRPWNUheFPH/VhjGI98xjy0t
+	 eJxKy7yfFF2lR1NFlNfROSjDk933EaqFYEyobvZkitBPN7DxHRL2lI+uWcpMGYaWNn1nM
+	 nZaef6QYvDnjFama4HMwtdXZDLZLCBzNblDX/lK0/zlgiCD9f46LjJSngq1aHQ81NHXNw
+	 YJhbtIjvYLfAZ7LQW6IwumWiwRWsjOwFYjDU8TeY4r9FRw19cWZtzP/XCBfpXmT9Rlw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620482;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=swKjlT8jhiF80G0BEwVRc2ZcrPBc/5o3pW9hgfVAv0w=;
+	b=R6IotvcJt0aPGUs5z30A0116SHJVeHXaqNNUwb4pfRbvaQl5NpHdwloQK1yM6YezOz23
+	 jw5Te3H6hJ8KyPJZJuhLL7YC3awpQvfrYxLGQnBSo9pBF7CzBWgcZyZfJ9OPB8++9Bsww
+	 Eca62vywX6Rt+H8fGcrjm8qo7a3LdRD0cFXDdmzVkjzzAGxvgmlGmtTqoSBARgEBLcuv1
+	 UgZiHeSYPi6LZB40pQS4jbV/bTL1aJnlaf8ncW24UIL74VMqihmVNWfUiTtLGmplBRCU7
+	 2cZMn0y2viHwteM59QNAiTG4rKznqfFIVaocOvQQgU5QwG1jUsH0xLIdnGRN/SY5/PQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=antmicro.com;
+	spf=pass smtp.mailfrom=antmicro.com;
+	dkim=pass header.d=antmicro.com header.i=@antmicro.com header.a=rsa-sha256 header.s=google header.b="NU6omn/8";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A1C606A696
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 08:46:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EB4606A335
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 08:48:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08EB4606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=antmicro.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=antmicro.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHNcHrk4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937E61F000D9;
-	Wed, 30 Dec 2026 08:46:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620411;
-	bh=9sWB58tg+8KkM4lNq2Lx7O5IDVJTMQiIhdm80Fm/xf4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GHNcHrk4076rUestGn/zWOWemq9j3NBFkkAIEQzTngolFCfbYmfYf8medFUwwdxdC
-	 HAgPagpEzPj9sFyE6qsHejGr66GpJI1w63Dnj8dDuxYMI3x18tM+AcM45TaqEeNpT1
-	 CShxUVzHVSb/zsww9VhNtgVeX00L6ZZxA/c5zAZF3xoLlhf32u3GophffSF0CuFiVA
-	 s0St75dVjTEEfBFB8OOH5C1Mf2GXdwY3ZpfWy7nP6NmZ67n9l6keIxXmn/DSbaO7Bq
-	 +3kL+X3nG9spEqYdvqUFOZ0PFthhcE/voAwm1uuPp6AYlxhSy80K1f18MTtOsUZ94d
-	 s1pBHrwQQ/oaQ==
-Message-ID: <sashiko-outbox-292512@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: legousbtower: Fix disconnect deadlock with
- blocking reads
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ziyu Zhang" <ziyuzhang201@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261230083558.85512-1-ziyuzhang201@gmail.com>
-References: <20261230083558.85512-1-ziyuzhang201@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=antmicro.com header.i=@antmicro.com header.a=rsa-sha256 header.s=google header.b=NU6omn/8
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9264e17585dso62327676d6.2
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 00:48:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798620481; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p+KLCJXGEk8YbmT/AYYyGAqeg7YUXOBmhV/9bZ3z/KH3DnVObjgxtlVLElLdDWn3Tc
+         kBoiAR/TuyrILah/sFgDADSSJNmNE09IynAbpM3Z7aasLpKwrWH6Rn/I4oBby+5qCDRY
+         WZPAvZ3rte5XM5GdmmcmI5iDFAvcWzQSrV7sHeK+g34W8RDoqN9Xmz66HO9qAqVW0twA
+         MxVbPBHDujyl/OXkiU8e/MgyFgCaHpx/m3qQns1RFQR87CtHc3aVbmDWSgRqOsDdVW5C
+         85XeIwa0z3dW595Ev9iC87N5pqqZcqnY9HnuY53IXTJvJ+d81NVDRjPOne32lWg/JE1W
+         wWcg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=swKjlT8jhiF80G0BEwVRc2ZcrPBc/5o3pW9hgfVAv0w=;
+        fh=iMGBnfTmJfP1WJUX9lDMKBjtSBdifnlspyVYeRBtWPY=;
+        b=blDN7GmAMhKw2TmyjvVkE/DeDRlhZJ9ek4oNyCOI66iGly/OGdM/O/IIpn9sDTr7aR
+         8ssy0koFK0hvHy6H8b0hS3QFSZz1UROoTh6+ZjdF/VyU41WaMotxtxxBH+huHr5VERat
+         rHDyXm5CfHKRZSvCGSuwK+9QYtrC/hsIx4FqXqw5NNaXrQpei44spi0Xd0mh19KTsMMl
+         ixb6PgSRfJp62WcJ+T2e839uO821CmusDpF7tmienD/rZHvkeA6qdzP9cVM9Gpb8ZVx+
+         SQMpCbBOPxDMr60EBPp2XZucq0roBSMSqiS0VEATdN+6Vams5OJeHX+yK/IS19pcumwd
+         FAEQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=antmicro.com; s=google; t=1798620481; x=1799225281; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=swKjlT8jhiF80G0BEwVRc2ZcrPBc/5o3pW9hgfVAv0w=;
+        b=NU6omn/8Tloknb7YcDnwDpl+fz1ZE8UShny86r2A82M01vWZA3POjSSjLrhECR8Ijp
+         34kaox/iX6J0VS2cFytJvNEy1NAdkAUZ/DV9M6OPsU+brlBVErW1uPH/aElZIFvJYEBU
+         GbpXNptQurjR5PBKL6rLPONuApUmh1ULG0QEg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798620481; x=1799225281;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=swKjlT8jhiF80G0BEwVRc2ZcrPBc/5o3pW9hgfVAv0w=;
+        b=GUbEvml7Em42QvLIZpYRJkUypCAdt6NTpj5DHpCBhAMDSugpmnNWu+k0gyvptkhUua
+         uecQn5c07axl97gpgXpFAQrzz4BgySpLW9kcpKvR2Mf5AeSqKG2MxYt0pxoORu3QfUdL
+         /hkdyeSjMgpa1gH033lEhB93UhQ3vU42vujXeZzBF+7qbiKSCeat2acmFP4q/Vmmofo/
+         6+v5OLDzGnyZZYFgzIdZUoQOA8duPwkJ5uHSiZcaAl+qgd11bjig/W6hWYuI5Kidhi+t
+         iHXyIOiZtNH8ijS7Lt9oRGz98E/BEjx9hj0Fb8yLbeQ0+6yUPLrH+3xq54ucFwhW2Is8
+         IogQ==
+X-Forwarded-Encrypted: i=1; AL+hErFP5tL+dhd55m3EoTAwM1OCJ89Odmsy0QFjL6Go6JO2sG2l24EYJRLjWdscfRCY2wi2atHBi6vIlws=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl94CB0awctqdadLGxPPj9dgkKJv2FxeNzVwOfBMZtCBau9tLV
+	N45RI7GEydanGe9tik+k9GGNtCUQQQSPfFDQHg8S4OWAhLn1t2GJ8J507NBpu0LQMhb6QZh4lwW
+	oklrOowfw0BsiWiDhty2eufJiepWmP7h02YrbTr9Xo/Vkl6Pcz04bvB4=
+X-Gm-Gg: AZFdTZeD7+mhVsMH3mCPAk3U+tuGlVlmZYd0uED+DAwMdtltzaADPmgGtvRAmbeg52A
+	HkqNKIXJNE8JsUa+bryoH9wOmr+cYi8FvAGem9BWAiC98mGtKFYSWg7ZS0pCS+BoDn4a5Cr1v5u
+	0j3WjvI9SKrJpXgrUdOhErN7NnyKTVnMAZGhjK69RMpHBIW2vMaL14J8843uARyIQv6DQ+kWEe3
+	0xnmkiNVnn2YscZq9Zie1a+K8qmfj9tw+5/NUoheF5tpZOWBM363PZrMScx7vZeoE/G5DH81wMA
+	mFszr4BDZltaf7JQbwYj5s0w3XzYNTKxIKTC88ARjgr5D9CVjRSH8EvBw8Gf7NX0kwnSaqvqAAP
+	HR6lgBYv+ybGx7PXW3enzk5k0im8JBQ/i3wEbYbYmYuA418xiJ6iGHl9iEgrMfAoWSy6j31zJY8
+	ObCs3BFX45gLV3
+X-Received: by 2002:a05:6214:2127:b0:926:60e8:fc9 with SMTP id
+ 6a1803df08f44-92660e81030mr311370096d6.33.1798620481013; Wed, 30 Dec 2026
+ 00:48:01 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,96 +101,30 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:46:51 +0000
+References: <20261119-usbip-fix-v1-1-e6c04690115d@antmicro.com> <0f144e5d-db49-4251-a18d-3819fb30ebed@linuxfoundation.org>
+In-Reply-To: <0f144e5d-db49-4251-a18d-3819fb30ebed@linuxfoundation.org>
+From: Jakub Jatczak <jjatczak@antmicro.com>
+Date: Wed, 30 Dec 2026 09:47:50 +0100
+X-Gm-Features: Aa3M54qOiGB6n8GkwxDP3M38ObqOwSTcPEhE9YyN1FZhsEN-MoWSSK9vIy4wGOY
+Message-ID: <CAMESQHXvAt0S6CjD09XSgUxcDQpYmhoioOBPAJFRfA7wm3-g9g@mail.gmail.com>
+Subject: Re: [PATCH] usbip: Don't print port status error for full-speed devices
+To: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>, 
+	Hongren Zheng <i@zenithal.me>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
+	Zee Yudenko <zyudenko@internships.antmicro.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] usb: legousbtower: disconnect deadlock via minor_rwsem in
-  tower_disconnect()
---
+On Fri, 20 Nov 2026 at 21:29, Shuah Khan <skhan@linuxfoundation.org> wrote:
+>
+> The change you are making doesn't match the change log.
 
-commit df9691f9a5ec56563ee431a954979b8cb5458bc3
-Author: Ziyu Zhang <ziyuzhang201@gmail.com>
+Updated the change log in v2
 
-USB: legousbtower: Fix disconnect deadlock with blocking reads
+> Why not remove the dev_err() under the default case?
 
-This patch converts dev->disconnected to a bool, sets it and wakes read/wri=
-te
-waiters before taking dev->lock in tower_disconnect(), and checks it with
-READ_ONCE() across the file operations.
+Since the speed value we're switching on is user-controllable (it's
+read from sscanf from a sysfs write), we still want to print an error
+if an unrecognised value is passed
 
-> diff --git a/drivers/usb/misc/legousbtower.c b/drivers/usb/misc/legousbto=
-wer.c
-> index b849bd0e96642..50d189e026b8d 100644
-> --- a/drivers/usb/misc/legousbtower.c
-> +++ b/drivers/usb/misc/legousbtower.c
-
-[ ... ]
-
-> @@ -851,20 +865,18 @@ static void tower_disconnect(struct usb_interface *=
-interface)
->  	/* give back our minor and prevent further open() */
->  	usb_deregister_dev(interface, &tower_class);
-> =20
-> +	WRITE_ONCE(dev->disconnected, true);
-> +
->  	/* stop I/O */
->  	usb_poison_urb(dev->interrupt_in_urb);
->  	usb_poison_urb(dev->interrupt_out_urb);
-> =20
-> -	mutex_lock(&dev->lock);
-> -
-> -	dev->disconnected =3D 1;
-> -
-> -	if (dev->open_count) {
-> -		/* wake up pollers */
-> -		wake_up_interruptible_all(&dev->read_wait);
-> -		wake_up_interruptible_all(&dev->write_wait);
-> -	}
-> +	/* wake up waiters and pollers */
-> +	wake_up_interruptible_all(&dev->read_wait);
-> +	wake_up_interruptible_all(&dev->write_wait);
-> =20
-> +	/* Wait for ongoing file operations to finish. */
-> +	mutex_lock(&dev->lock);
->  	mutex_unlock(&dev->lock);
-> =20
->  	kref_put(&dev->kref, tower_delete);
-
-[Severity: High]
-Can calling usb_deregister_dev() before setting dev->disconnected still
-deadlock tower_disconnect() via minor_rwsem?
-
-usb_open() holds minor_rwsem across tower_open(), which takes dev->lock
-before checking dev->open_count.  If open() runs while a blocking
-tower_read() holds dev->lock with read_timeout =3D=3D 0, usb_deregister_dev=
-()
-blocks on down_write(&minor_rwsem) before dev->disconnected is set:
-
-CPU0                      CPU1                     CPU2
-tower_read()
- mutex_lock(&dev->lock)
- wait_event...(read_wait)
-                          usb_open()
-                           down_read(&minor_rwsem)
-                           tower_open()
-                            mutex_lock(&dev->lock)
-                            <-- waits for CPU0
-                                                   tower_disconnect()
-                                                    usb_deregister_dev()
-                                                     down_write(&minor_rwse=
-m)
-                                                     <-- waits for CPU1
-
-With the endpoints already disabled by usb_unbind_interface(), no further
-interrupt-in URBs complete, so CPU0 waits indefinitely for CPU2 to set
-dev->disconnected.  Stalling minor_rwsem blocks all USB_MAJOR character
-device opens and registrations system-wide until CPU0 or CPU1 is signalled.
-
-Setting dev->disconnected, poisoning the URBs, and waking waiters before
-usb_deregister_dev(), and checking READ_ONCE(dev->disconnected) in
-tower_open() after acquiring dev->lock, would close this cycle.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230083558.8551=
-2-1-ziyuzhang201@gmail.com?part=3D1
+Thanks for the feedback,
+Jakub Jatczak
