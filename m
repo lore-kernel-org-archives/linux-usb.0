@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798598711;
-	b=RHaTh2iRz4+lUr9Lf0MbbAarNk9pGlF3qxBluWM48K+ImhQYGQUmNRFUnYQTEscY2HFz
-	 Ucuad6HeE4D8CaqIilyIIQ/UIETUnCo6vBD6wsdR5VsXDSOBb80IjVQVnk8Roef70/wu9
-	 XYHmfqRqMLMpXuO4LXkD6NgeiDMn5ITPVU4Dqt27eaRfprIF9tjv5W01zzM5n7D9Hm9z6
-	 MHOk61T4mffW1C2wi/IXbVq3X3jxKlgtcy/vGwxldOK/N6u0CaucQT+YaYAFVtRHp1RPs
-	 uNYJQf5whxwjz5fqv//fjZB6DuV354NFspaOhs+FFRN9BjYh4azMjPrUprV6BO9rltA==
+	t=1798599616;
+	b=Tv74iLR5f/GtHgy2ZOvHd0mP0nqm64FihML6VEWskjvT+2AGoYA1g3S3SdQxWZkmKNKP
+	 1yQU2M6oluCusk7bB1P+X8j5xU4biYLOBqGoLKgxCaJNBF1Dq3ozYkyNtFUsi4mwe2Yxk
+	 576TXmUI4AKy1NNLiLrv+TX7X3E6Lnk2nx+UywkcTDfuAhG8GEgctfQIrwjlfTizg/ARc
+	 xKSu0XjimiJ91vZa8IaAW4iwTiU8tlxoHzFQ7GZUKTQ6q32nvOh+kkG/DXGjwQiYpNx6B
+	 r4cwIl5ZqPQ0dhlVxt63Ol9HxhySCFJxpG/zY+OT03xk5kHBRcLMU9v2fy6H0LfWMzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598711;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=me7a3OWrdTgxpnUCv3YBY86YvIU9xSQRjSNWuUMKC6c=;
-	b=BxNozisKgyHG239+UAfTd94SO8trAR3osd+bgUcOped8TbNFqk5sOaNxWWmAZ36zOC2f
-	 PT+Vtj+YIcTA6kHzcGdTohY6ouxBusdr9qcVnqsXXFxs1fAIPqtJdGskCrnUWQYQpXU6m
-	 n1sFVHVSHu1NHguXizpLTYrKUyDQD3zZNKfXTTA+iEq9tLteHaAvNz85EGPcMbQD3AwCj
-	 ikEhcI2yYciFk2HqDFd0cQTve3mzN3LtJ0be6PnRW4iSo216h9IsUgkVWEOjNnqCFGhCr
-	 RnzyKYzHmHEbU044F1ybqn9w564lrEtR4afy7T9LRqqGtfuBLen5StthVo9UdcUS2lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798599616;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6Ej14LNyIgXDDZ1RuiSaUxt4Gk+a8e+k4YoSdCro/n8=;
+	b=TE4VOSeuczrWje6cQNbe5l/aI6YqbZAK3T9xauHToYBD3T48yvgZ9QMF7bYJ7tg8m87X
+	 ud/GpjcZWT4emB7O3tgqkn2Xcz922PiGb2iN5EcWHYtrsE1g2AsNKTKxZ8QtOD7BTIGL+
+	 bZBkF0ZuqjzQstRQpy7RaRwZCyhhLR3Q5wOGWWmMY2Q0DBPVSGlePOCmAKlx7j6m1E0BE
+	 MvLT3H5fJckl1xovvG0uOcQ6uXPvipLFyBwqyIqnD+wI5CJRICiCk/yzKwMfA3au1eKi3
+	 tSb0ILKjYa2UUnGNLcK+aT8ko0S7eO2d9kBv2DP3sdzXXsvN+f2kRXXVJ+K1KWzu0mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZuasrr2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8PowZdk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03067606A686;
-	Wed, 30 Dec 2026 02:45:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA340606A683
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 03:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZuasrr2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 452B21F000DA;
-	Wed, 30 Dec 2026 02:45:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8PowZdk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 213361F000D9;
+	Wed, 30 Dec 2026 03:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798598710;
-	bh=me7a3OWrdTgxpnUCv3YBY86YvIU9xSQRjSNWuUMKC6c=;
-	h=From:To:Cc:Subject:Date;
-	b=FZuasrr2xGKaMTjaaXCrH/hy9LOMxLWdnd8ijj5+Vqw+SSvHm9xgRklGbzQ7xGygU
-	 w5gumGGQqo9p43EBAcL/1yN2mkj7yplwAdKMUDLaIe5285LYdw/dForJ6O8xJ5WxLI
-	 hm8noRGCNclGmH2ReX3ZDM1LDE6YrNZIl7JP+d6En0Agsoz4YfXmSd0nFDyEvKbZ9K
-	 BRzUkwH0kyIyuHC0+pb/gT9cYNpoV9NaQP1mKxPXrgMCGQd/NV2q5jAgFpRbA6tAfK
-	 U8sfdrWlt9dAN/iWHsg6+XqYjicGeLyhf59RHv8Yl+EmQAWyCStZok6PX34vIymQEG
-	 lfJMVz/XaN/Pw==
-From: Sasha Levin <sashal@kernel.org>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: typec: Protect the partner's alternate mode in active_store()
-Date: Tue, 29 Dec 2026 21:45:09 -0500
-Message-ID: <20261230024509.1841013-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1798599616;
+	bh=6Ej14LNyIgXDDZ1RuiSaUxt4Gk+a8e+k4YoSdCro/n8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=d8PowZdkMVPP1FaA9NVb1RsoW266vgmkW1S8mrtHuKf6QdwxnzawAa+i57HLw4H2y
+	 NfV22EpDsaZr8Rixymwg1B4aQwKxNyNJLP0cgCEgHzYEMEljYm5JsYTI9B6zuQX0t7
+	 1UzKuGG6UA1PnLpNGkvzfja2aPkqCLu5kW7TvNWRWjqEnwBwow53h8+qlIBgJ9Nrrf
+	 7rJIIIiizu1ZSVTWY6bEIya2wrkifAwTpaQzb+Q5HkPA7UHgLkh3rfJC1digF7oL9/
+	 yB7e1IPy6IDxE1WBrGSEfpz/n86/6RPvZadJZmcC1qkkEqB6z4jnFCC1JPwukXEZDm
+	 qs22MKQEpasnQ==
+Message-ID: <sashiko-outbox-292271@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: typec: Protect the partner's alternate mode in
+ active_store()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261230024509.1841013-1-sashal@kernel.org>
+References: <20261230024509.1841013-1-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,188 +60,128 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 03:00:15 +0000
 
-Writing 0 to the "active" attribute of a port's alternate mode, which
-root can do, can read the alternate mode of the partner after it has been
-freed, if the partner is being unplugged at that time. This is a report
-with ucsi_acpi, and a 20 ms delay added to active_store() before
-typec_altmode_exit():
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] usb: typec: TOCTOU race in active_store() calling
+  typec_port_altmode_exit()
+- [Low] usb: typec: typec_port_altmode_exit() duplicates
+  typec_altmode_exit() logic
+--
 
-  BUG: KASAN: slab-use-after-free in typec_altmode_exit+0x4b/0x250
-  Read of size 8 at addr ff1100010974a570 by task python3/500
-  Call Trace:
-   typec_altmode_exit+0x4b/0x250
-   active_store+0x1a4/0x280
-   kernfs_fop_write_iter+0x2e8/0x480
-   vfs_write+0x74a/0xa20
-  [...]
-  Allocated by task 101:
-   typec_register_altmode+0xd7/0x8c0
-   ucsi_register_altmode+0x91b/0x1090
-   ucsi_register_altmodes+0x88c/0xe40
-   ucsi_check_altmodes+0x26/0x1b0
-   ucsi_poll_worker+0x9e/0x330
-  [...]
-  Freed by task 101:
-   kfree+0x195/0x500
-   device_release+0xbc/0x1b0
-   kobject_put+0x142/0x1c0
-   ucsi_unregister_partner+0x2c3/0x560
-   ucsi_check_connection+0x109/0x1e0
-   ucsi_poll_worker+0x9e/0x330
+commit 774e3294911f179847a609b638748553c28ca6a4
+Author: Sasha Levin <sashal@kernel.org>
 
-The partner's alternate mode holds a reference to the port's, but the
-port's only has a pointer to the partner's. The pointer is cleared when
-the partner's alternate mode is released. active_store() follows it with
-no lock and passes it to typec_altmode_exit(), while the port driver can
-unregister the partner.
+usb: typec: Protect the partner's alternate mode in active_store()
 
-Add a lock for the pointer. Use it to check whether the partner has
-entered the mode, and then exit the mode with typec_port_altmode_exit(),
-which needs only the port's alternate mode.
+This commit adds a spinlock around the port alternate mode's partner
+pointer and uses it in active_store() to check whether the partner is
+active before exiting the mode via a new typec_port_altmode_exit()
+helper.
 
-A reference to the partner's alternate mode would delay its release
-until the writer is done. The release clears the port's pointer, which
-may point to the alternate mode of the next partner by then.
+> diff --git a/drivers/usb/typec/bus.c b/drivers/usb/typec/bus.c
+> index 587d3b06ee8d2..c0fccc2ee85ae 100644
+> --- a/drivers/usb/typec/bus.c
+> +++ b/drivers/usb/typec/bus.c
+> @@ -67,6 +67,26 @@ static int typec_altmode_set_state(struct typec_altmod=
+e *adev,
+>  	return typec_altmode_set_switches(port_altmode, conf, data);
+>  }
+> =20
+> +/*
+> + * Like typec_altmode_exit() for the partner's alternate mode, but it ne=
+eds only
+> + * the port's. The caller checks that the partner has entered the mode.
+> + */
+> +int typec_port_altmode_exit(struct typec_altmode *adev)
+> +{
+> +	int ret;
+> +
+> +	if (!adev->ops || !adev->ops->exit)
+> +		return -EOPNOTSUPP;
+> +
+> +	/* Moving to USB Safe State */
+> +	ret =3D typec_altmode_set_state(adev, TYPEC_STATE_SAFE, NULL);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Exit Mode command */
+> +	return adev->ops->exit(adev);
+> +}
+> +
+>  /* ---------------------------------------------------------------------=
+----- */
+>  /* Common API */
 
-Found while analysing a report from slockdep, a static lock-order checker.
+[Severity: Low]
+Can typec_altmode_exit() delegate to typec_port_altmode_exit(pdev)
+instead of duplicating the ops check, TYPEC_STATE_SAFE transition, and
+ops->exit() call?  typec_altmode_set_state() resolves the same
+port_altmode for both port and partner handles, so the two sequences are
+identical after typec_altmode_exit() checks adev and adev->active.
 
-Fixes: 8a37d87d72f0 ("usb: typec: Bus type for alternate modes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+[ ... ]
 
- drivers/usb/typec/bus.c   | 20 ++++++++++++++++++++
- drivers/usb/typec/bus.h   |  2 ++
- drivers/usb/typec/class.c | 37 ++++++++++++++++++++++++++++++-------
- 3 files changed, 52 insertions(+), 7 deletions(-)
+> diff --git a/drivers/usb/typec/class.c b/drivers/usb/typec/class.c
+> index cbd90d36ea951..52f48e5118dfc 100644
+> --- a/drivers/usb/typec/class.c
+> +++ b/drivers/usb/typec/class.c
 
-diff --git a/drivers/usb/typec/bus.c b/drivers/usb/typec/bus.c
-index 587d3b06ee8d2..c0fccc2ee85ae 100644
---- a/drivers/usb/typec/bus.c
-+++ b/drivers/usb/typec/bus.c
-@@ -67,6 +67,26 @@ static int typec_altmode_set_state(struct typec_altmode *adev,
- 	return typec_altmode_set_switches(port_altmode, conf, data);
- }
- 
-+/*
-+ * Like typec_altmode_exit() for the partner's alternate mode, but it needs only
-+ * the port's. The caller checks that the partner has entered the mode.
-+ */
-+int typec_port_altmode_exit(struct typec_altmode *adev)
-+{
-+	int ret;
-+
-+	if (!adev->ops || !adev->ops->exit)
-+		return -EOPNOTSUPP;
-+
-+	/* Moving to USB Safe State */
-+	ret = typec_altmode_set_state(adev, TYPEC_STATE_SAFE, NULL);
-+	if (ret)
-+		return ret;
-+
-+	/* Exit Mode command */
-+	return adev->ops->exit(adev);
-+}
-+
- /* -------------------------------------------------------------------------- */
- /* Common API */
- 
-diff --git a/drivers/usb/typec/bus.h b/drivers/usb/typec/bus.h
-index 7df5deb1dd3a5..9da6f376f05ca 100644
---- a/drivers/usb/typec/bus.h
-+++ b/drivers/usb/typec/bus.h
-@@ -27,4 +27,6 @@ struct altmode {
- 
- #define to_altmode(d) container_of(d, struct altmode, adev)
- 
-+int typec_port_altmode_exit(struct typec_altmode *adev);
-+
- #endif /* __USB_TYPEC_ALTMODE_H__ */
-diff --git a/drivers/usb/typec/class.c b/drivers/usb/typec/class.c
-index cbd90d36ea951..52f48e5118dfc 100644
---- a/drivers/usb/typec/class.c
-+++ b/drivers/usb/typec/class.c
-@@ -10,6 +10,7 @@
- #include <linux/mutex.h>
- #include <linux/property.h>
- #include <linux/slab.h>
-+#include <linux/spinlock.h>
- #include <linux/string_choices.h>
- #include <linux/usb/pd_vdo.h>
- #include <linux/usb/typec_mux.h>
-@@ -230,6 +231,14 @@ static const char * const usb_modes[] = {
- /* ------------------------------------------------------------------------- */
- /* Alternate Modes */
- 
-+/*
-+ * The alternate modes of a partner and of the cable plugs hold a reference to
-+ * the alternate mode of the port. That one only has pointers to them, which
-+ * they clear under this lock when they are released. Take it to follow such a
-+ * pointer where the port driver can unregister the partner at the same time.
-+ */
-+static DEFINE_SPINLOCK(altmode_partner_lock);
-+
- static int altmode_match(struct device *dev, const void *data)
- {
- 	struct typec_altmode *adev = to_typec_altmode(dev);
-@@ -258,6 +267,7 @@ static void typec_altmode_set_partner(struct altmode *altmode)
- 	altmode->partner = partner;
- 
- 	/* Bind the partner/plug alt mode to the port alt mode. */
-+	guard(spinlock)(&altmode_partner_lock);
- 	if (is_typec_plug(adev->dev.parent)) {
- 		struct typec_plug *plug = to_typec_plug(adev->dev.parent);
- 
-@@ -279,16 +289,29 @@ static void typec_altmode_put_partner(struct altmode *altmode)
- 	adev = &altmode->adev;
- 	partner_adev = &partner->adev;
- 
--	if (is_typec_plug(adev->dev.parent)) {
--		struct typec_plug *plug = to_typec_plug(adev->dev.parent);
-+	scoped_guard(spinlock, &altmode_partner_lock) {
-+		if (is_typec_plug(adev->dev.parent)) {
-+			struct typec_plug *plug = to_typec_plug(adev->dev.parent);
- 
--		partner->plug[plug->index] = NULL;
--	} else {
--		partner->partner = NULL;
-+			partner->plug[plug->index] = NULL;
-+		} else {
-+			partner->partner = NULL;
-+		}
- 	}
- 	put_device(&partner_adev->dev);
- }
- 
-+/* For the alternate mode of a port: has the partner entered the mode? */
-+static bool altmode_partner_active(struct altmode *altmode)
-+{
-+	struct altmode *partner;
-+
-+	guard(spinlock)(&altmode_partner_lock);
-+	partner = altmode->partner;
-+
-+	return partner && partner->adev.active;
-+}
-+
- /**
-  * typec_altmode_update_active - Report Enter/Exit mode
-  * @adev: Handle to the alternate mode
-@@ -384,8 +407,8 @@ static ssize_t active_store(struct device *dev, struct device_attribute *attr,
- 		typec_altmode_update_active(adev, enter);
- 
- 		/* Make sure that the partner exits the mode before disabling */
--		if (altmode->partner && !enter && altmode->partner->adev.active)
--			typec_altmode_exit(&altmode->partner->adev);
-+		if (!enter && altmode_partner_active(altmode))
-+			typec_port_altmode_exit(adev);
- 	} else if (altmode->partner) {
- 		if (enter && !altmode->partner->adev.active) {
- 			dev_warn(dev, "port has the mode disabled\n");
+[ ... ]
 
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
+> @@ -384,8 +407,8 @@ static ssize_t active_store(struct device *dev, struc=
+t device_attribute *attr,
+>  		typec_altmode_update_active(adev, enter);
+> =20
+>  		/* Make sure that the partner exits the mode before disabling */
+> -		if (altmode->partner && !enter && altmode->partner->adev.active)
+> -			typec_altmode_exit(&altmode->partner->adev);
+> +		if (!enter && altmode_partner_active(altmode))
+> +			typec_port_altmode_exit(adev);
+>  	} else if (altmode->partner) {
+>  		if (enter && !altmode->partner->adev.active) {
+>  			dev_warn(dev, "port has the mode disabled\n");
 
+[Severity: Medium]
+Can active_store() race with partner unplug and replug between
+altmode_partner_active() and typec_port_altmode_exit()?
+
+altmode_partner_active() drops altmode_partner_lock before returning,
+so the original partner can disconnect and a replacement partner without
+this alternate mode can attach before typec_port_altmode_exit() runs.
+On UCSI (for DisplayPort with override or Thunderbolt), the exit handler
+only checks that a partner is connected, so it still schedules dp->work
+or tbt->work:
+
+CPU0                              CPU1
+active_store()
+  typec_altmode_update_active(adev, false)
+  altmode_partner_active()        /* returns true, drops lock */
+                                  Partner 1 unplugs
+                                  Partner 2 (no DP) attaches
+  typec_port_altmode_exit(adev)
+    typec_altmode_set_state(..., TYPEC_STATE_SAFE, NULL)
+    ucsi_displayport_exit()
+      schedule_work(&dp->work)
+                                  ucsi_unregister_port()
+                                    ucsi_unregister_altmodes(..., CON)
+                                      typec_unregister_altmode()
+                                        devres frees dp
+                                  ucsi_displayport_work()
+                                    dereferences dp  <-- use-after-free
+
+Because ucsi_unregister_altmodes() cancels dp->work and tbt->work only
+for UCSI_RECIPIENT_SOP and not UCSI_RECIPIENT_CON, removing the port
+frees the devm-allocated struct ucsi_dp or ucsi_tbt while the work item
+is still pending or running.
+
+The same window also affects other port drivers: tcpm_altmode_exit()
+sends an unsolicited CMD_EXIT_MODE to the new partner and can leave the
+retimer and mux wedged in TYPEC_STATE_SAFE until replug, while
+cros_typec_altmode_exit() sends TYPEC_CONTROL_COMMAND_EXIT_MODES to the
+ChromeOS EC for the newly attached partner.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230024509.1841=
+013-1-sashal@kernel.org?part=3D1
