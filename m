@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636679;
-	b=uJLUg8nC6WEGn/Gx1iGP2JG2YUZrUikPPetyNeg624AlH32qSFDwP7vAE3Uphui0uVjs
-	 g+401rA0OYGaf79jSxlbaXs4c8Zd3NfgbENaafCVG7JK0/IPhNzRsLN81uJ+JhkI/xbdm
-	 U3RfszJkEpLSUADLHdcpa+Nf6EWvk9rXNmrFWSIqv5JoECFy0BjoVtilqneFgWK+dLBD7
-	 J1oByuoWMMbArXHO87QEPAN5NHuqBOylbZv6tRjftsmvEfBbMoRpU78PEbG9PMwXvTlFs
-	 MFlPQcC+2RrEQ/nu8Ng8/lsBMQ7w+5N6fjKZdV4AI15TghLYSkTRsW21/bYeQcLajMA==
+	t=1798636682;
+	b=Z7J1mj835oy54oVC6UZg84CLy35iS9TqlQ6FGyJ6Te5hw6QIw3lVUO055D1JPYGqJLIb
+	 FELEbA0ejbnjDKg37uC76x0E5uw7roUe8vNzorPIxQVE5GKCiJy6Zj2jwlJCEdGyICgLq
+	 VE2a5WhxmSDJHHt8NoNf0yaF8rvRWJP6qFUisH/LPEjnKyMvCaYN4d8WL2EjdwANH8oJJ
+	 cwCMtvJobdRXo4khlN0lu2btlGPJTjhM5YFOptw5SI8GzZxFIGmF8LTLW0e03wmGw3jlv
+	 H7e3HQM80S67/gig0QqDtI28S2RTEPzA/DgAkRjIS5gqsoiID8TH207bOfQTzOfp6aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636682;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6OGoZ+zl3I+kzMSuB577smF7GXzBpt7moa1zzWwWKt8=;
-	b=KOR9+DIU1/WNVCtVcNLGk4oaLIrCkO2kUaq+oYYiSnzYYphzfC2ADUXxcGWfeFEDbcoL
-	 uswlRMn+w+sRWr8HVt9gfgCKCLCpQ35U4nXxaziXTI3Rs0Ld8S+PU3LYwZ5UO049wWFtJ
-	 7oEivUQnAfzjFzgoQSzyuLc5sP+YuarvgO/wJ5YKlRuAhL86l3PP92e/Tw/p3LcrKHQbD
-	 whYc0K6bFgrgF+iy1UcqcRoPhJaeQFMGum8MIXwiu3AhGA0VF2r0kePK65W9zKE2LpfmN
-	 YW6Wbr9z4Sj+yILPPgoJ6ptwZPbwFR6XKGLJVa44l7PCZZbApVt/bf/WfPUGMZ4xzmw==
+	bh=kKsLfPGF9lFjESh6+iHHsE83oOHF/FVF5Od3bUMs26Q=;
+	b=M6VC7KyW1pyAam80MpriK7CgK4PhoMBBSOzQSxWsX1GHiWh33xmQYWzJa9bUlzAkllmV
+	 sH7llNWKOsYsWsxoS4D7zZFgE6rdKxZx3lg6xETtsnUBlUbilEoNYX2APd80qSk1RLAG0
+	 jo3OqvlkNMBjJ+qEqjhyN7oYraL9WcpfKs/1HsyK3tg+ZaXAMaC0V3BKbYKInn/xzdZWb
+	 rfE2lNCIrFccdQu0WMnLJP4QxqUoEdhWAJEB5l3HFoNNQDCwuREx3uqmXTX77KVtM2zea
+	 64Zi5mTEfKn/s/llY20EJyrWSe/nkDuaCoq5Yd6ULq+PBRV57TKVcbtF/TDc9qA246A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IUqOA3Qd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2rqDrwYQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1F6606A31F;
-	Wed, 30 Dec 2026 13:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262A2606A335;
+	Wed, 30 Dec 2026 13:18:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IUqOA3Qd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A27C31F000D9;
-	Wed, 30 Dec 2026 13:17:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2rqDrwYQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34A231F000D9;
+	Wed, 30 Dec 2026 13:18:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798636679;
-	bh=6OGoZ+zl3I+kzMSuB577smF7GXzBpt7moa1zzWwWKt8=;
+	s=korg; t=1798636681;
+	bh=kKsLfPGF9lFjESh6+iHHsE83oOHF/FVF5Od3bUMs26Q=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IUqOA3Qd4gw4EqRrDw0psw8s/2WGLsG3WRixsjCnRHgbQu8rtG4mqfEVLBDae+Qle
-	 wfIWMZCMmOqT4o1Pnlvy8DIcwKyzjInWgAKhJnwZUuXsMw6XGNOxOutcOJwzvnD2OB
-	 +Cg4swcknn8OaCNP5NeobvOYaS9nZoERZZjz+LaA=
-Date: Wed, 30 Dec 2026 10:39:34 +0100
+	b=2rqDrwYQ9/n54zWWmORZV5LYFyhBCHGZAZINYBISbK3qy9KWRQncOnQ1F/nQq3WFu
+	 xsfggHhiJKJNWA+J5VqTe/kVWEzbearwr/f5Z3gkub4p44JdoZR8rYIFZjvH25vl1V
+	 CTnyTeNJ+RMUhhF7UdzqSH6O+umSvUaSWOPxyfHQ=
+Date: Wed, 30 Dec 2026 11:14:17 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Oliver Neukum <oneukum@suse.com>
-Cc: Alan Almeida <alan241093@gmail.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] USB: cdc-acm: send ZLP to Uno R3 clones with a fake
- 16U2
-Message-ID: <2026123026-overstate-maximize-341c@gregkh>
-References: <20261229170442.621087-1-alan241093@gmail.com>
- <5ff69386-78bc-4072-8ef4-abacf05d3735@suse.com>
+To: ziyu zhang <ziyuzhang201@gmail.com>
+Cc: Juergen Stuber <starblue@users.sourceforge.net>,
+	legousb-devel@lists.sourceforge.net, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, baijiaju1990@gmail.com
+Subject: Re: [PATCH] USB: legousbtower: Fix disconnect deadlock with blocking
+ reads
+Message-ID: <2026123056-succulent-obedient-f9c3@gregkh>
+References: <20261230083558.85512-1-ziyuzhang201@gmail.com>
+ <2026123044-nag-tactics-7240@gregkh>
+ <CACPoYJxR=3BbU_9FQe5quXrK99N_37Xu+tTRzvjyx6wnbh4_Aw@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -57,34 +59,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5ff69386-78bc-4072-8ef4-abacf05d3735@suse.com>
+In-Reply-To: <CACPoYJxR=3BbU_9FQe5quXrK99N_37Xu+tTRzvjyx6wnbh4_Aw@mail.gmail.com>
 
-On Wed, Dec 30, 2026 at 10:20:48AM +0100, Oliver Neukum wrote:
+On Wed, Dec 30, 2026 at 06:06:32PM +0800, ziyu zhang wrote:
+> On Wed, 30 Dec 2026 at 17:04, Greg Kroah-Hartman
+> <gregkh@linuxfoundation.org> wrote:
+> >
+> > On Wed, Dec 30, 2026 at 04:35:58PM +0800, Ziyu Zhang wrote:
+> > > tower_read() holds dev->lock while looping until read_packet_length > 0.
+> > > On disconnect, poisoning the interrupt-in URB wakes the reader without
+> > > producing data, tower_check_for_read_packet() clears interrupt_in_done,
+> > > and tower_read() re-enters the wait while tower_disconnect() blocks on
+> > > dev->lock before setting dev->disconnected:
+> > >
+> > >   tower_read()                     tower_disconnect()
+> > >   ------------                     ------------------
+> > >   mutex_lock(&dev->lock)
+> > >   while (!read_packet_length)
+> > >     wait_event_interruptible_timeout(
+> > >       read_wait, interrupt_in_done)
+> > >                                    usb_poison_urb(interrupt_in_urb)
+> > >                                    mutex_lock(&dev->lock) /* blocks */
+> > >   interrupt_in_done = 0
+> > >   /* loops forever if read_timeout == 0 */
+> > >
+> > > Convert dev->disconnected to bool, set it with WRITE_ONCE() and wake
+> > > read/write waiters before taking dev->lock in tower_disconnect(), and
+> > > check READ_ONCE(dev->disconnected) across read, write, release, and
+> > > poll. Register wait queues via poll_wait() before checking disconnected
+> > > in tower_poll() to avoid missed wakeups, keeping the lock/unlock barrier
+> > > in tower_disconnect() to wait for ongoing file operations.
+> >
+> > Are you sure you need to change the type to bool?  And why not just use
+> > a real lock and not the WRITE/READ_ONCE stuff?
 > 
+> Hi Greg,
 > 
-> On 29.12.26 18:04, Alan Almeida wrote:
-> > Some Arduino Uno R3 clones have a USB chip that is marked ATmega16U2 but
-> > is a different part with its own firmware. It uses the VID and PID of the
-> > genuine board (2341:0043).
-> > 
-> > Its firmware passes data from the host on only after a short packet or
-> > after 1024 bytes. A write whose length is a multiple of 64 bytes gets
-> > stuck until a shorter one follows.
-> > 
-> > Set SEND_ZERO_PACKET for it, so that such writes end with a zero-length
-> > packet. Match on bcdDevice, which is 1.00 on the clone and 0.01 in the
-> > genuine firmware.
-> > 
-> > This does not help with another bug of the chip: it stops accepting data
-> > when a single write is longer than 1024 bytes by a full packet or more.
-> > 
-> > Tested with v7.0 on such a clone (marked MEGA16U2 2248 PH M3E28Q): 64 byte
-> > writes to the Uno bootloader get 32 of 32 replies in three runs, and none
-> > without this change until a shorter write follows.
-> > 
-> > Link: https://github.com/iwtga/uno-r3-fake-16u2
-> > Assisted-by: Claude:claude-opus-5-6
-> > Signed-off-by: Alan Almeida <alan241093@gmail.com>Acked-by: Oliver Neukum <oneukum@suse.com>
+> I changed it to bool only because READ_ONCE() and WRITE_ONCE() don't
+> work on bitfields.
 > 
+> Since disconnected is only set once, I thought I could avoid adding
+> another lock. We can't use dev->lock as is because tower_read() holds
+> it while waiting for data (and tower_poll() does not take dev->lock).
+> 
+> I'll rework this to use locking and keep the original bitfield in v2.
+> 
+> >
+> > And how was this found and tested?
+> 
+> I found this with a static analysis tool we are developing and checked
+> the relevant code paths manually. It was compile-tested only as I don't
+> have the hardware to test it on.
 
-Something went wrong here again :(
+Please test it on the real hardware to ensure that it works properly,
+otherwise why make this change at all?
+
+thanks,
+
+greg k-h
