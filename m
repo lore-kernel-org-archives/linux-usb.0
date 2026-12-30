@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647571;
-	b=HOn67UdfB69GrRacYcediTAlasA1fV9K4KKXF6jQBUFI4ZtsIdBwWtlZzlN8OrJBTXKR
-	 cMnaP1YS4AwMtnMC6t+JcFNfkTFZYoe5B9XziFfnWNnUDd4B8w4TQL6SdJeIMIPG93fbg
-	 +pgGgwrw/w19PLRJztc8LNdo/jLgHSoGEZYZIPM4B/IXXFAAiQ1ATSUZVsxKhvwxjfd/F
-	 8lecCzOpq5BMjkJMjWjOuGIb8WznD5XO9etLPSOyf3MAMTr6jZI6uTURNishy3F9VQqne
-	 GQAlwwwzHjU8XnxFWmpmaxkOuGOQnnd7kM41GoAZD2RT2+XcWdUysCBbAq4v8Oqr5+w==
+	t=1798647993;
+	b=5S+Z4yzsCwhJ01r1WB7wtLl2Rl2Ncwv5rLcgSbcBltN14HDuCjcl45GFcphV7bDLVG2W
+	 TsuipiLi4ptW8JSVkCSs+6XwGGRoLTTOSp5CIPWdUVo9mZxK0oW8OHylNopqfMy/1EFLM
+	 YlP0NF9Bqt0Y2uYvn3eDFfsBqRyB61WuXot7XWyYetPRrUzINDpXthWIlN7kjZhpgRN4G
+	 NccGeG3RRxgf04aOrbz095fyeU9CMMT8Ebu5/3DcpWufz0E2vI2PtfWjOjCbyU9/aGT1j
+	 uqjuKaJ76sei2YrLgd3Wfyab9OOARSnErtByd+5mnFmq0STeRmvXH6pYsrjw2pG+3NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647571;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ma+yviCnE7D1Cdz0tzstT2X/lr5wTEmobXx+ahDtrQk=;
-	b=K5Bax/5/xH2a30xCKLbqA1N9mOGZNbwHJVh1ZOmQJ6eFLif40zoWF7jesDx3EAZZFxQg
-	 4Vl9+xT193XoZV88CFYyJ+U++xwnzB+G/ow6pgdtX2fKK8/53kQyBHrlB4GOCrjHMvljW
-	 9ibAOnd+gRwAPPO+0Z4m2X0Crij630uN7KhYUGwCUfdtf3RsXQzUxnnG2yqBHz9Y03znV
-	 c//ccH0deOf3Vu7MAcvDqKFhYempjadaxbM6kl9FZ/8ga5Tvc7S5rUsFGdlv2Z8jCyCRd
-	 mBzF7Nh8r7IryzeUxRXFKYpPB41+jKEvpZB/y8rR0Czn+bgZ0tmn7FKmTkfICISS7AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647993;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jI/Dp1JV/FU6xDUQ/Kf6mgws8NUr2l5tMMpj+Icm93U=;
+	b=HdTZJTFSgoWMt7m1XN1AVwNBwsw3iofuAEBBIey3ygdi2Us+xIYs9LmwLg9uFGIkwxOT
+	 ckAztc7y24LxETZXIrbKlY8uHkU6w/UZcqfh1P9xizu3fu05BNuKUUJZXwRtQ1umcl8Zx
+	 UaCbWPYv3mFJbPUR/lOpuVlIJTQepjnTB5DT+MvoMsOmfbe1RQ8McuLmF5PMD8Ggjg2IN
+	 2iqo5l6waQRFghJfHwa8Qy+ikZtQfMpl4uLCaAJwBpsBOiB+dWwTYj3OTcOh+4fiF14Pk
+	 PwkNljy2Y2QCQQKShuthUfNqGa/XWe9RYWy19MYA26De6aSXUTjg/QC0RU9oU98uztw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a95VmpGh;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BW/YwcXC";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA69606A683
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 16:19:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA69606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC710606A31F
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 16:26:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a95VmpGh
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so3397601f8f.3
-        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 08:19:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798647569; x=1799252369; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ma+yviCnE7D1Cdz0tzstT2X/lr5wTEmobXx+ahDtrQk=;
-        b=a95VmpGhYTELBL4KKb/clSbu0YZ09p80DbUs9PBn596o1PHkAdx4RDJ/HGafaNW9D0
-         PP3dlXJIgkIy5My64EXqWytAJOGA+fsRXm0adLtEgV7HvXr4dCr877nquyEFM5FJCdch
-         bM85x972xYrxP8bWcKRCS0UEVTLFu2bFmnxUgh8TcgYLExCosDqkzNyvu61rhtjcqqDN
-         jQVxwx0IDhnp6FUpRFB7QvThtMK2vMOCfU7aUdUCT04IallABlMb7929rmRr65C0tdyS
-         ZHAHdDfOW3p2TFojtzgTwnbObwKZLj/9+qnTXk0X5U1xs9jjxUl/vQFUdmv2xIWWn6Vk
-         FgOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798647569; x=1799252369;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ma+yviCnE7D1Cdz0tzstT2X/lr5wTEmobXx+ahDtrQk=;
-        b=CfKn+ViKnMVtFCmtI7YKaNCjnqqCAUm9Wr91zW+fHwSeqP75NGkTUpi55pcH+FRFqW
-         NcoHbNxS/UDZRgUhMhnzOJeAJFDaAGni27VeYwg3FjWwXNYumi2dEW6Mrn/Gg4IjmXr5
-         /5HhUev2pHWxx1gHN8iovP2fIOf9czGXn6k1c8hXdIvCHgyicVjoMDmblfv6D8J3/K6E
-         TphJftiMDbnKY5J9yMd3/iQy/sKImjOpuv7lSVyVT1JCJDIKtFOtvd0mNAJ0Gyafa6vk
-         lqG5h74AWMPH3EpVcAlNhM7+A9PrCUPQkwFyl00DFB/ZkRM7Dn+/r4M5oaD842DL/Ljo
-         38Mw==
-X-Forwarded-Encrypted: i=1; AL+hErHfYhF570V6DEA3xk3u2F/PAU9pbZWjQT0sW4J+SSg5nQc5ilA5NsfRos9xFATCSsl1JWFE3zxELDg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHy1gjkQGJJM5YquwqXgoWlLBKrll/JHn62ugF4hx/b5lFqITxm
-	YFzvUA0e/s/GlkKv6PGQaT5kOWvfgSlnB0wZHpTVmMuQe7XTIEOY15tvrrUaozIH06E=
-X-Gm-Gg: AZFdTZc1RqOgArJGc/47vy4sY9NiFucaWzNX9LyGKKTPX1CS11MxHagamRayrkRA9xZ
-	iq95Bi1ii26faRVcpJx2pY+R9jE7IOmFKVxDcX/ej+/cgUWJsobku9/IMkL1GxwSIoWKMl4va9z
-	Gm7AIcZ8yroJgAnX2dLc2C4Ybs7c/tNQ8+f/zX9ql0+fZy6k5ulIbPC4vE4e/rVNy4MEuyS+V3a
-	tWjAjdQsOSK1uGUpmpCF+NNhKeMU3NdVj/BayOOmEj43Yuz7xO70W29ghqKROUgOucY5bU5hNQb
-	Rq89KbdWhDIuA7RvLkAV0CmqsfA2oYi6yxwUFGfGY3U1ZSYQs0zaK/mZm35vqJleM11CI8hkGEL
-	0LCYkMZJG1AMC+nKyVeXkbqmYuaaGZ7ayvDtpRPeIMKsdqXLQPbQjNb/s9RDCH7mDHbOaj7kVLI
-	pt1jspNCO/AWKJ/xjNE+smlU1+VdHYWahHe8pIInxEujBfIiG07nrNXceeObYyqd842Rcc4UMTk
-	OlvEmnTc48rMS93GoPztw30amrukEXuk4i4Qs0wvQ2gWzn+OTw221ZmxLzgN6LXBYSpzMPrIaTm
-	cf0knj5j5KDR4cE+F8aPgstYCfDDk9x5lCIf4WcjdVwFNn4ZvEkUKS6U3twqvW9T1vMX9+etPuj
-	VXmM/RGkv1ZXXsq7MfUuG0ruw0EHY7HEnvL96
-X-Received: by 2002:a05:6000:250e:b0:4dd:1803:25e7 with SMTP id ffacd0b85a97d-4f00dbfdb24mr43245118f8f.19.1798647568787;
-        Wed, 30 Dec 2026 08:19:28 -0800 (PST)
-Received: from ?IPV6:2001:a61:13d0:5801:c7a:d8f8:a0f5:f179? ([2001:a61:13d0:5801:c7a:d8f8:a0f5:f179])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f17c8b435asm4675702f8f.53.2026.12.30.08.19.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 08:19:28 -0800 (PST)
-Message-ID: <4690023c-1909-4f54-88ff-4583b0f1d1ec@suse.com>
-Date: Wed, 30 Dec 2026 17:19:27 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BW/YwcXC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5284E1F000DE;
+	Wed, 30 Dec 2026 16:26:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798647993;
+	bh=jI/Dp1JV/FU6xDUQ/Kf6mgws8NUr2l5tMMpj+Icm93U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BW/YwcXCjhxmYY9YnQ4cdo+zfV6srFEio3mG/0y1FIFlm5Q7BKuNAr057qjUkWBuN
+	 +/ucxAOcpgaezwc904q8xH3mU3Sk62FO0+O5d6iJ+2BC+jfrP6P99MpB2FUkH/5xUw
+	 kX4aWZSKC/lH0VzPgavbRQ6RpecLXe0nLtgivCYgziAoyoJnDh9rShIJCGIXcXUxJy
+	 4GH1Ejd36A+vv1vg6OI53I5uiqhMwB7Ra6fSjVuhkmtUs7ChibeVWWRlkOqtOAr+K5
+	 iAjDKTcifGzkT2mWHmceJT8/Zp2JYAISecwjNs7hnpnk0QUhtjcDhSJ+TIRjw29bG6
+	 baswCvXPLa77A==
+Message-ID: <sashiko-outbox-293065@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/4] usb: gadget: uvc: drop req_lock around
+ usb_ep_queue()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261230161227.2525169-5-sashal@kernel.org>
+References: <20261230161227.2525169-1-sashal@kernel.org>
+ <20261230161227.2525169-5-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,58 +61,94 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] USB: cdc-acm: send ZLP to Uno R3 clones with a fake
- 16U2
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Almeida <alan241093@gmail.com>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261229170442.621087-1-alan241093@gmail.com>
- <5ff69386-78bc-4072-8ef4-abacf05d3735@suse.com>
- <2026123026-overstate-maximize-341c@gregkh>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <2026123026-overstate-maximize-341c@gregkh>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Wed, 30 Dec 2026 16:26:32 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] usb: gadget: uvc: UAF in trace_usb_ep_queue() without UDC
+  core fix
+- [Medium] usb: gadget: uvc: redundant req_lock cycle in
+  uvcg_video_usb_req_queue()
+--
 
+commit 896e14f567eea382ed9ef62e77c7a6363cb2d39a
+Author: Sasha Levin <sashal@kernel.org>
 
-On 30.12.26 10:39, Greg Kroah-Hartman wrote:
-> On Wed, Dec 30, 2026 at 10:20:48AM +0100, Oliver Neukum wrote:
->>
->>
->> On 29.12.26 18:04, Alan Almeida wrote:
->>> Some Arduino Uno R3 clones have a USB chip that is marked ATmega16U2 but
->>> is a different part with its own firmware. It uses the VID and PID of the
->>> genuine board (2341:0043).
->>>
->>> Its firmware passes data from the host on only after a short packet or
->>> after 1024 bytes. A write whose length is a multiple of 64 bytes gets
->>> stuck until a shorter one follows.
->>>
->>> Set SEND_ZERO_PACKET for it, so that such writes end with a zero-length
->>> packet. Match on bcdDevice, which is 1.00 on the clone and 0.01 in the
->>> genuine firmware.
->>>
->>> This does not help with another bug of the chip: it stops accepting data
->>> when a single write is longer than 1024 bytes by a full packet or more.
->>>
->>> Tested with v7.0 on such a clone (marked MEGA16U2 2248 PH M3E28Q): 64 byte
->>> writes to the Uno bootloader get 32 of 32 replies in three runs, and none
->>> without this change until a shorter write follows.
->>>
->>> Link: https://github.com/iwtga/uno-r3-fake-16u2
->>> Assisted-by: Claude:claude-opus-5-6
->>> Signed-off-by: Alan Almeida <alan241093@gmail.com>Acked-by: Oliver Neukum <oneukum@suse.com>
->>
-> 
-> Something went wrong here again :(
+usb: gadget: uvc: drop req_lock around usb_ep_queue()
 
-Thank you.
-It seems like I have to make a bug report against Thunderbird.
+This commit drops video->req_lock around uvcg_video_ep_queue() in
+uvcg_video_usb_req_queue() to avoid a recursive lock deadlock when a UDC
+completes a request synchronously inside usb_ep_queue(), and moves the
+queued request accounting and tracing before the usb_ep_queue() call.
 
-	Regards
-		Oliver
+> diff --git a/drivers/usb/gadget/function/uvc_video.c b/drivers/usb/gadget=
+/function/uvc_video.c
+> index 4c74b2f841af1..6379a0df343c1 100644
+> --- a/drivers/usb/gadget/function/uvc_video.c
+> +++ b/drivers/usb/gadget/function/uvc_video.c
 
+[ ... ]
 
+> @@ -320,7 +325,16 @@ static int uvcg_video_usb_req_queue(struct uvc_video=
+ *video,
+>  			req->no_interrupt =3D 1;
+>  		}
+>  		video->req_int_count++;
+> -		return uvcg_video_ep_queue(video, req);
+> +
+> +		/*
+> +		 * Some UDCs give a request back from within usb_ep_queue(),
+> +		 * and uvc_video_complete() takes req_lock.
+> +		 */
+> +		spin_unlock(&video->req_lock);
+> +		ret =3D uvcg_video_ep_queue(video, req);
+
+[Severity: Medium]
+Does dropping video->req_lock here expose a use-after-free in
+trace_usb_ep_queue() without the UDC core fix?
+
+In this tree, usb_ep_queue() in drivers/usb/gadget/udc/core.c still calls
+trace_usb_ep_queue(ep, req, ret) after ep->ops->queue() returns, which
+dereferences req fields in udc_log_req.  The prerequisite commit "usb:
+gadget: udc: fix use-after-free in the usb_ep_queue() trace event" noted
+in the commit message is not present yet.
+
+CPU0                                CPU1
+uvcg_video_usb_req_queue()
+  spin_unlock(&video->req_lock)
+  usb_ep_queue()
+    ep->ops->queue()
+                                    uvcg_video_disable()
+                                      spin_lock_irqsave(&video->req_lock)
+                                      video->is_enabled =3D false
+                                      spin_unlock_irqrestore(...)
+      uvc_video_complete()
+        if (!video->is_enabled)
+          uvc_video_free_request()
+    trace_usb_ep_queue(ep, req, ret)  <-- use-after-free
+
+With the udc:usb_ep_queue tracepoint enabled, this reads freed slab memory
+when stream teardown races with request completion.  Should the UDC core
+fix be applied before this patch?
+
+> +		spin_lock(&video->req_lock);
+> +
+> +		return ret;
+
+[Severity: Medium]
+Is re-acquiring video->req_lock here avoidable on the streaming hot path?
+
+uvcg_video_pump() immediately calls spin_unlock_irqrestore(&video->req_lock,
+flags) after uvcg_video_usb_req_queue() returns, and uvcg_video_hw_submit()
+does the same on the normal ret =3D=3D 0 path.  That adds an empty lock cyc=
+le
+on every queued request, contending with uvc_video_complete() IRQs, while
+spin_unlock() leaves local IRQs disabled across usb_ep_queue().
+
+Dropping video->req_lock with spin_unlock_irqrestore() before calling
+uvcg_video_ep_queue() and re-acquiring it only on the ret < 0 error path
+in uvcg_video_hw_submit() would avoid both.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230161227.2525=
+169-1-sashal@kernel.org?part=3D4
