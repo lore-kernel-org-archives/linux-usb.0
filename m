@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798605829;
-	b=P8uXJE5R5PiPAA8bAF4/IgojwUR94d4BgvBOjhF/sg55fLOv7P0NioBXiAcvga+d8d0F
-	 IAqoPSi6r28qaPDAcHdJ5zmX9lRymL9m0sZ0K75FBxMkIhmOPjwDwKNLyvZHdsCve8DBC
-	 RekQY1uiqhJV/X8VHFcngQaovKR8uVr9YJlllosFCrsZysEp5wiUH5MV35PMGQl0n0+G0
-	 3V2pjrDc1n1u5FAWmRPV34xCOz7+C7PlCR2G/yLAJrzg3VmopmO3pe45Tg0C41rJhqnzv
-	 1yW7qBzO55Pm00jPMsOx+AUxYtFiJwpX5JQDaNRSuToJj8MdKj8g8EDLUxJCTZQaCbA==
+	t=1798612121;
+	b=Zc9x4Qhb7DfAYCHg4YVHkc9I2a/Pg6UpM0g27lk8FwL5kTeltJzuAiG8UGZuh/D5YoQK
+	 e2ucvN6+/JRQ704+SvAZWVgSWxYdX+QwLjwtzE+mRU6qeLMmi3zID9ZlIAstfv5xoXriA
+	 G0yqB82K+ZdB8asWC06qCw/GkJgtRYEqT/umAlahOjwySF/daVXsRyVQBDHPW9igZI353
+	 0dYcgW2JhZQmf77f+zWI0fYPvNcwkvvtlae0kmIbOfALBJdjpscM1h6vx+YLDGEoVNgxL
+	 SG3BlNtuQrlq3EYcmB/2u+Wq6hlNZoOMfjWJd1Au9rjZ8+w4WJFwHy4QC2PxcT2l16Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798605829;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=fO5mpQgf6h6YB16fpCY2SApycciVghXsh4kcXlnoXVs=;
-	b=TaaJVFE09L0NT3rP3PNu6G4PBzOBU06cANGxwwSGCq5Egi/LLxBg+nMX9H7Mt0jHEx5g
-	 lT3ftzpjCJYJW2qv9mkMvhEKifyLLjQpBvWw3hf2sZEwZ1h3xCTpAxaFZ9w3UJUWOGwBv
-	 kN8BSc2aZyFNbIheMgeaYxmUcVTbuMDY9FM7rDHCKVhLxZMLns5qVSSgGiv7dIEEg7Az2
-	 M3vDZTnkGmkS85cM8d/ThHQ8n14vonJw2XZmYkFfsHvNoKVZf31cE0E2YV91mhBoXjEvf
-	 bSvnX0OsP5v43oeutfevvjLHGebKx2o4N/cjNL4+6d9BDNKiePW2hbao1gnXHVYbd8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612121;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
+	b=Xhlp4HQFhT5b0hhOklfDRqUEbaive3lezOZqvRAZqD6dCPyFazxnYjJjFfgFrxSS+h68
+	 g7helXknlWlLfvDewGDy3XcyHE73vwMD+NZfPNZET2ULZMIlgyzzg4qNvxFad9bsHRDyV
+	 ZirBw6iS4qz46wZV670hq0N6BvlTDdWGuAygZ3hd1fFfk8zuFHsntb4xiTRWKXplDjLPI
+	 f72spOMjVN+esnBRuPmEnpN85RBZtT5U/wl0jVL36aBQ0PUyE9wZVOt7vdSfEhKA2V/4M
+	 OQmoO5ZmU7dTjHcXj14IBSISQoQS/ERbp4Su9CHgmw9DqRJHuShKo4wFSzrXqU25M9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUr+6m6t;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFFAB606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 04:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFFAB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-591a460c1c0so1036222b6e.0
-        for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 20:43:48 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4BE606A31F
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 06:28:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4BE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUr+6m6t
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso18653855e9.0
+        for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 22:28:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798612119; x=1799216919; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
+        b=oUr+6m6tjlsEb5Nw6WT3n1U9wvyLoN//oek9QZ8MhvT0xipXx9AYC05Qcd7JTCSR3Y
+         /4eFUACW2uyDB8cxhcE8fJCJyP1O9aHdqFmHUxdSQNQgE2KsbbII5LH4+FTmf+c3IV2y
+         BW9FJOAEW17w64g410AReyDBn4hfps9wQMgeLd8IKSGNo1pQi3Y9oD7lqYvph6QvxNYY
+         w0hEswAWHC6yTXj5Pmir1CSPHM6Y6F+qcy6xiv4ex6uOr/f36oqiEY6aZfzFTq05kpNv
+         +Xv9f3zK8t+1oK3zrjUhuRxyG4KoeR+7rnVTp8iOq/8vaOj3T0/FXgA0iW3as8DTfO51
+         QhvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798605828; x=1799210628;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fO5mpQgf6h6YB16fpCY2SApycciVghXsh4kcXlnoXVs=;
-        b=r+egCDshUkN1/ZwFjt7rjnYFDAD+eYFqfOn5YuBL93YQJwNRXIAI2JAIHKcHtGbDPA
-         Dkgm2Ys5IJtvrO4tpJ4pg31hAlLQxETbA7sn6s80mH5bwNL8fqg7Lr7vDm/PekISg6+m
-         kKz6+vhYqQoyBoGob7tnUL22S6PF92CZxQ9/3n9g5a0BatTga1Rpj7kJFcbtB+jx+BBi
-         +QB1duyREoaJCjDpXrkvYu+Ia/avA7bvdtSVgp0lz4mzM+Q+WYvLhxvVOjFtdhCBSY4f
-         hOIWoVKC/VumtU8xOmW7IW+2/Zzad6bMqtvfpLhznRNSU8WJ+3gGEsJAH1JIox9yTj7f
-         2nGw==
-X-Forwarded-Encrypted: i=1; AL+hErGSq74VYTgsJVJRGjv5HIlvJ4KHPJt7wXVhhvfO0SngGGGXCqpT2YGXAIIAqecC4bHtGP0xgAD2G4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfBHXmrRJBfbZX0qisR/WpKZEcipoyuoWG6G5FByYZ4ARMtDLW
-	dK/AC+G5fHHyyUzcariE1o5+0HJAN5f0LG8Op0RSGYAimmbBrZMflwF1unmraHLfuc17kuFyXjU
-	o5e2XDCMpTFimd70X2cIio1eMVMiEYLZD/xffWo+d8HHtrpXSKFSkh+x9yUE=
+        d=1e100.net; s=20260707; t=1798612119; x=1799216919;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
+        b=XcM6BIChbzJnnnAK1VBB6+7ELf6KGqP/9/qE4P0d7RT/WODkTfguJEbwkE5cZ0k8pv
+         LLD81YldSod7OR20o+/J32fV4lzxM1HBDz55mJkolr2Waj0NYpIczkqBLYhXX4i7EptR
+         +WUqSMy/RC72tbMA8sECf8roW53XWfRDTQqnbpXdgmP1AtOZ8X8CxVK5pU0agE7+e+xt
+         v3Gw+10jE4r4N7vJf/4M+F4dWH8jUtEQ5pM96BUKzi39SAuWIZL3KP2T9IaowkWF1bh5
+         +mqkt5AO0t5hBi62kVbD0/GRKC+IvCIDTOnbQOlUPOHCrFAotYFcY4K84sqQMdKoteFG
+         3few==
+X-Gm-Message-State: AB4q+uEL4iYmAq2E/+2nYorJyg1VK2HE0eCAoAvrVr3W2D4wQPaESRzc
+	VWL0d6pPm+VrF3jjCsDT3/YnAU2HJDmMClxXzawsi/F54BKInA3MnHXT
+X-Gm-Gg: AZFdTZcfzc5sSw4rH8wuCx9Qv7K1UzSgXJXB9l81fCRxLSd8x9wTyO2wBIT+IhPmVyb
+	+bNHpgmDqBm7MXDPjby6OrllvQc0PgCbGeD9n9C+Awcblv0Y45Cr+xilGPSbZz0ch7d9xJL/P2a
+	7Jo1/er40DAEKziOtDXn3NJvlgSGpckfRxhz/cCT5FGGIdgXB13sSHiUQF6Xd5CrN5L/49NvF+W
+	GqLfpyKZos0UVGZ8PLvIK/69dIwBS3wx4TJ1v9B7rNFL3iEu2T2vKKotxJIgrceX+TQpsomxKt+
+	F3qghys3SXbrUycfeOb37LXNeXd1iO/EXVUx92KgtNJVOfhUgR9ZnctC+EfijqHP3YnmS8bJ2ms
+	UsxVZKOV7E3KDZPWRD9lxo06HRkQo/lq0EGDptioTu0hiS/USHUtzFeKWDngrjftHDchBm1/71l
+	C7W/sPNWaJgdFoDcu/S7L+f6jchxIzdSwT24zgSrhxoCZEinYBb/hr+D/0ghdPa0sSLl+SQOki3
+	zF1ualmxPYeDrpOpk/xXN9IRoFhJQo6k3adPiBz6RgwhQwgZYZfOdWeOyodx6JM0vG4tkF+K5oK
+	jupOLlpfrhi51HoMhMdmn7Y05hbPC/Q2Oqp4wIWw7g3Do12x1yzo1NXej51kyWTIs88/1ErJk7i
+	IVz7K11Aa3a1dVWbqXfa910wb
+X-Received: by 2002:a05:600c:4e0b:b0:4bd:9a29:3cee with SMTP id 5b1f17b1804b1-4bdcf8f1f22mr387494255e9.34.1798612118845;
+        Tue, 29 Dec 2026 22:28:38 -0800 (PST)
+Received: from raspberrypi.tail8df3e9.ts.net ([5.195.128.145])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm46299367f8f.18.2026.12.29.22.28.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 22:28:38 -0800 (PST)
+From: Jizon S Arakka <asjizon@gmail.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jizon S Arakka <asjizon@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] usb: gadget: f_midi: build the interface string table on the stack
+Date: Wed, 30 Dec 2026 10:28:29 +0400
+Message-Id: <20261230062829.46062-1-asjizon@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261222074619.175142-1-asjizon@gmail.com>
+References: <20261222074619.175142-1-asjizon@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,164 +100,130 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1513:b0:4f3:68d6:f131 with SMTP id
- 5614622812f47-589a049657emr23870928b6e.2.1798605828092; Tue, 29 Dec 2026
- 20:43:48 -0800 (PST)
-Date: Tue, 29 Dec 2026 20:43:48 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b348c04.2bb10d91.2b21c9.0275.GAE@google.com>
-Subject: [syzbot] [usb?] KMSAN: uninit-value in idmouse_open (2)
-From: syzbot <syzbot+eb269880649b099d5a49@syzkaller.appspotmail.com>
-To: aderesch@fs.tum.de, echtler@fs.tum.de, gregkh@linuxfoundation.org, 
-	gregkh@suse.de, johan@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-usb@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+f_midi_bind() stores the per-instance configfs interface_string into the
+file-global midi_string_defs[] table and passes that table to
+usb_gstrings_attach(), which copies the string pointer into the gadget's
+cdev->gstrings. The pointer is left in the global table after the instance
+is gone, and the global table is shared by every f_midi function.
 
-syzbot found the following issue on:
+Two problems follow.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=139d9773580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=460eede322bee63d
-dashboard link: https://syzkaller.appspot.com/bug?extid=eb269880649b099d5a49
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: i386
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1337a687580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13a2f1ff980000
+1. Stale pointer. When a MIDI function with an interface_string is removed
+   (or the string is changed) and another MIDI function without one binds
+   later, the second function gets the stale pointer to the freed string.
+   The host reads it with the interface string descriptor:
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/299566f4ffac/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/28298482c882/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/75e07973354a/bzImage-a79543c1.xz
+     BUG: KASAN: slab-use-after-free in strlen+0xa0/0xa4
+     Read of size 1 at addr ffff000001921e80 by task swapper/1/0
+     Call trace:
+      strlen+0xa0/0xa4
+      usb_gadget_get_string+0xb4/0x2c4
+      composite_setup+0x46c/0x6b60
+      configfs_composite_setup+0xd0/0x11c
+      dummy_timer+0x13d0/0x2b68
 
-The issue was bisected by AI to:
+2. Shared-table race. gadget_bind_driver() drops udc_lock before calling
+   the gadget driver's bind(), so two gadgets binding on separate UDCs run
+   f_midi_bind() concurrently. Both write the one global table before
+   usb_gstrings_attach() copies it, so a function can advertise the other
+   one's string: a function with no interface_string shows a custom string,
+   or a configured function shows the default.
 
-commit 4244f72436ab77c3c29a6447af81734ab3925d85
-Author: Florian Echtler <echtler@fs.tum.de>
-Date:   Fri May 6 17:05:39 2005 +0000
+f_midi2 already avoids this by building the string table on the stack in
+its bind function. Do the same here: drop the file-global midi_string_defs,
+midi_stringtab and midi_strings, and build equivalent tables as automatic
+variables in f_midi_bind() from this instance's interface_string (or the
+"MIDI function" default). usb_gstrings_attach() copies them, so they do not
+need to outlive the call. No shared state is mutated, which closes both the
+stale pointer and the race.
 
-    [PATCH] USB: upgrade of the idmouse driver
+This supersedes the previous fix that set the global pointer on every bind;
+that closed the stale-pointer case but still mutated the shared table.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=846a174b-b417-4dda-936a-51cf84ae3147
+This was found by code review with an AI assistant (Claude). Both symptoms
+were reproduced in a QEMU arm64 guest with dummy_hcd (CONFIG_KASAN,
+dummy_hcd.num=2): the KASAN splat above from the stale pointer, and the
+cross-function string mix-up from two gadgets binding at once. With this
+patch each function always shows its own string and KASAN stays quiet.
 
-AI-generated root cause summary:
-In drivers/usb/misc/idmouse.c, idmouse_probe() allocates dev->bulk_in_buffer
-using kmalloc(IMGSIZE + dev->bulk_in_size, GFP_KERNEL) without zero-initializing
-it (65,552 bytes, served by ___kmalloc_large_node()). In idmouse_create_image(),
-the while (bytes_read < IMGSIZE) loop calling usb_bulk_msg() uses break instead
-of goto reset when usb_bulk_msg() returns an error or signal_pending(current) is
-true. As a result, execution falls through into the right- and lower-border
-validation loops (lines 183-190) even though dev->bulk_in_buffer was only
-partially filled, reading uninitialized heap memory at line 184 (and potentially
-line 189) and triggering KMSAN. Because result remains negative after the early
-break, idmouse_create_image() still returns an error (-EAGAIN if a border check
-fails, bypassing FTIP_RELEASE, or the original negative result at reset:), so
-idmouse_open() fails and never exposes the buffer to userspace.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=eb269880649b099d5a49
-
-AI patch candidate, your feedback is welcome:
-USB: idmouse: fix uninit-value read in idmouse_create_image
-https://lore.kernel.org/all/f528b733-5e13-4f15-97f7-66cf4dd19573@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+eb269880649b099d5a49@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 4244f72436ab ("[PATCH] USB: upgrade of the idmouse driver")
-
-=====================================================
-BUG: KMSAN: uninit-value in idmouse_create_image drivers/usb/misc/idmouse.c:184 [inline]
-BUG: KMSAN: uninit-value in idmouse_open+0x15d8/0x1950 drivers/usb/misc/idmouse.c:252
- idmouse_create_image drivers/usb/misc/idmouse.c:184 [inline]
- idmouse_open+0x15d8/0x1950 drivers/usb/misc/idmouse.c:252
- usb_open+0x238/0x2f0 drivers/usb/core/file.c:47
- chrdev_open+0x882/0xb70 fs/char_dev.c:413
- do_dentry_open+0x6fe/0x1db0 fs/open.c:1010
- vfs_open_consume+0x61/0x600 fs/open.c:1141
- do_open fs/namei.c:4973 [inline]
- path_openat+0x2972/0x37c0 fs/namei.c:5138
- do_file_open+0x4b6/0x680 fs/namei.c:5169
- do_sys_openat2+0x174/0x3f0 fs/open.c:1501
- do_sys_open fs/open.c:1507 [inline]
- __do_compat_sys_openat fs/open.c:1569 [inline]
- __se_compat_sys_openat fs/open.c:1567 [inline]
- __ia32_compat_sys_openat+0x238/0x300 fs/open.c:1567
- ia32_sys_call+0x2c39/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:296
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- do_int80_emulation+0x143/0x320 arch/x86/entry/syscall_32.c:170
- asm_int80_emulation+0x1f/0x30 arch/x86/include/asm/idtentry.h:598
-
-Uninit was created at:
- ___kmalloc_large_node+0x297/0x400 mm/slub.c:5555
- __kmalloc_large_noprof+0x3e/0x240 mm/slub.c:5562
- _kmalloc_noprof include/linux/slab.h:981 [inline]
- idmouse_probe+0x378/0x8b0 drivers/usb/misc/idmouse.c:352
- usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x4c5/0xc60 drivers/base/dd.c:715
- __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
- driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
- __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
- bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
- __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
- device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
- __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
- bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
- device_add+0x1653/0x1cd0 drivers/base/core.c:3800
- usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
- usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
- usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x4c5/0xc60 drivers/base/dd.c:715
- __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
- driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
- __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
- bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
- __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
- device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
- __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
- bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
- device_add+0x1653/0x1cd0 drivers/base/core.c:3800
- usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
- hub_port_connect drivers/usb/core/hub.c:5585 [inline]
- hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
- port_event drivers/usb/core/hub.c:5889 [inline]
- hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-CPU: 1 UID: 0 PID: 6218 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
-
+Fixes: 1c93738177d3 ("usb: gadget: f_midi: allow customizing the USB MIDI interface string through configfs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jizon S Arakka <asjizon@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+v2:
+ - Rebuild the string table on the stack instead of writing the global
+   midi_string_defs pointer, so concurrent binds on separate UDCs no longer
+   share a table (raised by an automated review of v1).
+ - v1: https://lore.kernel.org/all/20261222074619.175142-1-asjizon@gmail.com/
+ drivers/usb/gadget/function/f_midi.c | 37 +++++++++++-----------------
+ 1 file changed, 15 insertions(+), 22 deletions(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/drivers/usb/gadget/function/f_midi.c b/drivers/usb/gadget/function/f_midi.c
+index 48cda3439..4dbb6f9c6 100644
+--- a/drivers/usb/gadget/function/f_midi.c
++++ b/drivers/usb/gadget/function/f_midi.c
+@@ -210,21 +210,6 @@ static struct usb_ms_endpoint_descriptor_16 ms_in_desc = {
+ 
+ #define STRING_FUNC_IDX			0
+ 
+-static struct usb_string midi_string_defs[] = {
+-	[STRING_FUNC_IDX].s = "MIDI function",
+-	{  } /* end of list */
+-};
+-
+-static struct usb_gadget_strings midi_stringtab = {
+-	.language	= 0x0409,	/* en-us */
+-	.strings	= midi_string_defs,
+-};
+-
+-static struct usb_gadget_strings *midi_strings[] = {
+-	&midi_stringtab,
+-	NULL,
+-};
+-
+ static inline struct usb_request *midi_alloc_ep_req(struct usb_ep *ep,
+ 						    unsigned length)
+ {
+@@ -878,8 +863,21 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
+ 	struct usb_midi_out_jack_descriptor_1 jack_out_emb_desc[MAX_PORTS];
+ 	struct usb_composite_dev *cdev = c->cdev;
+ 	struct f_midi *midi = func_to_midi(f);
++	struct f_midi_opts *opts = container_of(f->fi, struct f_midi_opts,
++						func_inst);
++	struct usb_string string_defs[] = {
++		[STRING_FUNC_IDX].s = opts->interface_string ?: "MIDI function",
++		{  } /* end of list */
++	};
++	struct usb_gadget_strings stringtab = {
++		.language	= 0x0409,	/* en-us */
++		.strings	= string_defs,
++	};
++	struct usb_gadget_strings *strings[] = {
++		&stringtab,
++		NULL,
++	};
+ 	struct usb_string *us;
+-	struct f_midi_opts *opts;
+ 	int status, n, jack = 1, i = 0, endpoint_descriptor_index = 0;
+ 
+ 	midi->gadget = cdev->gadget;
+@@ -887,13 +885,8 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
+ 	if (status < 0)
+ 		goto fail_register;
+ 
+-	opts = container_of(f->fi, struct f_midi_opts, func_inst);
+-	if (opts->interface_string)
+-		midi_string_defs[STRING_FUNC_IDX].s = opts->interface_string;
+-
+ 	/* maybe allocate device-global string ID */
+-	us = usb_gstrings_attach(c->cdev, midi_strings,
+-				 ARRAY_SIZE(midi_string_defs));
++	us = usb_gstrings_attach(c->cdev, strings, ARRAY_SIZE(string_defs));
+ 	if (IS_ERR(us)) {
+ 		status = PTR_ERR(us);
+ 		goto fail;
+-- 
+2.39.5
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
