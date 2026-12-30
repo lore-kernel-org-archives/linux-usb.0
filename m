@@ -1,94 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619769;
-	b=ZeJBYAHl5q9PeJWZ1hRnUUSTLG68Jqafa47FthJrx8RljmlAUi41/e0kGLyE0VPoMZrm
-	 s0d14A7NcPIU7my75PJP5joEAOG3QO4oVYfEo4ytSnRJfVgX54W6UrzNQ5J+bishKC0GM
-	 Y0bmVrRz+BYG4fBjnl30KU/tkOmHxJZUCPdPzwW5WE0nim5j/hz/Fdl89YP1ooLZzlfrf
-	 zjaBnnRnYI/oIyn7aanXuiJsPKP+Feiqf1CypMg6WOqNddBlnEH8X5/CTor9zaieYcIoJ
-	 VZzf8I0GzZEHErqck0XB7wgPzA+zo/W6ZUJDkNY2rBv9D9ebA01/+ZvAPViEcOJob5A==
+	t=1798620007;
+	b=NOBS6pN5FloDcZmOFG4LeoLkuLjC69jkYcOKv0bO8EuKpW0iZBsRUsH5RIfSZ32yN61r
+	 0+UhGZk/YpmPFnzk1W5dj3yDPNcCoSRCLJMpTYd3neRRXMWt5LewNAQBscdHljBrkVb4C
+	 PoF5Hu0jHsB615tlDINaU0TPfwyNcY0CWnYmX+f7DH7gn4u1eK9GuIy+by5kGvQ/BwO4e
+	 NOH6qYg4thCVEX3m8pLQ1VdBCHEcSuAWbkgFQBYxX/GaUd5VO8+mZF6nhtUvO57ickEqE
+	 LpZ6nnRHaNuJOQCmXGhF3F38VzoIvtUeF6esGJ6JlduQOk97arQy1NVq1MPB+6hVDlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619769;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xsElifyCnXfARr3Q4LpXB4lfi0Vp6Z5tPImAY6t867M=;
-	b=1YDrLJaXY6C9QkmO/yHDM8OiI/SwiONsJKaMQ3ujWLE1C6ogGO49lgpow6WypZmlEAvV
-	 abnELTNdG7QdIdivBw93Ionru+kSxfmEdTdMWrO2uj+WWohqsFgFqely5higUt2Zjfs7x
-	 25geCSlfgVD+aQMBdT/6PV+7WksCgd0Gq5kXxBRgJdoG4ztdO9DX64B+dPQxq8nGAzoRI
-	 cDgnvPTiXZZ1luybtu0Ky0bVZGifARtj7JcXziuPlVkMyyADy3kehxcZ5y5dnWM9li1Me
-	 K9T+dSHV+cP/8+03kJAYvNFQUIJaxaaxAz4D+8J9LkQ1TpSgLGyw2oGTdNfNhBF8KbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620007;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=6ti9EOtJBDi1uQvuY3T7a89qHW4lFULWdO9A3s8JfbE=;
+	b=30U/09+rOhIpeBUi9jQ9BkHvi674B8hN25e0d5dTf2QPXFX8AbAcyz+9mFjoDQawOeLC
+	 R70QsbO2gcaEaG8xIsijitb8rkPKzpKF3AuQK6HZ4aZuLo4o2dwwTbTHk+54WmAKzdLB7
+	 SJQ1w9zCRzkPTdaWD0ym9jUtaUynSsWR0zRPThoevJN1PUSE3Ec1qQYaVZlZh425NB3wu
+	 oqeQ6wP/91k6xF0D0DxroUe5KGIweondcKIDPlBM/NW8purNctLJIk9ZiOuK0puTXb5bO
+	 9fmtzSJw/crTlaD2DAEsycj4nO8Uarnptxh/a9Eiy1clzMhQQN6NpFP9d+hmyF6TTig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PC85Vu45;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="IuLMT/vP";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N5Covrhd;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFEF606A335
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 08:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BFEF606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D6A606A682
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 08:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D6A606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PC85Vu45
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f7325b734cso7812245ad.0
-        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 00:36:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IuLMT/vP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N5Covrhd
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6amh93308086
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 08:40:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	6ti9EOtJBDi1uQvuY3T7a89qHW4lFULWdO9A3s8JfbE=; b=IuLMT/vPaOQBBYys
+	TJvRfAz9ocwxWUMNr5dnYaXIq5oTfDhXMwUEYF4sJyoPowyP/QsgkANMp9niRUKn
+	JfvPtR7fDg1jl4reUwUVu9vMP1HuH8AYqL6aoNmKz3HYU68bUtpL2j8bE8xuP6HM
+	vdHV4qZSXp/GqiuzsfqkOQUQelFEgK/XSwSAoghghNPaMjp3ndBgawVbTVorPqu+
+	ruSNljMMf9hifgopOOgZ1o8iwJhXm4hxNkxRtKRmxSWpufqvOagAVoKOhEHEyr0A
+	uUtiQ247erSI47aWCg08VN5Lsr0Acpd9euSp3zkcAwwCCYqxmj0TPDB0g/NWVXGs
+	OU0Xfw==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjevt375-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 08:40:05 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b9c4f48a79so7354467a91.2
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 00:40:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798619767; x=1799224567; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xsElifyCnXfARr3Q4LpXB4lfi0Vp6Z5tPImAY6t867M=;
-        b=PC85Vu45wTxR1fxvLtwP7jDsiQksfiXUcpH7sQJ/G0bX2hHCqevULRMGvxv9lFwHdY
-         Jh6ZxM4UkfdfGXSUOCkbQGbNIcPY/ssUurL910zGA3c/CaeeogYE7ZPFQ0RBEn0KmEzG
-         TsDgpv8P/ggGnC/Nv17jXiSWK3RpeqqkfxaJCqe2eYhgeUMZYSz4ZVQfkIkSpWFL21rY
-         gz1g1+THIBOdPZRSKtFujURhHZvV7s8VWYaQ5ayf+jzhFwW04pMy1dDkh2g9UgGX7XoN
-         C7NymdO58E5j2HqI7X+ztEbHMIZaEPuU1wGxqHv9O4+yZOHWbC3R5cbstgQvBE1FLApQ
-         p6Dg==
+        d=oss.qualcomm.com; s=google; t=1798620005; x=1799224805; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6ti9EOtJBDi1uQvuY3T7a89qHW4lFULWdO9A3s8JfbE=;
+        b=N5CovrhdURudIdggtMmTwf3etyURTDGXm5QpILefn6rAp/Y7QkMcxx1+s/MLaPH2OB
+         QlVeFP/xke7zrrSIWlMElDdgdpNh2icnUZa3bX4KezCRLEjx3TJ1LQcJ+hSj5qUpZVK2
+         wP7GZ0zqPXArXBY4tt5huKEJuiOEx+5EpTIM1pjd/h7tnZMWHedbnuh+XWvnaVtEWL+x
+         zN3t3Xa+HxTZ/cKsjm7btUB8WIYy6f+hA4HdYFlEVt2mSj96uHn1FRjvYHpyrC8shr4C
+         WRalgp12K7XNsmlew9eZep/Ca3LKPZziF6mV4UooyV6iA/58VTjfujNkCzjfhjeo0aIZ
+         Fj0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619767; x=1799224567;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798620005; x=1799224805;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xsElifyCnXfARr3Q4LpXB4lfi0Vp6Z5tPImAY6t867M=;
-        b=mbx0/+bw2+gt3q0YycYCSRPP3nej5+WYo/84yOwsVYDM8e3rhLQkQt0YrQ812JTO77
-         63HV2dTkG9qXK/7oom6ABrxgrBehN/AOA1M8HAaoC80LX39u5izdT2YV9aiTFePIsrWJ
-         KUEpRB86ySmVe7/FLT2cNLYNOSd3fnt9InaUYUT7cVq+G0byW1kUOknamgL35FEaiRHc
-         cG/sxa82m9d5w+oKyynLoS/O5cJl23g4OizOxx8AVzkq8gTeMX+je+dFbJXUdK6usHcu
-         3mp6wRZzlcITqNPJVSpN8sNEoQG8vW0raru8yu8QA0cWHENnlDV9aAGALBjnfA4iH4WP
-         pOBw==
-X-Forwarded-Encrypted: i=1; AL+hErG98KdCwsfv0Lw0zTAw2dBZcEPvlcU4pFs8GDFDVwoMr6pmNEU2GKCSzqmy3ohey7c85z3CAJEtVEU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+gH4r9wLUct1jFeCiC/p+znHSh4UrbucgnYhQKumU4n8JGdkF
-	IwBu26msgpd7xI1IDZar3CFkPmZHxhwdBgSFIqs22qywY/ZJ8LGyZkPF
-X-Gm-Gg: AZFdTZf/UElb8LKN4Fx/FxapqJlJdKiYT0ngfgHqgTfLiqgGaROior9YRycGBCpxS6B
-	x94viboHoi8ggFuohq2Iy//e0meBV540ArXhPm2XJLegs1wrLFLzlMXlS2wCCP/QrP3OL8NhLlz
-	tOdOOt7aovgppI7GijlEom432yE842GpzrQhndpFG2GKXS22YD+ZOFrkE1EnzJ8vo+Hnc2zeVKa
-	jMDqomfOQQZVpHu7izG3ibhCDvZmGcyQdxG4IayN/F6Bj0Fkr7Rncw8KQ7hnHBnQ7ioGfsoWbtk
-	e05GXMbmiBk6QhEqOdyeL2gM5NTw294bMnKYzty01zoj6S/OoX9u/rm+TjylPwDp0yWbk0QoNTV
-	/Nc6I2vxYB9QHXLK7H9RX79njl7ExExL0oduFyH+rAtmlNNfjn7BkR8ccjofcvy0LEdOFm0WbCn
-	OLuLiLBi/dMPaVwt2jJUy2Ry11w8mNiPhFi0InWZRubOYo6ADRpdcukcPchmFqHoL+XtgifpGEr
-	gVKO14QSb8qno7oFbtfpcqrDR1yPOpiVi2RijpvAwjm7KFVLEQrELrHxJfX55NoPnQFdHQJu0Oz
-	rYrbkwELCBkgFvxRyb9nQ4laJOssCsIFgf5vK/0CoYON/b62YjJF+sEVIVuzog==
-X-Received: by 2002:a05:6a20:87a8:b0:42e:2f2c:554b with SMTP id adf61e73a8af0-430d7b60db4mr26126999637.0.1798619767213;
-        Wed, 30 Dec 2026 00:36:07 -0800 (PST)
-Received: from gmail.com ([36.112.189.216])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce457c28d7fsm13260917a12.7.2026.12.30.00.36.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 00:36:06 -0800 (PST)
-From: Ziyu Zhang <ziyuzhang201@gmail.com>
-To: Juergen Stuber <starblue@users.sourceforge.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: legousb-devel@lists.sourceforge.net,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com,
-	Ziyu Zhang <ziyuzhang201@gmail.com>
-Subject: [PATCH] USB: legousbtower: Fix disconnect deadlock with blocking reads
-Date: Wed, 30 Dec 2026 16:35:58 +0800
-Message-Id: <20261230083558.85512-1-ziyuzhang201@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+        bh=6ti9EOtJBDi1uQvuY3T7a89qHW4lFULWdO9A3s8JfbE=;
+        b=FdCSHwNOXwreR3JQuQiX5FVXAC86sfpci6WYpW+6qk7tj95cZ6uXlkIxYYJbN7hm2v
+         HULC0mYFl3GPaq9jKroh29wOVr2NVe1NvVmGwViv/p30QriaUlNeJkUQqN2SDpvuKyUz
+         8n6GEMVr9lLpXni1MzTjq4slQqvnGIMZxNwHWiLk5psTzN7dXEKd9vTKHY1C2rWzv/ro
+         2RbcxUhNr5vP0LY49jp0mV3XSvEO6JGh2NZXnscS8aqMVlPC6Diq8AxmkW4uC7WjpOWY
+         k/h+iBKPsCs9cIFuH9YlW/YHw4z4x3L8p4AWjNY3+aT2FSRBkjsgZa7HfFlp+exIG/LI
+         9hmQ==
+X-Forwarded-Encrypted: i=1; AL+hErGEoQq3BUOk4BjbaXg1okID6eyb1r+2xErwPDpw1XhqqaxeIIXp0t+tYdFvYCNa3FTGMevlTear5ZE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNxrp0OZ+YfcU61EQi7ZrKb2fsHJbYvXX1sAyRrDLaoU4o/Zj/
+	gXIXpB1IgIdVDLV94Ie5U6/zmaS+E9gYlieVOTgoqVVj1/wG3KQtR+DAnCzH6J3TPGTqUXQTmVp
+	0kBXY8f3fI74obLjcMEd0xIuvFt535AHzCbN2GGCGWFupDQxTHCvnUVLoN40UL48=
+X-Gm-Gg: AZFdTZc5lzGBJOqDd3Pi8C8JpG6ZnSK/cCy6FHuZDCurDR11jsK5VNOH5LNDRuKB4rI
+	MsX2NbOxxR0dNNCE1CkCpjYPV0PrrOURxx2iN08ixnHmGyo112i+GoGTMfEQBWEpYG8kplDZvAI
+	ul0N8TpHOgu/86tQKVe5BqvQEtxIeBx4slGxNYGGSpyxfOju4utRM5l3HfZEMYYzr4+JEncDaSe
+	KeSyTQwNnEP4wvX4x3Cw11vqUZFycBu3UzdpnCr6P+HFgpPN3F6k32zfNtRSib+iNen/hXlAni+
+	7wv3ff58O4sV7xohK1B463W1FwvFDLklLgWNU/fwLc1I/2OIspAM1W8Qu28tdaNkPak2o/pQseK
+	vj179Z2fIzko6bgQbiROEwmqLPVb1/Bk7lVVDXEhWW192nQV7YQCm5yoDwUCfAsU2KJPh+hRqAm
+	sRZJkwrqSys8m8PuE=
+X-Received: by 2002:a17:90b:3ec5:b0:3b0:abb7:3fdc with SMTP id 98e67ed59e1d1-3bbbb7dc339mr21522536a91.60.1798620005129;
+        Wed, 30 Dec 2026 00:40:05 -0800 (PST)
+X-Received: by 2002:a17:90b:3ec5:b0:3b0:abb7:3fdc with SMTP id 98e67ed59e1d1-3bbbb7dc339mr21522519a91.60.1798620004637;
+        Wed, 30 Dec 2026 00:40:04 -0800 (PST)
+Received: from [172.20.10.2] ([223.188.109.231])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm28810486a91.4.2026.12.30.00.39.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 00:40:04 -0800 (PST)
+Message-ID: <b23be1ed-56bd-4a0b-8175-9733da13aeca@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 14:09:55 +0530
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,159 +116,76 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 2/6] dt-bindings: usb: Add qcom,sa8255p-dwc3 for
+ firmware-managed resources
+To: Rob Herring <robh@kernel.org>
+Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org,
+        linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+        krishna.kurapati@oss.qualcomm.com, peter.chen@oss.qualcomm.com,
+        krzysztof.kozlowski@oss.qualcomm.com, conor+dt@kernel.org,
+        krzk+dt@kernel.org, p.zabel@pengutronix.de,
+        wesley.cheng@oss.qualcomm.com,
+        Sriram Dash <sriram.dash@oss.qualcomm.com>
+References: <20261228135115.2721732-1-faisal.hassan@oss.qualcomm.com>
+ <20261228135115.2721732-3-faisal.hassan@oss.qualcomm.com>
+ <20261229225720.GA3951628-robh@kernel.org>
+Content-Language: en-US
+From: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+In-Reply-To: <20261229225720.GA3951628-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAzMiBTYWx0ZWRfX13nMAA1NR3Fh
+ 1sxqtfqpykeljqbPlApeRM9kY8a0cIJu41sabvbgiblQ91/K2czRupLYFzFDKhE4ujMuQOMBMnk
+ QtefP8nSzQeg5zK4aI8IZrEwTsAbvcY=
+X-Proofpoint-ORIG-GUID: 0YLZATVG3ect6CuNHFfbRFcXAlLBihqw
+X-Proofpoint-GUID: 0YLZATVG3ect6CuNHFfbRFcXAlLBihqw
+X-Authority-Analysis: v=2.4 cv=d/9gWhjE c=1 sm=1 tr=0 ts=6b34c365 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=pzFReqgUe4YA5DpiufVHDA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=Bh36NFpEmk95YM2S5RoA:9 a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAzMiBTYWx0ZWRfXxXR5wEk95PWK
+ Rrw6NZU8+9y7WBq5IO7gB11QNeTQarQkM8leMxUDieaxT4tRdQmnDdUHxTrEIpuGg7mkq3vgZ+x
+ a2bpWGtd+c1j4GmVksr7tsrAmFHJmyg7C1FLUoic/47N42zXseEQ0CdAkQ6PnohijfNxHILZ0uF
+ e1nvo3pRAv5TlLwYDlWEgmU2N4NF5BXmxf4OpwBl1vHR+2/r3BdgARV8GSFk93dgcW0OpYNet1n
+ EZAJN7JdvQPsOlxYYjFvp10+fja6CJMkYn5ShcMs5XSw0Zm1zYZjByyxXRmDrDAO1AjAb+C4jzV
+ GuKD/sJdJ9uVBVO2WQRNZziCORdZYtp1Lw49LNldp5AIGwrmx/B59NA+OTWvVgGOBwqiqplrlH8
+ c083JnFBOfk7xxzFaqaECftShcK3dvQn9I5kaE0mRrF8PGSlEi0wa1o2LISxE5hXBvmA35rDWap
+ qQWNG837l2zUYYVbVxw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 adultscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300032
 
-tower_read() holds dev->lock while looping until read_packet_length > 0.
-On disconnect, poisoning the interrupt-in URB wakes the reader without
-producing data, tower_check_for_read_packet() clears interrupt_in_done,
-and tower_read() re-enters the wait while tower_disconnect() blocks on
-dev->lock before setting dev->disconnected:
+On 30-12-2026 04:27 am, Rob Herring wrote:
+>> +description:
+> 
+> If you have paragraphs, you need '>' modifier.
+> 
 
-  tower_read()                     tower_disconnect()
-  ------------                     ------------------
-  mutex_lock(&dev->lock)
-  while (!read_packet_length)
-    wait_event_interruptible_timeout(
-      read_wait, interrupt_in_done)
-                                   usb_poison_urb(interrupt_in_urb)
-                                   mutex_lock(&dev->lock) /* blocks */
-  interrupt_in_done = 0
-  /* loops forever if read_timeout == 0 */
+Thanks. I'll switch to '>' and rewrap in the v8 version.
 
-Convert dev->disconnected to bool, set it with WRITE_ONCE() and wake
-read/write waiters before taking dev->lock in tower_disconnect(), and
-check READ_ONCE(dev->disconnected) across read, write, release, and
-poll. Register wait queues via poll_wait() before checking disconnected
-in tower_poll() to avoid missed wakeups, keeping the lock/unlock barrier
-in tower_disconnect() to wait for ongoing file operations.
+>> +  qcom,select-utmi-as-pipe-clk:
+>> +    description:
+>> +      If present, disable USB3 pipe_clk requirement.
+>> +      Used when dwc3 operates without SSPHY and only
+>> +      HS/FS/LS modes are supported.
+> 
+> Wrap lines at 80 char.
+> 
+> Can't you just check if there is a usb3-phy entry?
+> 
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
----
- drivers/usb/misc/legousbtower.c | 48 ++++++++++++++++++++-------------
- 1 file changed, 30 insertions(+), 18 deletions(-)
+Yes, agreed. A controller without a usb3-phy entry is the HS-only one. 
+v8 drops qcom,select-utmi-as-pipe-clk from this binding and the driver 
+selects the UTMI clock when a firmware-managed controller has no 
+usb3-phy in phy-names.
 
-diff --git a/drivers/usb/misc/legousbtower.c b/drivers/usb/misc/legousbtower.c
-index b849bd0e9664..50d189e026b8 100644
---- a/drivers/usb/misc/legousbtower.c
-+++ b/drivers/usb/misc/legousbtower.c
-@@ -191,7 +191,7 @@ struct lego_usb_tower {
- 	unsigned char		minor;		/* the starting minor number for this device */
- 
- 	int			open_count;	/* number of times this port has been opened */
--	unsigned long		disconnected:1;
-+	bool			disconnected;
- 
- 	char			*read_buffer;
- 	size_t			read_buffer_length; /* this much came in */
-@@ -408,7 +408,7 @@ static int tower_release(struct inode *inode, struct file *file)
- 
- 	mutex_lock(&dev->lock);
- 
--	if (dev->disconnected)
-+	if (READ_ONCE(dev->disconnected))
- 		goto out_unlock;
- 
- 	/* wait until write transfer is finished */
-@@ -461,12 +461,12 @@ static __poll_t tower_poll(struct file *file, poll_table *wait)
- 
- 	dev = file->private_data;
- 
--	if (dev->disconnected)
--		return EPOLLERR | EPOLLHUP;
--
- 	poll_wait(file, &dev->read_wait, wait);
- 	poll_wait(file, &dev->write_wait, wait);
- 
-+	if (READ_ONCE(dev->disconnected))
-+		return EPOLLERR | EPOLLHUP;
-+
- 	tower_check_for_read_packet(dev);
- 	if (dev->read_packet_length > 0)
- 		mask |= EPOLLIN | EPOLLRDNORM;
-@@ -506,7 +506,7 @@ static ssize_t tower_read(struct file *file, char __user *buffer, size_t count,
- 	}
- 
- 	/* verify that the device wasn't unplugged */
--	if (dev->disconnected) {
-+	if (READ_ONCE(dev->disconnected)) {
- 		retval = -ENODEV;
- 		goto unlock_exit;
- 	}
-@@ -527,10 +527,18 @@ static ssize_t tower_read(struct file *file, char __user *buffer, size_t count,
- 			retval = -EAGAIN;
- 			goto unlock_exit;
- 		}
--		retval = wait_event_interruptible_timeout(dev->read_wait, dev->interrupt_in_done, dev->packet_timeout_jiffies);
-+		retval = wait_event_interruptible_timeout(dev->read_wait,
-+							  dev->interrupt_in_done ||
-+							  READ_ONCE(dev->disconnected),
-+							  dev->packet_timeout_jiffies);
- 		if (retval < 0)
- 			goto unlock_exit;
- 
-+		if (READ_ONCE(dev->disconnected)) {
-+			retval = -ENODEV;
-+			goto unlock_exit;
-+		}
-+
- 		/* reset read timeout during read or write activity */
- 		if (read_timeout
- 		    && (dev->read_buffer_length || dev->interrupt_out_busy)) {
-@@ -588,7 +596,7 @@ static ssize_t tower_write(struct file *file, const char __user *buffer, size_t
- 	}
- 
- 	/* verify that the device wasn't unplugged */
--	if (dev->disconnected) {
-+	if (READ_ONCE(dev->disconnected)) {
- 		retval = -ENODEV;
- 		goto unlock_exit;
- 	}
-@@ -606,9 +614,15 @@ static ssize_t tower_write(struct file *file, const char __user *buffer, size_t
- 			goto unlock_exit;
- 		}
- 		retval = wait_event_interruptible(dev->write_wait,
--						  !dev->interrupt_out_busy);
-+						  !dev->interrupt_out_busy ||
-+						  READ_ONCE(dev->disconnected));
- 		if (retval)
- 			goto unlock_exit;
-+
-+		if (READ_ONCE(dev->disconnected)) {
-+			retval = -ENODEV;
-+			goto unlock_exit;
-+		}
- 	}
- 
- 	/* write the data into interrupt_out_buffer from userspace */
-@@ -851,20 +865,18 @@ static void tower_disconnect(struct usb_interface *interface)
- 	/* give back our minor and prevent further open() */
- 	usb_deregister_dev(interface, &tower_class);
- 
-+	WRITE_ONCE(dev->disconnected, true);
-+
- 	/* stop I/O */
- 	usb_poison_urb(dev->interrupt_in_urb);
- 	usb_poison_urb(dev->interrupt_out_urb);
- 
--	mutex_lock(&dev->lock);
--
--	dev->disconnected = 1;
--
--	if (dev->open_count) {
--		/* wake up pollers */
--		wake_up_interruptible_all(&dev->read_wait);
--		wake_up_interruptible_all(&dev->write_wait);
--	}
-+	/* wake up waiters and pollers */
-+	wake_up_interruptible_all(&dev->read_wait);
-+	wake_up_interruptible_all(&dev->write_wait);
- 
-+	/* Wait for ongoing file operations to finish. */
-+	mutex_lock(&dev->lock);
- 	mutex_unlock(&dev->lock);
- 
- 	kref_put(&dev->kref, tower_delete);
--- 
-2.34.1
-
+Thanks
+Faisal
