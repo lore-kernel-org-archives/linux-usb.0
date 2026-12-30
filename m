@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627686;
-	b=cgq9Kh+CucXaMg5hctL3huhF3SD5VVhP4FhbEc2hQmaccIh272ec34/rso1OD+WP6qXp
-	 7GuaZbKXIomjm42XJhYk+TPchc0WPgDO2nXgLRKd58ojSx+nR53rEhkvQkV9cejHqti/8
-	 +41NAHmIUHf7KJU9mOGNbit+/ezt7qEJhndKprBoQgJaFT46MfEqze3bXVa+GV34+vcp8
-	 1n74rpAOoVh+r1nIz86C0GVKUcndrXgsfGxwgLsmhNi7W94+i8YwDyv4MccR8OzSSFNoT
-	 L2pLYxleNqvEt0eGDwbRYT2egcp9tMCcGDnXsXCPRYrauncM6H5PAEw+QJ7btQ+eBpg==
+	t=1798627687;
+	b=WMmhleEub03l+0r4byE2lF3nmHrhh03lPzgHpjfn8Qzpws9/niWvvxnRR2zU2eeNzR2H
+	 +RY/c+gid9DARRPZYvUXW/JZV7mPbYzk5jnNhQt3Sw9nsB/eI7gASUcqdhlUi1jV1Chv7
+	 4LdWFWQp4qazxzO1oO1N0CqTvCc6w4KRqZemh7Pnvy2r6iOeNkXp+2jgNXhvDLDXXFuOw
+	 vd/S9hQuPYi63jL/DGWRMYzePz1lT1lSlgEzw0SPTixKu1J4b3imgjm7JTN8qntdvStpj
+	 niWxpEUbhE5S2zUlc1LhkxkHNkcx0iGahQjXDxOL+NuEiNTsJnw8RAsTWSKDaEVFciw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627687;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6beB0D80TyHH74gW7qB0UyPbAgr6tMj1YrM4j2FdSSY=;
-	b=ZuhBHpEnKLlkzsb90zVWmKV0wF9L93xfMit0KK8PX5VWdHH7GBztSXHZcoR8RiynkbXX
-	 gfJPDcJvEH9NV4bCMxeTkifIWnLGRpEvRkb0dBZ1oVOAAqB9StKSqdfZYfKcT+2pa3SBA
-	 62nqPI+bLLEZaBz4L+6A83y2If2otjmgTXao89Oh1ao8pQgQ89fKvAjEK2YAy4N54uC9u
-	 ISM84/JVcof19Vzq+74ee6B2/m14iBC9vk38FDqw/f8VXPNumSCd0nhYwldr6/4AaBpcg
-	 U3KLrct/GQxmduM3VWmirM03uB6o6VggHIoJIqmfNsW6k9dO7EOaY+lTGGjlAmtv9Hg==
+	bh=XEICm4q8PuQhfqrsH40viHv5M4Gdy91gAc5fBrgo9VY=;
+	b=burIN9JJjpPgIl3VMCleOtj4adAChK+nZASfJHvvYhtqZPxRFcEnWM5wYKPiutojXpMk
+	 wbk1prN+ecrcaGZYa0uVx8houqTivzKqwS6cvV2XKXD4O74UpuvWkSbuEC2/kwmToNPNZ
+	 8OVJY+K/d22yogyE7bA1hHmvxU81VhXqbLWXMIGUKGsbcLZtpve61aAHKyOzyVbXgsqrx
+	 ZZsCO2FAwuMHkrKlp9BUyZ9HJqUX5jGpEYQbMDzUnunRC4LQjJN/YD9w4k6qyASgvm82J
+	 N3sJ1CaeqkjyHx6xho5FRTTuTKWuWTxMzXYD9YMRj8No48JszJPkY5iO9lPWBqmKyIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7T7yk4f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzGodPcb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D7D606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C71F606A683;
 	Wed, 30 Dec 2026 10:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7T7yk4f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B40E1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzGodPcb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4571F000DB;
 	Wed, 30 Dec 2026 10:48:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798627686;
-	bh=6beB0D80TyHH74gW7qB0UyPbAgr6tMj1YrM4j2FdSSY=;
+	bh=XEICm4q8PuQhfqrsH40viHv5M4Gdy91gAc5fBrgo9VY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T7T7yk4fJ+DzXL7g1U/z7cFYdNt2/9C2erfyeL8dSlsMP+ipX5lRoYwmTQwd08kV9
-	 XvlNmvfz+Xv6XX1Peigar/DsPJC1OqgskPCvmPTvFNQ2WWskx/7/XQuYc963zUfOsT
-	 v3daAcZfjzxkGHRRqaEsszoIZv1qvPGirUzdvwOhgoNdTbknQDT2MxP3kNWHrZFmvO
-	 XfZdlxju0JTKZLG+TGIBDLSDGHWD8sR4OoWICOb7OZFGtqLEGY1Mtx6bW1Tv+5nckL
-	 6yQWfNYF6hKkZgA/WJiDV7Qtle8Y429TWbCNYbe28neatICfRJdNg1+tLxRZizYWSE
-	 AKWACBCPHqo8Q==
+	b=kzGodPcbw9RTN/OWRQt7qKsiIPOzqPq+ntq+BRi693LKoCIIKP4JgIxogxTCE9NOI
+	 fvm9Ywpczy7k+VDqJ0Bq0CeE8O4mfDBctEseHQnkdNdLpdZlFO5sQe4EhKOk0fmars
+	 CmEfWy3y7MftxjBOQyrM7F9IdddOuPeH3NteABDFxk8tg6vSIUEIzAseIWmeut3Oh5
+	 6U+pg9iNPdsto0Rnkdgm0xoJ+YuVAC+NlWT7eGCwayWtehHGgr9Vb4+jIKsLu8x3Tz
+	 EvkDxcATMP3gyc/r/kIIO5yjX2uDrLL6cLWqqBMLsziVavsQdJl3/knUGM5ER1s8UZ
+	 RVkEkjVvywOGw==
 Date: Wed, 30 Dec 2026 11:48:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	linux-usb@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Fabio Estevam <festevam@gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: usb: microchip,usb2514: add the USB4604
- core supply
-Message-ID: <20261230-spectral-augmented-sunfish-de7baa@quoll>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	devicetree@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, linux-usb@vger.kernel.org, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH 2/2] usb: misc: onboard_usb_dev: enable the USB4604 core
+ regulator supply
+Message-ID: <20261230-tangible-valiant-polecat-9a9d7c@quoll>
 References: <20261229-usb4604-core-supply-v1-0-ac5baae11e54@oss.qualcomm.com>
- <20261229-usb4604-core-supply-v1-1-ac5baae11e54@oss.qualcomm.com>
+ <20261229-usb4604-core-supply-v1-2-ac5baae11e54@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,22 +61,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261229-usb4604-core-supply-v1-1-ac5baae11e54@oss.qualcomm.com>
+In-Reply-To: <20261229-usb4604-core-supply-v1-2-ac5baae11e54@oss.qualcomm.com>
 
 
-On Tue, 29 Dec 2026 20:51:00 +0200, Dmitry Baryshkov wrote:
-> Besides its main supply the USB4604 has a separate input for its
-> internal core regulator, the VDDCOREREG pin. Boards can feed it from a
-> rail of its own: on the APQ8074 DragonBoard it comes from a 1.8 V PMIC
-> regulator, while the main supply is VPH_PWR. The binding only describes
-> the main supply, leaving no way to describe the core regulator input.
+On Tue, 29 Dec 2026 20:51:01 +0200, Dmitry Baryshkov wrote:
+> The USB4604 core regulator input (VDDCOREREG) can be fed from a rail
+> separate from the main supply of the hub, but the driver only enables
+> the vdd supply, so such a rail is never turned on by the driver.
 > 
-> Add the vddcorereg supply for the USB4604.
+> Request and enable the vddcorereg supply too.
 > 
 > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > ---
->  Documentation/devicetree/bindings/usb/microchip,usb2514.yaml | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
+>  drivers/usb/misc/onboard_usb_dev.h | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
