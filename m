@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614203;
-	b=Q1R/KRRGnRBvfA8tcMCFKldgdNrTjZi8udT+jJ87fGqzDCLaUfps+dNgEr+3P23+mxWF
-	 vAXqbCVqHdPdljSEQGKrd5G8IzRD57xagzQ41c4X7CiJlAwvy1KUcQ+BoDJ9k6OAjTMUe
-	 PsBmPFbNIsBKQ097HuYzf4rXJFm+fxAp12krJNunbkgNjCxOKt/n9Ouk1kZMrTi6msEgc
-	 6hPBq0SuTgSL/FIQgXqrS5Z1oioc+U+CZARktzQUeCWXJOekdaFGUntJ8NO4wIZTVnYaf
-	 qbD5eEKE+UflkVTU3vHXjsL/1xGx6csUhy6dSYOkIb/2H0zrFNj+zyb3/7j5Mk9y2LQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614203;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=zEBAcPKIIjn58+hoe+ZJC9DSSvLexsp4QnS5Z4hYdOY=;
-	b=U1B4NmIQgUq21infJeqOBFvaL74OIaopbr8ygbO5Rxx7HF8AmR5a+qoDEYRZCpDuhVcI
-	 DyA0uv24R/5B725pZ/qRbJGaox1OBGzGdnW7QFEQiXy25L9r7sxS3I6SJY4blcBm0MM3K
-	 +2XOh3r83VOwVjAxe6qpgJVgs1v5AqL10V4jQy3o++s7MpOGXvXC07XT7V0anXzGhQ3Sq
-	 wyl0nzGwwuYb+0bPUyMJcejSNwkZfrhAm1UcCE0bkpxYI0KhroFoVyUVxH/h8ZVzb+WZu
-	 LaZnxexRldlaXveHwEZa25d0zW8TTRx9pBx2jZCCBd5yRiF2kndf9Cv7RxeYfzEnjcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyYgE1PD;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798614390;
+	b=e9as7krVFy6CUZeMbLyPmy+U8TZFQbYHOG0/D3H168O7cn14QUwHAtCRcsz46UpQdIw8
+	 uAsJL2r//dZVczOCNR/Locj22ziXEoqDORYD4HG9wrtTzonjCu82FN1QySoMmZFHumGo7
+	 V6Ca521RkUnytv4iFNko4V6tbsqH6YsFJL7Ojcis5e3lPB4QmZ2gLlB0YSkCHrKjdOooc
+	 YkXloKwCpc1pfcXow8uk3wAvJxV7sWhKDFTqh/7MjAPW7wIDSByHYibWB+Qg1ZnggGt3t
+	 my/KQ/ExniP06RsGA4MfoMNNCwIn7YDPXvQpFkSYUCDdB57e98NfJQnoJFZA5+8pWhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614390;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I7lwoM0pPDetCNKLQxqeHbOoaiQCz3Jj5JrJM/ixpFg=;
+	b=1QFHQtmdTQFDeK5f+WMVQog+p4honEVWRLlnI/h1Hkha04ee/o/G4dXkCMnQ/Gr5hBsO
+	 Dj/FHwvCMwLhkais8LybFtgvWF95SrNzTqYDkFsogfQiavdpxDHmXA4tDrm5be9DLuhun
+	 i+JDe6WzMvuF/rI/LrUnWK80dSv61lUkS9kMUIW5LIabeeKSGzNIrRdW1zAN6L5P4Zocs
+	 deHn118p1FETTx7IoAz2U3R/9IdCEyUEufZJgmoe/6aPVVBYfHX6KijSyskQ7wQ4xjtcd
+	 60u87Vv68Z2vd/pm9r1155ZeqMNm7AXdtL5SvBJIPOXs1bKZkHGtk6ooqIwz0wqVeKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqwY8Ocq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A634606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 07:03:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A1A606A31F;
+	Wed, 30 Dec 2026 07:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyYgE1PD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10A551F000D9;
-	Wed, 30 Dec 2026 07:03:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqwY8Ocq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798614390;
+	b=CIbgUYfa0QpJLOgxJihidxhKVaG8gzrNTUzbqhF06EAhTrqSDGeIZ3h2B0SR6m1Oqtbr
+	 8YeCvi+7mUOzL+p+2cmaEjA1QTseNS5xxPter+G0JD3eucxGMb2Y0TJJ9ak6yKI06dffh
+	 rTgEFGtyHcuAqR6TeoVk68PeQrXLC32NPAqaqaveieAVy5l+A8rdwUNYJ+IrQVEkzbl2q
+	 4Hf1TePfNGm16ClVo56BqtDX4wkyWz7jZbE87kx0khyCTvIagQhnGhTjhhf/8QDasGlw8
+	 XHulf0L+PJnv5m7jQOLXZPg1JbDHDtU2GDRweq2K0Gm2D0CMNJ/SvSRzahlwFUa2zXA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798614390;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I7lwoM0pPDetCNKLQxqeHbOoaiQCz3Jj5JrJM/ixpFg=;
+	b=n/fZ9meEeUHrg6XC9IEVNYlRCAspLxXYvN4755uICcqOxzuyaHTnNrVsoYlM7h57Nt8G
+	 y7u4ftTxmEFF/LCRw3iSwAKEaZ8td7v2eU5VHqBE4WvjBnJrHAyc60p1MQTm+irdGFSdg
+	 N3xqkecBixGr1L7AIBWKquEks5G84ELMhVsdY6kGArKa3znSL6IfvMyGUYnLDp46fXQ6l
+	 lPmo690Y2vEN9+tXqOditF8Ui1tx9aEjzUHLtEmbxyvqjAi/L6Y0nuA/bcvXXAs0krOBA
+	 CzlnrcJBYgzL3Ior5YOqgIA7U8oE6ZE921M2yWWWJTVCd70vJ1bqB75v238aODothwg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D73A91F000D9;
+	Wed, 30 Dec 2026 07:06:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798614203;
-	bh=zEBAcPKIIjn58+hoe+ZJC9DSSvLexsp4QnS5Z4hYdOY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RyYgE1PD4OHouXey5KGTvBOrLKSCtjwdPEczCE0/2HqREh2GguPpB8gorrb2qjeBU
-	 EXIHczKXu/okonvcRQ7kmI+oYO90n/PS/7ecJobr5xCe4XQVXCnhC7t9W8KP0VZy5j
-	 Rp10NoVPhyvyYG703JjApzNJ5U/u/07Fk18JWr4SAfod4yRVVjhIpZ/ha1LM/Dj2b1
-	 Sr43l9QGbGk9P3G040IMx9u7pk1oLkmuQhvtrjxnIQEKsWPKZql1x+RZVGA+xcEZLU
-	 cZHtyowAJJ4ovzUrTpqnRKniDh6e6ngFSsUmNp2LW5AwUbdoqsGNksjAMv+Nf2Wkpm
-	 pwh1A9i8DhyHg==
-Message-ID: <sashiko-outbox-292405@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: typec: ucsi: acpi: Add quirk for ASUS Zenbook S 16
- UM5606WA
-Reply-To: sashiko-reviews@lists.linux.dev
-To: exioz <l1ax@pm.me>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261230-ucsi-um5606wa-quirk-v1-1-e7c076e38e94@pm.me>
-References: <20261230-ucsi-um5606wa-quirk-v1-1-e7c076e38e94@pm.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798614390;
+	bh=I7lwoM0pPDetCNKLQxqeHbOoaiQCz3Jj5JrJM/ixpFg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=eqwY8OcqODQ+pCED/9XwerKi8Y2IUFgwE5WOwu0YV7YNc79JzSYiQb4b0fl+XYw81
+	 Fpu1DVuLkGGQHYmgFl4/pDgyzR11R+0YwBeuoA94hAXwZq3o1OnzSCK1W7K7lYJSun
+	 whJwB92G+w0KixqkKWwv8NPDkmI2usGuqrEsdhhZfAprxzVTRp8J1Vgac0Kc2xO18M
+	 7PlFvxC0EkeoJP6FAPNCH7JiKMAb3k4KL6RdAWzleZEIMYY1zbkHTYgI+OeRPFNAfC
+	 daanICpeRpUB6krr0eeyOyRpJ6Q7qV+qZxihQJnzaGvyD9i0IDb2UXShJEtLB+YtzA
+	 vRMELU2Y6ZC/A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3E2AF58A1D;
+	Wed, 30 Dec 2026 07:06:29 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 14:06:29 +0700
+Subject: [PATCH] usb: cdnsp: Fix mixed up num_sgs and num_mapped_sgs
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,126 +82,115 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 07:03:22 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-kbug-l1231-v1-1-ae19bb1be64b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHStNGsC/yXMQQ5AMBCF4avIrDVpS2hcRSyKKYOUtCoScXfF7
+ n2L91/g0RF6qJILHB7kabURIk2gG7UdkFEfDZLLQsiMs7kNA1viFCxXmpteS1WUCPGwOTR0frG
+ 6+e1DO2G3vwW47wc1M79hbgAAAA==
+X-Change-ID: 20261230-kbug-l1231-48a0fda2867e
+To: Pawel Laszczak <pawell@cadence.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Peter Chen <peter.chen@kernel.org>, Roger Quadros <rogerq@kernel.org>, 
+ linux-usb@vger.kernel.org, stable@vger.kernel.org, 
+ Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798614388; l=3306;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=P+m3JOnYzN91Rd80cFUDfxpFGeHQMfwoj6NBhLE7Hto=;
+ b=+He/pKwOamr88uwYlwS5j0fOJVVaLZDzSaqxpPzN/DErdJG7PuiVv81+PuPfdQPqbmlnl/YeH
+ VQ00163ykIBB2agSlqNStjFhbSmOH/C0sqFTX9LHz0qRR99D316l4G/
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ucsi: acpi: 3-PDO cap in ucsi_zenbook_s16_sync_control()
-  drops PDOs 4..7
-- [Medium] ucsi: acpi: stack OOB read in ucsi_zenbook_s16_sync_control()
-  when len > 16
-- [Low] usb: typec: ucsi: unconditional PDO byte shift breaks fixed
-  UM5606WA BIOS
---
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-commit 378468f8058173b82a3025ce52d89bb69a604921
-Author: exioz <l1ax@pm.me>
+The queue functions walk the DMA addresses of an sg request for num_sgs
+entries. When the IOMMU merges entries, they step past the last mapped
+one, run off the end of the list and dereference a NULL pointer.
+cdnsp_align_td() has the opposite problem: it copies from the CPU side
+of the list with num_mapped_sgs, stops early and sends stale bounce
+buffer data to the host.
 
-usb: typec: ucsi: acpi: Add quirk for ASUS Zenbook S 16 UM5606WA
+Use num_mapped_sgs for the DMA side and num_sgs for the copy.
 
-This commit adds a DMI quirk and sync_control wrapper for the ASUS Zenbook
-S 16 UM5606WA to advertise PDO details, fix the reported PD revision, and
-strip the leading byte count from GET_PDOS responses.
+Found by a static analysis tool.
 
-> diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/=
-ucsi_acpi.c
-> index e685b65d06abd..547d2f39b3d21 100644
-> --- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-> @@ -249,6 +249,69 @@ static const struct ucsi_operations ucsi_dell_ops =
-=3D {
->  	.async_control =3D ucsi_acpi_async_control
->  };
-> =20
-> +/*
-> + * ASUS Zenbook S 16 UM5606WA (UCSI 1.1): GET_CAPABILITY reports no opti=
-onal
-> + * features and PD revision 0x0030, but GET_PDOS works. CCI always repor=
-ts 16
-> + * bytes of data. MESSAGE_IN starts with the byte count of the PDOs that=
- follow,
-> + * except for partner Source Capabilities, which start at byte 0.
-> + */
-> +static int ucsi_zenbook_s16_sync_control(struct ucsi *ucsi, u64 command,
-> +					 u32 *cci, void *val, size_t len,
-> +					 void *msg_out, size_t msg_out_size)
-> +{
-> +	struct ucsi_capability *cap =3D val;
-> +	u8 buf[16];
-> +	u8 *pdos =3D buf;
-> +	size_t n;
-> +	int ret;
+Fixes: 3d82904559f4 ("usb: cdnsp: cdns3 Add main part of Cadence USBSSP DRD Driver")
+Fixes: 82b0417e4bfc ("usb: cdnsp: : add scatter gather support for ISOC endpoint")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+---
+Reproduced in an x86_64 QEMU VM with KASAN behind the emulated Intel
+IOMMU, using test code as the controller and no Cadence hardware. Merged
+lists gave stale bounce data on an IN request and a null-ptr-deref in
+cdnsp_queue_bulk_tx() and cdnsp_queue_isoc_tx(). All three pass now.
 
-[ ... ]
+This patch was drafted with AI assistance (Claude, claude-opus-5-6).
 
-> +	if ((command & UCSI_GET_PDOS_PARTNER_PDO(1)) &&
-> +	    (command & UCSI_GET_PDOS_SRC_PDOS)) {
-> +		for (n =3D 0; n + 4 <=3D len && get_unaligned_le32(buf + n); n +=3D 4)
-> +			;
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/usb/cdns3/cdnsp-ring.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/usb/cdns3/cdnsp-ring.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-[Severity: Medium]
-Can this loop read past the 16-byte stack buffer buf when len exceeds 16?
+diff --git a/drivers/usb/cdns3/cdnsp-ring.c b/drivers/usb/cdns3/cdnsp-ring.c
+index 715658c981ff..f6fac5aee8fd 100644
+--- a/drivers/usb/cdns3/cdnsp-ring.c
++++ b/drivers/usb/cdns3/cdnsp-ring.c
+@@ -1732,7 +1732,7 @@ static unsigned int count_sg_trbs_needed(struct cdnsp_request *preq)
+ 
+ 	full_len = preq->request.length;
+ 
+-	for_each_sg(preq->request.sg, sg, preq->request.num_sgs, i) {
++	for_each_sg(preq->request.sg, sg, preq->request.num_mapped_sgs, i) {
+ 		len = sg_dma_len(sg);
+ 		num_trbs += cdnsp_count_trbs(sg_dma_address(sg), len);
+ 		len = min(len, full_len);
+@@ -1834,7 +1834,7 @@ static int cdnsp_align_td(struct cdnsp_device *pdev,
+ 	/* Create a max max_pkt sized bounce buffer pointed to by last trb. */
+ 	if (preq->direction) {
+ 		sg_pcopy_to_buffer(preq->request.sg,
+-				   preq->request.num_mapped_sgs,
++				   preq->request.num_sgs,
+ 				   seg->bounce_buf, new_buff_len, enqd_len);
+ 		seg->bounce_dma = dma_map_single(dev, seg->bounce_buf,
+ 						 max_pkt, DMA_TO_DEVICE);
+@@ -1887,8 +1887,8 @@ int cdnsp_queue_bulk_tx(struct cdnsp_device *pdev, struct cdnsp_request *preq)
+ 
+ 	full_len = preq->request.length;
+ 
+-	if (preq->request.num_sgs) {
+-		num_sgs = preq->request.num_sgs;
++	if (preq->request.num_mapped_sgs) {
++		num_sgs = preq->request.num_mapped_sgs;
+ 		sg = preq->request.sg;
+ 		addr = (u64)sg_dma_address(sg);
+ 		block_len = sg_dma_len(sg);
+@@ -2242,8 +2242,8 @@ int cdnsp_queue_isoc_tx(struct cdnsp_device *pdev,
+ 
+ 	td_len = preq->request.length;
+ 
+-	if (preq->request.num_sgs) {
+-		num_sgs = preq->request.num_sgs;
++	if (preq->request.num_mapped_sgs) {
++		num_sgs = preq->request.num_mapped_sgs;
+ 		sg = preq->request.sg;
+ 		addr = (u64)sg_dma_address(sg);
+ 		block_len = sg_dma_len(sg);
 
-Unlike the else branch, the loop checks len without bounding against
-sizeof(buf).  If a UM5606WA BIOS update reports UCSI 2.0 or newer,
-ucsi_cmd() in drivers/usb/typec/ucsi/debugfs.c passes len =3D 24 for
-UCSI_GET_PDOS.
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261230-kbug-l1231-48a0fda2867e
 
-With four non-zero PDOs, get_unaligned_le32(buf + 16) and the later
-memcpy() read up to 8 bytes past buf, triggering a FORTIFY_SOURCE panic
-or KASAN stack-out-of-bounds error.  Clamping the loop bound to
-min(len, sizeof(buf)) would prevent the over-read.
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-> +	} else {
-> +		pdos =3D buf + 1;
-> +		n =3D round_down(min3((size_t)buf[0], sizeof(buf) - 1, len), 4);
-> +	}
-> +
-> +	memcpy(val, pdos, n);
-> +	memset((u8 *)val + n, 0, len - n);
-> +	*cci =3D (*cci & ~GENMASK(15, 8)) | ((u32)n << 8);
 
-[Severity: Medium]
-Does capping n at round_down(sizeof(buf) - 1, 4) silently truncate
-capability lists with four or more PDOs?
-
-With a 16-byte buf, sizeof(buf) - 1 is 15, so n is capped at 12 bytes
-(3 PDOs).  In drivers/usb/typec/ucsi/ucsi.c, ucsi_get_pdos() requests
-UCSI_MAX_PDOS (4) first and returns early when fewer than 4 PDOs come
-back, skipping the follow-up request for PDOs 4 through 7.
-
-Any port or partner sink advertising four or more PDOs will have PDOs 4
-through 7 dropped from sysfs.
-
-[ ... ]
-
-> @@ -264,6 +327,13 @@ static const struct dmi_system_id ucsi_acpi_quirks[]=
- =3D {
->  		},
->  		.driver_data =3D (void *)&ucsi_acer_ops,
->  	},
-> +	{
-> +		.matches =3D {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-> +			DMI_MATCH(DMI_BOARD_NAME, "UM5606WA"),
-> +		},
-> +		.driver_data =3D (void *)&ucsi_zenbook_s16_ops,
-> +	},
-
-[Severity: Low]
-Will matching all BIOS versions of UM5606WA break PD capability
-reporting if a newer BIOS fixes the GET_PDOS layout?
-
-Unlike the pd_version =3D=3D 0x0030 check in the GET_CAPABILITY path, the
-GET_PDOS else branch unconditionally skips byte 0 and treats buf[0] as
-a byte count.  On a spec-compliant BIOS, byte 0 is the low byte of the
-mandatory vSafe5V PDO, so shifting by one byte corrupts the PDOs.
-
-ucsi_get_pd_caps() then discards the port and partner sink capability
-lists.  Gating the shift on the buggy firmware signature (such as
-missing UCSI_CAP_PDO_DETAILS or pd_version =3D=3D 0x0030) would avoid
-breaking fixed firmware.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-ucsi-um560=
-6wa-quirk-v1-1-e7c076e38e94@pm.me?part=3D1
