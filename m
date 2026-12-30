@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591787;
-	b=y+qGVl+fNdos/bAFNecvvVOtkFwH7s/qnYRgd+nZCiNCAefJT2tdSjEkMDdQyf9yAK1o
-	 iAy4J1Tgw5nxdxQgJa+Zd4DYFdPpa07dcmTFi1fgm0y/x6o36tZqdZsvNWGvcZmmExKc4
-	 P8xPPrR+L8fa6lsgjPWQaJO9dproDPBJ0eXpfJ3MtwHVznInvTizt+fLbTGCLUxlw9410
-	 CrEJqV43OLUSkwDTKqpJcWxkPJjrBQ7WleLHl7QbPb4c8ni/NpOCValRzWo/DgSZAM/1n
-	 FjgWQ2TgJ4tyOiifIS/d/L9IACG5VYwkXhfDHgDhyt/yw1E35VpkkBzQJhb1/6O1Ipw==
+	t=1798598483;
+	b=F9kmUgoMupgSvO1tkTPfJpwg8qnXD6NWjEdLsPIFY0J1aGtpaB4O4F6vFWqQZL1KscyK
+	 ZQODRoXQQ93/nHmtX3pIp0s/wTO129pAwr3XyKl+ZDp/4/3sVNDOvDYBB1Tj4mgxWWhYF
+	 ropalRsXaTGsuwvzgnuKdzKHSYOgxqvdr6iJw2+iTLRxgQ+Yxr+ll8BcOstHNsF6ANtA9
+	 A7XzF5g13QzlbT2G04d951kGAhcL2SyRMAhnBVxJAihqlG3hnXSH4mitBwtKI4jUZlKTx
+	 LzIFUvLceoInjHyuGcySsGKk8n2sos8PlqHC7IwQyLqvw+J8MxAop+eXLblSVY9Z3/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591787;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VCc6KyZgE01pUOU4iIY88h3TZETRoZna2edttMnJlhk=;
-	b=0VmygmK5epHzbQSMYA6+N/KnahSX8qVpIRre1hNi8MYcNlBwCOC6ex/BzgEOOfJ/BaGy
-	 UlTgukvuML6DlaoUrkK7C1YOUC9NUmb7YhopseLJQ8PnfFJx2m8qrUJVn0e3PxZLZdLuX
-	 litgNXXYLq5UBZHbB1NCNjmPEe0dkKQXAh7doMQjAWJMn/eHEpP6Lq/pqhhRX/b/JMEa6
-	 9ghPra92p5mmMBWc4IIG/fwwJ92saGfTJamGTNy2iR1gHue70KQw5GkhFsvAxHLLUHsns
-	 ROWPAAiqqmt/jeIomo5Xw3PHpoJKEZ4VKMI5aQv9lzRjXgmKivavNlYL+0GGVeT/b1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598483;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=RmdwJThDQWPPdKCPaM87w6DTfw3IvDsEyBHZ3n3wAtI=;
+	b=ZLjViIyIH3hqzdYMEQWXSrQVx+xpjfgGIG/tg7sgQZQOpUsvHTdiUM2taEx8ujppI/zr
+	 cIRk5ctwZCepF4R/DwwdMwhgBYeXbcMNbzke6sYfgzvxCbnbDK2NBwZs73w3s9+rYyZJy
+	 89QOqo61849kY1NDtPxdPOk13WpZIDRyl6V+4KynzBV/GKbB8bbQSVBl1+9S2cT3oHRf6
+	 ppk5C2Dq737limr0lXN+GX6StTV8xsgCadDaWBHZ5WQhKNilyqQa29668wANIU9Zu3qNA
+	 jOHTDR76qaBIIAlIach1BvN1kxAOqWVrEk8PinMLyYbmsloJHGkkVEzsa1NxRaPQimQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+Xdpw1R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4mZEk5E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2DAF606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 00:49:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD66606A68F;
+	Wed, 30 Dec 2026 02:41:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+Xdpw1R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559291F000D9;
-	Wed, 30 Dec 2026 00:49:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4mZEk5E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6ADC1F000E8;
+	Wed, 30 Dec 2026 02:41:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798591787;
-	bh=VCc6KyZgE01pUOU4iIY88h3TZETRoZna2edttMnJlhk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d+Xdpw1Rnt2p3TzrCA1bu4nEMvSM110dQRGOVR5zSAsZqrBpWTAs5eannWqedzUxr
-	 E1TtWFYJRbsbzpV4ymv6jDCWLFZiMUHBhh86zrAP5PYq7LEltwFZo9RAmMlhber8M0
-	 xsGitUFqAUjzAtd1/Cb0Didq3hrVjBviNt4zo6sRG07d/tzHHEkixDe5FYrLXcCWiB
-	 E/ghe+lKXaQU6cNe5ao91eZLsCwhCdUuIb6x0dxNuIGF6TpvvI/q+vh667SBMIwemK
-	 /bjBuL0PwD7ecSjhUGqIlm1sltvUkcvlK7KXrZopIjRuCjtJ5V8DEoYfbKAOkuFAMD
-	 no43jtV/9Skrg==
-Message-ID: <sashiko-outbox-292207@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] usb: typec: ucsi: Check connectors after enabling
- notifications
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jameson Thies" <jthies@google.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261230003837.2978776-1-jthies@google.com>
-References: <20261230003837.2978776-1-jthies@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798598482;
+	bh=RmdwJThDQWPPdKCPaM87w6DTfw3IvDsEyBHZ3n3wAtI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=G4mZEk5EcCvnTSPoonHS/82po6tI73GWL/fTZ6j/Bgt+AIp4IPjo6S6m4hc5GQcIS
+	 KOJFde47RsuCYTIC0MFw+O3LKAj7IYkbKJzkJF9lkJQBC6iirhGWbE8I6BygHGM1Xn
+	 f3mHEO6omAxO6gAQCOaduaaljbGfD35WAddC10DSZkrO5VMsiVk9AQE9WGDuyjetNi
+	 Jcq9Qn99ckm0Tmq3v2DS503OjsVwJ4BLCEn8/Z/phBmHdyG8ius0ueYFzp8M9woZJ4
+	 90e4xbUIWQIaiSBQv87wpVet4WNYX/rAhsnPeO4KidB4acsnmWgPg6NKvnvtqLTgQ/
+	 ZxR8ugwARPPyA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C88380820F;
+	Wed, 30 Dec 2026 02:41:22 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,127 +53,46 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 00:49:46 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: usbnet: don't reattach a netdev that is not open
+ on
+ suspend
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179859848129.3146947.10814788419482250860.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 02:41:21 +0000
+References: <20261222032303.1466957-1-manbing3@gmail.com>
+In-Reply-To: <20261222032303.1466957-1-manbing3@gmail.com>
+To: Eren Chou <manbing3@gmail.com>
+Cc: oneukum@suse.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, jeff@garzik.org,
+ netdev@vger.kernel.org, linux-usb@vger.kernel.org,
+ syzbot+c9ecf60a8adb7629821e@syzkaller.appspotmail.com
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] usb: typec: ucsi: ucsi_check_connection() leaves port and mux
-  state stale
-- [Medium] usb: typec: ucsi: ucsi_check_connection() clobbers prev_role
-  in ucsi_init()
-- [Medium] usb: typec: ucsi: ucsi_check_connection() desyncs con->status
-  on prev_state
-- [Low] usb: typec: ucsi: ucsi_init() ignores ucsi_check_connection()
-  errors
-- [Low] usb: typec: ucsi: failed ucsi_check_connection() wipes cached
-  CCGx CCI
---
+Hello:
 
-commit 686cd26038b83a01c53b5f9c71f4d29b597a492a
-Author: Jameson Thies <jthies@google.com>
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-usb: typec: ucsi: Check connectors after enabling notifications
+On Tue, 22 Dec 2026 11:23:03 +0800 you wrote:
+> syzbot reports a WARNING in dev_shutdown() because the TX watchdog
+> timer is still pending when a usbnet netdev (net1080 in the report) is
+> unregistered after the USB device is disconnected.
+> 
+> usbnet_suspend() detaches the netdev, stops the URBs and then reattaches
+> it so that runtime PM can later wake the device on transmit.
+> netif_device_attach() arms the TX watchdog whenever netif_running() is
+> true.
+> 
+> [...]
 
-This commit re-checks each connector's connection status in ucsi_init()
-after enabling notifications, to catch connect or disconnect events that
-happened after port registration.
+Here is the summary with links:
+  - [net] net: usbnet: don't reattach a netdev that is not open on suspend
+    https://git.kernel.org/netdev/net/c/393c7fd85a41
 
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index ef9b1c9ce73f1..32561ccb15aad 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -2187,6 +2187,16 @@ static int ucsi_init(struct ucsi *ucsi)
-> =20
->  	ucsi->ntfy =3D ntfy;
-> =20
-> +	/*
-> +	 * A connector may have changed after it was registered but before
-> +	 * notifications were enabled. Check each connector again.
-> +	 */
-> +	for (i =3D 0; i < ucsi->cap.num_connectors; i++) {
-> +		mutex_lock(&connector[i].lock);
-> +		ucsi_check_connection(&connector[i]);
-> +		mutex_unlock(&connector[i].lock);
-> +	}
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[Severity: Medium]
-Can ucsi_check_connection() leave port orientation, mux state, and power
-state stale when it catches a missed connect or disconnect?
 
-Unlike ucsi_register_port() and ucsi_handle_connector_change(),
-ucsi_check_connection() does not call ucsi->ops->connector_status(),
-ucsi_orientation(), or typec_set_pwr_role().  On connect it also skips
-partner identity and cable checks, and on disconnect it does not call
-ucsi_pwr_opmode_change() to reset con->rdo and the power opmode.
-
-On platforms whose ops->connector_status() drives orientation or mux
-routing (such as ucsi_itepd and ucsi_glink), or on UCSI v2.0+ ports,
-SuperSpeed or DisplayPort routing stays broken until a later unplug and
-replug.
-
-[Severity: Medium]
-Could ucsi_check_connection() desynchronize con->status from con->rdo and
-con->src_pdos on an already-connected port?
-
-ucsi_check_connection() overwrites con->status, then returns early when
-prev_state and UCSI_CONSTAT(con, CONNECTED) are both set.  If a connected
-charger negotiates PD in the init window without a retained CCI event,
-con->status becomes UCSI_CONSTAT_PWR_OPMODE_PD while con->rdo stays 0.
-
-ucsi_psy_get_voltage_now(), ucsi_psy_get_voltage_max(), and
-ucsi_psy_get_current_max() switch on PWR_OPMODE, so they then report 0V
-and 0uA instead of the Type-C values.
-
-[Severity: Low]
-Should this handle or retry errors from ucsi_check_connection()?
-
-ucsi_get_connector_status() can transiently fail with -EBUSY or
--ETIMEDOUT, and discarding the return value leaves a missed connect or
-disconnect unrecovered.  Existing callers schedule ucsi_check_connection()
-via ucsi_partner_task() so ucsi_poll_worker() retries those errors.
-
-> +
->  	mutex_lock(&ucsi->ppm_lock);
->  	ret =3D ucsi->ops->read_cci(ucsi, &cci);
->  	mutex_unlock(&ucsi->ppm_lock);
-
-[Severity: Medium]
-Does running ucsi_check_connection() before ops->read_cci() drop a pending
-UCSI_CONSTAT_POWER_DIR_CHANGE event?
-
-If a power direction change is pending in CCI after
-SET_NOTIFICATION_ENABLE, ucsi_check_connection() overwrites con->status
-with the new PWR_DIR without acknowledging the event or updating the port
-role, then returns early when prev_state is set.
-
-When read_cci() subsequently schedules ucsi_handle_connector_change(), it
-reads the already-updated PWR_DIR into prev_role:
-
-drivers/usb/typec/ucsi/ucsi.c:ucsi_handle_connector_change() {
-	...
-	prev_role =3D UCSI_CONSTAT(con, PWR_DIR);
-	ret =3D ucsi_get_connector_status(con, true);
-	...
-	if ((change & UCSI_CONSTAT_POWER_DIR_CHANGE) && role !=3D prev_role) {
-
-Because role =3D=3D prev_role, the handler acknowledges the event in the PPM
-but skips typec_set_pwr_role(), ucsi_port_psy_changed(), and
-complete(&con->complete), leaving the port power role stale and causing
-any concurrent ucsi_pr_swap() to time out with -ETIMEDOUT.
-
-[Severity: Low]
-Will a failed ucsi_check_connection() wipe a pending UCSI_CCI_CONNECTOR
-before ops->read_cci() on Cypress CCGx controllers?
-
-ucsi_ccg_read_cci() returns the cached uc->op_data.cci rather than reading
-hardware, and ucsi_ccg_async_control() clears uc->op_data.cci to 0 before
-calling ccg_write().
-
-If a connector change was latched during SET_NOTIFICATION_ENABLE and
-ucsi_check_connection() fails or times out, ops->read_cci() then reads 0
-and never schedules or acknowledges the pending connector change, which
-can stall subsequent notifications.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230003837.2978=
-776-1-jthies@google.com?part=3D1
