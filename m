@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647151;
-	b=T/BL1qXdinTnV/jLe+ZbQN9Z836FlJNqlvmnmLcBAnWq3A+I7HuFzu+3FOfxAp7r36F2
-	 S10WF8u8jqu3a8WFz4gxe53jkVGQGwUgOQ5uau63NXQSp3yW2y7MemBUBxysEVHLEF88D
-	 e498dMBS0oTRVdBkvzDcvwchufGXF1XDGLDR6ZE/7Vr4NwN5mWnuQS8sCuaXNmWBRlfdT
-	 ofyOaWLgASCy3dRZdNV+eyoSXbavGMm71XCHv0f6BuB6hzQET76btBm5YsdXaIfKDw6YW
-	 iHObTxQfLwZMP48RiOt19i59Wo4tPFRWInJ89r7hwsxTag6WtsIUrxIT0wfxfBuSIaA==
+	t=1798647153;
+	b=Cbq4jVMLkIdd994G7NIiXe41uOe4G+eVWgwVRdoYWALXZrmwgRcvty2hSwFe3Y2ogBd+
+	 Cj3C1YQyRr8JoWV+LlGub6//HowWjRaauGMSoJxIGOZ847mS5T5U1CVUdncCFrxQ8OluE
+	 0jvV2mu1OLOzVlFjNaPjQS7V7e+l0nzth/eBi15XJkhUKfgSSK1CP3Wt45P25sdzqjm6a
+	 0r4u8Y50xSk64NfkYN+9foQTm3iMKLUWG/mN+xcUhOYPthX39SE6PXjPm4uG7sCgE6KT2
+	 3RTJ/9MnIPDX5O3FPF7Agk7MlSPwfxvfLH6YKUPDz0bVg/LmokiklMYYhdpLGm9IJkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647153;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=F7BBkIc5GR2rHZxuzngWJkU37LFxsPbqTHpud1WQplg=;
-	b=GSiBqPLc3BaGj0kPVcO2aYVbM3mh8Abc3hDjHyUs39eeAPJtYK6OOIfqa9IenPDZlsmn
-	 VlinqATOdNjzddNYGwZlJJURHQJRoCMfBN860F9j/2yiXOQgFfCSLoMsfRO6a+7Dcqfb9
-	 CVIaCYSeDB47YiA7R+7J5/hW5Fo1guXZtBOivPR0dO8i83P2RygDT8XZkd7FAlDzuztdO
-	 79+Tx72J58aYucNxxMdrr0SjLgVC6XzT8Z8Hz9JlQVYKeqAcAWIFlKnvwwSFqWg8EhRDS
-	 IK77C/DLuenErcahwLf1GAFlouTS5mPqI21MZLFjlOeUbmEVkiAkNAPHoPNRkQKYC/g==
+	bh=hUtgZB62aOMA6vSbqPBjEMyxt3YLJcKVCNvHjjxhOfw=;
+	b=aWuSYXZay3Q59ode3rfiK02m5EnHYiP0bjD2K0jhi4Yk4Jt2kFlxnS2BgQlBmWQAHFUu
+	 RaqS7ILK5zvd6wjCyDlWX6wIUoSaHe7eZCgYrdz5WIkPcwTFAlpbc57ZjTn/csH6wW4dB
+	 7iIc95doNmEztGM9ccyygIGmgMt885nSQaDr1/ZxRzRIXfTy3ox/H+odKOzFTSqqVzyXh
+	 zowqFYRExMKM/0OB6xNwVJHKR6iCdETTPdicfVs1rUx27SnRYFpsagbB+CUutuCK7wRQB
+	 tUFvQeLhwuCgg31usF9xMOpPmRfGc3YZnI9MQKJZoHk4jzEjJc383SHH5GgjtwtKwtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/PRO4tF";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h5dYYtT/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81349606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 16:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA9D606A31F;
+	Wed, 30 Dec 2026 16:12:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/PRO4tF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16AE41F000DA;
-	Wed, 30 Dec 2026 16:12:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5dYYtT/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CECF1F000DB;
+	Wed, 30 Dec 2026 16:12:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647151;
-	bh=F7BBkIc5GR2rHZxuzngWJkU37LFxsPbqTHpud1WQplg=;
+	s=k20260515; t=1798647152;
+	bh=hUtgZB62aOMA6vSbqPBjEMyxt3YLJcKVCNvHjjxhOfw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h/PRO4tFH0bvC6wLEPnvkEXyp9JT6+JT6MY8QdNz62yddrRUC66D9uiAIro/Xd7Mq
-	 20kR88H2rM0tT60vxnLXAuHkAJxnbygcjkcCR97sNwylgwpdyYKezQHDXjWlGGGdjU
-	 FshReZcRHVe9/T0csj8j5Bk78RwOKrNOJ8TC1OqUPoxMchDtBDpSzeug/xoWkXJY1X
-	 zn5neZ5kVRtCM+Kd6aHcEWbcUhXl0CVFg1V8ca9obb+Sumi6ZO66WsoeilH/m3Fr/C
-	 jPgbZp/bSp5nFFC2jp22h5jeciV5yYhrRksu8pW6lmRWujMwstTKua3Xd1J3IiXOzj
-	 DZWh52P1JUcrg==
+	b=h5dYYtT/47f1LzHtD7EFXSwzXC60G8p3IVKYqQDx1sUL/pcyuK6fSNR6L/RgjX7L7
+	 m4jldz9/6G/fDzWzv4LYLKb2MG+Wbr1jjVwIwIuC32x6WzvC/jQs5fRBLv8Usz0X0b
+	 eAk6YesKrBGg8AAxPRmFUuAJlR5kw+0kL6GFgoDBGTU75I+1Cn0DKjEEll2pPlNEf3
+	 /vdaVQeI1bzbM3hWrUkjK/qocQotmgy6u8u9NRv+vXBuHx5V0MCxCO2QjO2BJAWWyi
+	 CBMMyn/72vH3XjUrYANnv75vYZlX787gkk/m0nXuAPj5b+AC8f7WCv6N8r5rPxdWoZ
+	 iTtctY8/o10yg==
 From: Sasha Levin <sashal@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Neill Kapron <nkapron@google.com>,
@@ -49,10 +49,11 @@ Cc: linux-usb@vger.kernel.org,
 	Xu Yang <xu.yang_2@nxp.com>,
 	Frank Li <Frank.Li@nxp.com>,
 	Kuen-Han Tsai <khtsai@google.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 1/4] usb: gadget: uvc: destroy the workers when the last user is gone
-Date: Wed, 30 Dec 2026 11:12:24 -0500
-Message-ID: <20261230161227.2525169-2-sashal@kernel.org>
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/4] usb: gadget: uvc: stop the hw_submit work when the stream is disabled
+Date: Wed, 30 Dec 2026 11:12:25 -0500
+Message-ID: <20261230161227.2525169-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230161227.2525169-1-sashal@kernel.org>
 References: <20261230161227.2525169-1-sashal@kernel.org>
@@ -67,56 +68,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-uvc_function_unbind() destroys the kthread worker and the workqueue as
-soon as it has unregistered the video device. That does not wait for an
-ioctl that is already running, so VIDIOC_STREAMON can queue work on them
-when they are gone. With a delay added to the allocation of the requests:
+When a stream is stopped and started again, the hw_submit work of the
+old stream can run while uvcg_video_enable() sets up the new one. It
+then takes requests from req_free while that list is being filled,
+which corrupts the list ("list_add corruption. prev->next should be
+next"). Requests are lost or used after they were freed:
 
-  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000004: 0000 [#1] SMP KASAN NOPTI
-  KASAN: null-ptr-deref in range [0x0000000000000020-0x0000000000000027]
+  WARNING: lib/list_debug.c:34 at __list_add_valid_or_report+0xd3/0x140, CPU#3: kworker/u33:2/415
+  Workqueue: uvcgadget uvcg_video_pump
   Call Trace:
-   _raw_spin_lock_irqsave+0x43/0x60
-   kthread_queue_work+0x2f/0x120
-   uvcg_video_enable+0xd73/0x1040
-   uvc_v4l2_streamon+0x70/0xe0
-   __video_do_ioctl+0x64f/0x910
+   uvcg_video_pump+0x3d8/0x4e0
+   process_scheduled_works+0x974/0x11b0
 
-The next patch also needs the worker when the application closes the
-device after that: uvcg_video_disable() then cancels the hw_submit work.
+This is from a VM with a test module as the UDC, while a SCHED_FIFO task
+kept the UVCG kthread off its CPU for up to 1.5 ms at a time.
 
-Destroy them when the video device has been released, that is when the
-last file has been closed.
+uvcg_video_enable() sets is_enabled and fills the request lists without
+req_lock, because no other request handling thread is supposed to be
+active then. But uvcg_video_disable() only cancels the pump work. The
+hw_submit work can still be pending or running, and uvc_video_complete()
+queues it after it has dropped req_lock, so it can also be queued after
+uvcg_video_disable() has cleared is_enabled.
+
+Queue the work in uvc_video_complete() before req_lock is dropped and
+cancel it in uvcg_video_disable(), before the pump work, which it can
+queue. Let the work return when the stream is disabled, as
+uvcg_video_disable() now waits for it before it frees the requests.
 
 Found while analysing a report from slockdep, a static lock-order checker.
 
-Fixes: 08fd3f66a95f ("usb: gadget: uvc: refactor video cleanup into uvcg_video_deinit()")
+Fixes: f0bbfbd16b3b ("usb: gadget: uvc: rework to enqueue in pump worker from encoded queue")
+Cc: stable@vger.kernel.org # 6.18.x
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/gadget/function/f_uvc.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/usb/gadget/function/uvc_video.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/gadget/function/f_uvc.c b/drivers/usb/gadget/function/f_uvc.c
-index c7ce2ce1d5db5..ea4015baab4b8 100644
---- a/drivers/usb/gadget/function/f_uvc.c
-+++ b/drivers/usb/gadget/function/f_uvc.c
-@@ -1050,7 +1050,6 @@ static void uvc_function_unbind(struct usb_configuration *c,
+diff --git a/drivers/usb/gadget/function/uvc_video.c b/drivers/usb/gadget/function/uvc_video.c
+index 4fd41bcb1a8da..4c74b2f841af1 100644
+--- a/drivers/usb/gadget/function/uvc_video.c
++++ b/drivers/usb/gadget/function/uvc_video.c
+@@ -442,9 +442,13 @@ uvc_video_complete(struct usb_ep *ep, struct usb_request *req)
  
- 	device_remove_file(&uvc->vdev.dev, &dev_attr_function_name);
- 	video_unregister_device(&uvc->vdev);
--	uvcg_video_deinit(video);
- 	v4l2_device_unregister(&uvc->v4l2_dev);
+ 	trace_uvcg_video_complete(req, atomic_read(&video->queued));
  
- 	scoped_guard(mutex, &uvc->lock)
-@@ -1072,6 +1071,9 @@ static void uvc_function_unbind(struct usb_configuration *c,
- 	wait_for_completion(&vdev_release_done);
- 	uvc->vdev_release_done = NULL;
- 
-+	/* No ioctl or close can use the workers any more. */
-+	uvcg_video_deinit(video);
+-	spin_unlock_irqrestore(&video->req_lock, flags);
+-
++	/*
++	 * Queue the work before req_lock is dropped: uvcg_video_disable()
++	 * clears is_enabled under that lock and then cancels the work.
++	 */
+ 	kthread_queue_work(video->kworker, &video->hw_submit);
 +
- 	usb_ep_free_request(cdev->gadget->ep0, uvc->control_req);
- 	uvc->control_req = NULL;
- 	kfree(uvc->control_buf);
++	spin_unlock_irqrestore(&video->req_lock, flags);
+ }
+ 
+ static void uvcg_video_hw_submit(struct kthread_work *work)
+@@ -460,6 +464,10 @@ static void uvcg_video_hw_submit(struct kthread_work *work)
+ 		if (!video->ep->enabled)
+ 			return;
+ 		spin_lock_irqsave(&video->req_lock, flags);
++		if (!video->is_enabled) {
++			spin_unlock_irqrestore(&video->req_lock, flags);
++			return;
++		}
+ 		/*
+ 		 * Here we check whether any request is available in the ready
+ 		 * list. If it is, queue it to the ep and add the current
+@@ -777,6 +785,8 @@ uvcg_video_disable(struct uvc_video *video)
+ 	}
+ 	spin_unlock_irqrestore(&video->req_lock, flags);
+ 
++	/* The hw_submit work can queue the pump work: stop it first. */
++	kthread_cancel_work_sync(&video->hw_submit);
+ 	cancel_work_sync(&video->pump);
+ 	uvcg_queue_cancel(&video->queue, 0);
+ 
 -- 
 2.53.0
 
