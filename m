@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620916;
-	b=sS4zoSISyKUNksAIypDToHoVoM5JNp6UsusbAthfi9O2We+JTU3Stsd8/RY8g802gXM3
-	 z3/vILIrkw8ip9dvRte6413ngtJ1j14z/fz3ABsFk51uQ9UI1IU4teJQjUOGbsJv8M6oZ
-	 e9uNjesuvbjLwxpAWlRYThXD4ZqzCYXcSCtmIKKBGbYi5fWPlP7NljggLwQPiK5tvjQ0Y
-	 HKK3tbOg4a1yQyXOWFg6lF0E4OjLTqWn4RnQgywCHOhfG48hEIEuCGhRrCeSPCcoXO2U5
-	 DxpSJCADPhUYA8eUb7uS5eBDtoDPh4p83edKJ512r0mornieo520oaJYFA2h5pMpSTQ==
+	t=1798621443;
+	b=z3qMK2lPW2E6iC+Oz/BsMdwPj/Gw99nCwB30VCdBJjtvHXfQu5k2ShIDovNKUc2nkgtK
+	 KbQYH897B/1WqVcVSUhBXY+UG1VIJ/Hc0FzA6VcjQoiVqgstQyS63fo95AOvyvDxYI+Ez
+	 Vi/pBfMGIO3bO9B0BP6ezohMQ8mX7Lq1HPNl4VXqJjc/OHteVD7CMBrRzc1dRBIaUisdT
+	 MvrNUV9m/XJymmz33ZsnJpK0f60Jo/BysCEOnqBAWqhtT6pVBAE0xIINVOiOfj09AMO+x
+	 OPHopWZdkqcjdAroezpXF9AsWk9HpD1EJsIj/hkwYnGQVMZFtIt/oB/UPYz9jfvgQkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620916;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XZuGlSV9j+XuqlYWbv2VF2ZydbtaK66bLsnvNQg2GLM=;
-	b=tGohQIKanw9tc9bVFIW1sblS3VIpN3gVIQWnPxD+oKu9r5e070mBkbXRoNngrTJpl0Al
-	 woQTOrtv/lySYweSJN0Zt0S6QC7LjhN7dazwsyDiQdWbFl7gyT4ke8nh7IRJE9ONMq0l8
-	 TJoQh03zQ5A7A4hxjHl7V8bRXptOxA50x6iOslRbKtCgp717zrrnDngqAuUWy49VKYgl5
-	 Qhndyx1cF7vq4souv0Eatc+IGGeqVq4wQUQG9ry5Rauqm+ff0otAtF4cIKyXTh1DzWXlX
-	 TeJM0dGumeoiPGa0KxLG2QRZQAFi9XHbKP3+nGMi09c+3GYPkxGrcY8tYuBBiSxZu0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621443;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ayabHaQKmOYxD40OM6cQpD8ZY78uc7CxZ2i1yAgOFpI=;
+	b=vZh0lyK2Tvy2nFnSs+cIlfMOVT9TP15IUrw42pq680OtzTNxItrc/0lTxj+GZ6qoIbkH
+	 epv17tZTGOVtuwLR6JOCD1w4JjD5VqhKVxJmvcAj+PSJBcTuwjmu9BK10QWrswiicu7kN
+	 5y8BJhcScDj0ag/9OZMMFGrWj76QvycjYzg5Q6iQjukZqmsBf/R4ifOcqICn4ad/LuN0Q
+	 /jgx1jEUvnDa8JkwRXxhSh3MsqeoRTLDRJBzMBh8Hkl9K89rN3g5Xz2I2JUekdsWIrTO6
+	 7HYP5AbNnMQPLOcFq3lT5+U56dVo9gEAmBK23uFKBESLX3Onv6YX9/yGWpZIxYltFdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Do3bAca4;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzVHwLJ1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F79606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 08:55:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F79606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADBF7606A31F
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 09:04:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Do3bAca4
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5624511ebc5so29970951cf.3
-        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 00:55:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798620915; x=1799225715; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XZuGlSV9j+XuqlYWbv2VF2ZydbtaK66bLsnvNQg2GLM=;
-        b=Do3bAca4XwvSEtS5ORXCLd9OncyCEQCEDgjJnomaS6rd+cC8QkTJSj/ldryv8xJZvg
-         MpA8s1KG2T3PrXVF59sYQU0NTHgNX7rLzNL6kPIoVxkGp4U22/g8B1sdAQ0w6e059eqs
-         HiZ8WXLgtCEoQDHvTa1cTDlMeURhiFWxgIFiqORIvqui78IikrjRj2oBJCbUjTjBdka0
-         1B2fMyNy4KyjIiZBeL/r1bT8XkOrLDfCl9EawvULyecrdSWR5LjjXhtWclzajY+sQZJf
-         foDUldlTv9UTBCYXPBS3Cviq0q0tjnvNBa0hx9PZAiEy25CCplY4TmrSVRra1ES2RgW3
-         02RA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798620915; x=1799225715;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XZuGlSV9j+XuqlYWbv2VF2ZydbtaK66bLsnvNQg2GLM=;
-        b=Lp7o/926no0AD8GNBjr5Th1ZtGz9ufwgCR9MJ1wwkiF0/Y7FejtnEAxMQL2DTs6iRX
-         oXK4YPpWozMHnJfWhftotX8xoI09IZQ5CHZjHnKA/P/bbg92d4bPnwZVOj1AWOO5rmfi
-         fnyrNXasnVVwLCkOaAtSE3aUmHVYcjR4QQ0x27bnMCaxy1W4G4vBn6HL54P8gGSxhrTs
-         Tq1EczFQa22lH2//9fUW4r8lFEVMuz+HAI7NARkxGwWNBK072B7jSL+hC9P/VQC6HIcq
-         B0oOwYJ8N7f9oi6POHx6o2p3+sEol7yM5dnbovsbnM8WIZwfX60cYB0ynkfoyWpNMyAv
-         nGJA==
-X-Gm-Message-State: AB4q+uF4CLlRrsL6fM1okxeAP0uK4nGLmRw8YGOM/6pdzfnnzJW1Rr8K
-	xEoxOjdaxgp2rGI0uoDFddSF9DO3trsjey5s0JFzDWWY7WWgC+SWFRr3YzD9Yg==
-X-Gm-Gg: AZFdTZeqKGQ0uQyc6lBgc7WZCaG0ZXK7I/0AIwvlTrKSxclcTppO+UfqH6nwpQ49lir
-	xG/3LHL17aeNZ1/00yFZYH9ui3TJKEQ5Kn814v6sc2SiY75M5/ylCzuPtbwFE6OsXabuZ7yQm56
-	vjk4ySbkD4S8aRfYeGGkwHZU2Ng6ZB6G6ZyVgCxonfRqKeMCQSUqwGbtkrQzg6tBwdxHanFOU56
-	jBygxrVSMuxaTkISAqdMtmTB04kc9CtYgL0eOjrh9K7snKO68NZATpdx01ClB6PEerZfOz5dQmE
-	iczpf79KyQRGeOc7fiBHOQLQw7Qlu3fXK3K8tR/MmRiIUCHn4UVqr3GnLnft1Qv5CeSYvK3Mawo
-	jv8ZXWI9fUtvnIlvQ2bG751Yni67kRJUzZQle/iBEB/ufUj4ql/o7qXTvT+2AGAjLqluIuMsucB
-	e+eazsI/HdoxHg6y8SSP7wp41BNYE00ABZGC8OJPDEjjvAiIwuQOY6M3+X6OMjtcVcZJZkiyM0w
-	XZ9MqJIT2XwTvkrLpZYBVnTWdE5ebsjGNhT4XfUJbKFr/iuKcG515eYgQHn6AYYotMmOMHAff1O
-	rFxobzRIIO3qxgKQfrCP01OT1ooAv/OT5gXcub2yUL4gFcL0mjkoZqOc+bGf2gkdLkWVBOjNVhD
-	+ev3cCOUt/rT0pc7EMxOmElhJBupsdHseArFdXQ==
-X-Received: by 2002:a05:620a:178e:b0:95b:1444:3e69 with SMTP id af79cd13be357-95b144440efmr3104450085a.28.1798620915207;
-        Wed, 30 Dec 2026 00:55:15 -0800 (PST)
-Received: from gentoo ([95.161.159.135])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-953486285aesm2357906085a.28.2026.12.30.00.55.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:55:14 -0800 (PST)
-From: Alexander Shiyan <eagle.alexander923@gmail.com>
-To: linux-usb@vger.kernel.org
-Cc: Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH] usb: host: xhci-plat: drop USB3 root hub without a USB3 PHY
-Date: Wed, 30 Dec 2026 11:55:06 +0300
-Message-ID: <20261230085506.2681481-1-eagle.alexander923@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzVHwLJ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6122C1F000D9;
+	Wed, 30 Dec 2026 09:04:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798621443;
+	bh=ayabHaQKmOYxD40OM6cQpD8ZY78uc7CxZ2i1yAgOFpI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=XzVHwLJ1E8wrt36R1470k4k3pJThRZRT08CqAL2YGy9I1QzJjdYYbFz5JAGVTdLfT
+	 3pXb/yAIK6qlqj4gqhbb/QbZQ9o6CKyVDnjBsb/89/Ecpu3O5JoA0yTW5oZIVKcqMw
+	 K3tHMyH5JiZaShtX70np6YqDfZKQA2gMHL4rZlsPdTSzfdp1hsrSSB5aYuWPbZKxRj
+	 7YPcLIviydAyd7s2+7IvJOSY5xyxvkE4AO0Ktx803M7HCVYtjmWsX/pHTRvHLMQk/0
+	 qEvzDQjjW2AZf5T5rl41iB769v0b8PskBypUvwZ3PoFX3mVnt/1ofsKIE20YYjQ58O
+	 pIRLJIA8cF6Bw==
+Message-ID: <sashiko-outbox-292543@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: host: xhci-plat: drop USB3 root hub without a USB3
+ PHY
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Shiyan" <eagle.alexander923@gmail.com>, linux-usb@vger.kernel.org
+In-Reply-To: <20261230085506.2681481-1-eagle.alexander923@gmail.com>
+References: <20261230085506.2681481-1-eagle.alexander923@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -94,55 +59,106 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 09:04:02 +0000
 
-The port count comes from the extended capabilities, not from the PHY
-list, so the xHC also advertises SuperSpeed ports when only the USB2
-lanes are wired up.  Polling such a port drives a PHY pipe nobody powered
-and nobody is clocking: the first commands time out (GSTS.CSR_TIMEOUT),
-the controller raises USBSTS.HSE and stops its command ring, and then no
-port can be enabled anymore, including the working USB2 ones.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] xhci-plat: phy-names usb3-phy check disables USB3 on
+  non-DWC3/multi-port hosts
+- [Medium] xhci-plat: zeroing usb3 num_ports leaves stale rhub causing
+  debugfs NULL deref
+- [Medium] xhci-plat: zeroing usb3 num_ports leaves 0-port USB3 root hub
+  on USB3-only xHC
+--
 
-Skip the SuperSpeed root hub when the node has phys but no usb3-phy, and
-do it before the hcd is added, otherwise those ports are already being
-polled.
+commit 63386b8e04ba7b63185bbd7163b246bf0b7fe2ae
+Author: Alexander Shiyan <eagle.alexander923@gmail.com>
 
-Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
----
- drivers/usb/host/xhci-plat.c | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+usb: host: xhci-plat: drop USB3 root hub without a USB3 PHY
 
-diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
-index 6fd595f..40311bc 100644
---- a/drivers/usb/host/xhci-plat.c
-+++ b/drivers/usb/host/xhci-plat.c
-@@ -102,7 +102,25 @@ static int xhci_plat_setup(struct usb_hcd *hcd)
- 	if (ret)
- 		return ret;
- 
--	return xhci_gen_setup(hcd, xhci_plat_quirks);
-+	ret = xhci_gen_setup(hcd, xhci_plat_quirks);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * The xHC counts its ports from the extended capabilities, not from
-+	 * the PHY list, so it also advertises SuperSpeed ports when only the
-+	 * USB2 lanes are wired up.  Polling such a port drives a PHY pipe
-+	 * nobody powered and nobody is clocking: the first commands time out
-+	 * (GSTS.CSR_TIMEOUT), the controller raises USBSTS.HSE and stops its
-+	 * command ring, and then no port can be enabled anymore.  Without a
-+	 * usb3-phy the SuperSpeed root hub is unusable, so do not register it.
-+	 */
-+	if (device_property_present(hcd->self.sysdev, "phys") &&
-+	    device_property_match_string(hcd->self.sysdev, "phy-names",
-+					 "usb3-phy") < 0)
-+		hcd_to_xhci(hcd)->usb3_rhub.num_ports = 0;
-+
-+	return 0;
- }
- 
- static int xhci_plat_start(struct usb_hcd *hcd)
--- 
-2.56.1
+This commit zeros usb3_rhub.num_ports in xhci_plat_setup() when the device
+has a "phys" property without a "usb3-phy" entry in "phy-names", skipping
+registration of the SuperSpeed root hub.
 
+> diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
+> index 36227f038d4d6..bab177fb5befe 100644
+> --- a/drivers/usb/host/xhci-plat.c
+> +++ b/drivers/usb/host/xhci-plat.c
+> @@ -120,7 +120,25 @@ static int xhci_plat_setup(struct usb_hcd *hcd)
+>  	if (ret)
+>  		return ret;
+> =20
+> -	return xhci_gen_setup(hcd, xhci_plat_quirks);
+> +	ret =3D xhci_gen_setup(hcd, xhci_plat_quirks);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * The xHC counts its ports from the extended capabilities, not from
+> +	 * the PHY list, so it also advertises SuperSpeed ports when only the
+> +	 * USB2 lanes are wired up.  Polling such a port drives a PHY pipe
+> +	 * nobody powered and nobody is clocking: the first commands time out
+> +	 * (GSTS.CSR_TIMEOUT), the controller raises USBSTS.HSE and stops its
+> +	 * command ring, and then no port can be enabled anymore.  Without a
+> +	 * usb3-phy the SuperSpeed root hub is unusable, so do not register it.
+> +	 */
+> +	if (device_property_present(hcd->self.sysdev, "phys") &&
+> +	    device_property_match_string(hcd->self.sysdev, "phy-names",
+> +					 "usb3-phy") < 0)
+> +		hcd_to_xhci(hcd)->usb3_rhub.num_ports =3D 0;
+> +
+> +	return 0;
+
+[Severity: High]
+Can this check disable SuperSpeed on platforms that have a working USB3 PHY
+under a different name?
+
+xhci_plat_setup() is shared by generic-xhci, Cadence cdns3/cdnsp, Renesas,
+and DWC3 hosts.  Even DWC3 itself only uses "usb3-phy" on single-port
+controllers, while multi-port controllers use "usb3-0", "usb3-1", etc. in
+dwc3_core_get_phy() (for example Qualcomm hamoa.dtsi).  Cadence cdns3 nodes
+use "cdns3,usb3-phy" (for example imx8-ss-conn.dtsi), and generic-xhci nodes
+often omit phy-names altogether (for example bcm4908.dtsi).
+
+Because xhci_plat_probe() sets allow_single_roothub, all of those platforms
+will silently skip shared_hcd, dropping SuperSpeed enumeration and USB 3.x
+bulk streams while leaving any USB3 PHYs powered on by
+usb_phy_roothub_alloc() unused.  Passing an explicit quirk or property from
+the owning glue driver to its child xhci-hcd device would avoid assuming a
+single-port DWC3 phy-names convention in generic xhci-plat.
+
+[Severity: Medium]
+Does zeroing usb3_rhub.num_ports after xhci_gen_setup() leave stale
+port->rhub pointers that cause a NULL pointer dereference in debugfs?
+
+xhci_gen_setup() -> xhci_mem_init() -> xhci_add_in_port() has already set
+hw_ports[i].rhub =3D &xhci->usb3_rhub for each SuperSpeed port and allocated
+usb3_rhub.ports.  When xhci_plat_probe() then skips shared_hcd,
+xhci->usb3_rhub.hcd stays NULL, while xhci_debugfs_create_ports() still
+creates portsc and portli files for all xhci->max_ports hardware ports.
+
+Reading portli in xhci_portli_show() or writing portsc in xhci_port_write()
+sees a non-NULL port->rhub and passes port->rhub->hcd (NULL) into
+hcd_to_xhci() -> usb_hcd_is_primary_hcd(), crashing the kernel.  Skipping
+the USB3 ports before xhci_mem_init() (such as via a quirk checked in
+xhci_add_in_port()) would leave hw_ports[i].rhub NULL and avoid allocating
+usb3_rhub.ports.
+
+[Severity: Medium]
+What happens on a USB3-only controller (usb2_rhub.num_ports =3D=3D 0) when
+usb3_rhub.num_ports is zeroed here?
+
+During xhci_gen_setup(), xhci_setup_port_arrays() enforces that at least
+one root hub has ports, and xhci_hcd_init_usb3_data() binds main_hcd as the
+USB3 root hub because xhci_get_usb3_hcd() returns main_hcd when
+usb2_rhub.num_ports is zero.
+
+Zeroing usb3_rhub.num_ports afterward bypasses the -ENODEV check in
+xhci_setup_port_arrays() and returns 0.  usb_add_hcd() then starts the
+controller and registers a 0-port USB3 primary root hub, which
+hub_configure() rejects with -ENODEV, while xhci_plat_probe() still
+succeeds and leaves all xHCI resources allocated on a dead controller.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230085506.2681=
+481-1-eagle.alexander923@gmail.com?part=3D1
