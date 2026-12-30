@@ -1,89 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624952;
-	b=G+pDUXXjlMXGre/vaXqEoDoap3Oeuu39Ltln9BB9NlbTZcFo+IflCIvwMTEhPLNY7hgW
-	 cVZU17O0IOB5u4NYXNg13mG8h7TMaf7IHEm7QVmvGlrbQyeLwdmWyg6FLg7Fdl1fsSOa7
-	 N9hQSVFF9mJ3/gwy6T5OOaahHlGytm+o1NPB180UAg6x19/x5Nz7rNUKg2Q9fGlufLajG
-	 Z/RioRA2JdWIBiCY8P1OwDjm5e6RPtbrb02/RvIHJmDH4puj68Dp+Hm2G9sCwKpq2aDwD
-	 mXCz7owzwa40wS4Hj+/MQ5AqCHjZ3r/mby5q2fswxVmk38RLn5Yy3TsR7uOpmmVXUSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624952;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798625205;
+	b=Zqsue8DIiUe3B/DCS1PhIXu/C0+CtGn6OpJqnCc+m51rkE7Tad+DWrFmjNlPC8tVarhi
+	 wcFCJyxrloqf9Zmt4a4sBwdf4Fwm6k8H0J8IaF+3JaMdDVa8NGrNoS78FzjlMtKF7IFjb
+	 1leRAuOta0SZJc4N9TE1yOq6PNX4nArRn3oUtwgLTXRrkf5+yiT7iGwZ23p24GWbSCzvw
+	 nk6LHGuSRAPHIb+RjnG7/fjPSHzsa4VW9LOKxjjbJWpVu2Ax11lHPl349BMN9SC0X493X
+	 +kqSUgxTw60HovoiKk9K5yIFqcpbf2KEYUrkbx44873q158Rt8fjBxC9yWL1oMC/HEg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798625205;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YiwY39cXkQ8TCxy2UO+LN3GIml4UVqX8JZlBeYNKUcI=;
-	b=QSrrCH79SwDXCiDgRe1dEBKMRVetgxlJTt1vpQeP89+QSlmJl2FnkcuVjBnUJ2eVWZU1
-	 sNb2I5ZTat9LPJCZ7Sg2B0zHtceoAShsDxGSfq5G0gkeQQiFP7TE0oXA27BCMpa09OnWv
-	 6NYgX+RmEhj7j/8s7MuPKGDE1ZyyeuUZlyf0ONQMoSR/SQ8TLbXWRU2GuLN7dx2B5e9K+
-	 87P0+em4fzPhWN3RIeB+V1uTC4FIOer+sLNO34U1tb5cbT4boQvH/g6+5U3hO4eF0QcXA
-	 2X/qPVxHp3vcIqTgQWT/jSwy2XWzdx7T0GLF9/Ujw8uYmlaiiJ04KDxb4nE6+7RWvbQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=CIkEFIea;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=q5chQjAXm2iU41WaLMFb/jCSsBLcmynhLjNoHCXlQC8=;
+	b=bs1tFNz5TSZC5DzgkXBnO7fLLwr5PbYhbqk2uxpPhuzXxWi6mMp7yPmgYHdVTMdce7b/
+	 CZYsIvHbCLotgwm3P3n5U3Odco4kvBxrPkD2ffI3Tdlp94lXPGMKx7JrEQuyP/89yWn9x
+	 wMLhTjinGFuC/RsJwbmjTfnXip4q0lulN3CUBNSmYJBxJfuYBg7a81hO0cB5qgUfoeHCe
+	 dkOGfUjdD6gzE+emoHToJkW1X3b0/MxNGVSCz+pvaAxRQ8VhaYI4/3XU+L7Z++1E7O+04
+	 1odcDo4dJv+QbzK7sc2oq68++4wYm20wUjt1RyrFI0jRHsr13kUs67SB6Wik/cpRL+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LmTqMR5f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B85606A335
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 10:02:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B85606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650BD606A683
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 10:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650BD606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=CIkEFIea
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so62960125e9.3
-        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 02:02:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LmTqMR5f
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a5348aaba5so10637555e9.0
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 02:06:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798625204; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fEkLe2TYRLdu1ZZzQq08R2aLpvma4EO1Q9P6Ui7DQQfkzYSDxdrOQu3HSrAU0Lu9hL
+         mDENGeRKQdiVXZDTpMwAXsyM4Gxn7fbjkOKN9ZHs57+ipRsLHM5qk6Oy7nyh+F618ycX
+         /xgsxZY/xFJylrzNwWby26sFji/a1Ss2J8ROalu4Te8kZi1n5ss+7iUh297rcAmgITli
+         FFag3tGGxtXDOL17Re6y97+BBKJLczVAH+rn0CS9tbeY+VWvBRYD8+c1xSqHLxwUAMX5
+         7VU1U/GvTZkueKhua8O+YP/BELNvVCtw8EtR/FirwUfdmBP8Q6Y9O/+97fdXRL0bdbx1
+         pMiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=q5chQjAXm2iU41WaLMFb/jCSsBLcmynhLjNoHCXlQC8=;
+        fh=TNJpzMgiac29EDneplsRXLrTHfiLxa1SNJO4w3iwD3w=;
+        b=B0TOcAu9p1CtUm2CaLR3syBemiOyKZO1xy2hBdzF41qsC4c2D465iTszv7my2j4j38
+         3DhX5OdIa7c+s8RahacAe7FRYXQCWmDjFhh/4afFS3onPEYBsG+wWRif2V3pdrD6vECn
+         TBVjykWn2GvrqV0r3LxXedyxbCrBztzWLZ4ZaydlvwzK2npJRVh15pi/H/YEOycKCxZO
+         yhzyVcnMrwfyMGysd3tWjFGZjJ6SBfwJ7H60p69Wygjz4sZDBqHBm4gZrblDU+QFufPO
+         32k8zAWc5EkaUixqaQjAhJc97OB7jsJ8IEiuekDFcuuX3fSaihVq0mNx8v41Ueb2khdF
+         Qogg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798624950; x=1799229750; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798625204; x=1799230004; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YiwY39cXkQ8TCxy2UO+LN3GIml4UVqX8JZlBeYNKUcI=;
-        b=CIkEFIean6JGXs7TzzGgt9/2fFi+B4smCTtR130lHYGnzP0wBOG+lIuNxr5h3DPuDg
-         qtOxajtJcOdTKJHYGsW7o0xDF5PYvx76XYsVQUNuktykq66RAj2198lkPM5jXDpo0Avd
-         NJzLJOeoJFAmmuQVt/h4Rj9IwfK0p3XX+uC8dNycKMnkYWA7mVWDt+ct+c350IlP81nj
-         8BE0gUkKP5N8YLf+LWmiJjHGOgV6Q3K6NcXRGsA//75j0t8l6qLUiiEiLC4f88RmPrz5
-         6dSuDVDb3h0wz6TSVRgV6q+05bzwAAv+mlDA8paLtey/ckGgqB5lCqm4zQ6gz5Soh0R4
-         aB2g==
+        bh=q5chQjAXm2iU41WaLMFb/jCSsBLcmynhLjNoHCXlQC8=;
+        b=LmTqMR5fI6OqrDhrqqKeUUmA+Ui66Gf0eu9hyzAShplfY+lEFJWnzMg7155MOga1L9
+         hd+2fictpwIyKsghGV2xzkKbVzZHtuL/Rx46ZyUudodc1JAI4H3ayKthlzaQF6HgLuoc
+         Fqm8v/bSeA+dO16fLvZcR7mRQEhd1cjvbkn0WK7HyD4gvhopGM1xQaKMxHWhhVXmeFCw
+         rHx+lS8G4HRmDaT8GZgWhnhVUvZbv74YzaFYbEbq5L3jYI3Nlx4+wzXxyiLwF7eCo6uI
+         +jdihDxkvMuXRvXdzqnMJfzz10KTaZGETh8O0WKHioUjccQ2TS3o8Fw14uDBHhAePgIw
+         O9Qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624950; x=1799229750;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YiwY39cXkQ8TCxy2UO+LN3GIml4UVqX8JZlBeYNKUcI=;
-        b=czytXPvRwUZqgIdducEofM4u9Kx+b5SegXULPyu7HNPJ5+/vmlpJhNM30heeDenonQ
-         Buy8bYZwK+uRChBjCYdBa4iLfXkQZRQoMXpJnBNce+ed+GeTdEfX0K5nElQBPQTWVXLo
-         51jbtY7+UbbPSvSoDuDXU8cQssRQV8Tbu68Dgm6j9kHtcRyVcmLiM1wRDFqRb9xVKUFy
-         BJ9iKfTT9j0HpCrslUEVdbvSBTB8LgBGk1dj9f9AViE3oli+/4yrFioF/Rn7YXIxLuDA
-         KDaG0FC78OOS3tv0HYHbiMY1is7sJEwZXjnrmTYOH24gYs4SuJCorNGYIOfIPJbdqCXq
-         6SWw==
-X-Forwarded-Encrypted: i=1; AL+hErE7ZRGggTVwSKdC2Vd/IeAQE7ADbgP6mGAgwzVm+1zmD+FuxA3eIfrQxuWI+gtLjECq6JPOHl41m9I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4YT+es/mRH3ndL7NgQ6raISiq4GHKywPF2yfh7vr6IHOJjFh+
-	p3cJ/NUor8VxMUpnn91+ivmequ6+MpCb6V5d+H2N2IiedyVJu0al8zDIFP+5HDO19XA=
-X-Gm-Gg: AZFdTZeb4SayP6Hss7E42z72PQTDZd1qgTxJO4PUJ7JfJVwuOOoEuIWtW1P6p21P2jW
-	JTI1WSwed11Yql+A9N2iQBtqlatEu2bWLUmA/VjUWuEqE1/S8VmZJ0gmmS13EKNOdKVYguDAToh
-	j8EZ4KM59Fxdb6BPetpAl6CTtbAX4fHC5cxuSVjfypplQisjfqWvRgaizesTSooAmfv20/aS1UU
-	T9K/a/SGG74tvqss2SFnDXoz9XeLe3iWFq4PRh850ZX3qD+OgH4Kyo7GPQ6T1vM+0Mu+pyWDQ1P
-	pXNGM+wrVPSmLgA0fZG6Dp7F4N3FNDDiKKR8GdRJSF3Hfk2M2fDGic3ti5eCuYXTkA71mXNiQl6
-	aMO32FVUkz4xpmxfU1xJs9qInJYeHIOY3st2AAome9c8toQVNFf69ktRTVgc3aEJo7gRY6fq99u
-	YQeZQqk6LgNyFGfFMwv9JIGmwA9LPcct4dBCl+lSqypCrsJygSunvg6RibfKlakwFCfNfKzpPag
-	mLrI6VjQwdTCVcIY1ifhKxmx91vJzsiq6TdeFcHCv9LxP0qJzc0snOR7PStMaGu6YlBMk01ecKG
-	0aWfY0LLdHIkiats2O6ETCuAeyJYO5J8i9+6QfGna5BM9BodqihZC3gGt7lr9C5EEAx17HlpNaR
-	MIvrRa48L2PZaSAA=
-X-Received: by 2002:a05:600c:4688:b0:4bd:b775:74f7 with SMTP id 5b1f17b1804b1-4bdcf8b94ecmr420373635e9.5.1798624950412;
-        Wed, 30 Dec 2026 02:02:30 -0800 (PST)
-Received: from ?IPV6:2001:a61:13d0:5801:c7a:d8f8:a0f5:f179? ([2001:a61:13d0:5801:c7a:d8f8:a0f5:f179])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcec99e9asm534857915e9.10.2026.12.30.02.02.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 02:02:30 -0800 (PST)
-Message-ID: <97d0ffe6-a9b1-4e1d-9428-2ab5d4aebc4c@suse.com>
-Date: Wed, 30 Dec 2026 11:02:27 +0100
+        d=1e100.net; s=20260707; t=1798625204; x=1799230004;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=q5chQjAXm2iU41WaLMFb/jCSsBLcmynhLjNoHCXlQC8=;
+        b=UdMPZ+P+COMKNy1nulmd7bh8pPj8teCFO7Qc4A125bnMeloEaUSJS866sKRWJpQrud
+         Go3iOQnEMNEF3Hs9pVztyKijCc+Mnl5FjFQ+x6yzQFAPVpvEA6pwqDzD5kM936PiiQT+
+         P0WAiRdTKctSc84cT8M0Bwu7cBoJUb3Ks6oBLhVg9iGK7c9qN9UGIQkrDiFLn1jKGqqO
+         ArvixDuqG6NO1HwNHhgAcQganh2o8Y6+9Hl7iEXvS75S/w8hIXAr3LG7qKORtxI5YI7I
+         J2d4ySgLyE7VUA1XYk5A60kXMJyCKXN7S+Fnge1ZV56e6sQoSUWl/NbyhTTkptdpenVl
+         XETg==
+X-Forwarded-Encrypted: i=1; AL+hErGSlMt4Jo5mc1SmuuSEE7iGHTPh5tgOA41wWQgJRL353FNrSOkZM3Us3XcNs6qBDicdBpap6uwYys0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGM0FwDghXVZPBCXepjvLx9ZS0d++B2gpjfKHY/mNPb6LAm+ZPq
+	Plkrk0oN2ebDzqAEqDQ/5mdcQ88GUhBBVfPF7rBHXiHscBJXamv4QnYoSPocZptslUrd+CnqMqd
+	mnE/8YhBtAusa9ppXeQBy3QY7HNlK6EM=
+X-Gm-Gg: AZFdTZeo8BxKi0WXXcGj5stKlbOE8QtC9E3bscVtvEiF0OUOyBh2DW72h7E/7DxLiRd
+	f2jU/k0cEpdCGFXRnSnaep5sFoC+etA4i11x/4kXKQI3OgsVZBN71SVMReyeFywap4W/WEEP5wH
+	sl9K/yRePJfrGaQkOz0STTyQWCyNFIl12hMA3x9XPPGrwhVq33KvJtW4zUVtSl7y2DDUORj24oH
+	A/h4gei3j4Jog1GOeTYn5//TdmjpwDTumutgFVbi2UjLavDOP3D5ZyNGgO4EKEBQrr4jEjDDhYH
+	u4dHWBZyfkDZ8cYRXALN+D/OBzC08DbD/QNARws2yZ9CsiBOH1XIqUzIz0pcsryo3CjrMYtF4Hx
+	NyHcIqjK9P3WWaMXAOK80aTa4ijJgqGpd0OMKXraCF8Wqel1/KFAFEjx5sq4=
+X-Received: by 2002:adf:e187:0:b0:4f1:497b:82f4 with SMTP id
+ ffacd0b85a97d-4f1497b8513mr36186656f8f.4.1798625203603; Wed, 30 Dec 2026
+ 02:06:43 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,46 +103,72 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 2/3] net: usb: usbnet: preserve EVENT_UNPLUG across
- usbnet_stop()
-To: Yaohan Li <shunsheng1218@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Simon Schippers <simon.schippers@tu-dortmund.de>, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261222084816.1993819-1-shunsheng1218@gmail.com>
- <20261222084816.1993819-3-shunsheng1218@gmail.com>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <20261222084816.1993819-3-shunsheng1218@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261230083558.85512-1-ziyuzhang201@gmail.com> <2026123044-nag-tactics-7240@gregkh>
+In-Reply-To: <2026123044-nag-tactics-7240@gregkh>
+From: ziyu zhang <ziyuzhang201@gmail.com>
+Date: Wed, 30 Dec 2026 18:06:32 +0800
+X-Gm-Features: Aa3M54qR1IWtSjN0wq0oiDfhciUFmlbs2zQa6qT-3KObqcdPtrO514AErR8h3sY
+Message-ID: <CACPoYJxR=3BbU_9FQe5quXrK99N_37Xu+tTRzvjyx6wnbh4_Aw@mail.gmail.com>
+Subject: Re: [PATCH] USB: legousbtower: Fix disconnect deadlock with blocking reads
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Juergen Stuber <starblue@users.sourceforge.net>, legousb-devel@lists.sourceforge.net, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	baijiaju1990@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
+On Wed, 30 Dec 2026 at 17:04, Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> On Wed, Dec 30, 2026 at 04:35:58PM +0800, Ziyu Zhang wrote:
+> > tower_read() holds dev->lock while looping until read_packet_length > 0.
+> > On disconnect, poisoning the interrupt-in URB wakes the reader without
+> > producing data, tower_check_for_read_packet() clears interrupt_in_done,
+> > and tower_read() re-enters the wait while tower_disconnect() blocks on
+> > dev->lock before setting dev->disconnected:
+> >
+> >   tower_read()                     tower_disconnect()
+> >   ------------                     ------------------
+> >   mutex_lock(&dev->lock)
+> >   while (!read_packet_length)
+> >     wait_event_interruptible_timeout(
+> >       read_wait, interrupt_in_done)
+> >                                    usb_poison_urb(interrupt_in_urb)
+> >                                    mutex_lock(&dev->lock) /* blocks */
+> >   interrupt_in_done = 0
+> >   /* loops forever if read_timeout == 0 */
+> >
+> > Convert dev->disconnected to bool, set it with WRITE_ONCE() and wake
+> > read/write waiters before taking dev->lock in tower_disconnect(), and
+> > check READ_ONCE(dev->disconnected) across read, write, release, and
+> > poll. Register wait queues via poll_wait() before checking disconnected
+> > in tower_poll() to avoid missed wakeups, keeping the lock/unlock barrier
+> > in tower_disconnect() to wait for ongoing file operations.
+>
+> Are you sure you need to change the type to bool?  And why not just use
+> a real lock and not the WRITE/READ_ONCE stuff?
 
+Hi Greg,
 
-On 22.12.26 09:48, Yaohan Li wrote:
+I changed it to bool only because READ_ONCE() and WRITE_ONCE() don't
+work on bitfields.
 
-> In addition, usbnet_open() does not reject opens once EVENT_UNPLUG is set,
-> usbnet_start_xmit() does not check usbnet_going_away() under dev->txq.lock
-> before submitting or anchoring a TX URB, intr_complete() does not check
-> usbnet_going_away() before invoking ->status() or resubmitting
-> dev->interrupt, and error-throttling in rx_complete()/tx_complete() (as
-> well as the rx_submit() error-retry branch) can arm dev->delay or queue
-> bh_work while the interface is closing or unplugging.
-Hi,
+Since disconnected is only set once, I thought I could avoid adding
+another lock. We can't use dev->lock as is because tower_read() holds
+it while waiting for data (and tower_poll() does not take dev->lock).
 
-thank you for checking this.
-usbnet is written under the assumption that unregister_netdev()
-would make further calls to open() impossible.
+I'll rework this to use locking and keep the original bitfield in v2.
 
-I am sorry, but is this assumption wrong, or are we talking
-only about drivers like acq111?
-I am afraid that is a basic distinction we have to be clear
-about and also mention in the commit log.
+>
+> And how was this found and tested?
 
-	Regards
-		Oliver
+I found this with a static analysis tool we are developing and checked
+the relevant code paths manually. It was compile-tested only as I don't
+have the hardware to test it on.
 
+Thanks,
+Ziyu
+
+>
+> thanks,
+>
+> greg k-h
