@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636883;
-	b=nz8/x13dqksYO9bnYJRl+TAFYaBxzwqvPNvZNctQdcbSD9I9431huVKU6vo1z0NszZ/o
-	 WUyutxuSExXnwLD+9U2FtXgiDSXYl0oduSInLvkKKiv0kCmG/TykWxItcWGJGl58IaqY0
-	 k/MyinfqsRPKx19iq63s5z07i6HlzfHzFlCe8DDw5/GZ0NW10hCo1evhKWrSpC5vUe9mf
-	 AjGfbjnuwSnOUlk1uwue3UaQBfKaxgKrc7UlrKIPxv5QPc/yd2QeejXmIgHk1+AsTEhwM
-	 wECka5ZDjNx1C31mXiW8CMjIQE3EIYthXgEcpUbYi10c/ZtSiYvwAIEzKHGSHcyYbgA==
+	t=1798638268;
+	b=5fzPItBsxbjAdK8XsZXtEfE1FG/dVoydIoVoIKUHl0O5xoJUwGhpbzfz2bm9BJ1ZUDJs
+	 FdB5GP5jdh2Oxf1dPA3V6x466dsZvdlc7H51rDr0mkcVYoRpoetbGV8Y3sofIU3gtHw0d
+	 XI4NpZFMhel6rWv97QgFmtb3iF6ec61JAuTiCcbgjcT4JmJUeLT9RyXMkKYWqYxRJUulO
+	 vQ/B7wpZHdrVA7szk8OEsteHXzRV5ubsnpXAKbQibEEPolO8aJp6HNKBQ/xeL7tnbs3sX
+	 CTotjEUQhmkaDVX2tCar5k+wRnHPBpoh7QcCk0/NJOC6adcaJng+nOxMP7i8j2ngPCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636883;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0OghexN8oYvkSfVrO+5ajKwkV5xPB9lYhdzzWHTKQwU=;
-	b=KA0UUQvAfmY9Wk4CoOilplf7YPsoMOtmMtM+Ca707zErnSekD1nQ8oj9S5pLxvSHfK7E
-	 vOByGDtJ4oRz6Tpyx4vRD3zu6ttbrJhEA42xvBlFu56w0bCtf/R1QLFy80mBhT8baBJKx
-	 n2MgiS/pLAz2mFGYLKF7kp+N8dY53YvuOtargEGpL1gKp/Wi7elNoSCgYpsFd++lYDYM3
-	 0eegcOXcqt0cWZkVNp6wQTaklZzjBNINmmryUr7wuyxE0piRfZbVd9WJ97W2MnfcB+7m4
-	 ik3mg4Y1Nen12tx6i7ym4VAn08FXKaoN9Z0it9tNCeWsa9dvut0CI8SrAmxQOP/BhHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638268;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dAZjs+sQcLE00ZXTzysyH9K8dO1AIc1j3y5Vc6ZLZcU=;
+	b=Uv244TcF4UHFQyHzOrjOXssKxv5b/KjgtHBbq1YqWfbFAMovq9CLDnf54o2SC/Uezhnv
+	 yO/Q8M2+q8ITElsPl6YIz8FbIl5jFgPPJSsiYgEr4+aUosmZNGfI6e5ZR70tQ8RJnRszO
+	 Ti4ONAw6/NXg2z2wkt/o1nqacAiQyP4KvbjVCLQgwpY55bttKmhCeg+Kvw3+nmcV5+jkL
+	 2FPng2K6bfyJPPhBSBguYBIWqgV1/g60Iv2V9Q7xVCFpFJTVwD7iMs/TP2zrli1aCegn3
+	 /l5GyIagydKWbX4K4taOewfuTLREST+de0revYvDjd5KgJlsCSuYYoxScgXvhhu8X/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QC0k95PP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmzOsz3u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79F6606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 13:21:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BE2606A31F;
+	Wed, 30 Dec 2026 13:44:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QC0k95PP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8CA1F000D9;
-	Wed, 30 Dec 2026 13:21:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmzOsz3u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA9D91F000D9;
+	Wed, 30 Dec 2026 13:44:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798636883;
-	bh=0OghexN8oYvkSfVrO+5ajKwkV5xPB9lYhdzzWHTKQwU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QC0k95PPAhIfpoZ1w1iJM+pP+hzW631x9rf+lgnSKr+/2aLjwc+2n9+BvEHDmIDIg
-	 ip20anLi5glUO1IMT2G5+921ovDd+AFWc4s2WZsbhDdLaclU+/kP/IvgnS9VQr2ukv
-	 wCRYG+TuNM8G2EQqevd4fP1r901QGktj8zbsJRPAknkOblukswIATevMg8C9zrVbg/
-	 Yl7CV46cW6kN1al69uRsKhJmwqoE5ImDvHfNebMEN+HHVn+wlVrdNvps5CYL5Plhbk
-	 OmGPalSP7qTSDhwTi9u5fQ2SeMg+/cJo/woPeEpeCgr+zjolZpEZQvu3cQu6sr3eYM
-	 Iw5NarSje+ozg==
-Message-ID: <sashiko-outbox-292852@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: gadget: u_audio: fix use-after-free and leaks
- in stream start path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joshua Crofts" <crofts@kernel.org>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261230-usb-gadget-audio-fix-v2-1-3be97d5fadd8@kernel.org>
-References: <20261230-usb-gadget-audio-fix-v2-1-3be97d5fadd8@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798638267;
+	bh=dAZjs+sQcLE00ZXTzysyH9K8dO1AIc1j3y5Vc6ZLZcU=;
+	h=From:To:Cc:Subject:Date;
+	b=XmzOsz3uPaRFcsca62ELNmlXv9P3rFmJuyAq1wS00IT7+3FB70oNXvxGmHnsGoZDO
+	 Ts04809V+wxvyVeBfsUI9OdLU42mwanbM9Sa+pAaPZ2mM5Y4sho86Q0j+G0rfDEJ7Z
+	 h4Sqc6xauTUMm/cTuNoyITJC1Ld0L0WaiCiaa3zhnWMbP/gDP2ADAJmDwKDbj1aBjH
+	 te3uNf9d6pJXMEujljp04r2CUJV6HQH3HwG9Y63AjfE63VxNOA5LrGToOEuP6ccMgl
+	 Ssu9yov8dX1doIraAghEp3w9Rh79wx9tHy7fLSMynuUrZVcJ/rFJpEFJzgmeh7rOQc
+	 9Kc2f/RJR9ZIg==
+From: Sasha Levin <sashal@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: linux-usb@vger.kernel.org,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] usb: gadget: udc: add a values argument to the request trace events
+Date: Wed, 30 Dec 2026 08:44:24 -0500
+Message-ID: <20261230134425.2400344-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,83 +60,165 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 13:21:23 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] usb: gadget: u_audio: stop-then-restart races with in-flight
-  completions
---
+The events of the class udc_log_req log the address of a request and
+nine of its fields, and take both from the same pointer. That does not
+work for a caller whose request may already be freed.
 
-commit dca911d493055fe7f224923eb587b049bdabb207
-Author: Joshua Crofts <crofts@kernel.org>
+Add an argument for the pointer that the fields are read from. All
+callers pass the request itself, so the events log the same as before.
 
-usb: gadget: u_audio: fix use-after-free and leaks in stream start path
+Cc: stable@vger.kernel.org # 6.12.x: 98c8c3afca40: usb: udc: Make tracing aware that usb_ep_alloc_request() can return NULL
+Cc: stable@vger.kernel.org # 6.12.x: d987db7e1792: usb: gadget: udc: avoid tracing failed request allocation
+Cc: stable@vger.kernel.org # 6.12.x
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/usb/gadget/udc/core.c  | 10 +++----
+ drivers/usb/gadget/udc/trace.h | 52 ++++++++++++++++++++--------------
+ 2 files changed, 36 insertions(+), 26 deletions(-)
 
-This commit stops an already-enabled audio stream before restarting it in
-u_audio_start_capture() and u_audio_start_playback(), sets prm->ep_enabled
-only after usb_ep_enable() succeeds, and unwinds endpoints and requests on
-allocation failures.
+diff --git a/drivers/usb/gadget/udc/core.c b/drivers/usb/gadget/udc/core.c
+index e6bf83604e7f1..e6e8583077b29 100644
+--- a/drivers/usb/gadget/udc/core.c
++++ b/drivers/usb/gadget/udc/core.c
+@@ -201,7 +201,7 @@ struct usb_request *usb_ep_alloc_request(struct usb_ep *ep,
+ 		return NULL;
+ 
+ 	req->ep = ep;
+-	trace_usb_ep_alloc_request(ep, req, 0);
++	trace_usb_ep_alloc_request(ep, req, 0, req);
+ 
+ 	return req;
+ }
+@@ -219,7 +219,7 @@ EXPORT_SYMBOL_GPL(usb_ep_alloc_request);
+ void usb_ep_free_request(struct usb_ep *ep,
+ 				       struct usb_request *req)
+ {
+-	trace_usb_ep_free_request(ep, req, 0);
++	trace_usb_ep_free_request(ep, req, 0, req);
+ 	ep->ops->free_request(ep, req);
+ }
+ EXPORT_SYMBOL_GPL(usb_ep_free_request);
+@@ -307,7 +307,7 @@ int usb_ep_queue(struct usb_ep *ep,
+ 	ret = ep->ops->queue(ep, req, gfp_flags);
+ 
+ out:
+-	trace_usb_ep_queue(ep, req, ret);
++	trace_usb_ep_queue(ep, req, ret, req);
+ 
+ 	return ret;
+ }
+@@ -335,7 +335,7 @@ int usb_ep_dequeue(struct usb_ep *ep, struct usb_request *req)
+ 	int ret;
+ 
+ 	ret = ep->ops->dequeue(ep, req);
+-	trace_usb_ep_dequeue(ep, req, ret);
++	trace_usb_ep_dequeue(ep, req, ret, req);
+ 
+ 	return ret;
+ }
+@@ -1006,7 +1006,7 @@ void usb_gadget_giveback_request(struct usb_ep *ep,
+ 	if (likely(req->status == 0))
+ 		usb_led_activity(USB_LED_EVENT_GADGET);
+ 
+-	trace_usb_gadget_giveback_request(ep, req, 0);
++	trace_usb_gadget_giveback_request(ep, req, 0, req);
+ 
+ 	req->complete(ep, req);
+ }
+diff --git a/drivers/usb/gadget/udc/trace.h b/drivers/usb/gadget/udc/trace.h
+index 05533eb1bae0c..030bf614fe3f4 100644
+--- a/drivers/usb/gadget/udc/trace.h
++++ b/drivers/usb/gadget/udc/trace.h
+@@ -220,9 +220,14 @@ DEFINE_EVENT(udc_log_ep, usb_ep_fifo_flush,
+ 	TP_ARGS(ep, ret)
+ );
+ 
++/*
++ * @req is only logged as an address. The fields come from @vals: the request
++ * itself, or a copy if the request may be gone already.
++ */
+ DECLARE_EVENT_CLASS(udc_log_req,
+-	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
+-	TP_ARGS(ep, req, ret),
++	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
++		 const struct usb_request *vals),
++	TP_ARGS(ep, req, ret, vals),
+ 	TP_STRUCT__entry(
+ 		__string(name, ep->name)
+ 		__field(unsigned, length)
+@@ -239,15 +244,15 @@ DECLARE_EVENT_CLASS(udc_log_req,
+ 	),
+ 	TP_fast_assign(
+ 		__assign_str(name);
+-		__entry->length = req ? req->length : 0;
+-		__entry->actual = req ? req->actual : 0;
+-		__entry->num_sgs = req ? req->num_sgs : 0;
+-		__entry->num_mapped_sgs = req ? req->num_mapped_sgs : 0;
+-		__entry->stream_id = req ? req->stream_id : 0;
+-		__entry->no_interrupt = req ? req->no_interrupt : 0;
+-		__entry->zero = req ? req->zero : 0;
+-		__entry->short_not_ok = req ? req->short_not_ok : 0;
+-		__entry->status = req ? req->status : 0;
++		__entry->length = vals ? vals->length : 0;
++		__entry->actual = vals ? vals->actual : 0;
++		__entry->num_sgs = vals ? vals->num_sgs : 0;
++		__entry->num_mapped_sgs = vals ? vals->num_mapped_sgs : 0;
++		__entry->stream_id = vals ? vals->stream_id : 0;
++		__entry->no_interrupt = vals ? vals->no_interrupt : 0;
++		__entry->zero = vals ? vals->zero : 0;
++		__entry->short_not_ok = vals ? vals->short_not_ok : 0;
++		__entry->status = vals ? vals->status : 0;
+ 		__entry->ret = ret;
+ 		__entry->req = req;
+ 	),
+@@ -262,28 +267,33 @@ DECLARE_EVENT_CLASS(udc_log_req,
+ );
+ 
+ DEFINE_EVENT(udc_log_req, usb_ep_alloc_request,
+-	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
+-	TP_ARGS(ep, req, ret)
++	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
++		 const struct usb_request *vals),
++	TP_ARGS(ep, req, ret, vals)
+ );
+ 
+ DEFINE_EVENT(udc_log_req, usb_ep_free_request,
+-	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
+-	TP_ARGS(ep, req, ret)
++	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
++		 const struct usb_request *vals),
++	TP_ARGS(ep, req, ret, vals)
+ );
+ 
+ DEFINE_EVENT(udc_log_req, usb_ep_queue,
+-	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
+-	TP_ARGS(ep, req, ret)
++	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
++		 const struct usb_request *vals),
++	TP_ARGS(ep, req, ret, vals)
+ );
+ 
+ DEFINE_EVENT(udc_log_req, usb_ep_dequeue,
+-	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
+-	TP_ARGS(ep, req, ret)
++	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
++		 const struct usb_request *vals),
++	TP_ARGS(ep, req, ret, vals)
+ );
+ 
+ DEFINE_EVENT(udc_log_req, usb_gadget_giveback_request,
+-	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
+-	TP_ARGS(ep, req, ret)
++	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
++		 const struct usb_request *vals),
++	TP_ARGS(ep, req, ret, vals)
+ );
+ 
+ #endif /* __UDC_TRACE_H */
 
-> diff --git a/drivers/usb/gadget/function/u_audio.c b/drivers/usb/gadget/f=
-unction/u_audio.c
-> index 9459e8e11384e..f87cfb958a574 100644
-> --- a/drivers/usb/gadget/function/u_audio.c
-> +++ b/drivers/usb/gadget/function/u_audio.c
-> @@ -599,6 +599,9 @@ int u_audio_start_capture(struct g_audio *audio_dev)
->  	int req_len, i, ret;
-> =20
->  	prm =3D &uac->c_prm;
-> +	if (prm->ep_enabled)
-> +		u_audio_stop_capture(audio_dev);
-> +
->  	dev_dbg(dev, "start capture with rate %d\n", prm->srate);
->  	ep =3D audio_dev->out_ep;
->  	ret =3D config_ep_by_speed(gadget, &audio_dev->func, ep);
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.53.0
 
-[Severity: High]
-Can stopping and immediately restarting the stream here race with an
-in-flight completion callback and cause a use-after-free on req?
-
-usb_ep_disable() does not wait for completion callbacks already running on
-another CPU, and usb_ep_dequeue() can complete asynchronously.  On a
-duplicate SET_INTERFACE(alt=3D1), stopping and re-enabling the endpoint in =
-the
-same call lets a running completion re-queue a freed request:
-
-CPU0                                    CPU1
-                                        u_audio_iso_complete(ep, req_old)
-                                          if (!prm->ep_enabled) /* false */
-u_audio_start_capture()
-  u_audio_stop_capture()
-    free_ep()
-      usb_ep_dequeue(ep, req_old) /* !=3D 0 */
-      usb_ep_free_request(ep, req_old)
-      prm->ep_enabled =3D false
-      usb_ep_disable(ep)
-  usb_ep_enable(ep)
-  prm->ep_enabled =3D true
-  ...
-                                          usb_ep_queue(ep, req_old, ...)
-                                            <-- use-after-free
-
-Because ep is already re-enabled when CPU1 calls usb_ep_queue(), the UDC can
-accept the freed or reallocated req_old instead of rejecting it with
--ESHUTDOWN, corrupting the request list.  The same race applies to req_fback
-in u_audio_iso_fback_complete() and to u_audio_start_playback().
-
-An asynchronously dequeued -ECONNRESET completion that checks prm->ep_enabl=
-ed
-(or prm->fb_ep_enabled) after the restart flips it back to true also skips
-freeing req_old and re-queues it alongside the new requests, aliasing
-prm->rbuf.
-
-In u_audio_start_playback(), overwriting prm->pitch, uac->p_framesize,
-uac->p_interval, and uac->p_residue_mil right after u_audio_stop_playback()
-also races with a running u_audio_iso_complete(), which accesses those fiel=
-ds
-under snd_pcm_stream_lock().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-usb-gadget=
--audio-fix-v2-1-3be97d5fadd8@kernel.org?part=3D1
