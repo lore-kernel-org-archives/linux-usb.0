@@ -1,71 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.242.233.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591128;
-	b=dtFE6ZNDxlUhIBqyw1CuBboKNVKjuS+Iq1OMp/LAQYAVQPPy/jl8FRe13wLWn3NaOR9d
-	 hFK1ZP20/0Fw5WsfUle3TSihp4di8C9byI+UtYvYTGCCz7zP+MPHXIWHwH01iQFxQ64Ox
-	 WeIMVGGoBWjIs9VMD3Bw0wQKocnIorpxNHcgbWMX+zLkjT4lrD8Sp64C1Xhdjyoe83oMl
-	 QSsiEezAR3Y9ESNqotScWGNE7VjY5dbOEvIjpghO3LK1F7pqun/qZ7P8dKirJwgWDRXAf
-	 OX8yoKThzSeUzHG3EKZ8k38srhZCnZBi95od3NTGP06F3JOTb5NBAK7krnPjCXJaQKQ==
+	t=1798591332;
+	b=HFTzr0Ed0ytlT7KtqItNY9nqpZNSEllIfYS3tfFPrRsHLvJeO7QDA+Z7AVsZ8FQzP4wQ
+	 X8bJfsxBLqc2XCUqrRsWz64Xtr9Vvp9tysJ9xDGORmwsktMId8L+RFls7N+jQv+0r1r8W
+	 Hy+Oq4RBjYuyUJKS48AN63q3QAb+CzS6u4xyUYRFlzXPvmpEDoZgKqFrXSkz9KW6wnKwE
+	 U25GFRcspBAoTzeYW6/toCd4GWoqi7p8gapqH6jefHwx31rsGCz8meaB8VN9QaNaewfHF
+	 tzWx3v1snuVozt6TeQt/oG0Rh4pgtdlhkepmVUw7XF8ZvP9ikIWCpYM0BRUIBvDltSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591128;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=4k2ZPTbyesRwAlM/EFD40R0IqpxAnei9sn3Dq1Upqok=;
-	b=Ti2yJl5mvi6rym/6dfMesgePzhob9/ztCZxd5qkJy2gk0u1Rfja3TpR5Px1h+yPD75Y+
-	 gd5UUmLnkCEIlmlFq7xoQp+tMTKOUBZ/q+wyN/GFAIviSTMfdc5cpyLbgdcMzXR3+zamy
-	 3aLKpFMx1S9CHVfehwI/aNfuFC0AWw/N0SR5EVJHdhJ5dMvY6OxAPI6vw99TBiv594hZf
-	 dhpswNMkQFgA2JogI/gMrVA3ejTaWSBz1RWHYvg1NE+FzazI+SInbMMPdo71LUFNv2C04
-	 ElcCQtEKmTHli2WemPO7yHnyzLX/QeZNgZuNmwMMR2aZxgsn3v2PRXwOnPSaa+xZznw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591332;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CLIENT-IP:X-CLIENT-HOSTNAME:
+	 X-VADE-SPAMSTATE:X-VADE-SPAMCAUSE:X-DCC--Metrics:X-purgate-type:
+	 X-purgate-Ad:X-purgate:X-purgate:X-purgate-size:X-purgate-ID;
+	bh=9LVT6WGPKiAigMe/w6SngGl3c++5O3V7F+o4NIhrtUY=;
+	b=MrJmNS5zp3dis5i9VA+DrWMhrnAPuvUFSsevGf9gYIl7AyVxeRizwSvV2zFp8ZHacT9U
+	 VoxSAv/lrN/mT1u4lfIZ55z8KomRtou6wvWYu4Y8JDg5R+R8NNfPUBEUadQiBhtdEuY+W
+	 FGIyV3iUikgORVOH7cQgnZnjGMC8hWfPJbFZJqo8VSJO9fDU0SepRHa3WhLcBhVYkYjIJ
+	 9vf5ypKdQ9aIgGtdXoUdO4OntmA13/BG1o+inBxQF3w0Hn7sh2CAxoIK+AUTCzUoB9zfy
+	 HkFY00s5CATKQvznXvq2dLu6WG6iMLehOHAxjwviWSK15qLuFeZiUIj7AY7ZIyuQSyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthies.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Qtp/gM56";
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=vanilla.pl;
+	spf=pass smtp.mailfrom=vanilla.pl;
+	dkim=pass header.d=vanilla.pl header.i=@vanilla.pl header.a=rsa-sha256 header.s=dkim header.b=RVcoABuI;
+	arc=none smtp.remote-ip=46.242.233.76
+Received: from cloudserver3328023-3328054.online.pro (cloudserver3328023-3328054.online.pro [46.242.233.76])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195AE606A335
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 00:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195AE606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthies.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9230606A683;
+	Wed, 30 Dec 2026 00:42:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9230606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=vanilla.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vanilla.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qtp/gM56
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38acecf9349so3326498eec.0
-        for <linux-usb@vger.kernel.org>; Tue, 29 Dec 2026 16:38:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798591127; x=1799195927; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4k2ZPTbyesRwAlM/EFD40R0IqpxAnei9sn3Dq1Upqok=;
-        b=Qtp/gM56fi54ypLdY9kcFmiTV38HlWDhWVi3mzWgDGruyu4ld0UdqzC4JHzmpy2SmK
-         WW04+QzfS1dvn4XL9Hu/7JlvDajycftMLTCuYH6iUj973Qz4/IwLHAxBXxu1xrpit6UJ
-         oAIABF7OIkVCe4y/9PAKRNTexRYxobKrolU9pMMhwOPHEoOXiaIyiFRGQjvbbjaI1IJW
-         vcv7RuWt+BpL7xyVv/zm93Eap4R6rS2yKSd9hvKB4lLAdGRWUbZjaY70W6jZUso3D8yx
-         sEZ1LJwjRbeOk4X7tgFvIL2nBe4Il9hnWvsHQl07O96PXDqGPgo8kc8KbWl5U9lTDBgH
-         tLKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798591127; x=1799195927;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4k2ZPTbyesRwAlM/EFD40R0IqpxAnei9sn3Dq1Upqok=;
-        b=UsK5v8GbbWeAkGkoTdQwz/l0Dl688o6K9kx0riw0/NhJYURWumuYp78TXlxzuTplPQ
-         f+WEc1nPcKBDQzBphYIV/rIaYrRBDoIRumdi4NkaGpl9Zgw+X8xHsr+ert5AUixF+dot
-         uO0+g1U/hJODLHwE6veerWEIzOcRV0MHIBgDSIBZ8ldI5II8twKfC9EqnU4zPRTHgAjJ
-         jvfGMKPGuVSFXnlGRVr7taI0pGHZIlNyMeNE6CMLnpD5zio8TI4SpHUOiFYaOGn1TjVd
-         s5SYREt0HkdeJ/Jn0TJDE9MSofm9mVbapK5RsAHnCnxuaWDtcOTkK2rDvPhlVRA9pwzt
-         dxqw==
-X-Gm-Message-State: AB4q+uH0rOrC0CrlJmIsXzQCsKkjth1FI+t/fcimJJz+lbpVVt5mi9Ey
-	tvF7+ENFkj5y5XCqcbLv0363CXq6uZ6HFZ2aJk7iZQps0mKjb74BSg5VtB4VVZdizWDFJbphSgc
-	3BapJiA==
-X-Received: from dyjh33.prod.google.com ([2002:a05:7300:5621:b0:389:abb2:79e9])
- (user=jthies job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:1913:b0:378:314:4042
- with SMTP id 5a478bee46e88-38b27893b4fmr38747122eec.14.1798591126471; Tue, 29
- Dec 2026 16:38:46 -0800 (PST)
-Date: Wed, 30 Dec 2026 00:38:37 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=vanilla.pl header.i=@vanilla.pl header.a=rsa-sha256 header.s=dkim header.b=RVcoABuI
+Received: from op-sv042.home.net.pl (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by outbound.mx (Postfix) with ESMTPS id 78C10260B19;
+	Wed, 30 Dec 2026 01:42:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=vanilla.pl; s=dkim;
+	t=1798591323; bh=9LVT6WGPKiAigMe/w6SngGl3c++5O3V7F+o4NIhrtUY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RVcoABuILLj8OZnhpbxkj6DukLCXIRFhf2wf+sEjLSnlu06r7Euhtte0IMFfzX9C4
+	 UMU4buULU+eio0jTXG2Yf9/OMeeCuh8dOmzXPvwnshCVY0m1WUbB/yv4Z4cGWaP78r
+	 dXfjJxsP4q2j9kgbAmUmto/XeQY5FOjM2etE6aGVVdZNvPOzI3IdpLc4xUtW01vwKP
+	 6uZguua6MecSEzF0WJC2YoO5mZ5LgnwKvzIHGXYQoyn+f24p/fLO7YEu6RPSEG/ja8
+	 QUBzNTsb9ox8cctx94DMIg1+0uprVaQaOKcNqyZTDX1M2UdoJ18+hiull/tF20TsJe
+	 8BusrkLGWbomA==
+Received: from pandora.vanilla.pl (77-236-26-111.static.play.pl [77.236.26.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by cloudserver3328023-3328054.online.pro (Postfix) with ESMTPSA id 6D585260B16;
+	Wed, 30 Dec 2026 01:42:02 +0100 (CET)
+From: Marek Figielski <marek@vanilla.pl>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: =?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>,
+	netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: Re: [PATCH net] net: usb: qmi_wwan: add ASKEY WWHC050 with Qualcomm ID
+Date: Wed, 30 Dec 2026 01:41:54 +0100
+Message-ID: <20261230004154.3266430-1-marek@vanilla.pl>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229230518.2448952-2-kuba@kernel.org>
+References: <20261229230518.2448952-2-kuba@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -74,81 +79,32 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261230003837.2978776-1-jthies@google.com>
-Subject: [PATCH v3] usb: typec: ucsi: Check connectors after enabling notifications
-From: Jameson Thies <jthies@google.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Benson Leung <bleung@chromium.org>, Andrei Kuchynski <akuchynski@chromium.org>, 
-	Hsin-Te Yuan <yuanhsinte@chromium.org>, Pengyu Luo <mitltlatltl@gmail.com>, 
-	Zhendong Liu <yzddmr6@gmail.com>, Vladyslav Tymoshchuk <tvlad744@gmail.com>, 
-	Jameson Thies <jthies@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CLIENT-IP: 77.236.26.111
+X-CLIENT-HOSTNAME: 77-236-26-111.static.play.pl
+X-VADE-SPAMSTATE: clean
+X-VADE-SPAMCAUSE: dmFkZTESsf4GVUJklp8v1+e4qix+J6ttJb618QxHSlmc8EPimFnYMX6rKjnRwwq6a2kMVXfScyCRTfEGm8WgKUzTFdW++lH7qkAQ6XLO0Fcph2Ci550RnfLY8Zq/mb4yk/w77c22h6nlyLXUHWtKOsRPXHMqmnhAPRVySKSj8iP/dR0KEf+Uyfq9AfGbGfgTj53qcrlLT7S5cy6PwvCGmsa19ynrWwyeQcohB9xcUYEr9I4ZmZGUzACV6l0GGXSgMBCnVYn+OvSeN4WWZzSzcyGLSUexX/lJCYGU7ZPTEEWGw+/HNgvOhJ+p1CjoR5ypL4WyqPpGM8RTeKzSgBv7jZzIapyLktB0izSKGaH1JzzgYtP0a4EcOSZQn5vE0g60ZxCf0V6gloWYUHOcbjxtbqlNxmoiK9cakJ7SWRzYM20ivh8eQ0QYzQq/Sq1dQckoy8onOZ6xuIP7tFPsffcfdVkN8oDm0SwdFcGga38HXYj9BXrpI23cgEfn050Ucr/lkclGl2jjaLM6IIEOltiWFXdFX9gb8sMXWSRPvxUNGaM6r9xwXClyZNFQ7bv7mtNHl6gEqACQw3l3F3S2JIhhMlXGNDqzM1LR7vc0JxwU8eI9XoCxFCIYJyj7N538vYLGLf9HRCN7hkr8LwZp321yb/zTlB3tpjB0ggPOuly+rVLX7snxTg
+X-DCC--Metrics: op-sv042.home.net.pl 1024; Body=8 Fuz1=8 Fuz2=8
+X-purgate-type: clean
+X-purgate-Ad: Categorized by eleven eXpurgate (R) https://www.eleven.de
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-purgate-size: 592
+X-purgate-ID: 152494::1798591323-F12AF235-0A9C1CCB/0/0
 
-During ucsi_init(), the UCSI driver registers each connector and queries
-its initial status before sending SET_NOTIFICATION_ENABLE to enable
-connector change notifications. If a port's connection state changes
-after its connector is registered but before notifications are enabled,
-the event is lost and the port is left in a stale state.
+On Tue, 29 Dec 2026 15:05:19 -0800 Jakub Kicinski wrote:
+> Was the failure without DTR seen on an older kernel without the bcdUSB
+> check, or did it have a different cause?
 
-Check the connection status of each connector again once notifications
-are enabled, so a partner that was connected or removed in that window
-is picked up.
+Agreed, the quirk is a no-op here: the module reports bcdUSB 2.10, so
+qmi_wwan_bind() sets DTR anyway. The failure was seen on 6.12, which
+has the same check, so the DTR explanation in the commit message was
+wrong.
 
-Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
-Signed-off-by: Jameson Thies <jthies@google.com>
----
-This takes the same approach as commit 5106dbab44fb ("usb: typec: ucsi:
-Get connector status after enable notifications"), which was reverted
-in commit 0dc580d4a651 so that other changes to this file could be
-reverted. That commit moved the initial status read out of
-ucsi_register_port(). This patch leaves port registration as it is and
-only checks the connection again, so it is smaller but only picks up a
-missed connect or disconnect.
+> Would QMI_FIXED_INTF() be the better fit here, so both entries for this
+> module are handled the same way?
 
-Changes in v3:
- - Keep the order of ucsi_init() and check each connector again after
-   notifications are enabled, instead of enabling notifications before
-   the connectors are registered. This does not rely on the PPM keeping
-   the change pending in CCI and drops the smp barriers.
- - Update the subject to match.
- - Rebase on usb-next.
+Yes. I'll send a v2 with QMI_FIXED_INTF() and without that paragraph.
 
-Changes in v2:
- - Add Fixes: tag.
- - Gate early connector change events on ucsi->connector using
-   smp_store_release()/smp_load_acquire() instead of ucsi->ntfy.
- - Set ucsi->ntfy right after enabling notifications.
-
- drivers/usb/typec/ucsi/ucsi.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index ef9b1c9ce73f..9ae5366d298c 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2187,6 +2187,16 @@ static int ucsi_init(struct ucsi *ucsi)
- 
- 	ucsi->ntfy = ntfy;
- 
-+	/*
-+	 * A connector may have changed after it was registered but before
-+	 * notifications were enabled. Check each connector again.
-+	 */
-+	for (i = 0; i < ucsi->cap.num_connectors; i++) {
-+		mutex_lock(&connector[i].lock);
-+		ucsi_check_connection(&connector[i]);
-+		mutex_unlock(&connector[i].lock);
-+	}
-+
- 	mutex_lock(&ucsi->ppm_lock);
- 	ret = ucsi->ops->read_cci(ucsi, &cci);
- 	mutex_unlock(&ucsi->ppm_lock);
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Marek
