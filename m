@@ -1,92 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798642999;
-	b=3OqyJrSJ0PCfmcglOl/3E4ImX4zQc+u+IM6wLQn7OaKOWd+s03p/5dAM8RKbxKxio/jD
-	 6cWOIwGmxFJ8Unaqc7W5HY/u1B8mTxq5Y6zO0FC7kylYHwkl+r8Vi3OjxvsNwC5EUB/ij
-	 f4KvjdIp91miC/H3C6JmsFq0HQik4X52vFhpn5pE/UJaC0AKd4oCX4Ojpf85eZ5DldlHj
-	 bzwTRKZ2sA3pFSyqcatuDYultB6sj8wZck0BSbC65Q5dyql/Ttz/yBVGISCNnqBhSbqkw
-	 XBV2XSunDby4/iDv3M1WhZUi1NvA3otChikTuP1mvIqTR4L35x5Zb1igHYyoAasXm0w==
+	t=1798643366;
+	b=4LyG33dFQJTmm0exDrND+6QhQbz49J2wJMyo8sXlkeoOP4z3MUVry4FyiaG7lkF1bszZ
+	 P94P4Nb1OqsUmc4ZT4vuJcsRGuRnTZNLO0HHLq3K8d5SmBmpV7qv2vFWLavnUOFB4op/W
+	 +4FkNC59uNgZTazBkjD4Vvoo5u0LrzkPPhjmgNGlV/UcWXmNhaEtslCb7M9rGO3gpz41o
+	 ZeBh/iutdw5EAD2JBhjCsZpO61L6Mmv791vcCen5doRVFNX9Q7qi4hymKq8Yk6JbRI47W
+	 x2Z7EOifEo0QENUDQ52bkoUPssIEfyf6PjZmWmr+lsr8dxsQ6PqeUpfzZkon6xFHRZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798642999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643366;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qm5wliZZg6J3ziPqEaoK4wyXRCeYHGDCmi3aKs7cdPs=;
-	b=fB1tmZStu/cKH1G6UO6eSTdjoGQjvKp9lbF0+eBPj7SZjz+6Ul+pFtxRa/lD3pM/uWqm
-	 ygEDnzI+tBp5sqblsaSKdwwddrBOJqmKZu3RxG+yQhu0vhME7MJbJYFywkU/FcQfjlmzB
-	 7QPhFabRHMCmbxyHAYOehwJw3EqrumvDJaA+WQqqPfnSvpWoP3sHGMuD9y0Fn1sOS9Huf
-	 IqmbNmT5R8aAsxX0d7XQoc6rNPkH7GTLocCq6WMd4rbMgCsPJVhkzdb6idnF9qcqbclSz
-	 qANDB1AstGFf4rO276UaF3ewJbWvIzcYKwc5IW5aigi6yOsKpuQ0DuI8Zfc2HR1K/PA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3a3a8RARrE9ZLuZaaFLe/RAjfD97SuQMKffBDcqbSjY=;
+	b=USduDD8dr4OTW6FgD50BUpvRxSlw93C3IQbVzvPFrmMshQY9myIyA3KgqmJdcEydDJ3E
+	 +BCYw4ub4GBrW3qS903v35YZIvu+7vTJR2ueh6QtOZXfCq+qETxQU6O7tifNS3sXmWpsA
+	 sq9OeBUfCK2Ot00gebLtwKVzvbfRgOX1ys+WwcYpbO0xRVsgqoH08EbaCiFSFu/2k29YU
+	 smvr0YdqtvdoGxic3bRf7AVMr7m9vKQPdAOIOoRcq5CNYm4npzCcGsy7J3Z37QLD12Ig8
+	 G38S7cajQU6JjZJf/nyJZNC26fSeztEjuczPxK9W6tVeFPzAW+wvE32Bj21lg+4YoFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qVoPYVFs;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q8XW2Nsk;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E29606A686
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 15:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2E29606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06EE606A31F
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 15:09:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B06EE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qVoPYVFs
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38abd922fc3so11395883eec.0
-        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 07:03:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q8XW2Nsk
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so3573772b3a.2
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 07:09:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798642998; x=1799247798; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798643365; x=1799248165; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qm5wliZZg6J3ziPqEaoK4wyXRCeYHGDCmi3aKs7cdPs=;
-        b=qVoPYVFsnr4wDxNAVmjLcar8LTqAaH2VlC/NMjxJNfFifV3sj5BT5FPW9QGdOHmK/1
-         piONEa2YqpEkaLzvmBg3HA8nvKqBO4LZ+dv16cpBlsaLC78RzKfbLeVRTkQjPNKZebS2
-         S+Ct7oqe3zt/wS/FkXQnEqZuP6DUbmLlGV2oGy5daKx87hFVX2nkbnZeQZS9jdzvyWQF
-         YzU1amCWJ8s6IZCwO2wOHDpXuG4VdSU/GydMltUxhPhVrhM/F4TojY5UDmHYN2DQ/tvo
-         fZRj5dfLH0PVDiEZ8mOyNPzQnpwJ4mrZB3DYBUehjtAYcJhK39l6kRGMFgGVvvPQRUdV
-         yUxw==
+        bh=3a3a8RARrE9ZLuZaaFLe/RAjfD97SuQMKffBDcqbSjY=;
+        b=q8XW2Nsk0Apgyyis2Qx3/inYlREgB7ktFlQWd7GWUWk3xUAQd3DlaZQSnf6ggPCE5W
+         rVwp5ufgLru4MEh4J/NEA+CX15CzrmH47Mp29jr0lbUlFY5cCAkrXcUeRbwa5KYQ6JGS
+         jX4Anzu5SP/YDPI43l6A/JxQCdmfJiSzuHtm/ck/2VSh/qM4Jyh5lTl3kWXxDozWVLbW
+         pWQELtFXkiph+Rv8ZV7DB3pqIqRIYHfpl7tFqeMnHhTBhterDO7rmVgtNFVe6sRQFk1x
+         4sj+EWZU8NhPz1rlPx+uTCGf1MwtPRwuNUWLp9KPPZZrRRrK3O+P3jVG9+veL3WFcKR5
+         93EQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798642998; x=1799247798;
+        d=1e100.net; s=20260707; t=1798643365; x=1799248165;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qm5wliZZg6J3ziPqEaoK4wyXRCeYHGDCmi3aKs7cdPs=;
-        b=cFcyiWaRwVKm4VZXTcq9H+GbhN6QEYxj9ZgsDQzK1EsZ09q+1lZBD5XPHNwpJ1jYv6
-         asBEFuv9kD6rwrGI8KqhD/ksujlFa7L0EUVcmmkWcdDgWYr7LNxv0AvUXiX3DeeENdaP
-         0+w8bzrBWHQG63X7sRUM9AODDhxHinnsbx1BxT4pup/s8jzpP+XC+UJbWS6n2SecQzVd
-         afUBjBdf74/pd0Gu9cUuBY0ucc6v4MC6T6l1MhjYmCFtNw2Q90OMHInchTDfeMunceQw
-         S70GqUtAU4d+TyQm2BoFJTgG7SkcgzQ/SgfvStMpllz/ncdQO/ozhwS7giFUH/ZeK+vb
-         ZlgQ==
-X-Forwarded-Encrypted: i=1; AL+hErE4JVfUiyVr1uCj930yiyrFM+aCA0/LVY+cTEyxZ25blFbAwd/UlP8gdify/VZkSiNVDOccZqDQJNg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFszaEfqNLBxxT6h16k/KXaadfbMFibbBrqCmOoV0+++lSeA4lu
-	A3z3Mh+6QK7hqSE2wWoNyCMKi7FCD7lKjnYtyyfiOqIAVf6LrZ1BvdCe
-X-Gm-Gg: AZFdTZf6AFyuE3idhskB9RBtjRCvBjoBRxESF39nlOxrGi9JUo06r3kWqyWAaL//lzd
-	MoFTTFY0NqrhsT+Wb4ij4wako3Z2fd5BfyWPow6TJd8CM4Nnu7ngFf2rDVEMnZudCC5BWb8DKJL
-	mYJy7sVpRGRpkXUkcSaA6G/p0m8AHcR3yEx5dUEI0XgMtfiKjYS7M49kDO7Gzn0+MAVNACP6Wv1
-	4gq7DiCYOzg1d9qEtXaWRAQ42kdXAonyugkob0eWwy78xaCzqV/oHyhlBCPSBqHcCP7oAM3yQTA
-	+P5g8uKgtrMUUqzJBxNIavqXsirK+/FCyl2Y8OssAX/goKUW9/VIMSBmIrVeM0hRYLt2XjWTGph
-	6RfIMfJcq7jDIt3elbn79mvHkw2QJDN/ICjeNc8tJBKX1aNeLcstceu2b7CHAePgSNV4hgTzs9c
-	PvEowPH6IiV6MVQGG07TnQMIo4/Ut0oDj5e/sh9Tmm9ICwVnY77TGaPl24OftYwdw+vF0i1ag4z
-	sYc7y3QTYdKzFD4YV2hDm5nDrfD0X2iejpL5IJo4VGeOJiRh4/RKDclwsSFPDg2Ai0ypt9LwOBK
-	hESSvW+EmFkZquZKGsDbobNdeQKwHRBmPZypeg3bpRS5/9bzqC5RwJNXIZbBr9FrAfxXwtiifR7
-	N3udCEvhPIj7903d2f/VisxQSdFvK5ggv2IGfNQ==
-X-Received: by 2002:a05:7300:6da4:b0:386:d0f0:5f75 with SMTP id 5a478bee46e88-38b2783baf8mr34315645eec.6.1798642997756;
-        Wed, 30 Dec 2026 07:03:17 -0800 (PST)
-Received: from localhost.localdomain (144.34.141.108.16clouds.com. [144.34.141.108])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm44703475eec.10.2026.12.30.07.03.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:03:17 -0800 (PST)
-From: Yuanye Ma <yuanye.ma20@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	linux-usb@vger.kernel.org,
-	syzbot+eb269880649b099d5a49@syzkaller.appspotmail.com
-Subject: [PATCH] USB: idmouse: skip image validation after failed readout
-Date: Wed, 30 Dec 2026 23:03:12 +0800
-Message-ID: <20261230150312.70417-1-yuanye.ma20@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        bh=3a3a8RARrE9ZLuZaaFLe/RAjfD97SuQMKffBDcqbSjY=;
+        b=DN0AxVSuf5Y5ZGNR6hQQga4NFY1jUzxwe95dMf6wJ/6LV54bVI5IgkpdGZNbwxmoSD
+         ZSFrnrBA4L7sitAEbYYu+WwKIBQSgtx09ZhI4GXAP0hBjaDHNlKfGhol8s0Mnf4pN9Vn
+         c3CL/W9P9WkQUrmv4OHG75H01HBBuyh3FUjkMaNtlsSRHEDQaDNQbz33zynXe/fv3uBm
+         qOf375mpNTXtj5tVfYQsQ0HIWDvuUvmRlsnMxmZMtWg5r6ttmii0AjLu5YTXipCwZeA9
+         BLaQX2s9BsIrGtkrDP5gAhZZlNbVxmDa66m4wDJALG6gozgZV6Hs0iTHG8GMOFOFmOtL
+         EXYQ==
+X-Gm-Message-State: AB4q+uH6S58zopP903KiL7ONVM2yUkKLMbKxAzulWRk+z3WTVDAcBO0p
+	iorg8O9xJmrwmVHaXr8fQ2nvZ9+CPsHyN9ORZB33YHlEANuoaipZxzhPnEVa
+X-Gm-Gg: AZFdTZdk6mHy6RXF44YVwPvCNW9bBtZIsbsrgDf8ksBPmvQ1TaYjJ5S2YrbEXXZhy0j
+	07TiRjzGgr0+EMk0IECoSp3LkZOz0QGTlGgI5yV8yAi96+J3+n4gyhZ46/fDSPdHK1zTZY4A4Co
+	dX63dhS0GIrEsC+X5uHfvL4a8vVDIM6O61KZInn9oYGU2eEJo5BJRWlnXg0AVx11HyXVNKO1UmT
+	chzCLu1EHZbaKEM9JZiKaN65dQN5mCiR8KoZzUqtjEhJ1gfdkrn/EaBlM8eI9BzEh2JQUDOeDdP
+	784o6I0sVmtHvUiEWthjSRPwODROkbOfaJY8ttXwWGCwPZ7GSWDfCp96RcyMOoRtnewTbpZGeJr
+	l1lD70isxqjSvBR4pvNCgvFxb33m4EPyiJW0xIl/tpn4bwA99Kad8rirqpH/f1Um5zRMarECoa4
+	Zr2DrndoURQvo/VNj4pALuTQ86NtKpx3Ci8T3cqNrEYiTMUl3EUeuuXTdIQo5Ap5O+CdvJhjwEs
+	jxb0VgayB+N+vS3yUr00m5n7uKWUeg7tgdOvwJJ50Jc3t4DKxz+W/sE94z6RYJjEXMOZOliowgI
+	5vp9jcMoWuDM3hO4WogQcXiAPhTcWX+/huNGz9ji1B5lo7zeFpDQnsP/tTPUBodpc52kGU0aJIz
+	XYe/KbOlP6bXc5ng=
+X-Received: by 2002:a17:90a:e7ce:b0:3bb:ae46:1297 with SMTP id 98e67ed59e1d1-3bbbb7c1e84mr19223605a91.54.1798643364738;
+        Wed, 30 Dec 2026 07:09:24 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:c4bf:c632:cc61:87a3])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm37699523a91.6.2026.12.30.07.09.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 07:09:24 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org,
+	xuanzheyu6@gmail.com
+Subject: [PATCH] USB: usbsevseg: bound the sysfs text read
+Date: Wed, 30 Dec 2026 23:09:18 +0800
+Message-ID: <20261230150918.17894-1-yigejiang86@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,38 +95,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-idmouse_create_image() breaks out of its bulk read loop when a transfer
-fails or a signal is pending, leaving most of bulk_in_buffer
-uninitialized. The image validation that follows runs regardless and
-reads the border bytes of the incomplete buffer, which is a use of
-uninitialized memory.
+From: Xuanzhe Yu <xuanzheyu6@gmail.com>
 
-Only validate the image when the readout completed, and otherwise fall
-through to the device reset with the error preserved. This also gives
-userspace the proper errno instead of a possibly bogus -EAGAIN.
+The text attribute can store a string that fills the display buffer. The
+sysfs read uses an unrestricted string conversion, which requires a
+terminator beyond a full buffer.
 
-Reported-by: syzbot+eb269880649b099d5a49@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=eb269880649b099d5a49
-Signed-off-by: Yuanye Ma <yuanye.ma20@gmail.com>
+Bound the string conversion by the array size so the full display text
+remains supported.
+
+Our static analysis tool, currently under development, reported this
+issue.
+
+Fixes: eb86be5424d4 ("USB: Added driver for a Delcom USB 7-segment LED Display")
+Signed-off-by: Xuanzhe Yu <xuanzheyu6@gmail.com>
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
- drivers/usb/misc/idmouse.c | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/usb/misc/idmouse.c b/drivers/usb/misc/idmouse.c
-index 3e37adf2bb57..4a69bd59a8e4 100644
---- a/drivers/usb/misc/idmouse.c
-+++ b/drivers/usb/misc/idmouse.c
-@@ -178,6 +178,10 @@ static int idmouse_create_image(struct usb_idmouse *dev)
- 		bytes_read += bulk_read;
- 	}
+Testing: Applied this patch alone and built the affected x86-64 object
+with W=1 and sparse.
+Hardware behavior was not tested.
+
+ drivers/usb/misc/usbsevseg.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/usb/misc/usbsevseg.c b/drivers/usb/misc/usbsevseg.c
+index 89d25fcef..544de0003 100644
+--- a/drivers/usb/misc/usbsevseg.c
++++ b/drivers/usb/misc/usbsevseg.c
+@@ -167,7 +167,8 @@ static ssize_t text_show(struct device *dev,
+ 	struct usb_interface *intf = to_usb_interface(dev);
+ 	struct usb_sevsegdev *mydev = usb_get_intfdata(intf);
  
-+	/* only validate the image if the readout completed */
-+	if (result < 0)
-+		goto reset;
-+
- 	/* check for valid image */
- 	/* right border should be black (0x00) */
- 	for (bytes_read = sizeof(HEADER)-1 + WIDTH-1; bytes_read < IMGSIZE; bytes_read += WIDTH)
+-	return sysfs_emit(buf, "%s\n", mydev->text);
++	return sysfs_emit(buf, "%.*s\n", (int)sizeof(mydev->text),
++			  mydev->text);
+ }
+ 
+ static ssize_t text_store(struct device *dev,
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.98.0
+2.54.0
 
