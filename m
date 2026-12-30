@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798619359;
-	b=y3HRSgblW3/N8pbpsuvvqeFx/v6SNz8QymUnSCr+qkMtT3IazfzMxfjasx1Z0x/kexb5
-	 0g9xk7XqPnqhLQgSE/kiutSOQCsgS6zNtlR454Q+3UeN6ozzwEsZ5kQnFoAhmZxch+cpe
-	 FD8UEFIo/AS1PTEuyLQgV1DhQBNAcN6vyTzfo6TfTY3uRMJVmmfzg6ov0Wz0UqAhnJlBq
-	 2vs/6knBlZPIp59+jVLDrChIS33EW0sqvRDKAW0dAK76tf9zQCjMjsSQfuXzzs4mOTjqq
-	 MIRxVcWd/FYATXUdYqo0QBWj+5vg8LpTgpnGTHQlJ/xbbjkbEcimlGsCK4a7GsKobEg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619359;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ysyJIA0ruMsIMVmaE9ssraq/t25JWm8JhgrSWHnEiAM=;
-	b=WYGWePAbJpRx3viDv8cgiTZPLxM4omMI5D6oyb4PB6PRbkcMuJbQYUfValL8ftZmbXI9
-	 C0ejT11C1ei8HNDyDtXXqOK7OPKhbXDykmbibbRl8euN7cJJ4sciDc5kRy3HkloxXWqIq
-	 1x//ZD0TASrszc9AHeZ8tyuKijwdGmhoxuQsQWfpSSk6THj6CN0qaGW2mpOtLrvxmDCTI
-	 bcMagbSFHqOADCJIdWi4BC0DcU9TDvwTeT0xjUZPHUUvYj2gimg8n7PUxFmclBL1s0UqL
-	 mTLbo/t7sZgM7RHSk89mmqPub0Y1yM8Jq9xXvg0LZf/HSEw7GgiS0UwJCSww0T8Pq0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0oiK2In;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B069D606A31F;
-	Wed, 30 Dec 2026 08:29:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0oiK2In
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798619359;
-	b=laqHRtEB+Za1NTzBUO2fJkgVnqlVePAr3ou8QoG2AejfaLq0X0U+m+ksMXmyOTzgW4dm
-	 KuEiuya5Ew+3eQNA3VhZGjzwDGgikrl89EWng2LAM+0j2B+X4cSELI08RJylStBiNdE/Y
-	 ol2qs/TPtUZa+zVS3uJrsM9rtxzc5pVXkqJpksuYI2+A8TN5NHtnEd5WKXya6+feY69sd
-	 WjJHthTEgWmd6XgcuugoCySzPRpHm3gS9bqbROolryOborAtNkg8rpheZg3fjfMb1U8SZ
-	 +66VrivUyWdDElRp8FS5jOzK6JHF5mgggE6edjJ6jWAnsG6kXozrmVlaDE/JMNNpeVQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798619359;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ysyJIA0ruMsIMVmaE9ssraq/t25JWm8JhgrSWHnEiAM=;
-	b=gbQYmklB0fhrBCRQsfhgYZWqbsRdhGYpZsr3K3HmbYSzeYwbFJ75d+ddTBEAImJTeBSx
-	 l5QevYOy/oUdEmWUXEvsZet4WwOXrZiZf2xg524rV0WhkHa1haQMvZxiQPhzBCXxEgoie
-	 /DXbrEZC6zncrWzhvoo47cymLAUD7C0H5zfMwCFiZf9evcdSV99svFI/C9fQk0n9YNEP6
-	 Q5NjMR07ohV0HODTfZQRW8hcxSDP7u/NerAB6QbSDcOdJ4x3v4wmeZavxewYdcsx77Six
-	 mCB1ltGQulTk2BRSAToQluBi2xECCyFvjSG4d+tttHqJKnMHvp1PNtD6veO8debiX9A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798619769;
+	b=ZeJBYAHl5q9PeJWZ1hRnUUSTLG68Jqafa47FthJrx8RljmlAUi41/e0kGLyE0VPoMZrm
+	 s0d14A7NcPIU7my75PJP5joEAOG3QO4oVYfEo4ytSnRJfVgX54W6UrzNQ5J+bishKC0GM
+	 Y0bmVrRz+BYG4fBjnl30KU/tkOmHxJZUCPdPzwW5WE0nim5j/hz/Fdl89YP1ooLZzlfrf
+	 zjaBnnRnYI/oIyn7aanXuiJsPKP+Feiqf1CypMg6WOqNddBlnEH8X5/CTor9zaieYcIoJ
+	 VZzf8I0GzZEHErqck0XB7wgPzA+zo/W6ZUJDkNY2rBv9D9ebA01/+ZvAPViEcOJob5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619769;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xsElifyCnXfARr3Q4LpXB4lfi0Vp6Z5tPImAY6t867M=;
+	b=1YDrLJaXY6C9QkmO/yHDM8OiI/SwiONsJKaMQ3ujWLE1C6ogGO49lgpow6WypZmlEAvV
+	 abnELTNdG7QdIdivBw93Ionru+kSxfmEdTdMWrO2uj+WWohqsFgFqely5higUt2Zjfs7x
+	 25geCSlfgVD+aQMBdT/6PV+7WksCgd0Gq5kXxBRgJdoG4ztdO9DX64B+dPQxq8nGAzoRI
+	 cDgnvPTiXZZ1luybtu0Ky0bVZGifARtj7JcXziuPlVkMyyADy3kehxcZ5y5dnWM9li1Me
+	 K9T+dSHV+cP/8+03kJAYvNFQUIJaxaaxAz4D+8J9LkQ1TpSgLGyw2oGTdNfNhBF8KbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PC85Vu45;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B48511F000D9;
-	Wed, 30 Dec 2026 08:29:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619359;
-	bh=ysyJIA0ruMsIMVmaE9ssraq/t25JWm8JhgrSWHnEiAM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=J0oiK2InIE3N21sDvX5Mf6U13kWrawWiUFgAl8txp2Hxgq6+1j4I1VBid+gihqifc
-	 y43IuPIsRqsDXsP1XW0SN0SvE5wpw9B07cF16nJXcLutX4TSCdlIl+NghbYY3C2r9t
-	 ySatCNVyjXKRIz6LiUTzeCNFFHtcsrGMmZtJ8fOXPPZEIGguhA6c9lWZyRC6DlvMkg
-	 6OMFbgVRtS/GH70IcqO2MDIwoTS3/e7gz2AtyATCnzop1XELznwBY4ZFWuvbYmjYnQ
-	 P0kO8Z8f4rPrwATQOjGYZ04sI3YaMJyMJzGR4weSoIlEWh+8XjvIkflVjjZYb6iPUp
-	 MhtCumi7fDw+A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1577858A57;
-	Wed, 30 Dec 2026 08:29:18 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Wed, 30 Dec 2026 02:29:18 -0600
-Subject: [PATCH] usb-storage: sddr55: drop the card geometry together with
- the map
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFEF606A335
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 08:36:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BFEF606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PC85Vu45
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f7325b734cso7812245ad.0
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 00:36:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798619767; x=1799224567; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xsElifyCnXfARr3Q4LpXB4lfi0Vp6Z5tPImAY6t867M=;
+        b=PC85Vu45wTxR1fxvLtwP7jDsiQksfiXUcpH7sQJ/G0bX2hHCqevULRMGvxv9lFwHdY
+         Jh6ZxM4UkfdfGXSUOCkbQGbNIcPY/ssUurL910zGA3c/CaeeogYE7ZPFQ0RBEn0KmEzG
+         TsDgpv8P/ggGnC/Nv17jXiSWK3RpeqqkfxaJCqe2eYhgeUMZYSz4ZVQfkIkSpWFL21rY
+         gz1g1+THIBOdPZRSKtFujURhHZvV7s8VWYaQ5ayf+jzhFwW04pMy1dDkh2g9UgGX7XoN
+         C7NymdO58E5j2HqI7X+ztEbHMIZaEPuU1wGxqHv9O4+yZOHWbC3R5cbstgQvBE1FLApQ
+         p6Dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798619767; x=1799224567;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xsElifyCnXfARr3Q4LpXB4lfi0Vp6Z5tPImAY6t867M=;
+        b=mbx0/+bw2+gt3q0YycYCSRPP3nej5+WYo/84yOwsVYDM8e3rhLQkQt0YrQ812JTO77
+         63HV2dTkG9qXK/7oom6ABrxgrBehN/AOA1M8HAaoC80LX39u5izdT2YV9aiTFePIsrWJ
+         KUEpRB86ySmVe7/FLT2cNLYNOSd3fnt9InaUYUT7cVq+G0byW1kUOknamgL35FEaiRHc
+         cG/sxa82m9d5w+oKyynLoS/O5cJl23g4OizOxx8AVzkq8gTeMX+je+dFbJXUdK6usHcu
+         3mp6wRZzlcITqNPJVSpN8sNEoQG8vW0raru8yu8QA0cWHENnlDV9aAGALBjnfA4iH4WP
+         pOBw==
+X-Forwarded-Encrypted: i=1; AL+hErG98KdCwsfv0Lw0zTAw2dBZcEPvlcU4pFs8GDFDVwoMr6pmNEU2GKCSzqmy3ohey7c85z3CAJEtVEU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+gH4r9wLUct1jFeCiC/p+znHSh4UrbucgnYhQKumU4n8JGdkF
+	IwBu26msgpd7xI1IDZar3CFkPmZHxhwdBgSFIqs22qywY/ZJ8LGyZkPF
+X-Gm-Gg: AZFdTZf/UElb8LKN4Fx/FxapqJlJdKiYT0ngfgHqgTfLiqgGaROior9YRycGBCpxS6B
+	x94viboHoi8ggFuohq2Iy//e0meBV540ArXhPm2XJLegs1wrLFLzlMXlS2wCCP/QrP3OL8NhLlz
+	tOdOOt7aovgppI7GijlEom432yE842GpzrQhndpFG2GKXS22YD+ZOFrkE1EnzJ8vo+Hnc2zeVKa
+	jMDqomfOQQZVpHu7izG3ibhCDvZmGcyQdxG4IayN/F6Bj0Fkr7Rncw8KQ7hnHBnQ7ioGfsoWbtk
+	e05GXMbmiBk6QhEqOdyeL2gM5NTw294bMnKYzty01zoj6S/OoX9u/rm+TjylPwDp0yWbk0QoNTV
+	/Nc6I2vxYB9QHXLK7H9RX79njl7ExExL0oduFyH+rAtmlNNfjn7BkR8ccjofcvy0LEdOFm0WbCn
+	OLuLiLBi/dMPaVwt2jJUy2Ry11w8mNiPhFi0InWZRubOYo6ADRpdcukcPchmFqHoL+XtgifpGEr
+	gVKO14QSb8qno7oFbtfpcqrDR1yPOpiVi2RijpvAwjm7KFVLEQrELrHxJfX55NoPnQFdHQJu0Oz
+	rYrbkwELCBkgFvxRyb9nQ4laJOssCsIFgf5vK/0CoYON/b62YjJF+sEVIVuzog==
+X-Received: by 2002:a05:6a20:87a8:b0:42e:2f2c:554b with SMTP id adf61e73a8af0-430d7b60db4mr26126999637.0.1798619767213;
+        Wed, 30 Dec 2026 00:36:07 -0800 (PST)
+Received: from gmail.com ([36.112.189.216])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce457c28d7fsm13260917a12.7.2026.12.30.00.36.03
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 00:36:06 -0800 (PST)
+From: Ziyu Zhang <ziyuzhang201@gmail.com>
+To: Juergen Stuber <starblue@users.sourceforge.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: legousb-devel@lists.sourceforge.net,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	baijiaju1990@gmail.com,
+	Ziyu Zhang <ziyuzhang201@gmail.com>
+Subject: [PATCH] USB: legousbtower: Fix disconnect deadlock with blocking reads
+Date: Wed, 30 Dec 2026 16:35:58 +0800
+Message-Id: <20261230083558.85512-1-ziyuzhang201@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,131 +98,159 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-kbug-v019-v1-1-c701a80b45e7@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAN3ANGsC/yXMTQqAIBBA4avErBNU+rOrRAvNqaagQjOC6O5ZL
- T94vAs8OkIPdXKBw4M8rUuESBPoRr0MyMhGg+SyEFIqNpswsIMLxWyltOaVzcvMQOw3hz2d36t
- pf/tgJuz2dwD3/QAxvJkTbQAAAA==
-X-Change-ID: 20261229-kbug-v019-d89aa08d574b
-To: Alan Stern <stern@rowland.harvard.edu>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, usb-storage@lists.one-eyed-alien.net, 
- stable@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798619357; l=3360;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=7vI+xP8++zmqfynUZTztBAT4zAjGXtyZbFZpV02PbBY=;
- b=pLtzEHIfe/bTC62Zb0zU8B9NmBtSE5HgV+8slIx+FVkumaxSmUN2bTEyDCfnmvkrJfNBNXViZ
- mmP+J1QHAPkCiInUJp9obDi8LGqhLSpfLzGW3F9RoZ1O4+zSSeBc87e
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Weidong Wang <weidongw@illinois.edu>
+tower_read() holds dev->lock while looping until read_packet_length > 0.
+On disconnect, poisoning the interrupt-in URB wakes the reader without
+producing data, tower_check_for_read_packet() clears interrupt_in_done,
+and tower_read() re-enters the wait while tower_disconnect() blocks on
+dev->lock before setting dev->disconnected:
 
-READ_CAPACITY ignores a failure of sddr55_read_map(), and
-sddr55_status() frees the map on card removal but keeps max_log_blks.
-READ_10 and WRITE_10 then index a NULL map, or one sized for a smaller
-card, up to max_log_blks.
+  tower_read()                     tower_disconnect()
+  ------------                     ------------------
+  mutex_lock(&dev->lock)
+  while (!read_packet_length)
+    wait_event_interruptible_timeout(
+      read_wait, interrupt_in_done)
+                                   usb_poison_urb(interrupt_in_urb)
+                                   mutex_lock(&dev->lock) /* blocks */
+  interrupt_in_done = 0
+  /* loops forever if read_timeout == 0 */
 
-Free the map together with the geometry, and fail READ_CAPACITY when
-the map cannot be read.
+Convert dev->disconnected to bool, set it with WRITE_ONCE() and wake
+read/write waiters before taking dev->lock in tower_disconnect(), and
+check READ_ONCE(dev->disconnected) across read, write, release, and
+poll. Register wait queues via poll_wait() before checking disconnected
+in tower_poll() to avoid missed wakeups, keeping the lock/unlock barrier
+in tower_disconnect() to wait for ongoing file operations.
 
-Found by a formal verification tool (CN) and AI-assisted code review.
-
-Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
 ---
-Drafted with AI assistance (Claude Code), reviewed by the submitter.
+ drivers/usb/misc/legousbtower.c | 48 ++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 18 deletions(-)
 
-Alan pointed out the unchecked sddr55_read_map() in 2019:
-https://lore.kernel.org/all/Pine.LNX.4.44L0.1907290939250.22244-100000@netrider.rowland.org/
-
-Tested under KASAN in QEMU with an emulated SDDR-55. When the map read
-fails after a card change, READ_10 and WRITE_10 cause a slab-out-of-bounds
-access or a NULL dereference without the patch, and are rejected with it.
----
- drivers/usb/storage/sddr55.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/usb/storage/sddr55.c b/drivers/usb/storage/sddr55.c
-index e05e824cd4d1..47c9dc98419e 100644
---- a/drivers/usb/storage/sddr55.c
-+++ b/drivers/usb/storage/sddr55.c
-@@ -119,6 +119,17 @@ sddr55_bulk_transport(struct us_data *us, int direction,
- 	return usb_stor_bulk_transfer_buf(us, pipe, data, len, NULL);
- }
+diff --git a/drivers/usb/misc/legousbtower.c b/drivers/usb/misc/legousbtower.c
+index b849bd0e9664..50d189e026b8 100644
+--- a/drivers/usb/misc/legousbtower.c
++++ b/drivers/usb/misc/legousbtower.c
+@@ -191,7 +191,7 @@ struct lego_usb_tower {
+ 	unsigned char		minor;		/* the starting minor number for this device */
  
-+static void sddr55_free_map(struct sddr55_card_info *info)
-+{
-+	kfree(info->lba_to_pba);
-+	kfree(info->pba_to_lba);
-+	info->lba_to_pba = NULL;
-+	info->pba_to_lba = NULL;
-+	info->capacity = 0;
-+	info->max_log_blks = 0;
-+	info->force_read_only = 0;
-+}
+ 	int			open_count;	/* number of times this port has been opened */
+-	unsigned long		disconnected:1;
++	bool			disconnected;
+ 
+ 	char			*read_buffer;
+ 	size_t			read_buffer_length; /* this much came in */
+@@ -408,7 +408,7 @@ static int tower_release(struct inode *inode, struct file *file)
+ 
+ 	mutex_lock(&dev->lock);
+ 
+-	if (dev->disconnected)
++	if (READ_ONCE(dev->disconnected))
+ 		goto out_unlock;
+ 
+ 	/* wait until write transfer is finished */
+@@ -461,12 +461,12 @@ static __poll_t tower_poll(struct file *file, poll_table *wait)
+ 
+ 	dev = file->private_data;
+ 
+-	if (dev->disconnected)
+-		return EPOLLERR | EPOLLHUP;
+-
+ 	poll_wait(file, &dev->read_wait, wait);
+ 	poll_wait(file, &dev->write_wait, wait);
+ 
++	if (READ_ONCE(dev->disconnected))
++		return EPOLLERR | EPOLLHUP;
 +
- /*
-  * check if card inserted, if there is, update read_only status
-  * return non zero if no card
-@@ -151,13 +162,9 @@ static int sddr55_status(struct us_data *us)
- 	/* expect to get short transfer if no card fitted */
- 	if (result == USB_STOR_XFER_SHORT || result == USB_STOR_XFER_STALLED) {
- 		/* had a short transfer, no card inserted, free map memory */
--		kfree(info->lba_to_pba);
--		kfree(info->pba_to_lba);
--		info->lba_to_pba = NULL;
--		info->pba_to_lba = NULL;
-+		sddr55_free_map(info);
- 
- 		info->fatal_error = 0;
--		info->force_read_only = 0;
- 
- 		set_sense_info (2, 0x3a, 0);	/* not ready, medium not present */
- 		return USB_STOR_TRANSPORT_FAILED;
-@@ -637,6 +644,7 @@ static unsigned long sddr55_get_capacity(struct us_data *us) {
- 		return 0x08000000;
- 
- 	default: // unknown
-+		sddr55_free_map(info);
- 		return 0;
- 
+ 	tower_check_for_read_packet(dev);
+ 	if (dev->read_packet_length > 0)
+ 		mask |= EPOLLIN | EPOLLRDNORM;
+@@ -506,7 +506,7 @@ static ssize_t tower_read(struct file *file, char __user *buffer, size_t count,
  	}
-@@ -871,6 +879,7 @@ static int sddr55_transport(struct scsi_cmnd *srb, struct us_data *us)
- 			return USB_STOR_TRANSPORT_FAILED;
+ 
+ 	/* verify that the device wasn't unplugged */
+-	if (dev->disconnected) {
++	if (READ_ONCE(dev->disconnected)) {
+ 		retval = -ENODEV;
+ 		goto unlock_exit;
+ 	}
+@@ -527,10 +527,18 @@ static ssize_t tower_read(struct file *file, char __user *buffer, size_t count,
+ 			retval = -EAGAIN;
+ 			goto unlock_exit;
  		}
+-		retval = wait_event_interruptible_timeout(dev->read_wait, dev->interrupt_in_done, dev->packet_timeout_jiffies);
++		retval = wait_event_interruptible_timeout(dev->read_wait,
++							  dev->interrupt_in_done ||
++							  READ_ONCE(dev->disconnected),
++							  dev->packet_timeout_jiffies);
+ 		if (retval < 0)
+ 			goto unlock_exit;
  
-+		sddr55_free_map(info);
- 		info->capacity = capacity;
- 
- 		/*
-@@ -892,7 +901,11 @@ static int sddr55_transport(struct scsi_cmnd *srb, struct us_data *us)
- 		((__be32 *) ptr)[1] = cpu_to_be32(PAGESIZE);
- 		usb_stor_set_xfer_buf(ptr, 8, srb);
- 
--		sddr55_read_map(us);
-+		if (sddr55_read_map(us)) {
-+			sddr55_free_map(info);
-+			set_sense_info(3, 0x11, 0);	/* unrecovered read error */
-+			return USB_STOR_TRANSPORT_FAILED;
++		if (READ_ONCE(dev->disconnected)) {
++			retval = -ENODEV;
++			goto unlock_exit;
 +		}
- 
- 		return USB_STOR_TRANSPORT_GOOD;
++
+ 		/* reset read timeout during read or write activity */
+ 		if (read_timeout
+ 		    && (dev->read_buffer_length || dev->interrupt_out_busy)) {
+@@ -588,7 +596,7 @@ static ssize_t tower_write(struct file *file, const char __user *buffer, size_t
  	}
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261229-kbug-v019-d89aa08d574b
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
+ 
+ 	/* verify that the device wasn't unplugged */
+-	if (dev->disconnected) {
++	if (READ_ONCE(dev->disconnected)) {
+ 		retval = -ENODEV;
+ 		goto unlock_exit;
+ 	}
+@@ -606,9 +614,15 @@ static ssize_t tower_write(struct file *file, const char __user *buffer, size_t
+ 			goto unlock_exit;
+ 		}
+ 		retval = wait_event_interruptible(dev->write_wait,
+-						  !dev->interrupt_out_busy);
++						  !dev->interrupt_out_busy ||
++						  READ_ONCE(dev->disconnected));
+ 		if (retval)
+ 			goto unlock_exit;
++
++		if (READ_ONCE(dev->disconnected)) {
++			retval = -ENODEV;
++			goto unlock_exit;
++		}
+ 	}
+ 
+ 	/* write the data into interrupt_out_buffer from userspace */
+@@ -851,20 +865,18 @@ static void tower_disconnect(struct usb_interface *interface)
+ 	/* give back our minor and prevent further open() */
+ 	usb_deregister_dev(interface, &tower_class);
+ 
++	WRITE_ONCE(dev->disconnected, true);
++
+ 	/* stop I/O */
+ 	usb_poison_urb(dev->interrupt_in_urb);
+ 	usb_poison_urb(dev->interrupt_out_urb);
+ 
+-	mutex_lock(&dev->lock);
+-
+-	dev->disconnected = 1;
+-
+-	if (dev->open_count) {
+-		/* wake up pollers */
+-		wake_up_interruptible_all(&dev->read_wait);
+-		wake_up_interruptible_all(&dev->write_wait);
+-	}
++	/* wake up waiters and pollers */
++	wake_up_interruptible_all(&dev->read_wait);
++	wake_up_interruptible_all(&dev->write_wait);
+ 
++	/* Wait for ongoing file operations to finish. */
++	mutex_lock(&dev->lock);
+ 	mutex_unlock(&dev->lock);
+ 
+ 	kref_put(&dev->kref, tower_delete);
+-- 
+2.34.1
 
