@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798670988;
-	b=QgMSmFZxEgjGNHMtjHLCjJQd22SVFNxQPnswYzqvhobpGWcn/fKhYl0J5AeyXhPs0viT
-	 KK95EjdZo+3icNVTgt6ZzCmqrXvOwkhorn1RjVYdkj1iX+kamlUdjZ6YFgxrw3PXeIG88
-	 UHVft8KE0JhGV/uvaMVEVmSC3DD4sZzEufhiufCsR3LrqbJigQApRF4jVt8DPWxAS8rIG
-	 +AeE8lfDYGNRWfqm1evQns28L5iZPD99UAq9iKFS5fcsvVpPG0c2HUBmxPwRstkfhuugy
-	 58p/ZD4axXlDGsM1kdr1dmstq19+6OkJKMJOrK6GtGdhTDsG6jCEU4cTplEAIjLrA0g==
+	t=1798674214;
+	b=oKJS/+T2Ah2QMnwdSRdnEeNi54cTAUGy+hiDF1RDok3KLsVM9JiYuJY1E0/FhfCBo2Ih
+	 FVwWdjYezUc+sw75xBIg3l7Oql34hdWkuyfLvWVIk35pH/NUmmpEFBRyziI3wGMGOS+I5
+	 UsXFXYGztn/B0rBUkTgN6VnYzd1NIJ4kpQ4/FiArsW2Vevg5zDD5qUBQfx099Nbl85fg3
+	 mtlnyftmG1AKwrpTJwopbUfwEbo2X1lV4Y57i/HX//3VgFuX9iE0tM126zE9+PlCg3Qi0
+	 xVm7OCCmjj1dqFMioJ/6TXmzl6eENdMWZURg5GX5Ip7RfWF51D7lYY4PhNilMSg1RGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798670988;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Jdw6s9lCr5JKIXF+LOtXYcaopEeqF4epa05xzT/c+jE=;
-	b=Elec0qBWrgk1e5TVEg3tnhdS8w/JW6o6dt/wAxHhtDa849qMO3T+YCaQczlpWv0lTQHS
-	 RxOOXAiCjqQ1Op3TCrwsp4sXsK2DJyIgvt+zzKGD46noIPvX2oinZ+45n+dFbkvibTXkl
-	 cwHEyv8oGuACiWZlCVyxPrP2IHZDQkqPEuB18gh+mAMZz/u2MGe/9PenjhzExvA05glv5
-	 6e16jUNaF8WWUFMsEdP5wuq2SpTBzDnxq5x5pytU0t3Chue+LpxK/Zqd9A7McyJcxdg7y
-	 MHE4SAPNWyr3t87kwtqj8gVamR19h1F++LmN+ng5/MlcoeniPhQgLPTUVC6glMp+6rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798674214;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=dF5JfSSF1sPPDGAwX4xrWhewrSXTKClyCUf6omdw/JM=;
+	b=Pi8evQWW6hFyMO8co0xyBAjRaf4k5GhyWaa/jiq9rHMnPBLsCNvBAkKHRv91xEwxTGgq
+	 8VE3nZWYmbPDXLQSj8Tcwps5ur1B/23uyWW1PDJIoVwv09lulUh/HZK4ePjnrWme73xZw
+	 hVUDvBXnbc6y7VPX5+8LSOIgfOe+mLXJa542FsY5EfEuVqas49Qr5UBPU8WJmKIJEWlQk
+	 Gnnoh0H2Sx5mG601vdoT1RtNZc6Jly348yqGyX0cXJDI4bZvOvyyYO4YHlk8GuBonIkLM
+	 Ox/6/J8YBiIThPaZwfXDTvQVhjVOulQ1KFLo/cztJFqYv2kWYsIJXn/M3DJPt7K8LNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hWUERqcF;
-	arc=none smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.203
+Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6C2606A68C
-	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 22:49:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE6C2606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hWUERqcF
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-86882c3d721so1020597a34.0
-        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 14:49:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798670986; x=1799275786; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Jdw6s9lCr5JKIXF+LOtXYcaopEeqF4epa05xzT/c+jE=;
-        b=hWUERqcFgHqljHJKBMYDt4zzeiMqv6upzy5ZyYjMHwCzAlgsOA+uaahjnyobjKkjLj
-         zwAf7u50kQouQ7WTQYOcoj9EDxRQqfpznlO8QSSAQ7VMfU3iq8okkFw5/DAy13ve4x5J
-         4AgJXuaXTEkTNv8/O3siTkc1xpSoLdvo549GtBhFyiJbZRYn68lnTQ4wh4YeKcNwkCIG
-         egoll2dOmGhBE7swF/xXFnuyV7fcnstw2nNKyGhxldZ1kn7M9arHUsCZ4xAKtxOPbaAS
-         55GWGxAR69/LqE3zt37nfAFN68w1S4g5ey/x1UTiMtfvtDw/VEsqCwUVI9bZW/KBy1n7
-         VOQA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E7F606A31F
+	for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 23:43:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6E7F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-59848c8e814so357557b6e.0
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 15:43:33 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798670986; x=1799275786;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jdw6s9lCr5JKIXF+LOtXYcaopEeqF4epa05xzT/c+jE=;
-        b=j64Q5S4gsiSPyHfB6zsixlbOXmSlhsbnZSqYDsh1CI01S357f1xNBgj9w1b0p3K9oe
-         0ynzkRZtgPjh2tz4gJWEnvXhJzESh7FpedWy2OKdaHTp1vSN18I4vhOXPuTM/IS59IqB
-         yrDONec6s6pCfuA9CfLW0bM1t3K1jdovEEmhNiiVggK77nQuOycPZUaJMYZqDt0jN0GU
-         vqOKGvzAyuxz24OWu7Ls80aoJGKAE6ABccdFz0k3vvCKNcv8Rl0Coumt8s4SbQS/KTWw
-         x4I8fVLn9lJ05Zj8yrCYejALygdPs8kAT9QEy9/y5GSIc7oJHm8EbveH1/77Torje6Pi
-         folA==
-X-Gm-Message-State: AB4q+uE4pELeWVF0GoD8CSX1RirXWxQWSXyq/Yo3yZpyDH/YMfIPG54t
-	1P16katfUc4j82dfnmOrXEFImZw9Fy7lrk7Y1U4MmsEm5B2sHr/S5nQyoY4YlWXu
-X-Gm-Gg: AZFdTZcDw5HkG4PEdGf/U5rCDbZ2yXeg2bFIjs/kmncLyQIhk2yJ8uyAAuU0/XxbDqO
-	AS8X4JF31dgxwoGjZ3MOUcGtEkQ+TfQcZlcyPWquMzG214dVCFQhDmGxVpkawE5yRP/IbBVgQCm
-	s9keNQkF54O38bPtHwaEGZgRx0lpIQBLikKImBMVZBYaYmmhT0pjM7+q7Y/vll/5Qt27Tfklwaj
-	JETumogW20xxdYNpf8yg1KbtFARQ5ryBXxx+2LwSlI4SCvAkt/eh5U/Ybk9+X7N3gAIRZcSWOgT
-	D8GCO9DXAaiOOL/bDKb1cTI4Sl5QUE5NJdkyBj22vzi67TaDbJXmKK31bEWiFsRoQFGco9VAY/r
-	0n2IFKIkcJtTyIUchSdtq1Uv+9+lil9gukq/T0wsSCZZAcb5s/wbEaYTg1Ywz9s5LANqd+yCBs8
-	exnzyOk0+aeKMgxgptyZDR5LHL2nAhFPygY2Z7skeh2302lWGHpbc0Zx1DJ+Jo++9+UGj2PoJOe
-	ZBCwH764snZ9AjFxpsuE06klGnQeLN7Ujka8ILnz8g1jxm4f+Juc0dNEdFrdoRgd5byMzWt+ZAc
-	3hG4e4bpXHXIUSybsC/GBT+EJr6F1/VbZKrghMcDp0/vuZPlLdva4NEqdHKWvzR4L3DIaWgAicU
-	Q8XLYr3npcBRMmJZOM6gx+XnxNDnDY9395QWACDOyrmGWJgGHVeYM8UUyvJmKt6ljyOG6zcYLaC
-	AgeaYK22Sje8ZP8nFPEGKydx3rYA==
-X-Received: by 2002:a05:6830:3146:b0:868:67a5:36e8 with SMTP id 46e09a7af769-86867a5388amr11477690a34.22.1798670986560;
-        Wed, 30 Dec 2026 14:49:46 -0800 (PST)
-Received: from localhost.localdomain ([68.38.193.185])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-868896c6d8esm1102130a34.20.2026.12.30.14.49.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 14:49:45 -0800 (PST)
-From: Chinmay Singhania <chinmay.singhania@gmail.com>
-To: Oliver Neukum <oneukum@suse.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Chinmay Singhania <chinmay.singhania@gmail.com>
-Subject: Re: [PATCH v4] USB: cdc-acm: do not delay TTY write wakeups behind RX error cooldown
-Date: Wed, 30 Dec 2026 17:49:43 -0500
-Message-ID: <20261230224943.24900-1-chinmay.singhania@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261215152210.31489-1-chinmay.singhania@gmail.com>
-References: <20261215152210.31489-1-chinmay.singhania@gmail.com>
+        d=1e100.net; s=20260707; t=1798674213; x=1799279013;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dF5JfSSF1sPPDGAwX4xrWhewrSXTKClyCUf6omdw/JM=;
+        b=KLTz3a5sC73WT6SdilrJllBQlvscX/IDCAw5guLWVnIjJ6VJkn3fTAX/JquA+JbEgu
+         K/qQYmRGRksA/y4VJL4Dua4M/nY7QPZwJuuI0uqaWpcbtpyh/LpAYngGZpUU6dmjVaVv
+         Zokkwfsu20xMl0BQLeYwPWu8uKdle5fZdC2QtjqZcPXa5z7r1PjCzWn2wICik5Fqra+W
+         C8wxkTIqkRy0MOEd+JHZZXWCenThP3gpnlUw5hgxxfbl2b0LtjOtQpWvUXRJGaMvPhqb
+         Qwc9+K63CwJ2Gh4PEXNPVeuCFa7he8GLQQ+IKpZPoONUp8/mKPGhCBy/bQm5nUgv0/ey
+         Aphw==
+X-Forwarded-Encrypted: i=1; AL+hErEl+ku6ug7GEPACePwlnAlxHxw10KbDnqRd5ynp2YmV+3/uxGggt2EALDfHv2jQ0tJBYEB/YKuoF74=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE504ZJKZsf7qHccdezSnJd7wU6sC2i+W4fDw5JJbaCVBA3ARJG
+	QcgtvpbAqORxtZtSRkZDh/VSH+fHYFPUhFZzkfrs0xaeV6NoD6EneTKD7LkwG+yerurK2A9l2X/
+	5SyJmR4yUK1pZvGgImmcwOt0gnkoUI548o9Up5HOyX9/SbcWJaPHk27eFQ4A=
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,12 +58,272 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:509f:b0:589:6f1d:c3dd with SMTP id
+ 5614622812f47-5899e5aed6fmr23981299b6e.42.1798674213053; Wed, 30 Dec 2026
+ 15:43:33 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:43:33 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b359725.6a70fc7c.20349.000f.GAE@google.com>
+Subject: [syzbot] [usb?] KMSAN: kernel-usb-infoleak in sisusb_send_bulk_msg
+From: syzbot <syzbot+9f724f45b5822c0ed4c7@syzkaller.appspotmail.com>
+To: gregkh@linuxfoundation.org, linux-kernel@vger.kernel.org, 
+	linux-usb@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
+	thomas@winischhofer.net
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Oliver, Greg,
+Hello,
 
-Gentle ping on v4 now that the holidays are wrapping up -- this drops
-the EVENT_TTY_WAKEUP check in acm_suspend() as requested on v3.
+syzbot found the following issue on:
 
-Thanks,
-Chinmay
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=15e4c87b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=460eede322bee63d
+dashboard link: https://syzkaller.appspot.com/bug?extid=9f724f45b5822c0ed4c7
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: i386
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/299566f4ffac/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/28298482c882/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/75e07973354a/bzImage-a79543c1.xz
+
+AI-generated root cause summary:
+In `drivers/usb/misc/sisusbvga/sisusbvga.c`, `sisusb_send_bridge_packet()`
+declares an uninitialized stack variable `__le32 tmp` and unconditionally
+assigns `packet->data = le32_to_cpu(tmp)` even when `sisusb_recv_bulk_msg()`
+fails without populating all 4 bytes, overwriting the `packet->data = 0`
+initialization. Its caller `sisusb_do_init_gfxdevice()` does not check the
+return value of the 6-byte read call before doing `packet.data |= 0x17` and
+sending the 10-byte `struct sisusb_packet` back out via
+`sisusb_send_bridge_packet(sisusb, 10, &packet, 0)`. This copies the
+uninitialized stack bytes into the USB output buffer and submits them in a
+bulk-OUT URB, leaking kernel stack data to the USB device. The sibling function
+`sisusb_send_packet()` contains the exact same unchecked
+`sisusb_recv_bulk_msg()` / uninitialized `tmp` assignment bug.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=9f724f45b5822c0ed4c7
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+9f724f45b5822c0ed4c7@syzkaller.appspotmail.com
+
+usb 4-1: Product: syz
+usb 4-1: Manufacturer: syz
+usb 4-1: SerialNumber: syz
+usb 4-1: USB2VGA dongle found at address 41
+usb 4-1: Allocated 8 output buffers
+=====================================================
+BUG: KMSAN: kernel-usb-infoleak in usb_submit_urb+0x532/0x24a0 drivers/usb/core/urb.c:438
+ usb_submit_urb+0x532/0x24a0 drivers/usb/core/urb.c:438
+ sisusb_bulkout_msg drivers/usb/misc/sisusbvga/sisusbvga.c:224 [inline]
+ sisusb_send_bulk_msg+0xf9a/0x1de0 drivers/usb/misc/sisusbvga/sisusbvga.c:379
+ sisusb_send_bridge_packet drivers/usb/misc/sisusbvga/sisusbvga.c:567 [inline]
+ sisusb_do_init_gfxdevice drivers/usb/misc/sisusbvga/sisusbvga.c:2098 [inline]
+ sisusb_init_gfxdevice+0xaa8/0xcd60 drivers/usb/misc/sisusbvga/sisusbvga.c:2177
+ sisusb_probe+0x1740/0x19b0 drivers/usb/misc/sisusbvga/sisusbvga.c:2883
+ usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
+ usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
+ usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
+ hub_port_connect drivers/usb/core/hub.c:5585 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
+ port_event drivers/usb/core/hub.c:5889 [inline]
+ hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
+ worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Uninit was stored to memory at:
+ sisusb_send_bulk_msg+0xc30/0x1de0 drivers/usb/misc/sisusbvga/sisusbvga.c:368
+ sisusb_send_bridge_packet drivers/usb/misc/sisusbvga/sisusbvga.c:567 [inline]
+ sisusb_do_init_gfxdevice drivers/usb/misc/sisusbvga/sisusbvga.c:2098 [inline]
+ sisusb_init_gfxdevice+0xaa8/0xcd60 drivers/usb/misc/sisusbvga/sisusbvga.c:2177
+ sisusb_probe+0x1740/0x19b0 drivers/usb/misc/sisusbvga/sisusbvga.c:2883
+ usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
+ usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
+ usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
+ hub_port_connect drivers/usb/core/hub.c:5585 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
+ port_event drivers/usb/core/hub.c:5889 [inline]
+ hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
+ worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Uninit was stored to memory at:
+ sisusb_do_init_gfxdevice drivers/usb/misc/sisusbvga/sisusbvga.c:2097 [inline]
+ sisusb_init_gfxdevice+0xc95/0xcd60 drivers/usb/misc/sisusbvga/sisusbvga.c:2177
+ sisusb_probe+0x1740/0x19b0 drivers/usb/misc/sisusbvga/sisusbvga.c:2883
+ usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
+ usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
+ usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
+ hub_port_connect drivers/usb/core/hub.c:5585 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
+ port_event drivers/usb/core/hub.c:5889 [inline]
+ hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
+ worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Uninit was stored to memory at:
+ sisusb_send_bridge_packet drivers/usb/misc/sisusbvga/sisusbvga.c:578 [inline]
+ sisusb_do_init_gfxdevice drivers/usb/misc/sisusbvga/sisusbvga.c:2096 [inline]
+ sisusb_init_gfxdevice+0xbad4/0xcd60 drivers/usb/misc/sisusbvga/sisusbvga.c:2177
+ sisusb_probe+0x1740/0x19b0 drivers/usb/misc/sisusbvga/sisusbvga.c:2883
+ usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
+ usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
+ usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
+ hub_port_connect drivers/usb/core/hub.c:5585 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
+ port_event drivers/usb/core/hub.c:5889 [inline]
+ hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
+ worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Local variable tmp.i131.i created at:
+ sisusb_send_bridge_packet drivers/usb/misc/sisusbvga/sisusbvga.c:553 [inline]
+ sisusb_do_init_gfxdevice drivers/usb/misc/sisusbvga/sisusbvga.c:2096 [inline]
+ sisusb_init_gfxdevice+0x788/0xcd60 drivers/usb/misc/sisusbvga/sisusbvga.c:2177
+ sisusb_probe+0x1740/0x19b0 drivers/usb/misc/sisusbvga/sisusbvga.c:2883
+
+Bytes 6-7 of 10 are uninitialized
+Memory access of size 10 starts at ffff888091030000
+
+CPU: 1 UID: 0 PID: 5700 Comm: kworker/1:6 Tainted: G        W            syzkaller #0 PREEMPT(lazy) 
+Tainted: [W]=WARN
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Workqueue: usb_hub_wq hub_event
+=====================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
