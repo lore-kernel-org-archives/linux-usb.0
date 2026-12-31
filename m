@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710818;
-	b=IUiys2vXkPQw89AodulvNC2Q6Q7pIq0JvhPONFH5qhTQDJ3uORFtTM1zJE9zwvm/rP4Q
-	 dz6aXIZaxnAeCZRdzZ8ct1/7zslNSeeKBDxQvSmIjVhLvmlJnjcad3aNood/XREjh3Brh
-	 P8h+4LbrfvtQFum1sj26XIsH0gLvE3iXYrAbu1D0LI+6KoHY/HpNoCfTIctCrrX3P7ohM
-	 gKLQCmuD1C77IzrKZ03pE5zhQo9AjZbcZMBuOld9c0B+cFP1dlioBAs8RHYVmN+Tzu3L0
-	 rFxB96xRTO5Sb8EdXVsHJorTZQTfW5GvdK2V9AFAL44q7uucDXPcs6+iikb8csNs68w==
+	t=1798710869;
+	b=qgW4l/123Nu3UZ+pu2AHwN17j5Ib/I45vGm13g8XBFK4VPJUzEFUVv7JuhOhacl8OvQr
+	 68ASB68SYOpQPPGojN7/9I3YVngLsmOAqbWJvvu8x8S5VkwF3cwWRChPky2QTogxszFvl
+	 g9b04dXmtecDKbbaCqs1EXBEjajrU6EnX/P5Dmx5Fn4HQ3HEVA0VjI5wDJPPhXnCBHjK4
+	 yp6wq5/oYwvOzu2YicNwTyVGqRJd2j44x85Em7WLyyKPl7rm6bkp+SK1rgTcqefavgOmy
+	 TM3Gemakh7kqkid5dL9SjWS3/AWJci62j2+aE9HqZ+vAoiyZtzldnSZoNOdaFc5szKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710869;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VWvg8GZvpJGDwaTaRCwmL/1ckGbQw2zp06Ay0mGPg68=;
-	b=xnAsDBtm7GN+dFxk10C4ublgT5JMnDbqY3r9YDvnVnR/Hackyy7xNjcRH5RD8Gm6DIqw
-	 lJ6nML3zUh+xcT79rdkCcZ/IEKGmJr8IFUzvwVpA+JRaZiL6rp3QOTEcpUpHVKSsojGTC
-	 P19SzVLMZnwCcCXaWTSW9H/eQt8iTBoYkj/6Eh9FEg8HTgVDzXQqVZcILSVBRo+3I2Rdd
-	 02WixPEJ2dlA1Oirl83qZ73CHSgdk/zgUPzGGpJum2oNeONBxdxxNES385aONm7erfSnL
-	 gA4erobB7hmDK9c4Wv/YeEsAW1c4QZ5CgHFkhsDcyP0A65XCbMC3BH6vUkjSBFuIDvA==
+	bh=OdBLzQKUGmtYJMPmsUH8yQzAJiIUGpU7kY2q2rA/tiY=;
+	b=wIiI01Z4pnUMVxIsMGduh/kR4k5Y3k4z/01bYeMxhsXcurszph0IQMqOO6zAuDsspLF7
+	 CyIQCMpXrov7CZcS7Lw/hNzHzc0SBZzpHfYRztMS9M16hJZ+98wm2PvfdqL+IKb24+yno
+	 L1mkzKXeHrj6g+aZ75/irUsdx+onQDpyjrqsco2qFrcMRA5WKNd+zGMQLrOLLhi0ItKvz
+	 HM8ZfkPgrH93ArE0J/sfXWuOnsw62qLHAUjYXWdnOwHCBzYG6gf1b/Yetj4w/6BU7qBY3
+	 IekoPoqExwUb01I3VvTRb8tJTuvfqqz/wPBXSj4yELwnwF3A8LaCofGVPeRjLdVi3bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXQAbNl8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsTulPzP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 005B1606A31F;
-	Thu, 31 Dec 2026 09:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EE2606A31F
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 09:54:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXQAbNl8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B9591F000DA;
-	Thu, 31 Dec 2026 09:53:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsTulPzP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9241F000DA;
+	Thu, 31 Dec 2026 09:54:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710817;
-	bh=VWvg8GZvpJGDwaTaRCwmL/1ckGbQw2zp06Ay0mGPg68=;
+	s=k20260515; t=1798710869;
+	bh=OdBLzQKUGmtYJMPmsUH8yQzAJiIUGpU7kY2q2rA/tiY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hXQAbNl8vCp46gtE/B4U0F+KePV/dImgl8REYl9XIRUUZjxOMq6WPQnUL1bTPTR4a
-	 nKBKHMhwCP8meg3JViubMPCqtI58nAGBRci8JcyW6+iWuIynOq6OsLqe0S5hw3s9GS
-	 ggKWnktEm5sZdDXJQfNJaf+Mw/jZXtbNW5Hj9BfdYEkOUjRDr2qLmN4xqswW984R34
-	 QUPc2aH7ZSgYo0E1i1PFBuWGZwxd+vlyNLu0sl6u1vr3k4Cz1amnPq/u546Zux83E8
-	 LRofNZ0gjKXuOcIYELZgfh1XE65pAOMYUpYK41TE9rgtiD37VNOA5BS0IzvrvTe9Pk
-	 mVP0UAVmDoGVA==
-Message-ID: <sashiko-outbox-293821@kernel.org>
+	b=GsTulPzPdoo7UEPNzgGTeYlM1ZFA7f65aDmKFkaJKXv3XHYWkvqMMVl12SvVltUw+
+	 SY8USIGeZhgq3qnQEL6pdysnpHy2DnIbKV28HXxKTk60wHF0ty0wZ2+K1WXtaqIepc
+	 VoX6Du+yvg+uVcQ2WQRxgad94ivnA4SDnEGZp4IYIUNN34sIQdkkhga5UBWWipGcYZ
+	 rALbsk5fmV+of8/YyHrVZya0GYkLESAdQhXQXTvZq/9VoEK3nX+LK+P+Ku9nvPCu8c
+	 HKbdncaYcj2ogICXFwhN5yZ//sdfB7MRhvtn/az5YcgHxhjVaF787NxwlIOb3fwuK1
+	 TW446+4imgvWg==
+Message-ID: <sashiko-outbox-293823@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 13/13] arm64: dts: qcom: ipq5018-rdp432-c2: Enable
- USB Super-Speed PHY
+Subject: Re: [PATCH v5 00/13] Enable USB3 for Qualcomm IPQ5018
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "George Moussalem" <george.moussalem@outlook.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261231-ipq5018-usb3-v5-13-487dc1ef1241@outlook.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
- <20261231-ipq5018-usb3-v5-13-487dc1ef1241@outlook.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,65 +59,31 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 09:53:36 +0000
+Date: Thu, 31 Dec 2026 09:54:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: ipq5018-rdp432-c2: missing vdd-supply on
-  usbphy0
---
+Sashiko has finished reviewing this 13-patch series:
 
-commit 5957e876a28dcba0d093e650ae3da1cc985db296
-Author: George Moussalem <george.moussalem@outlook.com>
+- Patches 3-5, 10, and 12: no issues found.
+- Patch 1 ("dt-bindings: phy: qcom,ipq5332-uniphy-pcie: Document..."): 3
+  potential issues (2 Medium, 1 Low)
+- Patch 2 ("phy: qualcomm: qcom-uniphy-pcie-28lp: Convert to PCI..."): 2
+  potential issues (1 Medium, 1 Low)
+- Patch 6 ("phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Use bulk..."): 2
+  potential issues (1 Medium, 1 Low)
+- Patch 7 ("phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Assert re..."): 1
+  potential issue (1 Low)
+- Patch 8 ("phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Add suppo..."): 1
+  potential issue (1 Medium)
+- Patch 9 ("arm64: dts: qcom: ipq5018: Add USB Super-Speed PHY node"): 1
+  potential issue (1 Low)
+- Patch 11 ("arm64: dts: qcom: ipq5018: Add clocks required for U..."):
+  1 potential issue (1 Medium)
+- Patch 13 ("arm64: dts: qcom: ipq5018-rdp432-c2: Enable USB Supe..."):
+  1 potential issue (1 Medium)
 
-arm64: dts: qcom: ipq5018-rdp432-c2: Enable USB Super-Speed PHY
-
-This commit adds a GPIO-controlled 5V fixed regulator and enables the USB
-Super-Speed PHY (usbphy1) on the IPQ5018 RDP432-C2 board.
-
-> diff --git a/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts b/arch/arm64/=
-boot/dts/qcom/ipq5018-rdp432-c2.dts
-> index 1c1006ec50cae..451a07031d638 100644
-> --- a/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts
-> +++ b/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts
-> @@ -22,6 +22,14 @@ aliases {
->  	chosen {
->  		stdout-path =3D "serial0:115200n8";
->  	};
-> +
-> +	regulator_fixed_5p0: regulator-s0500 {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-min-microvolt =3D <5000000>;
-> +		regulator-max-microvolt =3D <5000000>;
-> +		regulator-name =3D "fixed_5p0";
-> +		gpios =3D <&tlmm 24 GPIO_ACTIVE_LOW>;
-> +	};
->  };
-> =20
->  &blsp1_uart1 {
-> @@ -129,6 +137,12 @@ &usbphy0 {
->  	status =3D "okay";
->  };
-> =20
-> +&usbphy1 {
-> +	vdd-supply =3D <&regulator_fixed_5p0>;
-> +
-> +	status =3D "okay";
-> +};
-
-[Severity: Medium]
-Should usbphy0 also specify vdd-supply =3D <&regulator_fixed_5p0>?
-
-Because regulator_fixed_5p0 has no regulator-boot-on property,
-reg_fixed_voltage_probe() drives GPIO 24 inactive at boot until a consumer
-enables it. Without vdd-supply on usbphy0, m31usb_phy_probe() falls back to
-a dummy regulator instead of sharing regulator_fixed_5p0 with usbphy1.
-
-In dwc3_phy_power_on(), usbphy0 is powered on before usbphy1, so
-m31usb_phy_init() runs while the 5V supply is still off. On teardown,
-dwc3_phy_power_off() turns off usbphy1 first before m31usb_phy_shutdown()
-runs, and if usbphy1 is disabled or fails, usbphy0 never gets 5V power.
+Detailed reviews have been sent as separate replies to patches 1, 2,
+6-9, 11, and 13.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-ipq5018-us=
-b3-v5-0-487dc1ef1241@outlook.com?part=3D13
+b3-v5-0-487dc1ef1241@outlook.com
