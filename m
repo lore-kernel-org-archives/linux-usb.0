@@ -1,100 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798734341;
-	b=ook6cR4vEtzvAy0YAod+DJdvIo9FIbDpl7BYsx2oZjpQRTWMM5IuIhyeWdc9ExwEuKXa
-	 HbHeXljFaSUB/zbQOFeXCfmek3jjQGnsrCl1m9Vk7w0+RherYp2N85ilvPL6mf2dSz0yP
-	 pQLGkboz1dugmYyCmqRyC1PRVQ1ZYkRaOK7g4PWcYV9YmA14SWCrEP+PVsbgSxZKQNgLG
-	 fKXtdVcj7R7t6cNbjSoHj6b1Ymai3Crs5z+ARfgfUcDuiUw5J/jaVgbw+/A2WvH/BHrVr
-	 UNM8hwaCVjB8nl9AdEmtD0gRxm8PapfdFdXbzY/ntgK4KDy3d0/rSPhLgNZpswAhtAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798734341;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798735480;
+	b=OzZBMxnBRbppw2FbYlnbwTQGk8FzdLF3677iI9Mm5P6BrxFAnP2cVznuXJcpFQ7bM2yI
+	 YyeJX/G/9ls9jvdDRqoDaZGiT9bNplEnTh31oYOBZJFOC7Q3af1NF7rYJBj6vIpzRkP6e
+	 X2K8zasCwfG6X+qyRWjXaoAE4yRx2V/gHPTVjZOjWwK0Iz8ZiVkmW/p1p66SYAvSsV9Fi
+	 QDVpwTR2pP6YjmwkpDrocGPlwUSoF+RVPQHk+TghNwZTy40RfXQ5+eDvk9B4KQC0JZMDt
+	 5LeQO93uPp/0KTVBPikueg93ZwTw98/A884EA2Av1rfBmW7a6j8JK+4+oseX+GJb+Og==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798735480;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=gQY2iyMn9dqNxIw/1UJ6DyoqLJck5QDEzavKfsaCBdE=;
-	b=tV008PYsUw4RKpm4/xtsDI5TKEo4EOTrtVLB1MzaNDV21dLrMfZylNTdYhQSUrPL+rok
-	 kndILnWHVT5Xj4LFTRGdaV4tNY3rqXFOgEX7ZDBhyZMzF+SKaBBZsdoiEKL61bshSIyog
-	 RZueP+fcbauLSABjNkhp6lrM1IW6Jlzcuiuz09nm96h6eRae+OMob7LGoS6mdbVzgQaGv
-	 ahdjPX7BMxQskiHQ4lx1E/fxYvakIlDc724ng/E/HuGtsjIdUTuh0m/u9nysqh+1YtRMb
-	 enA7SRjSl35vML54acXz4B01f0IQLtZ56W5pYhcYDpKavtWwgSsPk9pTuwahXoD7xQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kDlG2rnD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=fhfxOjSba7YwBPmrbVaRd6y2k5HMKroHtdHLcxVlSsU=;
+	b=gIJdAK0lTPDnRrdRoyH5m+RukguKWfTmc5yl72DGfXJ8m399RvHyHKfgqIMcOsELAJUQ
+	 96Xx0zlPAXIsjKNJjGS6P5diuKoVzBdMse1iY2FP5/CkwGKCn3fO5Cn2SdADklilzeHjp
+	 t92O6DfmU9EiS5b9vCOe9uwBd4lym32IZkulvewIpJGIDZJ4Jnygj/5t0Qx6HUQ/62lvx
+	 I34QMcgQ8QjCs8CeEQg2nTDr8dVzQK1ID791gnu8ToL3/KQBdVI0iEYGXdVK2/SsorQJp
+	 Nir8+dZvAsjHReJwhANsXZ2BBWONoDR7N/mDU/YI/RO5BZvdLVxBb9MWVDixKuePMhw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=BltXm5DR;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C85A606A687
-	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 16:25:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C85A606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDD3606A31F
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 16:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CDD3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kDlG2rnD
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-5863053fbfdso4989008b6e.1
-        for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 08:25:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798734340; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GH4Q26loTKIAsJ92/zB0e3Jy82+kRSC9fnyOH31UVEzhER2Z9+ciCLIqZWV9eZdAN/
-         dQ74c4JD7tn0Y1hNcXvv8vr8zE3LFhuJbYE7ksLqXs53HXR+sdEsI4E9MolJ3Aa1vaX3
-         4uQlVAaN9sq6ytwHH1eGPmAuLPNkdCrcV/hoA/m9yAbFPq3XSZKKN42w+IevdutApSIL
-         sorC9wa2NBGbS7Xutm4w4qNiXhBEVS4s4Hfv+TM7YrmNUTcCMIygdtxsr3fhxypDv/db
-         DNhlpRbzuqNh2agtLIkPv3pqE6E4C0fDPUxo3wBHmkgEy1SkmUiNlGEoXLm33ZdQmtnn
-         sqlQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=gQY2iyMn9dqNxIw/1UJ6DyoqLJck5QDEzavKfsaCBdE=;
-        fh=Ieb9Clg4rcY4ktSOF3brx+3SCAvUHO0mWMyraE6dMFs=;
-        b=lJbbIzKTV4zafgUGie44WBfgnUTprQP/pyvaqt3TtwI5ypI/CL/y+SmaiMEJQO88Cq
-         4di0/ikor8Xxh5ne7T+hbTyFSA22aYzse+zLEuLBZfrrJA2Rdnm6rHCo4L4M9Uxup2mW
-         6/vGukhI1b7pnYipY+kMbgKY8jOzNG+m9zwQ/QJVoA2eucj3iAuQ6h1ndf+B1DFmU5br
-         FCgnFgqrnljcvwUAf9ANzZF2Z/ezLdIkawioW1CeRTFVihyZXNbiu6qixzjnltqnmN0d
-         7CS2oOu4oMLJKE7L9eX9+CaSC09VvtoNv99stC5bZmfrlQM0jrxJs4q3ywAyrKYaeKTZ
-         ibNA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=BltXm5DR
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94f7bb4890dso1325300485a.1
+        for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 08:44:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798734340; x=1799339140; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gQY2iyMn9dqNxIw/1UJ6DyoqLJck5QDEzavKfsaCBdE=;
-        b=kDlG2rnDJxLfTp+cjymR9lc1rNAQcFc6APV8wNavmyeGjwGrm5/ntmAAWg2ywbSeW9
-         0xOfugGrqVdBi58pWc8UvC0JT/EY1laq8c0gN7cBsz1htWbTOSqmcbuXokgNfuyvMZTV
-         DPknEu7ZfnvY7I9jd7RtVZAkBX56TbNwKaQS3/QRnm9KEBOtz0UqrcBGTudE3SZ1VSuv
-         KoKv403TkpF7cG81sUbcHMNGWWsF6os9vllU1urxmhp0T8fxdfaRMud90NPNq49yZrSH
-         j4rBviK9LwRqK0y5x8Cv1OOtKHXAeuWp6bnBcqPO76tnjYG6t5QeNXJgCeGMN9Zq0KFw
-         SMOQ==
+        d=rowland.harvard.edu; s=google; t=1798735479; x=1799340279; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fhfxOjSba7YwBPmrbVaRd6y2k5HMKroHtdHLcxVlSsU=;
+        b=BltXm5DRVYjZJ/Pno2KAqlplU9X2SZyZIUOj82BO6nPFe4wEhqyYnozum1OPhJlT5d
+         F7f+b/NWGhyPfzjN1ef1T/hTPFKc9Jgise7Rl1iZeWMhdobijTg22frhDan+aGHsB/rs
+         WMVKgkV+TC/h8wszlwD2H9lp0JglqM0mNKAZAR8tN87zMQZInXmXkZnUvZeUrev3TqHs
+         pmYfqG1lWZhA86YbCpF76r/1SQA6M3ijcnr/4iZpMuxoIOHaNUs9VQqRRI3O2ajHH+F9
+         1AQ62u7KeN2bkPCf3J70fUMlV2Pcjhwt07s3kV8YlC5l/sz6v5xKl/zrLCi/FiBxJTKQ
+         /BFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798734340; x=1799339140;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gQY2iyMn9dqNxIw/1UJ6DyoqLJck5QDEzavKfsaCBdE=;
-        b=ihK9WXE9/Sr+C7dEtZd1hjpy40V70GiSisqiQETSyHFxTj9mwSKFdS6GdD/XG/0aac
-         oA5iP2aRiiRWunAL2H4dH/Y163R5UX+SoywZ22LD1/9mdB48DLAJVcLDfdBjD76ghwCk
-         YtnKu/VqDTimkvTZnI3nJUURF/Pnv32SFsrb0AMyKED5YrJAZO789YgKRPM82+yjAuyL
-         yfoawbt/5QnrF6ZrXiAB+nb2Ecf7/DJItXxmsSQf7uK5fVwrjsqFvonJsCIjOnTgINoF
-         NvtYV+29+Hgpcnn4q9C5iyaOoL6U2TYVtbf+QOLZlxPN2IwQAcRZM6QEif1xcW0QG9DK
-         vQpA==
-X-Forwarded-Encrypted: i=1; AL+hErEbgZBwgoXb5OSKJyDFu0oAawDjurYsrfJHULWVNx3FVx+HSn28RgZVq4jDW0H8fWjGpSVwPd9yvHE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwjQQj14Ow3wHh+QBGdRny+Di6hD+dKBcr0DKQrsszm68LVEM1
-	N7V7KYedzc5ek17CiM8aRju8FLG0B7S+oNONjZ9C69Pb5+uRYUtmM1AcZohxJccpOPxHNqLaHJK
-	8wXUHIbuNSrbBendDVuUh0kLDQI6dUiMGIA==
-X-Gm-Gg: AZFdTZcp7ftXHT1k0/dq6OhV5+hliVkJduwQ+62hNqZhJncVtDmU+ARy3XicG7rpmBr
-	EPBwLaSTscOicLWtK1RHwExDqrqSWAHKU85kgIEk+h66Y1Farl2wom0fhjIWvxjRtd+jXn0yGHd
-	HF7Q6kl48PIEkxWyLuI2tqMuC9+DZsNTz5Px1DVqmfgfEYXGM+lThgCr4FTRSTSJQ8Np65EXTzP
-	6xd3uRo6eSrxNcxOP3AzXLvovqmK9HslR46X819+YLFoxk646wcFEUiRtumodn0cO9CNJ5UrhCZ
-	H1Xof9f9QFk30s9lW/YiZQuuLtjGCHYDo+glgrhpkRa13lHFJFGoElOjsixlG5lhvTYZkqTpPP4
-	lfkiwKDt1+8s7x7NZronbGNK1bS76BpYD7zz7NVm385IU8oN6h0Ht3baMUanrfHwi7oZ4yvKTon
-	hgg4rhG7Bk9Pk=
-X-Received: by 2002:a05:6808:5088:b0:580:42d4:cd12 with SMTP id
- 5614622812f47-5899c7baec9mr27604953b6e.15.1798734339889; Thu, 31 Dec 2026
- 08:25:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798735479; x=1799340279;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fhfxOjSba7YwBPmrbVaRd6y2k5HMKroHtdHLcxVlSsU=;
+        b=CED1HDcH67w7RYTH6OhwIGMvWUqL4TL47SzQTLGxPFtL5zfHJR36tE+4w0qno4I7cv
+         fzgv/DIVmxWn6x1fgL9qQ4ebibixvnh3Pwmdm+2MzxtN+RCw/WMotVu1WZ39CEolOVNs
+         lnZOzDyxPwN5KrMM0T3lUY3aAipFLfhez82oYmY3HL5wSuI1GKcvkqpB26mtYo5196OZ
+         SoHL7oIJQM63xuaSbpcaZUcrV/74tL0HElT9lIHTAoM6tiJKRZql4A80/RqLbF+HPBxY
+         j03haqvlwr1qoeFIlZ5Sa8vLzbfC5SIPPS0XZYGEPNlrUV4aFkGKLNbwMHwYW5Eoq8GI
+         DeWA==
+X-Gm-Message-State: AB4q+uGXQl6qIvWNAI2eHP2EvRpj9KX4RyhfRcXqB33o1nAPLT3FSOiB
+	XqDUr7pepRPZF/5e8+YiZ9dsnXFbp3pQN/bbcynd+eCGRXSD5tSFnczpA40VgMMWt67gpGny1fZ
+	9JBFiXA==
+X-Gm-Gg: AZFdTZdGj5PWK42KVLbZbhlxx333YayrSvBiRa8OP5BZIHb/3RDCVwKsU3Q3WQ6Rv8w
+	/l4CW9cZRjcH8MLPG8ADPipky22IEBvvuwgUL+Yet5YTZn3aNQblwU8yg1RxTxxTYSypazNnx4v
+	90HykWirwJlRlEN466vbZtY+kWocGI9X6FXhE+hwHlir4qo8pSa1JV0he/LApdlQZDIyp3PgXZn
+	fZU2avCwg9p77oTzmzexNehKJlH3Dqd/DZoWVwfXdS8NAGAlicBWH22+CHr0oFpk3apSrJonCpZ
+	nVZ+Vfz+V1TbQolzIt6sbV3t7zi5VgSJTIpftyDpTu7EZs5f0TD2fPKHVXDXCbNKT3hC2KL3DaC
+	44E3+KlKUasgOwxh4wjJAGb8Cfqf5FaXS54G9+riIvQj+v1XTlctW/kl1oZMCtZ2idrzS92FD8d
+	mr1o/QxBb5j2ddzN7XuZjM/D55mTSPoUfutuH2QEqkwekNynSPPuU+muQPhyp5fW2VXWE9P5pnV
+	+8ZnTUPihVLKmEkXPIcVFSTJJOS6qeSke9Q93TiXsXl99Wdqg2RiJE5A/18PzLvhiq4OD2lRFdR
+	xLZ1NYKzOIu0owlgbXmcaVTEmOpmxXiDo4+NtmPaEnHBBM63BRQ=
+X-Received: by 2002:a05:620a:4109:b0:94c:919f:7867 with SMTP id af79cd13be357-95627c1ecbdmr5285446285a.1.1798735478665;
+        Thu, 31 Dec 2026 08:44:38 -0800 (PST)
+Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42b27csm2813781385a.20.2026.12.31.08.44.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 08:44:38 -0800 (PST)
+Date: Thu, 31 Dec 2026 11:44:36 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: linux-usb@vger.kernel.org
+Cc: kayano050408@gmail.com
+Subject: [PATCH RFC v2] USB: Gadget: Fix race inherent in the Gadget API
+Message-ID: <8ea95778-b9d6-4aeb-84f7-503062c8a823@rowland.harvard.edu>
+References: <c7390760-1bf9-4592-8f56-9ca1a6608c46@rowland.harvard.edu>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -104,120 +95,514 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJ9Dr-TxWKWQ3TtPmXQf+YodQAHh8cStUj2+BM7F9QQUNTUnvw@mail.gmail.com>
- <5b98008e50f0da4117bd7925aad37093901431a4.camel@decadent.org.uk>
- <CAJ9Dr-Tv56EnLm3TAa0USm9iR9NT_7Ew0=ZKXA4-_4uVGDCrYQ@mail.gmail.com>
- <CAJ9Dr-ROp9Dpy44==wvMUgaAOkBRSthNWpr7Q8UuHCNpFAP-Ow@mail.gmail.com> <d765801d-6872-4f86-bfc4-cedab297164f@linux.intel.com>
-In-Reply-To: <d765801d-6872-4f86-bfc4-cedab297164f@linux.intel.com>
-From: Giovanni Aduso <giovanni.aduso@gmail.com>
-Date: Thu, 31 Dec 2026 17:25:28 +0100
-X-Gm-Features: Aa3M54pcLg7xNfvpkiQv-Rb8EKxo8MdD14YKN26fpOez_9Lqb9fc-gJlgeNjYOM
-Message-ID: <CAJ9Dr-SEvjwG_Jym4b_5_G5hd8AQBdie9tiW2hBmiXtdarDR8w@mail.gmail.com>
-Subject: Re: [REGRESSION] Bay Trail N2840: reboot hangs since xhci-pci became
- built-in (25f51b76f90f)
-To: mathias.nyman@linux.intel.com
-Cc: gregkh@linuxfoundation.org, ben@decadent.org.uk, linux-usb@vger.kernel.org, 
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c7390760-1bf9-4592-8f56-9ca1a6608c46@rowland.harvard.edu>
 
-Hi Mathias,
+Linux's Gadget API has a nasty race built into it: Queuing a delayed 
+response to a SETUP packet can race with reception of a new SETUP 
+packet.  Graphically:
 
-thanks, your questions led to a much clearer picture. In short: the
-hang follows the internal Intel hub (8087:07e6) on the EHCI
-controller. When that hub is enumerated the machine hangs on reboot,
-when it is not enumerated it reboots fine. The quirk does not help.
-Not registering the ehci-pci driver does.
+	UDC driver			Gadget driver
+	----------			-------------
+	SETUP packet #1 arrives
 
-Bus numbers change between boots here, so below I use the PCI
-addresses: xHCI is 00:14.0, EHCI is 00:1d.0.
+	Call gadget driver's ->setup()
+					->setup() callback returns 
+					    USB_GADGET_DELAYED_STATUS
+					...
+					Driver prepares its response
+					...
+	SETUP packet #2 arrives
 
-1) lsusb -t in the two cases
+	Call gadget driver's ->setup()	Call usb_ep_queue() with response
+					    to SETUP #1
 
-Ubuntu 6.8.0-147, CONFIG_USB_XHCI_PCI=m (reboots fine):
+With concurrent execution of the last two steps, there's no way to 
+guarantee that the response to SETUP #1 won't be sent to the host as if 
+it were the response to SETUP #2.
 
-/: Bus 001.Port 001: Dev 001, Class=root_hub, Driver=ehci-pci/8p, 480M
-/: Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/6p, 480M
-|__ Port 002: Dev 002, If 0, Class=Vendor Specific Class, Driver=rt2800usb, 480M
-|__ Port 004: Dev 003, If 0, Class=Hub, Driver=hub/4p, 480M
-/: Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 5000M
+It's not possible to fix this race by modifying only the UDC drivers or 
+only the gadget drivers.  Both need to be changed.
 
-Ubuntu 7.0.0-48, CONFIG_USB_XHCI_PCI=y (hangs):
+The fix presented here works as follows.  A UDC driver will assign a
+new ID number to each SETUP packet it receives, and a gadget driver
+will include this ID when it queues a response to the SETUP.  Then the
+UDC driver can immediately discard responses that contain an ID
+different from the most recent one (which would prevent the response
+in the diagram above from being accepted).
 
-/: Bus 001.Port 001: Dev 001, Class=root_hub, Driver=ehci-pci/8p, 480M
-|__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
-/: Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/6p, 480M
-|__ Port 002: Dev 002, If 0, Class=Vendor Specific Class, Driver=rt2800usb, 480M
-|__ Port 004: Dev 003, If 0, Class=Hub, Driver=hub/4p, 480M
-/: Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 5000M
+The approach for implementing this involves two steps.  In the first 
+step, a new .setup_id field is added to struct usb_request and a new 
+->setup_with_id() callback is added to struct usb_gadget_driver().
 
-The Wi-Fi card and the Genesys hub are on xHCI in both cases. The
-difference is the hub on EHCI port 1, which is 8087:07e6. On 6.8 it is
-missing, and the log shows this instead:
+	An updated UDC driver will invoke the ->setup_with_id() 
+	callback if it is present in the gadget driver; otherwise it 
+	will invoke ->setup() as before.
 
-ehci-pci 0000:00:1d.0: port 1 reset error -110
+	Similarly, an updated gadget driver will have a ->setup() 
+	callback that merely calls the ->setup_with_id() routine with 
+	an ID number of 0.
 
-EHCI is always bus 1 on 6.8. On 7.0.0-48 it varies: I have seen it as
-bus 1, 2 and 3 with the same kernel. I have seen hangs with all three
-(with bus 2 on this kernel, only one of the runtime hangs described in
-point 4), so the bus order alone does not explain it.
+	Lastly, an updated UDC driver will check the .setup_id value in 
+	each request queued for ep0, and it will reject the request if 
+	the gadget driver does have a ->setup_with_id() callback and the 
+	ID value is out of date.
 
-2) xhci_hcd.quirks=0x2000
+In this way we can have a mixture of updated and non-updated drivers on 
+both sides.  When all the drivers have been updated, the old ->setup() 
+callbacks can be removed and ->setup_with_id() can be renamed to 
+->setup().
 
-It does not help: 2 reboots out of 2 from 7.0.0-48 hung. The parameter
-was active, the quirks value in the log changed from 0x9810 to 0xb810.
+The same problem occurs with a delayed usb_ep_set_halt() for ep0:
+There is no way to tell which SETUP packet the halt is meant for.  The
+fix for this problem is a little simpler, needing only one step.  A
+new usb_ep0_set_halt() routine is added to the UDC core, which takes a
+setup_id along with the usb_ep argument (which must always refer to
+ep0).  Also, add a ->set_ep0_halt() is added to usb_ep_ops.
 
-3) initcall_debug
+An updated gadget driver will call usb_ep0_set_halt() whenever it
+wants to halt ep0.  The core will dispatch this to ->set_ep0_halt() if
+the UDC driver supports it, otherwise to ->set_halt().
 
-I booted 7.0.0-48 with initcall_debug and ignore_loglevel and the
-reboot hung as usual, but I have no serial console on this machine at
-the moment, so I could not capture the last messages. For that reboot
-I had also loaded a crash kernel and set hardlockup_panic and
-softlockup_panic, but I saw no sign that it started.
+An initial implementation is shown below.  It is in fact three
+separate patches combined together: one updating gadget.h with the new
+field members and core routine, one updating dummy-hcd to implement
+the new approach, and one updating gadgetfs.  The last two should be
+used as guidelines for updating all existing UDC and gadget drivers,
+something an LLM ought to be able to carry out fairly easily (although
+the composite driver is likely to require human attention).
 
-4) The hub
+Warning: As of now, this is completely untested.  I'd like to get some 
+review comments (including Sashiko's) and see if any alterations are 
+justified before running real tests.
 
-I went through all the boots since Dec 17 that still have kernel logs
-(64, several kernels, including the ones from the bisection), and
-checked whether 8087:07e6 was enumerated:
+Alan Stern
 
-not enumerated: 45 boots, 45 rebooted fine
-enumerated: 19 boots, 19 ended in a hang (16 on reboot, 3 at runtime)
+Not-signed-off-by: Alan Stern <stern@rowland.harvard.edu>
 
-The 45 include the 3 boots without the EHCI driver from point 5.
+---
 
-The three hangs at runtime were all on 7.0.0-48, and each one froze
-the machine immediately:
-- unbinding ehci-pci from 00:1d.0 (the test of Dec 20)
-- writing 1 to the "disable" attribute of the EHCI root hub port 1
-- writing 1 to the "remove" attribute of the 8087:07e6 device
+v2: Fix some problems pointed out by Sashiko.  (Some of these changes
+were not strictly necessary but I included them anyway for the sake of
+good form.)
 
-So a reboot is not needed to trigger it. Before the "remove" test both
-the hub and the EHCI root hub were runtime suspended, so I cannot tell
-whether it is the resume, the disconnect or the port disable that
-hangs.
+	Add the set_halt modifications.
 
-This also explains the hang of Dec 27 on 6.8, and I have to correct
-what I wrote about the uptime. On Dec 20 I had unbound and rebound
-ehci-pci on that boot as a test. After the rebind the hub was
-enumerated, and it stayed there until the reboot that hung. Today the
-same kernel rebooted fine after 105 hours, without the hub. It also
-explains why the unbind itself worked on 6.8: the hub was not
-enumerated at that point.
+	In dummy_hcd.c: dummy_queue() takes the spinlock before
+	checking dum->driver and tests the ID before modifying _req.
 
-5) Without the EHCI driver
+	In dummy_hcd.c: Do dum->ep0_last_id increment earlier and
+	add an increment in stop_activity().
 
-With initcall_blacklist=ehci_pci_init on the same 7.0.0-48 kernel, 3
-reboots out of 3 worked, each in less than a minute. The Wi-Fi card
-and the Genesys hub are still enumerated, as they are on xHCI.
+	In dummy_hcd.c: dummy_timer() copies dum->ep0_last_id to a
+	local variable before dropping the spinlock and calls
+	dum->driver->setup_with_id() with the local copy.
 
-One more detail from the logs: on 6.8 the failed resets of EHCI port 1
-come before the xHCI controller is registered, while in the 7.0.0-48
-boots I checked the hub is enumerated after that. So my guess is that
-the port 1 reset fails when it runs before xhci-pci has started the
-xHCI controller, and succeeds afterwards. I have not verified this.
+	In inode.c: After a failed usb_ep_queue() in ep0_read() it is
+	necessary to call clean_req().
 
-Is there a debug patch you would like me to try, for example around
-the port handling in ehci-hcd? I can test it on this machine.
+	In inode.c: Move assignment of req->setup_id from setup_req()
+	to shortly before each usb_ep_queue() call.
 
-Thanks,
-Giovanni
+Several other problems noted by Sashiko were ignored because they have
+been or will be fixed in other patches, or they were already present
+in the original code.
+
+Index: usb-devel/include/linux/usb/gadget.h
+===================================================================
+--- usb-devel.orig/include/linux/usb/gadget.h
++++ usb-devel/include/linux/usb/gadget.h
+@@ -42,6 +42,8 @@ struct usb_ep;
+  * @sg: a scatterlist for SG-capable controllers.
+  * @num_sgs: number of SG entries
+  * @num_mapped_sgs: number of SG entries mapped to DMA (internal)
++ * @setup_id: ID number of the SETUP packet to which this request responds
++ *	(ignored for endpoints other than ep0)
+  * @length: Length of that data
+  * @stream_id: The stream id, when USB3.0 bulk streams are being used
+  * @is_last: Indicates if this is the last request of a stream_id before
+@@ -109,6 +111,7 @@ struct usb_request {
+ 	unsigned		num_sgs;
+ 	unsigned		num_mapped_sgs;
+ 
++	unsigned		setup_id;
+ 	unsigned		stream_id:16;
+ 	unsigned		is_last:1;
+ 	unsigned		no_interrupt:1;
+@@ -152,6 +155,7 @@ struct usb_ep_ops {
+ 	int (*dequeue) (struct usb_ep *ep, struct usb_request *req);
+ 
+ 	int (*set_halt) (struct usb_ep *ep, int value);
++	int (*set_ep0_halt)(struct usb_ep *ep, unsigned int setup_id);
+ 	int (*set_wedge) (struct usb_ep *ep);
+ 
+ 	int (*fifo_status) (struct usb_ep *ep);
+@@ -257,6 +261,7 @@ void usb_ep_free_request(struct usb_ep *
+ int usb_ep_queue(struct usb_ep *ep, struct usb_request *req, gfp_t gfp_flags);
+ int usb_ep_dequeue(struct usb_ep *ep, struct usb_request *req);
+ int usb_ep_set_halt(struct usb_ep *ep);
++int usb_ep0_set_halt(struct usb_ep *ep, unsigned int setup_id);
+ int usb_ep_clear_halt(struct usb_ep *ep);
+ int usb_ep_set_wedge(struct usb_ep *ep);
+ int usb_ep_fifo_status(struct usb_ep *ep);
+@@ -282,6 +287,8 @@ static inline int usb_ep_dequeue(struct
+ { return 0; }
+ static inline int usb_ep_set_halt(struct usb_ep *ep)
+ { return 0; }
++static inline int usb_ep0_set_halt(struct usb_ep *ep, unsigned int setup_id)
++{ return 0; }
+ static inline int usb_ep_clear_halt(struct usb_ep *ep)
+ { return 0; }
+ static inline int usb_ep_set_wedge(struct usb_ep *ep)
+@@ -691,6 +698,8 @@ static inline int usb_gadget_check_confi
+  *	management.  The 16 bit members of the setup data are in
+  *	USB byte order. Called in_interrupt; this may not sleep.  Driver
+  *	queues a response to ep0, or returns negative to stall.
++ * @setup_with_id: Same as @setup but with an extra ID parameter to
++ *	identify the control request's SETUP packet.
+  * @disconnect: Invoked after all transfers have been stopped,
+  *	when the host is disconnected.  May be called in_interrupt; this
+  *	may not sleep.  Some devices can't detect disconnect, so this might
+@@ -748,6 +757,11 @@ static inline int usb_gadget_check_confi
+  * The UDC driver must wait until such a response is queued before proceeding
+  * with the data/status stages of the control transfer.
+  *
++ * The setup_with_id() callback is a placeholder, intended to replace setup()
++ * once all gadget drivers support it.  Its additional @id parameter should
++ * be copied to the .setup_id field of the response's usb_request, to indicate
++ * unambiguously which control transfer the usb_request belongs to.
++ *
+  * NOTE: Currently, a number of UDC drivers rely on USB_GADGET_DELAYED_STATUS
+  * being returned from the setup() callback, which is a bug. See the comment
+  * next to USB_GADGET_DELAYED_STATUS for details.
+@@ -771,6 +785,9 @@ struct usb_gadget_driver {
+ 	void			(*unbind)(struct usb_gadget *);
+ 	int			(*setup)(struct usb_gadget *,
+ 					const struct usb_ctrlrequest *);
++	int			(*setup_with_id)(struct usb_gadget *,
++					const struct usb_ctrlrequest *,
++					unsigned int id);
+ 	void			(*disconnect)(struct usb_gadget *);
+ 	void			(*suspend)(struct usb_gadget *);
+ 	void			(*resume)(struct usb_gadget *);
+Index: usb-devel/drivers/usb/gadget/udc/core.c
+===================================================================
+--- usb-devel.orig/drivers/usb/gadget/udc/core.c
++++ usb-devel/drivers/usb/gadget/udc/core.c
+@@ -345,7 +345,8 @@ EXPORT_SYMBOL_GPL(usb_ep_dequeue);
+  * @ep: the non-isochronous endpoint being stalled
+  *
+  * Use this to stall an endpoint, perhaps as an error report.
+- * Except for control endpoints,
++ * (Gadget drivers that support setup_id should use this routine with
++ * endpoint 0 only for non-delayed responses.)  Except for control endpoints,
+  * the endpoint stays halted (will not stream any data) until the host
+  * clears this feature; drivers may need to empty the endpoint's request
+  * queue first, to make sure no inappropriate transfers happen.
+@@ -375,6 +376,37 @@ int usb_ep_set_halt(struct usb_ep *ep)
+ EXPORT_SYMBOL_GPL(usb_ep_set_halt);
+ 
+ /**
++ * usb_ep0_set_halt - sets the halt feature for endpoint 0.
++ * @ep: must always be the controller's endpoint 0
++ * @setup_id: the ID of the SETUP packet to which the halt responds
++ *
++ * Use this to stall endpoint 0, as an error response to a control transfer.
++ *
++ * This routine may be called in interrupt context.
++ *
++ * Returns zero, or a negative error code.  On success, this call sets
++ * underlying hardware state that blocks data transfers.
++ * The call will fail (returning -EAGAIN) if any
++ * transfer requests are still queued, or if the controller hardware
++ * (usually a FIFO) still holds bytes that the host hasn't collected.
++ * It will fail (returning -EIDRM) if the SETUP packet corresponding to
++ * @setup_id has been superseded by a later SETUP packet.
++ */
++int usb_ep0_set_halt(struct usb_ep *ep, unsigned int setup_id)
++{
++	int ret;
++
++	if (ep->ops->set_ep0_halt)
++		ret = ep->ops->set_ep0_halt(ep, setup_id);
++	else
++		ret = ep->ops->set_halt(ep, 1);
++	trace_usb_ep_set_halt(ep, ret);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(usb_ep0_set_halt);
++
++/**
+  * usb_ep_clear_halt - clears endpoint halt, and resets toggle
+  * @ep:the bulk or interrupt endpoint being reset
+  *
+Index: usb-devel/drivers/usb/gadget/udc/dummy_hcd.c
+===================================================================
+--- usb-devel.orig/drivers/usb/gadget/udc/dummy_hcd.c
++++ usb-devel/drivers/usb/gadget/udc/dummy_hcd.c
+@@ -297,6 +297,7 @@ struct dummy {
+ 	struct dummy_ep			ep[DUMMY_ENDPOINTS];
+ 	int				address;
+ 	int				callback_usage;
++	unsigned int			ep0_last_id;
+ 	struct usb_gadget		gadget;
+ 	struct usb_gadget_driver	*driver;
+ 	struct dummy_request		fifo_req;
+@@ -401,6 +402,9 @@ static void stop_activity(struct dummy *
+ 	/* prevent any more requests */
+ 	dum->address = 0;
+ 
++	/* Do not accept any more requests for old control transfers */
++	++dum->ep0_last_id;
++
+ 	/* The timer is left running so that outstanding URBs can fail */
+ 
+ 	/* nuke any pending requests first, so driver i/o is quiesced */
+@@ -747,6 +751,7 @@ static void fifo_complete(struct usb_ep
+ static int dummy_queue(struct usb_ep *_ep, struct usb_request *_req,
+ 		gfp_t mem_flags)
+ {
++	int			rc = 0;
+ 	struct dummy_ep		*ep;
+ 	struct dummy_request	*req;
+ 	struct dummy		*dum;
+@@ -763,8 +768,19 @@ static int dummy_queue(struct usb_ep *_e
+ 
+ 	dum = ep_to_dummy(ep);
+ 	dum_hcd = gadget_to_dummy_hcd(&dum->gadget);
+-	if (!dum->driver || !is_enabled(dum_hcd))
+-		return -ESHUTDOWN;
++
++	spin_lock_irqsave(&dum->lock, flags);
++	if (!dum->driver || !is_enabled(dum_hcd)) {
++		rc = -ESHUTDOWN;
++		goto Done;
++	}
++
++	/* Reject submissions for a superseded control transfer */
++	if (ep == &dum->ep[0] && dum->driver->setup_with_id &&
++			_req->setup_id != dum->ep0_last_id) {
++		rc = -EIDRM;
++		goto Done;
++	}
+ 
+ #if 0
+ 	dev_dbg(udc_dev(dum), "ep %p queue req %p to %s, len %d buf %p\n",
+@@ -772,7 +788,6 @@ static int dummy_queue(struct usb_ep *_e
+ #endif
+ 	_req->status = -EINPROGRESS;
+ 	_req->actual = 0;
+-	spin_lock_irqsave(&dum->lock, flags);
+ 
+ 	/* implement an emulated single-request FIFO */
+ 	if (ep->desc && (ep->desc->bEndpointAddress & USB_DIR_IN) &&
+@@ -797,12 +812,13 @@ static int dummy_queue(struct usb_ep *_e
+ 		--dum->callback_usage;
+ 	}  else
+ 		list_add_tail(&req->queue, &ep->queue);
++ Done:
+ 	spin_unlock_irqrestore(&dum->lock, flags);
+ 
+ 	/* real hardware would likely enable transfers here, in case
+ 	 * it'd been left NAKing.
+ 	 */
+-	return 0;
++	return rc;
+ }
+ 
+ static int dummy_dequeue(struct usb_ep *_ep, struct usb_request *_req)
+@@ -881,6 +897,33 @@ static int dummy_set_wedge(struct usb_ep
+ 	return dummy_set_halt_and_wedge(_ep, 1, 1);
+ }
+ 
++static int dummy_set_ep0_halt(struct usb_ep *_ep, unsigned int setup_id)
++{
++	struct dummy_ep		*ep;
++	struct dummy		*dum;
++	unsigned long		flags;
++	int			rc;
++
++	if (!_ep)
++		return -EINVAL;
++	ep = usb_ep_to_dummy_ep(_ep);
++	dum = ep_to_dummy(ep);
++	if (ep != &dum->ep[0])
++		return -EINVAL;
++	if (!dum->driver)
++		return -ESHUTDOWN;
++
++	spin_lock_irqsave(&dum->lock, flags);
++	if (setup_id == dum->ep0_last_id) {
++		rc = 0;
++		ep->halted = 1;
++	} else {
++		rc = -EIDRM;
++	}
++	spin_unlock_irqrestore(&dum->lock, flags);
++	return rc;
++}
++
+ static const struct usb_ep_ops dummy_ep_ops = {
+ 	.enable		= dummy_enable,
+ 	.disable	= dummy_disable,
+@@ -892,6 +935,7 @@ static const struct usb_ep_ops dummy_ep_
+ 	.dequeue	= dummy_dequeue,
+ 
+ 	.set_halt	= dummy_set_halt,
++	.set_ep0_halt	= dummy_set_ep0_halt,
+ 	.set_wedge	= dummy_set_wedge,
+ };
+ 
+@@ -1935,6 +1979,7 @@ restart:
+ 		if (ep == &dum->ep[0] && urb->error_count) {
+ 			ep->setup_stage = 1;	/* a new urb */
+ 			urb->error_count = 0;
++			++dum->ep0_last_id;
+ 		}
+ 		if (ep->halted && !ep->setup_stage) {
+ 			/* NOTE: must not be iso! */
+@@ -1949,6 +1994,7 @@ restart:
+ 		if (ep == &dum->ep[0] && ep->setup_stage) {
+ 			struct usb_ctrlrequest		setup;
+ 			int				value;
++			unsigned int			id;
+ 
+ 			setup = *(struct usb_ctrlrequest *) urb->setup_packet;
+ 			/* paranoia, in case of stale queued data */
+@@ -1978,10 +2024,16 @@ restart:
+ 			 * until setup() returns; no reentrancy issues etc.
+ 			 */
+ 			if (value > 0) {
++				id = dum->ep0_last_id;
+ 				++dum->callback_usage;
+ 				spin_unlock(&dum->lock);
+-				value = dum->driver->setup(&dum->gadget,
+-						&setup);
++				if (dum->driver->setup_with_id)
++					value = dum->driver->setup_with_id(
++							&dum->gadget,
++							&setup, id);
++				else
++					value = dum->driver->setup(&dum->gadget,
++							&setup);
+ 				spin_lock(&dum->lock);
+ 				--dum->callback_usage;
+ 
+Index: usb-devel/drivers/usb/gadget/legacy/inode.c
+===================================================================
+--- usb-devel.orig/drivers/usb/gadget/legacy/inode.c
++++ usb-devel/drivers/usb/gadget/legacy/inode.c
+@@ -140,6 +140,7 @@ struct dev_data {
+ 					setup_abort : 1,
+ 					gadget_registered : 1;
+ 	unsigned			setup_wLength;
++	unsigned			setup_id;
+ 
+ 	/* the rest is basically write-once */
+ 	struct usb_config_descriptor	*config, *hs_config;
+@@ -1064,8 +1065,10 @@ ep0_read (struct file *fd, char __user *
+ 
+ 		if (dev->setup_in) {		/* stall IN */
+ 			VDEBUG(dev, "ep0in stall\n");
+-			(void) usb_ep_set_halt (dev->gadget->ep0);
+-			retval = -EL2HLT;
++			retval = usb_ep0_set_halt(dev->gadget->ep0,
++					dev->setup_id);
++			if (retval == 0)
++				retval = -EL2HLT;
+ 			dev->state = STATE_DEV_CONNECTED;
+ 
+ 		} else if (len == 0) {		/* ack SET_CONFIGURATION etc */
+@@ -1073,11 +1076,14 @@ ep0_read (struct file *fd, char __user *
+ 			struct usb_request	*req = dev->req;
+ 
+ 			if ((retval = setup_req (ep, req, 0)) == 0) {
++				req->setup_id = dev->setup_id;
+ 				++dev->udc_usage;
+ 				spin_unlock_irq (&dev->lock);
+ 				retval = usb_ep_queue (ep, req, GFP_KERNEL);
+ 				spin_lock_irq (&dev->lock);
+ 				--dev->udc_usage;
++				if (retval < 0)
++					clean_req(ep, req);
+ 			}
+ 			dev->state = STATE_DEV_CONNECTED;
+ 
+@@ -1269,6 +1275,7 @@ ep0_write (struct file *fd, const char _
+ 		if (dev->setup_in) {
+ 			retval = setup_req (dev->gadget->ep0, dev->req, len);
+ 			if (retval == 0) {
++				dev->req->setup_id = dev->setup_id;
+ 				dev->state = STATE_DEV_CONNECTED;
+ 				++dev->udc_usage;
+ 				spin_unlock_irq (&dev->lock);
+@@ -1294,8 +1301,10 @@ ep0_write (struct file *fd, const char _
+ 		/* can stall some OUT transfers */
+ 		} else if (dev->setup_can_stall) {
+ 			VDEBUG(dev, "ep0out stall\n");
+-			(void) usb_ep_set_halt (dev->gadget->ep0);
+-			retval = -EL2HLT;
++			retval = usb_ep0_set_halt(dev->gadget->ep0,
++					dev->setup_id);
++			if (retval == 0)
++				retval = -EL2HLT;
+ 			dev->state = STATE_DEV_CONNECTED;
+ 		} else {
+ 			DBG(dev, "bogus ep0out stall!\n");
+@@ -1460,8 +1469,8 @@ config_buf (struct dev_data *dev, u8 typ
+ 	return len;
+ }
+ 
+-static int
+-gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
++static int gadgetfs_setup_with_id(struct usb_gadget *gadget,
++		const struct usb_ctrlrequest *ctrl, unsigned int id)
+ {
+ 	struct dev_data			*dev = get_gadget_data (gadget);
+ 	struct usb_request		*req = dev->req;
+@@ -1483,6 +1492,7 @@ gadgetfs_setup (struct usb_gadget *gadge
+ 	}
+ 
+ 	spin_lock (&dev->lock);
++	dev->setup_id = id;
+ 	dev->setup_abort = 0;
+ 	if (dev->state == STATE_DEV_UNCONNECTED) {
+ 		if (gadget_is_dualspeed(gadget)
+@@ -1625,6 +1635,7 @@ delegate:
+ 							w_length);
+ 				if (value < 0)
+ 					break;
++				req->setup_id = id;
+ 
+ 				++dev->udc_usage;
+ 				spin_unlock (&dev->lock);
+@@ -1663,6 +1674,7 @@ delegate:
+ 	if (value >= 0 && dev->state != STATE_DEV_SETUP) {
+ 		req->length = value;
+ 		req->zero = value < w_length;
++		req->setup_id = id;
+ 
+ 		++dev->udc_usage;
+ 		spin_unlock (&dev->lock);
+@@ -1682,6 +1694,11 @@ delegate:
+ 	return value;
+ }
+ 
++static int gadgetfs_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
++{
++	return gadgetfs_setup_with_id(gadget, ctrl, 0);
++}
++
+ static void destroy_ep_files (struct dev_data *dev)
+ {
+ 	DBG (dev, "%s %d\n", __func__, dev->state);
+@@ -1879,6 +1896,7 @@ static struct usb_gadget_driver gadgetfs
+ 	.function	= (char *) driver_desc,
+ 	.bind		= gadgetfs_bind,
+ 	.unbind		= gadgetfs_unbind,
++	.setup_with_id	= gadgetfs_setup_with_id,
+ 	.setup		= gadgetfs_setup,
+ 	.reset		= gadgetfs_disconnect,
+ 	.disconnect	= gadgetfs_disconnect,
