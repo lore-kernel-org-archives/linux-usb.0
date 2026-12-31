@@ -1,54 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798719292;
-	b=Zl+NPIOYZWJjUNmoDiWpuURGmcl3/S9wvwmsRGKbW0iWTzdZsz8KBNHgOc/IA5Z6PPOX
-	 kec1kM2Snfmf2sRiLvI2uxQw08fdypxgQfFXERP0zb8xpic4+aSt7vUKNoTU91zGG24Iu
-	 5jGlUjWE9lOijGcF5kzNnQfGu3qlk5cvaIQYah8sklAwzdx62qg4KtWWuc2d1PVD/pj+H
-	 okRxh9tk2GDlPUzUQrHdE8C57s/HpZyjcK3Y0eqpnvMh5xDh0yQFoP7cqkVuXVGYMYset
-	 jRbHZlEDSEy2cnsi8ezo1lkIiMDWQSR9UXHl1AWKjc6EV5WRmr6ZbeKF0pO4lGszfcQ==
+	t=1798728846;
+	b=41Bu8SIZsHGrN4+/HsGBPzv+F3LDjW3qF0nE/mjAyP80tzHwTkTHDuinLKVT2FEgmQJ0
+	 7EPFtwwDy93IFNAi2pY1Por3FoGQaD4tSgtgsJAOzvohoghpnxo0kU5RW7SVZoWAWVd6H
+	 eYGFVxxb8OqCshWC1a7n/H4OOifq5PC9dSz0ggutHeChK7wVzBGjabcvXnHKSp5SlCD65
+	 MF/zA46Fixx5TQL9sVFtfHsNXodArI6fuxg/4nejqwMG48sycGKePzjgcfYgaSbbRRhb2
+	 V5/XBBvXy33+J1pPg84L1Ltll7J7R9mO+fkYwExtCy2fCLzBNjqq3LgPwM3Y2gm4O3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798719292;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=AbHfYQZoZuRX4m1lQDMUu6NtWZYxVMJ1zFs4V3od880=;
-	b=29MdAT//U3RPjcJE9w24CxxThg28bfIZ2oJb27E7j2Qg2Qtim5PFDQGMmeO67NHB9eu7
-	 KhPhs/kqU05p58At8J4X1wycwLGWzq8/WQ6AwIcUOcpCUUCyAe6wFeBNIeCqls2kyu9Mm
-	 hlM2TpbCD0QcRsJC5nUiiIaqv9SspnHf+6ng2xbN66ZgoNdoqEwMHmS253x+be0GFr/u5
-	 1pvWgBjTXRiyFCOnpmmv64yrg/jxBebDsjtcT+3Hd9JBZjMmEeMUzx1tXzqLlXbBxFcqR
-	 liip5ImCiohK1UfPJ5ro32lb25JqRbrjcTBZ0W78FKcvISmx85x+YXAlwPB7QSDCFJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728846;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=6JCepWu0PowlM7Iy4MFlHLmXNNou6ruP0NhS3p/D+wI=;
+	b=HQZeldGn7TCA8EEmu2WO7Qh5kFqErl0KAEZFNlwIo8sKSQ7UAAf+qoWnsBsLpR3S+MkQ
+	 2xRR6J51X0Dmb3HKp4uXYDqqfo7ByjsFHUNLkW3RESJiAraCSp9iMjBwlP9tuM0/MmoBv
+	 Uu6zW/LxodFXNvZB/JUC8/hlYgvyYDZ/4llV6sJPNCxMHTBTUE2Sk8A5RdzPQJ2e0dSG8
+	 OKt593mFt0jbWhNBfpb11OiU/IwH6H+6Eiw4aMdEA3WACY7w8hlI7giEETTNmrAaEoSbZ
+	 hLlBvH262khOzVAUSSZPYNpSX7AS9qqIpAEx3mlSzfuV3AAk3O8jFmJIgnFoxKGyTsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OB2H9ERj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fw7xRw9w;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D430606A683
-	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 12:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D430606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-59484ac6899so1670697b6e.1
-        for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 04:14:52 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72596606A683
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 14:54:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72596606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OB2H9ERj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fw7xRw9w
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVDVM8Q1872130
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 14:54:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=6JCepWu0PowlM7Iy4MFlHL
+	mXNNou6ruP0NhS3p/D+wI=; b=OB2H9ERjjDQPnt/BGO1VG9rrChCSVHp0NQSNbJ
+	lhCPKvYlV/M8AVFSegYZFSZ2sTJNRF/I0JT45uWeG18ywkn7rcN1xRiCGt+RO05r
+	OmYtB/rWC1rZPYeLnaDA9oBx+pywmDbTJPNCXPnNOX7G4e/jAHRear/MCl3GxA5F
+	jObRkRYiaKvLXh78rqGTsk8YMj8Meofvc2RZcyDCteoA0q33ZXkm3rAUCAa2K4nT
+	NPZUUYhTkif3yV4Gaq6ecwdR01Kx9RlUZRyjt0cQLhWgbOowA6bclmSZ13YX14Wj
+	iuZZbXk6PbPIVp/QlurpVB9eEPIOxm7h6N+93L0DGLRCuRHw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwr0kr5yv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 14:54:04 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-95370f75e01so1088373085a.3
+        for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 06:54:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798728844; x=1799333644; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6JCepWu0PowlM7Iy4MFlHLmXNNou6ruP0NhS3p/D+wI=;
+        b=Fw7xRw9wKwjU5ys7bDZCklF5e1s5lvbCSmKnDLsgTUoZkJkERT9cDilqGwW87DLT3H
+         ErAqBC02RoG1kP8Zqbu2JORlEh/AdLznmBICJDx8iu+BE28vym7JqFicbO7vMZWUN5qw
+         yFYsczZxlX2eMok9l1NpKYr6l8gj2V2o3RMbUWIlGqf4q+/6gzA4jPv0UkLwRAzwIGab
+         0eLb6OSXVieYIyvYTnqwqEjzOUgx5nanwfeFY1RmzZ0xrn7MUcmOJzCZGLMdxYaSEqjO
+         1JxmgP0neXjFBmglySHPMZXaiK7stFtBn1O5dey5BcGqdiJ3Q24GhQ0MwVXtShPLMk5j
+         BBvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798719291; x=1799324091;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AbHfYQZoZuRX4m1lQDMUu6NtWZYxVMJ1zFs4V3od880=;
-        b=RbG8lP4NTyhQE1JE4xgNIhg2zPnYZfKUZSwQQG3JdmuPUSavgNi5TOV4Rh8LI2eD1V
-         2+rhCnXv9go6B3b7jltFaDLuf7ThIr42seZsctGyj3TRS7gfIP6iZUTOZBLcQtoXzvoY
-         QrYZq2O2slwr2D9Oamc8H0D3nxAYskFxQUm6lkpnpcj4AEsEf2S4UcrWp6omXM3sGk8k
-         LB0odEQgG++i00F2HUyybFA3/9h2eNOrkzY9nsQmAw+leud9xARxm5im9uC0p/3+tUF8
-         zfTbyZCsy9hjo/E5UENrk6iIh+9VronX8edgpvFt2jliM+92aBzM84lJBhBEGa4NTGM+
-         jBEg==
-X-Forwarded-Encrypted: i=1; AL+hErGd8VFDoL+Og63clqDVdbqNIrmMeGkV/fxnjGUoZ89l6WI5xvvZCVERI8M6xTfce/Bz1xk9ZATuZ5Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uElgnNs422l9ZFQpGiCUfCf4uHiNMgdWdXWA2S52Xa8RykaK4dS
-	NpErceUmqUgCzrzDjb/dh4aLfkCWUB4UEtfJ6kN7soSkOteJn7hwwF/JHlGsdidWzAziZv1MZRb
-	+ECWVdB2dhW9LtY+IBtLTef0arEQRzS/7z3rOfXPEbU7IiH6sT3c+mtUgtHs=
+        d=1e100.net; s=20260707; t=1798728844; x=1799333644;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6JCepWu0PowlM7Iy4MFlHLmXNNou6ruP0NhS3p/D+wI=;
+        b=FEGPzdR7RppPYzGVCAC13/rDInfoDvjJ4IMYIVOjRyPb+K7ZkPyoAhPHppktGQq5QS
+         qfAhqVeL7c2ZHt250x3TQzhD8VGuvhhaFMgLuKTKsdw7gGAPPPl7h1XK9zp3tG8lSGsG
+         wbtPcpIlbJKe2B2OPYSUJNpccWrLX5tIUfk81WXxHv57nMFf0QLl76et51gqBxXs4T4K
+         dWe/kAV5iO5t9BIVzwI0Lz8PAmSxOxJ6kI4OBxXUVlmwp9McSaoTjagMCm7txrWs7F0g
+         jeIogqehft0IFWZAHpgJiG7GY73JyBaGNh+TPsf1Vdg1zKgWyaHl0WiLtyTwtEwhZ/du
+         gjDg==
+X-Gm-Message-State: AB4q+uE/Gbc07DdmmfGMXqeLmCSESZuFRnzR2pLHhUt26qTXphAGD1FZ
+	SkxHbRCzJVKBjj4OH8o36UOv9/RycSpW5kjCqqUgBLmkLh9SZBE7Gh9s8GP+Gb5HLjJ6lltbeHQ
+	O/onlxaQ6gZONezR7iClrTJJVIdfo2Fum7+TWCfXwCcGld3HkxVArCwi3jwGCIHM=
+X-Gm-Gg: AZFdTZfIi7lHKbQPn5iFEWEhUYBydjoUS8uvvKH0O70RBW8x7uiRK2nl8bJdGcicKsy
+	Di1KBoPn9BsCpgZyeI2Ay7MptGZ6RMADwrdxwioVIonL7zSJ4ouJWDBxDriBb7GUWgrabGiuaxB
+	SKc9aMXPfgrYwwba1M7ym9hpxihj5ENMjh1Efxa6qBTAAppCDQSZZgEn7CvYKut40FvQ3KiZPST
+	5i+EF2w+2VBZcNk1xsfbFzEiPTFaNWTqei3jf9qH3bq70+c8xaJ+rSnGORIAw4MrsIFJ+UvEagB
+	FCf2NbGEwJGcQIMHu3hWCIibwDv2f6BwDhdgl731xMRSkXyg8RT0abo/DCaHUnzEd7Y4V2StH7M
+	mxAxZHrDWR9CExItccyQf0Yafmn7Q4BFcvoZDUsuxaov7r9UD3iFJ1DhtTNPr6XitVS1yzr4/73
+	VJmO5uQm/x4iGfytbnMSrDxGV0RSjFaz+RxGZMWIjjL/X8rtYtUkJtVq+gM4UQBAiYhdLsWLt2
+X-Received: by 2002:a05:620a:3720:b0:95f:582:cf58 with SMTP id af79cd13be357-95f0582cf5bmr3221821685a.69.1798728843496;
+        Thu, 31 Dec 2026 06:54:03 -0800 (PST)
+X-Received: by 2002:a05:620a:3720:b0:95f:582:cf58 with SMTP id af79cd13be357-95f0582cf5bmr3221815585a.69.1798728842839;
+        Thu, 31 Dec 2026 06:54:02 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c42e1ac8e1sm58426571fa.26.2026.12.31.06.54.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 06:54:01 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH v3 0/4] usb: chipidea: prepare for the MSM8974 HSIC host
+Date: Thu, 31 Dec 2026 16:53:50 +0200
+Message-Id: <20261231-msm8974-hsic-chipidea-v3-0-dcf4819fa96f@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,136 +113,118 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:14c4:b0:57e:9c9d:d3d2 with SMTP id
- 5614622812f47-589987a1481mr22990924b6e.0.1798719291422; Thu, 31 Dec 2026
- 04:14:51 -0800 (PST)
-Date: Thu, 31 Dec 2026 04:14:51 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b36473b.c414113d.21e78.1371.GAE@google.com>
-Subject: [syzbot] [usb?] KMSAN: kernel-usb-infoleak in ti_set_termios
-From: syzbot <syzbot+5787ec80ee492e6a02cc@syzkaller.appspotmail.com>
-To: bence98@sch.bme.hu, dakr@kernel.org, gregkh@linuxfoundation.org, 
-	johan@kernel.org, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, 
-	stern@rowland.harvard.edu, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAH9sNmsC/4WPS27DMAwFr2JoXQX6WFKUVe9RZCHRdM2ijhPRN
+ hIEuXvl+ADdEBjgcR75FIyFkMWpeYqCKzFNlwr2oxEwpMs3SuoqC6OM10Y7OfJ4jKGVAxNIGOh
+ KHSYZk7ZOpajQtqLuXgv2dH97v84785J/EOZNtiUG4nkqj3fxarbcfx2rkUoq1C63vQX08DkxH
+ 25L+oVpHA91iPNr7yp4W+or836AyIlRbiGaT03oc1Aa/dFDMjY6yDr61AbrdWhjdC50Cp2HKnv
+ 9AfyrxgUfAQAA
+X-Change-ID: 20261215-msm8974-hsic-chipidea-9a1350a90e34
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Xu Yang <xu.yang_2@nxp.com>,
+        Peng Fan <peng.fan@nxp.com>, Peter Chen <peter.chen@kernel.org>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2626;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=4FwClv/0yP0MKXefxL5O8iqXOfngsu3amCDIVCqNtMY=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrNmyBmSQ/iuv5QrxHBaydCahsi0i/eFM5TK4b2
+ FBAaOGhnUSJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazZsgQAKCRCLPIo+Aiko
+ 1SNTCACeb0/ZxuATzA5BkYiH0KDoEIM+ajpnGC2NrrwRBoRYCHmwxHI1in/WuF2SXECGzrc7rB0
+ E7R/K6iwITWMEaCZhe2xBBNmD0BKmeXYYUbb0A60B9+EcYU9o2LW+kAhG1uaUNMKRoILTBqVGVc
+ gwOGuY7y5YcCEVm5KdFihtQNUckjp+znO5KFJsr8AbWTTzfbPbR3UWzc6yEDjiO2vq2Iq8AKDB4
+ yv3yFsv4RJBYwxUBD38iJMK18Od/+NcIOPNQ57TRGBSyZ4vtAO7mQSzqE8gUhZy/xxGxY3/qakl
+ Pvv+Srp/yfLLmh8wvQ3Ys7PkG2b53cQS4TmHJdSaLM5e9FGF
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA1OSBTYWx0ZWRfX7Ks/tmLlTSQ0
+ oeeJsXRGkC7W8R6bkNwcEg1rZTi3Bqop1fstXyxPQpvygiNSERxCnm8GW/H8rAKRS28uYMPmrA6
+ BPEqzrvJiocY8pCf0UGjbKRpco5DlMf77CsaItFt+/Kf8j+7yz9gxYweB+crkovOjDqxdJOavtA
+ mlJgLIPd9k3+xGwVt4MnhyIeBt3i/2NmZEECyBpqKjSp0L1gd+Srf9vzyj3RRStQbzfV/TEdOGR
+ An+8Vy9Qk3kUjs99jfZ/TveJmebarDKBMSr10Eiv6msMSWiaa68IzKo4gAz0mfDJhmVEz5gAgMG
+ WSPlly8UCY0MOebukpT4oVcDcrpVooTV3Jqh0YVMftZ0epklKtxoFKK8ITPKZI5mzc+OGRUG8Q+
+ rgVzxWzfBpBGj8pkKiJ9es8UFJWRriwqaBNXSHk8Yo42vPhzV8cI7sRYJCMfTywsj+GmJcbO6Yn
+ oFN0IOYJkpUI7ksZ8hQ==
+X-Proofpoint-ORIG-GUID: 7jN2EtjT2SPGBx_bZ30V8XFgvHuXydcd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA1OSBTYWx0ZWRfX7+MpiGJj0cNu
+ s5JfogZ8O2lhJ7ubZ7EU81++hrdfmjok39O3xp4LYk01Obhh3I5uQ2wh7shWmZqLo3iCKJ5nB4w
+ mjuqWtDMBbq3ve+9OP4lrGOR82gZBEQ=
+X-Authority-Analysis: v=2.4 cv=Pp0G/AM3 c=1 sm=1 tr=0 ts=6b366c8c cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=Omj28KKpZ-FVR-s5TiMA:9 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-GUID: 7jN2EtjT2SPGBx_bZ30V8XFgvHuXydcd
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_04,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
+ clxscore=1015 priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310059
 
-Hello,
+The HSIC host on MSM8974 is a ChipIdea controller with a dedicated HSIC
+PHY on the ULPI bus. Bringing it up needs a few changes on the ChipIdea
+side: the binding has to allow the HSIC PHY as the ULPI child and the
+VDDCX corner vote, the MSM glue must not let its power domain be turned
+off underneath the running controller, and the PHY needs a hook after
+the host has been started, as the HSIC PHY latches the device connect
+at the moment HSIC mode is engaged.
 
-syzbot found the following issue on:
+The patches were posted as a part of the MSM8974 HSIC series. Split
+them out, as they go through the USB tree.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=16b5c0ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=460eede322bee63d
-dashboard link: https://syzkaller.appspot.com/bug?extid=5787ec80ee492e6a02cc
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: i386
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11b5c0ed580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16e9d8ed580000
+Runtime PM support for the MSM glue (CI_HDRC_SUPPORTS_RUNTIME_PM) is
+left out on purpose. It requires low power handling for the PHYs, the
+HSIC wakeup interrupt and restoring the controller after its power
+domain is turned off, so it will be implemented separately, for both
+the OTG and the HSIC instances.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/299566f4ffac/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/28298482c882/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/75e07973354a/bzImage-a79543c1.xz
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+Changes in v3:
+- Moved required-opps to the top-level properties, disallowed it for
+  non-Qualcomm controllers (Sashiko, Krzysztof)
+- Checked the phy_calibrate() return value, calibrate before the OTG and
+  i.MX HSIC setup, dropped the else branch after the goto, fixed the stale
+  dwc3 reference in the commit message (Sashiko)
+- Rebased on next-20261229
+- Link to v2: https://patch.msgid.link/20261215-msm8974-hsic-chipidea-v2-0-0e15b4f3ce6c@oss.qualcomm.com
 
-AI-generated root cause summary:
-In `ti_set_termios()` (`drivers/usb/serial/ti_usb_3410_5052.c`), the 10-byte
-`struct ti_uart_config` buffer `config` is allocated with non-zeroing
-`kmalloc_obj(*config)`. Its `cXon` (byte 7) and `cXoff` (byte 8) fields are only
-written when software flow control is enabled (`I_IXOFF(tty) || I_IXON(tty)`).
-When neither flag is set, those two bytes remain uninitialized slab memory and
-are transmitted to the USB device via `ti_port_cmd_out()` ->
-`ti_command_out_sync()` -> `usb_control_msg()` -> `usb_submit_urb()`, triggering
-the KMSAN `kernel-usb-infoleak` report. Allocating `config` with
-`kzalloc_obj(*config)` (or initializing `cXon`/`cXoff` unconditionally)
-eliminates the uninitialized bytes.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=5787ec80ee492e6a02cc
-
-AI patch candidate, your feedback is welcome:
-USB: serial: ti_usb_3410_5052: zero-initialize ti_uart_config
-https://lore.kernel.org/all/c8a97e94-2a88-4403-a52a-c490e36e265f@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+5787ec80ee492e6a02cc@syzkaller.appspotmail.com
-
-=====================================================
-BUG: KMSAN: kernel-usb-infoleak in usb_submit_urb+0x532/0x24a0 drivers/usb/core/urb.c:438
- usb_submit_urb+0x532/0x24a0 drivers/usb/core/urb.c:438
- usb_start_wait_urb+0xc5/0x440 drivers/usb/core/message.c:62
- usb_internal_control_msg drivers/usb/core/message.c:117 [inline]
- usb_control_msg+0x27e/0x590 drivers/usb/core/message.c:167
- ti_command_out_sync drivers/usb/serial/ti_usb_3410_5052.c:1466 [inline]
- ti_port_cmd_out drivers/usb/serial/ti_usb_3410_5052.c:1494 [inline]
- ti_set_termios+0xc58/0x1af0 drivers/usb/serial/ti_usb_3410_5052.c:987
- serial_set_termios+0x19f/0x290 drivers/usb/serial/usb-serial.c:552
- tty_set_termios+0x107b/0x16a0 drivers/tty/tty_ioctl.c:341
- set_termios+0x8a7/0xc80 drivers/tty/tty_ioctl.c:516
- tty_mode_ioctl+0x608/0xc70 drivers/tty/tty_ioctl.c:-1
- n_tty_ioctl_helper+0x147/0x6b0 drivers/tty/tty_ioctl.c:982
- n_tty_ioctl+0x29b/0x690 drivers/tty/n_tty.c:2496
- tty_ioctl+0xd9b/0x1a30 drivers/tty/tty_io.c:2791
- tty_compat_ioctl+0x6a9/0xd20 drivers/tty/tty_io.c:-1
- __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
- __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
- __ia32_compat_sys_ioctl+0x7f9/0x1250 fs/ioctl.c:645
- ia32_sys_call+0x2163/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:55
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-Uninit was created at:
- slab_post_alloc_hook mm/slub.c:4785 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- __kmalloc_cache_noprof+0x51f/0x1100 mm/slub.c:5746
- _kmalloc_noprof include/linux/slab.h:984 [inline]
- ti_set_termios+0x87/0x1af0 drivers/usb/serial/ti_usb_3410_5052.c:898
- serial_set_termios+0x19f/0x290 drivers/usb/serial/usb-serial.c:552
- tty_set_termios+0x107b/0x16a0 drivers/tty/tty_ioctl.c:341
- set_termios+0x8a7/0xc80 drivers/tty/tty_ioctl.c:516
- tty_mode_ioctl+0x608/0xc70 drivers/tty/tty_ioctl.c:-1
- n_tty_ioctl_helper+0x147/0x6b0 drivers/tty/tty_ioctl.c:982
- n_tty_ioctl+0x29b/0x690 drivers/tty/n_tty.c:2496
- tty_ioctl+0xd9b/0x1a30 drivers/tty/tty_io.c:2791
- tty_compat_ioctl+0x6a9/0xd20 drivers/tty/tty_io.c:-1
- __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
- __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
- __ia32_compat_sys_ioctl+0x7f9/0x1250 fs/ioctl.c:645
- ia32_sys_call+0x2163/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:55
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-Bytes 7-8 of 10 are uninitialized
-Memory access of size 10 starts at ffff888015cf78d0
-
-CPU: 0 UID: 0 PID: 5977 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
+Changes in v2:
+- Split out of the MSM8974 HSIC series (Krzysztof)
+- Dropped the asynchronous wakeup interrupt and TX FIFO patches (Peter, Konrad)
+- Fixed runtime PM terminology in the glue patch, dropped Fixes (Mani)
+- Dropped the NULL check before phy_calibrate() (Konrad, Mani)
+- Added the required-opps binding patch
+- Link to v1: https://patch.msgid.link/20260810-msm8974-usb-hsic-v1-0-e5f93ea76ffa@oss.qualcomm.com
 
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Dmitry Baryshkov (4):
+      dt-bindings: usb: ci-hdrc-usb2: allow the HSIC PHY as the ULPI child
+      dt-bindings: usb: ci-hdrc-usb2: allow required-opps on qcom controllers
+      usb: chipidea: msm: keep the glue device from runtime-suspending
+      usb: chipidea: host: calibrate the PHY after starting the host
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+ .../devicetree/bindings/usb/ci-hdrc-usb2.yaml      |  8 +++++-
+ drivers/usb/chipidea/ci_hdrc_msm.c                 |  2 ++
+ drivers/usb/chipidea/host.c                        | 29 ++++++++++++++--------
+ 3 files changed, 27 insertions(+), 12 deletions(-)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261215-msm8974-hsic-chipidea-9a1350a90e34
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Best regards,
+--  
+With best wishes
+Dmitry
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
