@@ -1,75 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696171;
-	b=Gw2EgvydClw1a867Td05yEZzC9zxaQ2KggpFR+K/89XZez2lSEIzbh1UtgElBj+Fkz/H
-	 7ZUuh5QrfN+7XXCp1omcbNB5ip0x/h04P8I26KdoJMKYiiOYaLMTOIXTvRjgueh9UmG3m
-	 7xUg6dw5GhVyQIALu16ZEv88bmP8iHB7vw/tpieLV/AbSWV0WzZeLh8gCJvaKiw3ydmrn
-	 /gctTrlPmSNgu5L9+iRQD4B0l6OBIssNWgVsafP1mjvibnXi2cfVadh9K7H7BwuZFA2gs
-	 aPQSNxSanQYxWuCfxzWJOcVrp0HZfSrDtz0DUF4DLCTOANqLdA3M/2SFt/xwjHOJBZw==
+	t=1798696332;
+	b=Jm+FAZv+iGHmu+JXBbBK6xV2QRMf/6VgX89wIoQSGZa7VNVIU53pnocZBTLNqNQYt573
+	 NdGi15hVJCdFR3w8HNw4PKXTqzqh6yVlAdmy4kL9VLZGv7zPeuaeSjsi7LvmEeelGJbkg
+	 onZBgdPnEOH6HH9EpiuDN8GThoGOfjO89VpMgnlC0aIbJtX+v7+e2dWH54ZTRzP056ECk
+	 l4GV+GZjOsamh3DBCxFhicKTfz6zFscdJKNBs6LvnPwEui+3EiAiEqWiNsAqfE/ggBsXf
+	 6gazEaddebqTPllmrROqqg1zP8LBRhvFPPHGZ9jr2jdYVLtFfajHMBGbjZ9AArrLBIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696332;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=/AMmxXYKZNMdc+Ub+4i8bv04ex3T18TyviemLRSKEm4=;
-	b=kKdwIdmoDXkYR0f+dhPRXLepYzR6oz+78U6K558wAsoMrjJQAxqb2pHgGJ6BKni5g1Wv
-	 b98J5MWdd54zvd9CHLixn5w82l/Co39ah5K//XUibAYM2zlw26usbVRyzT95ySCASd7KF
-	 kqLmwyaT0tYJttixkMHSK/oy63oeWDqiNkgsJZA02vDf6z7r2gh7k3ZejjCUNAm7L/PtH
-	 1RtQsqla6QJmrfVA1U4+72hSvRB1jO1LVD+DQ2as1hwLUMAHZJE/G7krZIic0+jbzl/SZ
-	 i3E9m0TWToJkwpMoBqNB/NN3DZTWqipAxfVkFBLTk70n0lVQF7W0lG1LjnazYpfnuNQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=E9zdtEtEVWw2v3oRtX3qK+RhGuLJTKbwmEXag3vfeTM=;
+	b=M3saG1C6KbEzXYMB2gt2V79yosJcF0QWI2ZzDmdCe//o/tiTMDjBu04wVUj/9v/uSNE3
+	 nnrQKhj1Wpa+dENBoqZ5ZNFfDTdYAO4Stp5u7L4AbQXIcM8T8eqEQGEdJEOLJmdQL28we
+	 67atqbf1RqoanIJTEORZH8HkbMnR0XCxSLbUllnzLQx188+PPI8GhVT5Gg/ONYDFfdQsN
+	 nkBGqr9a54C92w3Bg5ZHGorNDyBJNXmo7wggqhsrJB94UpqOCAlfpVqg3/vSHDRKLTZ7e
+	 5GQBs6nzV4cN4yxtgJ1Tj9ktItYEybQtwnnYBYj5FWDIF4JMgq7VDDE5UEwDO2OS4oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UKueRx1c;
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LS3fD2tq;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C015606A683
-	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 05:49:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C015606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76160606A684
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 05:52:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76160606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UKueRx1c
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e410e4b8adso6195280b3a.3
-        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 21:49:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LS3fD2tq
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f59f770a06so44500905ad.1
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 21:52:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798696170; x=1799300970; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/AMmxXYKZNMdc+Ub+4i8bv04ex3T18TyviemLRSKEm4=;
-        b=UKueRx1chRh4DPpzO49M3vK5gcK3hwdtFQK+LeNwl/ZpRKkv1y9s/+DmSZAfb6OKJY
-         ykfDTG0rSdsb79cc+zLFFF+pjoH7yJQ40MZH+f7SZYW6BAZXRi5CItROtRLLjWDGl4qO
-         nMRz6iQU0fazkELV6ykVnsswN4GFIr3nCrRt6+QLF5BYRAgG+zb4O6hRfSy9lSNHIB8L
-         1NG0uvNEYiYGkDxzmsSSq7BtLg0KpbF4aOLX1AqSF6lm2n1v7WnVjmknpme4OFXZS5pF
-         5bajFNDqFU9HtYG3ThJVjfRn8vVz/vk86+EEkKA564t9WkTNY7Vcr+OZDAN2ujhGIi9p
-         yhgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798696170; x=1799300970;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798696332; x=1799301132; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/AMmxXYKZNMdc+Ub+4i8bv04ex3T18TyviemLRSKEm4=;
-        b=R2NT4JGf2AoWtwZ4hUu9evLWMrDzq/j68698T6orqBAxB9q5WEvc7oxLb7E6SkrMuz
-         UKorv/vO+kj2HrCPxhaunGPQZ8/W71RW16EsB5k3N05JsHar3Y7jD0LQ0DV5IC0cxwSi
-         IHXD5PSHNOzRHPnNTMPbs2bTovno/m806OxU6d6mUau2t6oPn8IlxuO5fsHmekXk/lkV
-         lK5zFIeLDCyNKgkMFOBBBZ5Yl/MfEHLv6vKLVLoJiNakEXXeJjmy1u6RzU+1a+xtP8tg
-         XjPcQrnVs/nbLC2WRvkj/1VEeZZv4lfmOIgh0VkZQGhw4rdyrUTZQcA/05/ole7l6h8B
-         tFiQ==
-X-Forwarded-Encrypted: i=1; AL+hErHEos5nKOhy4a2TZ26WoPbK//fM2rAAonF3qF4saukHlkkxqLTvyAh22MsTBhsbmFQXrHAWVQNNjTI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFX/se7rcEKs6xAAEfEKmpHBBq+33aWzlcY4OGb2IqocOh24ECY
-	GS/OolgaQbxIweqalhWpn1WVtoqHho2V+CfRC/Nk7GJYD0ZXUoq66VdlKwqTYr4rfiZqe3AGlfC
-	6SOUB/EEqQcIT3eSKQqu95uEbVf0sDp8dRw==
-X-Received: from pfhd28.prod.google.com ([2002:a05:6a00:cb5c:b0:8f2:2634:200])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:27a1:b0:898:22b4:c8c8 with SMTP id d2e1a72fcca58-8f274c0c3cbmr23917888b3a.2.1798696170109;
- Wed, 30 Dec 2026 21:49:30 -0800 (PST)
-Date: Thu, 31 Dec 2026 05:49:29 +0000
-In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
+        bh=E9zdtEtEVWw2v3oRtX3qK+RhGuLJTKbwmEXag3vfeTM=;
+        b=LS3fD2tqfKoR4cG718c4I30kCdgDAPlRXuWC1yGoYSE4UDHll/Mn/zGXohQOyyIGwY
+         9raHzD5IWiXWwVL8RWFklGGBPrYyu2jz0fbUGp9gH/c7Zm9waNPQ/VlsOArN/aqUzies
+         pE9T0SZknSjzefEITD2hPrW3KqQ/w8rbf0hiA6m76XyF+/wMVyXcPuVwqlz8SMsim37r
+         SWgVt1XmsNuZ8BNZLHj6P82uBDYlZmVTJ6Dh8sDi72subaLxbeHt6k83j66aDLHt4tL3
+         efjNIq3Y20y4qltnba7DloCBxD9JQGERf/DTxnWFN6fYihYJQzUWv4QRouMP1XGrf9IV
+         OUzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798696332; x=1799301132;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E9zdtEtEVWw2v3oRtX3qK+RhGuLJTKbwmEXag3vfeTM=;
+        b=VkDITIV9jJuVia2qFlEzodaD8BRJ0ZTaiz8W1IzpEOoaPohCVuWpTfoHAlCFLW1+E0
+         nNSAVxpbpUNtePp1Irrg+WMj+KuedFtA0NSPD/jCTx6E4Kg/md1MJ0u6hxjx8c+6Mgk0
+         xnEmfbq8epV5Er+FcqSUerMmOF99OwHwnkzEpRtYEe8GoHj4cD3H1jQUxVC5F18HQ4kO
+         R+dzmfNQlpxjtDqm3bZnL2Rc3QxjoAf9B2DFla/c3m3SYPwxu7s8WazuaWGpUGIND+SV
+         SHWBPfqAkQa/Bjf+PREBWEfaUWOaIjde7pLkqt7RLHPUS9YgyptEjR6WYE3CvTA8JRWw
+         4Ivw==
+X-Forwarded-Encrypted: i=1; AL+hErFzfrWf+WP7WtGalwwWCmbsm3c2cFsH/v7EbcDt8L/5p5b92pkj4cODSkmosilAqwlsvxA6n918d90=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuR1M1GlSn70nSFOJjFmwpDgC+t0vkaGW8/k0nvDaeewvPxbMR
+	0xkJgiJ0uQJzdJLDK3WnIF5F/U8S7FTOyjkRB2WdPpxiCdM0RG3edKrG
+X-Gm-Gg: AZFdTZdttvENr1/GlCt0M8CfnAhtOSLyZLh3FKagBH+FpUVEOacseo+WZR1ARxnsD2Y
+	RzzoEz1Lp3V5yFn3uzYwz5UlDNwm+ojkw4/1WFwHOf4+I5B9A7TavQiYSxpK8lfUGzQsUj86rT4
+	MOCl1j/btS7PtBAIB+9oTBtH2S+zoY3yDkfWd6j25xLUsDhohz8V1iYpdC22yfsRXbq9ikd7npG
+	Y/Rp0EJmHPP0T9GE6MGE0d3/tLgi0e22esbFraSBxBI704FCjLAeB/CdxCzkgqYkAIm+Vh81ncR
+	AJJo6e9H8vgmbxb/czny3kX5032kjVIBraU3CbF1j8MG22djP5YfWJDpUz2dEFlJ4jU9C+9bBpN
+	ZklnblceEN+i7pS3BiQfha3B+czTUqx7OUCahFhFWS3PkhE6Uba68lEGbBeWwl4U9FhFJOYvypc
+	jG7OKHRoS5e8Fwjqfh3ivI9KkZ24THPeTIPxQkLPuXYMbuvmYiMfXdRmMrZfe4SzG1zyNb98eAd
+	kh9J2l2fqJbzsEivUu8p3j6t3mdffJTtwM2ui3VLwjaq56SfjcR0TSFv8hROOwBFAvaKR5zuBdd
+	/GVhtzlgtqphetcEBQw53f+WYhWksQXOxAU=
+X-Received: by 2002:a17:90b:3b52:b0:3b9:ba67:f476 with SMTP id 98e67ed59e1d1-3bbbb7d39ecmr20553832a91.37.1798696331642;
+        Wed, 30 Dec 2026 21:52:11 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm60088254a91.10.2026.12.30.21.52.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 21:52:10 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Fan Wu <fanwu01@zju.edu.cn>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org
+Subject: Re: [PATCH] usb: gadget: aspeed-vhub: free IRQ and disable clock outside spinlock on remove
+Date: Thu, 31 Dec 2026 13:52:04 +0800
+Message-ID: <20261231055204.2176875-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-293162@kernel.org>
+References: <20261230175210.1827302-1-0xbeac@gmail.com> <sashiko-outbox-293162@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -78,52 +104,28 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261231054929.3641867-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v3 0/3] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
- Root Ports
-From: Priyank Rathod <rathodpriyank@google.com>
-To: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Mika Westerberg <westeri@kernel.org>, 
-	Lukas Wunner <lukas@wunner.de>, Marco Sousa <marcomsousa@gmail.com>, tglx@kernel.org, 
-	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
-	x86@kernel.org, linux-pci@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Mario,
+Hi,
 
-A few things I noticed while checking v3:
+Thanks for the review. The finding is valid:
 
-- Patch 1/3: portdrv also binds to switch Upstream/Downstream Ports
-  (e.g. inside USB4/TBT docks), and pci_save_state() does not check
-  pci_dev_is_disconnected() or PCI_POSSIBLE_ERROR(). On a surprise
-  unplug after pci_pm_default_resume_early() while current_state is
-  still cached as PCI_D0, calling pci_save_state() in resume /
-  runtime_resume will snapshot 0xffffffff into saved_config_space and
-  saved_cap_space.
+> - [Medium] usb: aspeed-vhub: unclocked MMIO writes in ast_vhub_remove()
+>   on probe rollback
 
-- Patch 2/3: pci_pm_resume_noirq() unconditionally calls
-  pcie_pme_root_status_cleanup() -> pcie_clear_root_pme_status() before
-  pci_pm_resume() -> pcie_pme_resume() runs. Since portdrv doesn't set
-  DPM_FLAG_MAY_SKIP_RESUME, dev_pm_skip_resume() is false on normal
-  resume, so any PM_PME latched during sleep while PMEIE=0 is cleared
-  in resume_noirq before pcie_pme_reenable_interrupt() ever sees it.
+Agreed. Calling ast_vhub_remove() when devm_clk_get(),
+clk_prepare_enable(), devm_reset_control_get_optional_shared(), or
+reset_control_deassert() fails would access vHub MMIO registers while
+the clock is gated or the block is held in reset (and could also pass an
+ERR_PTR or an unbalanced clock/reset handle into clk_disable_unprepare()
+or reset_control_assert()).
 
-- Patch 2/3: when a no_d3_pme_irq port suspends from D0 with wakeup
-  enabled, pcie_pme_suspend() calls enable_irq_wake(srv->irq) and
-  pcie_pme_suspend_noirq() then disables PMEIE without balancing
-  disable_irq_wake(), leaving the shared port IRQ wake-armed across
-  sleep.
-
-- Patch 3/3: pci_set_acpi_fwnode() already runs in pci_setup_device()
-  before pci_fixup_header and device_add(), so setting no_d3_pme_irq in
-  a HEADER fixup (with pci_pm_init() skipping pme_poll) avoids touching
-  pci_dev bitfields concurrently with sysfs / kacpi_notify_wq after
-  registration. Also, the quirk currently runs and clears pme_poll even
-  when CONFIG_PCIE_PME=n.
+In v2, I will handle those early clock, reset, IRQ, and EP0 DMA setup
+failures directly in ast_vhub_probe() without calling ast_vhub_remove(),
+and also switch devm_request_irq()/devm_free_irq() to plain
+request_irq()/free_irq() since every subsequent exit path frees the IRQ
+explicitly.
 
 Thanks,
-Priyank
+Yuansheng
