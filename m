@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798689436;
-	b=sCv+J6veKhGmPppXZ0nFGGogUdPVREPf9MKD7X2ImM7g4pxMHgRXgrHAKJDsvaDK6ULs
-	 /FaCfFEsPxSlSZoCdHKjk4ixlLA+TQsxqmq0HiLIipkm8hA54Wplx5d93UL/91tM8+7v1
-	 Reqx0Mf2IxAiMpZuNGEoBy83Zh6/uV8g42R0+RaQFI6MKQ+34Q1mg8fqZGjrWXZV9zIxQ
-	 VyEk45LQlqLxrcxKkiABipJu/dKBNV3UcnYttaapENo7YOWuDUZdgEeIJaxOqZkBOWOF7
-	 kFRF/yZJf/gELKW8n0sHKAq19+WpZVHKZwza7ryUeANH/2X+9qC8W3JPeQcNRE7oWuA==
+	t=1798689890;
+	b=PQMiGnzARXgBLOXu5XTgZSgAUzxDZX6PbA8EzLhu9WQXCek2qJ8lCioEDVe4D9i8FsQn
+	 +RycvM5I0H/YwdpJfzRG7Pb1IkAaoxjhRv1a3UXy56QwSdXorj4+FzXQnIYyMOTpSjOsP
+	 BqSReRNFYyYbjrGgS9aP2km2X6CczokyG5AzswYWlKHXmwB5qxtW1aMu0Lak5DjYcj29x
+	 jdCg3RQH4YtBV47OgDAktnKa6u8Q/6QSZTfuaaiaG7+wGPCsy/hYbT5W8IIrQjHw1zaON
+	 nJdiZBu7TR2sbKUJvwMV00wRGQgmcAbZ39El/fDgXUw38idr0lKE7rURKFDxoruZrdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798689436;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZQaJrCxc8H43lvsqndJ2UZUnq9QtfIAIFcSVTk+TOV4=;
-	b=ll7G2lx8rTPqCuW85aY+3usBoL6ckc8KVypZQPVLeTXq2WbCwOgtUYqNJKVCgpMB4J6V
-	 Lc7ku/DqcYNR38U8qihP995cqXj+8mkPb5q5BDUC8WgjfEEOflCl+ctYdGEZmIKc68Jzb
-	 kdLEv/cIaiH5UpN13dSDmu5whWSiOITgRr1zjE/dtj3asEZLGgC3ks1mfyzdpK0t/zOGA
-	 JAtPAZbyA4sWVVIO+Swd6Ij0gACgTLtuPpgSv3fsxcCWiTAAxdwCVHSivCC+1b/A7FBH9
-	 lQZoq/8iJwC5fxUY2Dmckf7Z4nZ0USuJu+pP/xWhDacILfldNjvxXw9DhWBxz+n3wQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798689890;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=eUx561u0AKxE8gKFq5ZQW+MbI9/c6FzdmMrayxn8OYw=;
+	b=Tw2kF/9Q5D5gRmbtklTlnQ5Ng6/cUkFqr7C0uZwTC96fZ/R9+s31aOjNhrLeua7I48Sg
+	 VBxLklLMJ5rGfbp9bHRLWXjvWBtqCqlJN7j6RGrCPsg5wsNn9TtYmSJR6nkI2X5b9BPww
+	 aXTNb953xz9BtqFPve5BmOxFsPYmu0XrAwA58+xSQrTO3Fr04X1cOUu/X1ffXc/TsQRzk
+	 PnhVCGeDl4XrKo3R6IYLt5pySAFd2QhcGX1VwhEEzMrBGOBPrRPTrjk+zX/Jb3UTPAWil
+	 pQ6XJ3KuQ+DZNlwe5WMIUnFOmW+Yr4fU2Fpc48sLHrXKepL2HJHz+Aeq5ls3Ai4O58A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4DsURhe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=berkeley.edu;
+	spf=pass smtp.mailfrom=berkeley.edu;
+	dkim=pass header.d=berkeley.edu header.i=@berkeley.edu header.a=rsa-sha256 header.s=google header.b=aXKL41co;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1988C606A687
-	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 03:57:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B5F9606A31F
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 04:04:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B5F9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=berkeley.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=berkeley.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4DsURhe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982231F000DD;
-	Thu, 31 Dec 2026 03:57:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798689435;
-	bh=ZQaJrCxc8H43lvsqndJ2UZUnq9QtfIAIFcSVTk+TOV4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f4DsURhe0tgKh0QBi9LegEYfM/V4JXQd7QCqFTf4YgCMemoRq+4IdJ4RupDEXw9Dv
-	 qQykV6JKFYi+uCZ8dgHQ/AhvwkZZybkmO5ErMS0PepOV5ppYDqtR11nFduBNa+cQut
-	 zeAIPftyV+DwZyScG86/pTvxHK7fcv3rbl3DUZmVwm98WOl/8rSMOyDRFwlTyNMnbc
-	 YBH4N5uwYd/SHG47KKzevA57p3QOpSRT+Mzdwaya0p4lVLq6sgBNGhnQjn9MMWw/bW
-	 gFSZAKraHmdKm+I+oxnNwgGDK6Lh/Nmi3ujaewMMgcUmS/PDt0oxlAeZzJj02T+qyI
-	 xe1om50un9s3Q==
-Message-ID: <sashiko-outbox-293555@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] USB: serial: fix port use-after-free and probe races
- on tty open
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanye Ma" <yuanye.ma20@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=berkeley.edu header.i=@berkeley.edu header.a=rsa-sha256 header.s=google header.b=aXKL41co
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1c00498b978so4485962c88.0
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 20:04:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=berkeley.edu; s=google; t=1798689888; x=1799294688; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eUx561u0AKxE8gKFq5ZQW+MbI9/c6FzdmMrayxn8OYw=;
+        b=aXKL41cojjJySCkD5qBk5XbhW/l29yv9I520IKo6mvRiXdvAl4R8mlEod3Z1uVtGfH
+         ojk5wL1ELioB6KriTiNqce5/6MkhhVIbTj9dR8ca4fSYnOJaQ+VTV6MIsbVbD8QxFF8Z
+         UOacYmC2eWsdj6cWjHOZSqwuDUyVDcJyNiustBpEL7IYkppuQi8UxUj46U1p2mPN4Lb6
+         /AHVbDKx3zE6GERa115k1Oyq+8w3FaftGz+Gs288fvm9mp9RoHQ7fd6pPuRs/pnfsKdR
+         ytsZyG77k/8yrpIegELZxkqbGe8tZOgdstpbK5DOyRZJ6xUOBdB7dBfgmr8SfIZ5zXhw
+         rGpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798689888; x=1799294688;
+        h=content-type:content-transfer-encoding:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eUx561u0AKxE8gKFq5ZQW+MbI9/c6FzdmMrayxn8OYw=;
+        b=sXfNAkw69kI8tPlhSilNpM7PiZ9WlM2gAWyvqoBpIsz628fQ6znd+nYG1quaeYByEi
+         LV37VEDZbIztJXfAQWhIlGH9TUw91iZmNaP6swvqMyYBXT57rn8ae5bXOcJNMSzvkvEz
+         erHWsSGZ9AAlvR6kNVHArZ2OkcY/SX0LGaUfbw9m5bhIxkusk5+NZBQaDc0JRKus88Jm
+         78K3SL2SP32LjY2bycPI/1OIZWTGWKQEQvytAR1hczJY2GYyEFieIA0YwLpKzJSVl+qy
+         kZZdol7V9r5g65tEavhMBPFNkYzfqjUyx7Rlw1rRJ4UMr/9fLhG5ZjqtdszHIzVXPx9G
+         vD2A==
+X-Gm-Message-State: AB4q+uHGg/Hb2WnHW3fFV0kYJHVJtNS86E6KDETeg4xmXAA6aHjcM+1V
+	5z2pRPUKTZ+SF1lmD4BMB3tcinepJJbAAxzOdl0BUwPR/aqIeWFKlqpc4RbvNRgbQCu+DUlOrUl
+	M/Nl6Ug==
+X-Gm-Gg: AZFdTZeoe+jynVqVOfn7+5mVdal5oOa82T5wpVRyCyKXhYxFovqcB1DV+LfBSqmRs1L
+	g0vyXGYv+66HO5PeKWwz2XiLaRtXmgX+QOSsijXEjQAyhLVYeE8nfAIlAvIAN7QV/OoPEjh0Ofs
+	C8vAgh+miPBvKWea1MfX+geJmqLvoOmroHrsGRQoBLhsLhglWyrQC+AP0IydOXvRz6eLXrMe05H
+	lNvHKck42UZz1t+EVGkXiu5jYuQx/PI0mwGFXSYC+qQEow8S0HZhUspjqtPGL7rD9v19x3vyvHy
+	+8LyruNZvwnfmVLWUpxJYsA0mYX9l74uUKMpvEFPqJcSDak9GILlzrZVCIpw3nh7uXCZDwFj9Dg
+	oylEiM1RlBTfEcKPGBcPeJ9K53mzHjMnhN+2vF44jA8v0YrCGA/Y7N5KuSc06+BndG65cMQPXQU
+	n5Ebjzqm8vTmHmt48nwq/ij1P3zcWNESCocv2TjgqTpSdH9yEVxZ0hsYZrx0G+lrq5/n/Ou59rl
+	13PRTRQ/WJF8yxIU2kflwtVtqPZJ18zFD+MWBv81YBSuvB5a3kfrj0JGbmKJKiYoD9x4MkKiYa3
+	C6AsbIF9n9JdgvSX3C1wEiH1cVuop989cf3v+d5E4Af6fY2HebvUK9DpYZlRA3/zONb+GC5nz5I
+	j2zkAQJKKanzbuS19J8N3E4xSqGmvyMNp6NMwl7MSIG0b6Z2fm5UwhG+DFCfqtvXPT+x9Fk3svI
+	QhJZTJF+QGJAnS2XffMBrQM43Xjz56CL+mZtkA3onebbGsNhIxoFMxL4M+jp6fGzzwuz66NB/wB
+	ke2vfyPGnisF1cuAofR/Sc=
+X-Received: by 2002:a05:7301:dd94:b0:389:f4b7:eb47 with SMTP id 5a478bee46e88-38ad4b28864mr32987898eec.16.1798689887212;
+        Wed, 30 Dec 2026 20:04:47 -0800 (PST)
+Received: from pc-of-theseus.localnet ([2607:f140:7200:2:696a:f3cd:9367:9d58])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm57954800eec.13.2026.12.30.20.04.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 20:04:46 -0800 (PST)
+From: Nathanael Atkins <natkins73@berkeley.edu>
+To: gregkh@linuxfoundation.org
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261231034832.456459-1-yuanye.ma20@gmail.com>
-References: <20261231031655.448757-1-yuanye.ma20@gmail.com>
- <20261231034832.456459-1-yuanye.ma20@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Subject:
+ [PATCH] USB: quirks: Add WINDOWS_CONFIG_REQ_SIZE for Razer BlackShark V3 for
+ Xbox
+Date: Wed, 30 Dec 2026 20:04:46 -0800
+Message-ID: <nLdowYSRSCmLpWyaJ5o5BQ@berkeley.edu>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,137 +97,59 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 03:57:15 +0000
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] usb: serial: missing port =3D NULL in
-  usb_serial_port_get_by_minor()
-- [Medium] usb: serial: driver->ports check bypassed by ABA reuse and
-  probe failure
-- [Medium] usb: serial: unsynchronized data race on driver->ports[minor]
-- [Low] usb: serial: inaccurate flip_wq and probe linkage claims in
-  commit message
---
+From: Nathanael Atkins <natkins73@berkeley.edu>
 
-commit c9af667aa45a1b9c955c49e751e42ffb7afda349
-Author: Yuanye Ma <yuanye.ma20@gmail.com>
+The Razer BlackShark V3 for Xbox only enable battery info, eq, telemetry,
+and charging state if they see a Windows like single full-length request.
 
-USB: serial: fix port use-after-free and probe races on tty open
+The non Xbox version of this headset already has the
+USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE quirk set. The Xbox variant behaves the
+same, both with the dongle and with a wired connection, but uses different
+PIDs which are added in this patch:
+  0x0a51 (wired USB-C)
+  0x0a58 (2.4 GHz dongle)
 
-This commit switches serial_install() to tty_port_install() so tty->port
-is populated from the referenced port rather than driver->ports[], and
-adds a driver->ports[minor] check in usb_serial_port_get_by_minor() to
-skip unprobed ports.
+I've verified that adding these two quirks enables the control and
+telemetry features both with the dongle and with a wired connection.
+Without them the headset does not respond properly.
 
-> 1. serial_install() now uses tty_port_install(&port->port, driver,
->    tty), which sets tty->port from the port whose serial reference was
->    just acquired and links the driver's flip workqueue, instead of
->    relying on tty_standard_install() plus the stale
->    driver->ports[idx] slot (the flip workqueue link was lost when the
->    driver moved away from tty_port_install() in 79ef51894a8d).
->
-> 2. usb_serial_port_get_by_minor() no longer returns ports that have
->    not completed usb_serial_device_probe(): the port is published to
->    the minor table by allocate_minors() before its port device is
->    added, and stays published when the probe fails, so a racing or
->    subsequent open could reach the subdriver's open with private data
->    not yet allocated (or already freed).  The lookup now requires the
->    port to be the one linked into the tty driver, which only happens
->    after a successful probe.
+ChatGPT was used to help me diagnose and fix the issue.
 
-[Severity: Low]
-Are the flip_wq and probe-linkage claims here (and in the new comments in
-usb_serial_port_get_by_minor() and serial_install()) accurate?
+Tested-by: Nathanael Atkins <natkins73@berkeley.edu>
+Signed-off-by: Nathanael Atkins <natkins73@berkeley.edu>
+---
+ drivers/usb/core/quirks.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Per-driver flip workqueues were added in commit eb3b0d92c9c3 ("tty:
-tty_port: add workqueue to flip TTY buffer"), well after commit
-79ef51894a8d ("USB: serial: use tty_port_register_device()"), and
-tty_port_register_device_attr() already calls tty_port_link_driver_wq()
-during probe, making the call inside tty_port_install() a no-op once set.
+diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
+index 20669ade1..59301f719 100644
+--- a/drivers/usb/core/quirks.c
++++ b/drivers/usb/core/quirks.c
+@@ -537,6 +537,11 @@ static const struct usb_device_id usb_quirk_list[] = {
+ 	{ USB_DEVICE(0x1532, 0x0577), .driver_info = 
+USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
+ 	{ USB_DEVICE(0x1532, 0x0579), .driver_info = 
+USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
+ 	{ USB_DEVICE(0x1532, 0x057a), .driver_info = 
+USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
++
++	/* Razer - Razer BlackShark V3 for Xbox (wired and dongle) */
++	{ USB_DEVICE(0x1532, 0x0a51), .driver_info = 
+USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
++	{ USB_DEVICE(0x1532, 0x0a58), .driver_info = 
+USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
++
+ 	/* Razer - Razer Kiyo Pro Webcam */
+ 	{ USB_DEVICE(0x1532, 0x0e05), .driver_info = USB_QUIRK_NO_LPM },
+ 
 
-Also, tty_port_register_device_attr() calls tty_port_link_device() before
-tty_register_device_attr() runs, so the port is linked into driver->ports[]
-before probe succeeds and remains linked if registration fails.
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.98.0
 
-> diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-ser=
-ial.c
-> index 8d5c98f37b70e..924f0dd98801e 100644
-> --- a/drivers/usb/serial/usb-serial.c
-> +++ b/drivers/usb/serial/usb-serial.c
-> @@ -65,6 +65,17 @@ struct usb_serial_port *usb_serial_port_get_by_minor(u=
-nsigned minor)
->  	if (!port)
->  		goto exit;
-> =20
-> +	/*
-> +	 * The port is published to the minor table by allocate_minors()
-> +	 * before its port device is even added, and is only linked into
-> +	 * the tty driver at the end of a successful
-> +	 * usb_serial_device_probe().  Skip ports whose probe has not
-> +	 * succeeded (or has failed): their subdriver private data may
-> +	 * still be missing and their tty device node does not exist.
-> +	 */
-> +	if (usb_serial_tty_driver->ports[minor] !=3D &port->port)
-> +		goto exit;
-> +
->  	serial =3D port->serial;
->  	mutex_lock(&serial->disc_mutex);
->  	if (serial->disconnected) {
 
-[Severity: High]
-Does jumping to exit without setting port =3D NULL return a non-NULL port
-without locking serial->disc_mutex or taking serial->kref?
 
-Callers such as serial_proc_show() and serial_install() expect a non-NULL
-return to hold both.  On an unprobed or failed-probe port, they drop an
-unacquired serial->kref (triggering a premature destroy_serial()
-use-after-free) and unlock an unheld serial->disc_mutex.
 
-[Severity: Medium]
-Even with port =3D NULL fixed, can driver->ports[minor] =3D=3D &port->port =
-still
-match an unprobed or failed-probe port?
-
-tty_unregister_device() never clears driver->ports[minor], leaving a
-dangling pointer after usb_serial_port_release() frees the old port.  On
-replug, slab address reuse with the same minor makes the pointer match
-before driver->port_probe() runs or after it fails.
-
-Similarly, tty_port_register_device_attr() sets driver->ports[minor] before
-tty_register_device_attr() and leaves it set on error, even after
-usb_serial_device_probe() calls driver->port_remove().  In both cases, an
-open can reach driver->open() with missing or freed subdriver private data.
-
-[Severity: Medium]
-Is this read of usb_serial_tty_driver->ports[minor] synchronized with
-tty_port_link_device() in usb_serial_device_probe()?
-
-CPU0                              CPU1
-usb_serial_device_probe()
-  driver->port_probe(port)
-  tty_port_register_device()
-    tty_port_link_device()
-      driver->ports[minor] =3D port
-                                  serial_install()
-                                    usb_serial_port_get_by_minor()
-                                      ports[minor] !=3D &port->port  <-- ra=
-ce
-                                  serial_open()
-                                    driver->open()
-
-usb_serial_device_probe() writes driver->ports[minor] without table_lock,
-serial->disc_mutex, or release ordering, while
-usb_serial_port_get_by_minor() reads it with a plain load under table_lock.
-
-On weakly ordered SMP systems, CPU1 can see the port pointer before writes
-from driver->port_probe() are visible, hitting NULL or uninitialized
-private data in driver->open().
-
-Because tty_port_link_device() runs before tty_register_device_attr(), a
-racing open can also run concurrently with err_port_remove calling
-driver->port_remove() without serial->disc_mutex.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231034832.4564=
-59-1-yuanye.ma20@gmail.com?part=3D1
