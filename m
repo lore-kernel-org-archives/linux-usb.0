@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798695112;
-	b=Sv0SIjIacGYTkUogqRdkXlp1VPg/6/X+pMKGiqjWX4XjLvKy6Wh7H9RJ+DxzAbS6HlnM
-	 gZtTkQ21vFdcNGWS4TOvbjuAGHMKN8G8AL6HMltd5VtuhyDpsrAGdSKCDTJwAtVx9iiDR
-	 TnUg0Sxxcwc1IAxL24+WxpgE1izt+SW3PEIbNOHJtCqbTdNc0rTZL6Z67Gu+yT0GiWRF8
-	 oZKGlNb4tKAfKAELzpOft3b2nArqHJG3WS2fOwQJqKnctg0XrBx6W+YCYVsATwEMLebqW
-	 YVqVfemOm9mpoGIBp1sty1dLTo3D4ltE1TKIS6U63ieNZ5w27rqkwPFu4W7Jm1Hov5g==
+	t=1798695913;
+	b=0+pRGHRs7En4CrovsA9MCjFpQ8+70Bh8leb5Mi4BB4q8xaRTmbqsJKmnw6twv+wIac57
+	 3rUNFDwkVpEQPdexelM/1FAdeVkyJdkaSc71NDkkAsB1Ve5RoBXSalbetsn0r3PuApXwP
+	 a5VeJOaCAal5q4fF0sqlVhh/QdRPM7GcUCb8F27P5H2AFruBG6JCoEEizU2iFPsDaJ9Ip
+	 5nbS0A3UTY/oc57mVyEJk0Av8uKzhDO0SFuUCQGBxAVttPJmiKb5kS6kKZApAhlmFcPu0
+	 7CXDZv7Kcg5NJm3LJ4K9DOwEuy2YVhwNKb7HftPpgUvawzHddLTLR+6KzPrRL8bXE+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798695112;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WBih9OrG6e2ejD4upDKRH10lAP83QzCsMsP8pZaQj6w=;
-	b=st1mxKeKQBpNqNT1zzukj4skLO9VTE2lX+FsUA1GclO9hU1lBRQpF9PirbNe2t9hl4FD
-	 ppHvl4N9gQ+2TXbin4KT5ZAWNzsRsJzbmSpKTF0PhKV4OSMBJ4R2OfokPfPnnG0I6rWEm
-	 A4TOlYIAZ8aJlChQ7v3Mj0jRKPoXvy8AdWOASoQ1Ag/qO+zCYlD3Ns2NbxcnTvGGDylaJ
-	 fgiUqxTJxwdTYnlxBF+cfe0BCZHKn2db5BMKjIEhuM+LJZej5eyVVaDlOBmtvcGy0F0oe
-	 m43Dxn+fL7q2zL1+QMm8r3yMA8Q+uU7OdK6tNpEVsqp0KH6sW/VYvuQBFTHCKsU20FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798695913;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Bc2ohh29by4pjQDyHyWOnha8NyaFKARiBrDfos20Y8c=;
+	b=Aq9oEEBK2QC4mVCgX9qn1E0wugBDlIssxnPZ1RK9+l4SSWJ8aRqbzzERSiTR8uOHui4O
+	 BPHLn+f/O4b1wVUsxYevctoEMGN4+iVOd7C5kD8HiHSo5BPd3H5qNWW8hV0Jf2Ar/YRgl
+	 X8KdOkTd6gTG3VVRHKQuU1lYCOizyFMnE0xeOdVIcl+WlcU1DcZE11dLkOxNHdIjsi32n
+	 IIdt07jelBE/G8Yh3JRo80cBp+6VYUr4rqQk+4gR+82ir78+xhrQVQtVQkHVBd9vhXBNI
+	 B9g0I2P2mfnnFUcrp3ehNq9gJbuhd4yEEkcnNE7RbMK+W9AfOBrEZqHXe5pxSUUW45g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OUUMA+Sb;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWH5Y1sF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73473606A31F
-	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 05:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73473606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C395E606A31F
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 05:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OUUMA+Sb
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38431138772so9268780eec.1
-        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 21:31:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798695111; x=1799299911; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WBih9OrG6e2ejD4upDKRH10lAP83QzCsMsP8pZaQj6w=;
-        b=OUUMA+SbK/lyzBVUHHau+JCiOS/588CDwDqlf45UgIKloiDrz3crGZlafnfMl2885l
-         HXsX14FJZm+DT7BAfugGgopmha0DzzJQryN3vCRj+8NnYvpy2VB1WVLe/L2+j9mUPXbg
-         4wsl+YkfybDg1LtYJWwhBsGGs8SVcW7syl71zFdI0/iDsEY7chxQKU+HjDXUu2ixOj3Z
-         M23MgLF4skNX4nkHXnRjnE3vJpsOaKvTcILJsihumGunOZ/yYgaTWtODlFhh+0kEfrSN
-         Tzl8J20D1yOkJwWlq3sYO3vJfURW7Hz6uac0hE/8Dfz8u3yoBvKAd8jnGpqe3CWkS77R
-         iQkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798695111; x=1799299911;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WBih9OrG6e2ejD4upDKRH10lAP83QzCsMsP8pZaQj6w=;
-        b=uuHdwFcjfkjU84IfohcSQhH9mEetI/GUaPMqRA/0SnoMFxjELqdAozZFYJI1PO8QVJ
-         axblS8Un9jW9DlSczkJ/gOXxu7Sf0cHVHhqBCf6tw3rZMuj1jZmr5q696H9M3cQs1iTR
-         lNMvhJ0HuJqFsZvQqrEp76ip9toFxwozK+B4lbID+e9qzPOlDeIFmJA356OEcWNqP3FM
-         LGT1YjtQlfeaF+YJKShgEMtWmfjZnBNM7DIoytxLMJ9CA8CoYVhzLxA2YNclh5HMsSoT
-         /wVelJggniu6IcgerUVV7kfVf157PaNFEGABeg9TGKZUCEeUlDYNR1FcnrjPZDT2u0ru
-         gJuA==
-X-Forwarded-Encrypted: i=1; AL+hErFjL2l5pEmWifvL2ZIlAJg2Qg6C8rVfckM8PVFwyissvwXGnqsloCAJ4raFGdSTZdPG8IqPjB/Z0cY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEr+7IEKDUFTTGYCpRPOYTtjW/Hm60dnhSyjzWqf82I96OQvaCQ
-	loAXzbuFXasdzu2xCFkPOf96Nm42N4wTCC0Z+qlpIAADAWugz8bN52Sb
-X-Gm-Gg: AZFdTZdzYZxkWAdNtAg5odb8cahjAxOUdiDURy29w35F0TbyL6YJPuMppI3XtVAZNIO
-	W6y5gbNHTk7G+/z30Zk7dBjFM7IvcIC++D6tIuTu1/rV3PDv5xmF5DLK531J2iDwI/7YF0zyTQx
-	M6DDnqCzh0Z9Zrtm6KtyYDJZNaVrsdFQNTeO25C/Ip/J+jBhMqmvhU66xzlB7SGYjmNVM1bD5dq
-	EFhWGbzUg8eugwaPp3gRwHkVO/XuCkH/i7W9AZMdHw51WX/Z977PcKJXHBXuPW2/96zfb05JOKG
-	HfHJHo/MdLQtjygNJwcNmzrSHGf1sZlqs0OWA4HKT3bYoU73MVjwxMS6baqEp9Jo/qO7WzO3xsj
-	9nY9qby11i3kP83jp7fpiuc+pJMasvLQTK6UAfm4ihQ6j7FCwztyYMZ08PMVRHYMI8bHu2MbQsX
-	MlipT2YB9RRqZ2lrM1EbZpZynoFKU1tArDDRiSn0UjTBlkCZonzgMVDuOiAbNaGrjp9R0qPaak6
-	+0N7Op5l3CM70SaGR1E/SA0vG8kQR9COL26e6aBDUQEtAQtxbxeWJ7H9uJXpjmEsdnJ8vFQs8UG
-	7W2QRsZwMIjG1aiGhMsXPtv8wmwaw/VtrZVnnygJESvLeXxQtJI3ql/n1gISevQ6ZI1mX0/pilH
-	54ErlW5ZT5xtSI6ka
-X-Received: by 2002:a05:7300:4349:b0:386:636f:c25e with SMTP id 5a478bee46e88-38b278ce674mr37842384eec.12.1798695111348;
-        Wed, 30 Dec 2026 21:31:51 -0800 (PST)
-Received: from localhost.localdomain (144.34.141.108.16clouds.com. [144.34.141.108])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm133002592eec.24.2026.12.30.21.31.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:31:51 -0800 (PST)
-From: Yuanye Ma <yuanye.ma20@gmail.com>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	syzbot+0888f44b321fa5de2e05@syzkaller.appspotmail.com
-Subject: [PATCH v5] USB: serial: fix port use-after-free and probe races on tty open
-Date: Thu, 31 Dec 2026 13:31:43 +0800
-Message-ID: <20261231053143.485464-1-yuanye.ma20@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231031655.448757-1-yuanye.ma20@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWH5Y1sF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F93C1F000DA;
+	Thu, 31 Dec 2026 05:45:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798695913;
+	bh=Bc2ohh29by4pjQDyHyWOnha8NyaFKARiBrDfos20Y8c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jWH5Y1sFvi16A3IfqgYIFohTFbXWmB3zT/ZKC2NJkh6z80l0YYpt1DAui/zuC39sT
+	 ZInQh1fpPRgZaC57JtulNm26mg9MBdy2Kn4dxc70OED3rt2lGaGBRwPrcs1NrH+ml/
+	 RS/5vkGq2adRMypluz9k/KAMaHK+ZSvu9xe06p+p5eB6iiL6Fb+Irlk+pf9HLoO5Y0
+	 XkQw0mapumYr+83WZj8Gdt0NQK5gv7rJTG5FKpjl+BeD4NXw6LgvdVn/zxeOIj05Xy
+	 3uptwC0/ms2ijf/EwzI1JIG4hcSsQcVdViTe2V2TDKnRVAzPKSc2498nITcHb3SYZo
+	 WiRaSufrW+EsA==
+Message-ID: <sashiko-outbox-293616@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5] USB: serial: fix port use-after-free and probe races
+ on tty open
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuanye Ma" <yuanye.ma20@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261231053143.485464-1-yuanye.ma20@gmail.com>
 References: <20261231031655.448757-1-yuanye.ma20@gmail.com>
+ <20261231053143.485464-1-yuanye.ma20@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,177 +61,144 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 05:45:12 +0000
 
-serial_install() looks up the port by minor number while holding the
-parent serial structure's disc_mutex, verifies the port is not
-disconnected and takes a reference on it.  It does not, however, set
-tty->port, so tty_init_dev() falls back to reading
-tty->driver->ports[idx], a raw pointer usb-serial installs on
-registration (via tty_port_link_device()) and never clears on
-disconnect.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] USB: serial: async probe console init races with
+  usb_serial_disconnect()
+- [Medium] USB: serial: port published after tty_port_register_device()
+  causes -ENODEV
+- [Medium] usb: serial: per-port console init breaks non-zero console
+  minors
+- [Medium] usb: serial: missing unpublish and console exit in
+  usb_serial_device_remove()
+--
 
-During an unplug/replug cycle the minor number is reused: after the old
-port has been released, driver->ports[idx] keeps pointing at the freed
-port until a newly probed port overwrites the slot.  An open racing
-that window loads the stale pointer into tty->port, and the subsequent
+commit b21f793e1b7771996c5727858390b1a47d1bda27
+Author: Yuanye Ma <yuanye.ma20@gmail.com>
 
-	tty->port->itty = tty;
+USB: serial: fix port use-after-free and probe races on tty open
 
-in tty_init_dev() writes into released memory, as reported by KASAN.
+This commit switches serial_install() to tty_port_install() and defers
+publishing ports in serial_minors and initializing the USB serial console
+until usb_serial_device_probe() finishes registering the tty device.
 
-Fix this with two changes:
+> diff --git a/drivers/usb/serial/bus.c b/drivers/usb/serial/bus.c
+> index ea1fe5d1e4490..def4087c66ec5 100644
+> --- a/drivers/usb/serial/bus.c
+> +++ b/drivers/usb/serial/bus.c
+> @@ -57,6 +57,16 @@ static int usb_serial_device_probe(struct device *dev)
+>  		goto err_port_remove;
+>  	}
+> =20
+> +	/*
+> +	 * The port is published to usb_serial_port_get_by_minor() only
+> +	 * once the subdriver probe and the tty device registration have
+> +	 * both succeeded, so opens cannot reach a port whose private
+> +	 * data is missing or being torn down.  The console also sets up
+> +	 * against the fully functional port.
+> +	 */
+> +	usb_serial_port_publish(port);
 
-1. serial_install() now uses tty_port_install(&port->port, driver,
-   tty), which sets tty->port from the port whose serial reference was
-   just acquired, instead of relying on the stale driver->ports[idx]
-   slot.
+[Severity: Medium]
+Can userspace hit a spurious -ENODEV when opening the newly created
+ttyUSB node?
 
-2. The port is published to the minor table by allocate_minors()
-   before its port device has even been added, and stays published
-   when usb_serial_device_probe() fails, so a racing or subsequent
-   open could reach the subdriver's open with private data not yet
-   allocated or already freed.  allocate_minors() now reserves the
-   minor with a NULL entry, and usb_serial_device_probe() publishes
-   the port with usb_serial_port_publish() only after the subdriver
-   probe and tty device registration have both succeeded, so
-   in-flight and failed probes stay invisible to
-   usb_serial_port_get_by_minor().  The usb-serial console
-   registration moves along with it, so console setup runs against a
-   fully functional port.
+tty_port_register_device() creates the devtmpfs node, adds the cdev via
+tty_cdev_add(), and emits KOBJ_ADD before returning.  Until
+usb_serial_port_publish() populates serial_minors[minor], a hotplug
+daemon or udev rule reacting to KOBJ_ADD will reach serial_install() ->
+usb_serial_port_get_by_minor(), observe NULL, and fail with -ENODEV.
 
-Reported-by: syzbot+0888f44b321fa5de2e05@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0888f44b321fa5de2e05
-Fixes: 79ef51894a8d ("USB: serial: use tty_port_register_device()")
-Signed-off-by: Yuanye Ma <yuanye.ma20@gmail.com>
----
-Changes since v4 (review by Sashiko):
-- publish the port after the last error path of
-  usb_serial_device_probe() instead of before
-  tty_port_register_device(): publishing early left a window where an
-  open that had passed serial_install() raced the
-  driver->port_remove() of a failed registration against the
-  subdriver private data (use-after-free), and exposed the
-  port->port.buf.flip_wq check-then-set to concurrent links
-- drop usb_serial_port_unpublish(): with publication at the end of a
-  successful probe there is nothing to undo; failed probes are never
-  visible
-- move usb_serial_console_init() from usb_serial_probe() into
-  usb_serial_device_probe(): under asynchronous probing the old call
-  site ran before the port was published and console setup failed
-  with -ENODEV; it now runs against a fully functional port
-- align the usb_serial_port_publish() and allocate_minors() comments
-  with the actual ordering
+> +	usb_serial_console_init(minor);
 
- drivers/usb/serial/bus.c        | 10 +++++++++
- drivers/usb/serial/usb-serial.c | 39 ++++++++++++++++++++++++++++-----
- include/linux/usb/serial.h      |  1 +
- 3 files changed, 45 insertions(+), 5 deletions(-)
+[Severity: Medium]
+Can calling usb_serial_console_init() here race with
+usb_serial_disconnect() when asynchronous probing is enabled?
 
-diff --git a/drivers/usb/serial/bus.c b/drivers/usb/serial/bus.c
-index ea1fe5d1e449..def4087c66ec 100644
---- a/drivers/usb/serial/bus.c
-+++ b/drivers/usb/serial/bus.c
-@@ -57,6 +57,16 @@ static int usb_serial_device_probe(struct device *dev)
- 		goto err_port_remove;
- 	}
- 
-+	/*
-+	 * The port is published to usb_serial_port_get_by_minor() only
-+	 * once the subdriver probe and the tty device registration have
-+	 * both succeeded, so opens cannot reach a port whose private
-+	 * data is missing or being torn down.  The console also sets up
-+	 * against the fully functional port.
-+	 */
-+	usb_serial_port_publish(port);
-+	usb_serial_console_init(minor);
-+
- 	usb_autopm_put_interface(port->serial->interface);
- 
- 	dev_info(&port->serial->dev->dev,
-diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-index 8d5c98f37b70..97c1523f5c5c 100644
---- a/drivers/usb/serial/usb-serial.c
-+++ b/drivers/usb/serial/usb-serial.c
-@@ -89,8 +89,14 @@ static int allocate_minors(struct usb_serial *serial, int num_ports)
- 	mutex_lock(&table_lock);
- 	for (i = 0; i < num_ports; ++i) {
- 		port = serial->port[i];
--		minor = idr_alloc(&serial_minors, port, 0,
--					USB_SERIAL_TTY_MINORS, GFP_KERNEL);
-+		/* Reserve the minor with a NULL entry: the port is only
-+		 * published (usb_serial_port_publish()) once its port
-+		 * device has been fully probed and registered with the
-+		 * tty layer, so failed and in-flight probes stay
-+		 * invisible to usb_serial_port_get_by_minor().
-+		 */
-+		minor = idr_alloc(&serial_minors, NULL, 0, USB_SERIAL_TTY_MINORS,
-+				  GFP_KERNEL);
- 		if (minor < 0)
- 			goto error;
- 		port->minor = minor;
-@@ -107,6 +113,26 @@ static int allocate_minors(struct usb_serial *serial, int num_ports)
- 	return minor;
- }
- 
-+/**
-+ * usb_serial_port_publish - expose a port to usb_serial_port_get_by_minor()
-+ * @port: port to publish
-+ *
-+ * The port's minor table entry is reserved with a NULL value by
-+ * allocate_minors() and is only linked to the port here, once the
-+ * subdriver port_probe() and the tty device registration have both
-+ * succeeded in usb_serial_device_probe().  In-flight and failed probes
-+ * therefore stay invisible to usb_serial_port_get_by_minor().
-+ */
-+void usb_serial_port_publish(struct usb_serial_port *port)
-+{
-+	void *old;
-+
-+	mutex_lock(&table_lock);
-+	old = idr_replace(&serial_minors, port, port->minor);
-+	mutex_unlock(&table_lock);
-+	WARN_ON(IS_ERR(old));
-+}
-+
- static void release_minors(struct usb_serial *serial)
- {
- 	int i;
-@@ -226,7 +252,12 @@ static int serial_install(struct tty_driver *driver, struct tty_struct *tty)
- 
- 	init_termios = (driver->termios[idx] == NULL);
- 
--	retval = tty_standard_install(driver, tty);
-+	/*
-+	 * tty_port_install() sets tty->port to the port whose serial
-+	 * reference we hold above and links the driver's flip workqueue.
-+	 * Neither rely on the stale driver->ports[] slot.
-+	 */
-+	retval = tty_port_install(&port->port, driver, tty);
- 	if (retval)
- 		goto err_put_module;
- 
-@@ -1203,8 +1234,6 @@ static int usb_serial_probe(struct usb_interface *interface,
- 			dev_err(ddev, "Error registering port device, continuing\n");
- 	}
- 
--	if (num_ports > 0)
--		usb_serial_console_init(serial->port[0]->minor);
- exit:
- 	kfree(epds);
- 	module_put(type->driver.owner);
-diff --git a/include/linux/usb/serial.h b/include/linux/usb/serial.h
-index 85003b847794..079e1038bf62 100644
---- a/include/linux/usb/serial.h
-+++ b/include/linux/usb/serial.h
-@@ -395,6 +395,7 @@ void usb_serial_bus_remove_new_id(struct usb_serial_driver *driver);
- 
- extern const struct bus_type usb_serial_bus_type;
- extern struct tty_driver *usb_serial_tty_driver;
-+void usb_serial_port_publish(struct usb_serial_port *port);
- 
- static inline void usb_serial_debug_data(struct device *dev,
- 					 const char *function, int size,
--- 
-2.98.0
+Previously usb_serial_console_init() ran in usb_serial_probe() under
+device_lock(&interface->dev), serializing it with usb_serial_disconnect().
+With async probing, __device_attach_async_helper() only locks port->dev
+since port->dev.type is NULL, allowing the two paths to race:
 
+CPU0 (async probe)               CPU1 (usb_serial_disconnect)
+usb_serial_device_probe()
+                                 usb_serial_console_disconnect()
+                                   usbcons_info.port =3D=3D NULL
+  usb_serial_port_publish()
+  usb_serial_console_init(0)
+    usb_console_setup()
+      kref_get(&serial->kref)
+      info->port =3D port
+                                 serial->disconnected =3D 1
+                                 device_del(&port->dev)
+                                   driver->port_remove(port)
+                                 dev_info(...)
+                                   usb_console_write()
+                                     serial->type->write()
+                                       <-- use-after-free
+
+Because usbcons keeps the serial kref, destroy_serial() and
+release_minors() never run, leaking serial and minor 0.  On non-physical
+disconnects such as sysfs unbind or rmmod, subsequent printk() calls
+reach serial->type->write() after driver->port_remove() has freed port
+private data.
+
+If usb_serial_console_disconnect() instead sees info->port before a
+failing serial->type->open() clears it and puts serial,
+usb_serial_console_exit() wakes from unregister_console(), dereferences
+the NULL usbcons_info.port, and calls a second usb_serial_put().
+
+[Severity: Medium]
+Does usb_serial_device_remove() also need to unpublish the port and tear
+down the console when really_probe() unwinds a failed probe?
+
+After usb_serial_device_probe() returns 0, really_probe() calls
+device_add_groups(dev, drv->dev_groups) (used by drivers such as
+ftdi_sio).  If that fails, really_probe() invokes
+usb_serial_device_remove() while serial->disconnected is still 0.
+
+usb_serial_device_remove() calls driver->port_remove(port) to free port
+private data and immediately calls dev_info().  With usbcons registered
+on minor 0, printk() calls usb_console_write() ->
+ftdi_prepare_write_buffer(), causing a use-after-free on the freed data.
+
+Leaving serial_minors[minor] populated also allows a racing tty open or
+a /dev/console open to reach driver->open() with freed private data.
+
+> diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-ser=
+ial.c
+> index 8d5c98f37b70e..97c1523f5c5c6 100644
+> --- a/drivers/usb/serial/usb-serial.c
+> +++ b/drivers/usb/serial/usb-serial.c
+
+[ ... ]
+
+> @@ -1203,8 +1234,6 @@ static int usb_serial_probe(struct usb_interface *i=
+nterface,
+>  			dev_err(ddev, "Error registering port device, continuing\n");
+>  	}
+> =20
+> -	if (num_ports > 0)
+> -		usb_serial_console_init(serial->port[0]->minor);
+>  exit:
+>  	kfree(epds);
+>  	module_put(type->driver.owner);
+
+[Severity: Medium]
+Does removing this post-loop usb_serial_console_init() call break
+console=3DttyUSB<N> for N > 0 on multi-port adapters?
+
+During the device_add() loop, port 0 probes first, publishes only minor
+0, and triggers usb_serial_console_init(0) -> register_console(&usbcons).
+usb_console_setup() then looks up co->index (N) while serial_minors[N]
+is still NULL and fails with -ENODEV.
+
+When port N is probed later, usb_serial_console_init(N) does nothing
+because it only registers the console for minor =3D=3D 0.  If port 0 fails
+to probe, console registration is also skipped entirely.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231053143.4854=
+64-1-yuanye.ma20@gmail.com?part=3D1
