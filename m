@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711452;
-	b=p+eVW50mxBJcTad6MxSgwJZRIZM2Xz9RFw0lIXbfOfzH9qu7X3HUIHzNtmZkvtk6FXbD
-	 585gaDBo8CYjgMws7QAGz9G4kmoop2g/C3fclSZgXPUu/72vM4UVjbq+y39YaZ0ii9Ls+
-	 bejofQffUl99tghwjJIKgB2IMC3Tm/NA+VmsIsFjm9ael79Qzeo+rA42G7pjHKVjCPK+r
-	 orHIaWtueYGzUOyYKkCb2qeotx8qJeEre1HUCYxJXmBKAZhr93KuLAOWcPh7zsJeQNZEk
-	 aLvK9zNclLhkCNZXzsbAhWMF8xZuHHWoZpRnC0flS8IUK3A+BT2hW7hijiNyFDdvFQw==
+	t=1798711461;
+	b=D3uTx1QWJRhLOgsFYVzocJok7AoUAUwYytmhSaByb0rWs0s8EAX9myqT8UmQj4uyphY1
+	 E7C0J/poQw8/8bLwa/LGYZs8Ugf1B87UdCXuump1DxCPSHQcfdMToU0+pk9kQMaJxRIzX
+	 i4Xi5TZCW3uBrHOvqkx/zmG9d85dlzJutBVVnuerMrgz+uHIgz7H8A0dJHxjvpVDB9zga
+	 kHjMmoO+hZUuIoJsFJMP9WuAcDumLJ6Vpx+wcu6YADzsHxlhxL3K3F9AeBCySIfxWg3Qb
+	 zFSI/7YpiRHRdxNmtmdlaA2lYaC6YyLCxTHufSJ9f8w2ahFn2dJ9bcNjwln4gBAYflw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711461;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-JNJ;
-	bh=ANZeRFWDTR7KbcGtqkQ/B2HShDwh9oYhJ4PWEy/yJcc=;
-	b=yBLVITylVSw9Mi/zEXJTOlGFPcH+5xpBVoDieM5sj8qn/dGKEdvFP16TIhw8ZzMdXHkD
-	 nOmiR5Ir5s/rcCDPiDLaIdhadIgNwxerBwV30Atad08/HghAblYIQ+YIy/ejMuWE1u7t1
-	 axJVxokVIw6eNvX+sqnfXXkOSusBWEdkFR+22k4EbXPx8norvHLrh9oDsaT85Wj/6iQ+5
-	 Cqk2ty3ySTHe2+7g+XkurTGuHMq56Rq7qSHQs6JcMaNsVv+zzaBY5d/8Er6KYoCAVgHMX
-	 C5xBawRgxTm5yoeNbY3VrXWsutX33lr9zqm1OTH/OUK9k+VgBf90z0qDIoz7OkSP0UA==
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:X-JNJ;
+	bh=EgFR0aZphj0n/fJZlc97CUpqpw13XiM9fxGGwEMsQbc=;
+	b=SXelvITuyHcrPquMPk2JYSbm1oOaysWBoaFr/xOB1ZeMtfj27XRrzIXIeq0sSml6GMPV
+	 ccT3EoCLhUXn3EaUesMSRz6aBY50ISGtREV6Zw3N7Ywetznk7zJyh2RcA4uPqOHvsprzp
+	 O9mRaQ6oKF7JOLV5FjyyBFxObpjfi5F/07e9ACPgC7b5wM2XxRxse9MyNQK3/omW3fl3Q
+	 pPC3w7S8Zp0jL4W6HJsxYEgA0Kzz97tRQOHy7PpCuc1MmvStM7neF0TeF+TdVAkCW8mJk
+	 w3EX8dxGDo8XtAeWZzJZ/MfP4t4bh+6RnyJdzTwflHEB06ufc6ZkVrji5SYUKkVTfGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=icloud.com;
 	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=AzLUP4ee;
-	arc=none smtp.remote-ip=57.103.77.221
-Received: from outbound.st.icloud.com (st-2003a-snip4-11.eps.apple.com [57.103.77.221])
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=kFtZKGar;
+	arc=none smtp.remote-ip=57.103.77.199
+Received: from outbound.st.icloud.com (st-2003e-snip4-8.eps.apple.com [57.103.77.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67F7606A68B
-	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 10:04:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B67F7606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71868606A699
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 10:04:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71868606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=AzLUP4ee
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=kFtZKGar
 Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 2BF91180055A;
-	Thu, 31 Dec 2026 10:04:08 +0000 (UTC)
-X-ICL-RepId: 01a2cb8e-922e-7498-ab95-779cd53b240b
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711450; x=1830247450; bh=ANZeRFWDTR7KbcGtqkQ/B2HShDwh9oYhJ4PWEy/yJcc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=AzLUP4eeqiynvg8zC0III1OJ35s4C6TJKIy/By2/b9NrV/Mj1Q2GhGiY9ph9TAcQLvRBpEnKIBZfQEDNOb4gBPdcLZQr373a2Ch5OOWHKEZ1FyNfWHJsGkSuJPjmo1Pz3cunkybx0zvOgr/UynlykXgvKZmxa4NBPW3FaAk5b/9J57UMGpj0Ws/XOMU3BnAy9IUF6iywGA29ePw9OgTro15gL9fBT97i9O+pboRtlxJ/8HWdNxN9gQjGn+GW6NOnl0kTWR6YFCeBapXaeORGlGifmSTbY+4lZ6FxlJAjh7AXdfrrTDTRDHuPS8/dQV+L5hnOSntnfLI6kiyHOZmDpg==
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 199E918002C2;
+	Thu, 31 Dec 2026 10:04:18 +0000 (UTC)
+X-ICL-RepId: 01a2cb8e-b91a-7f0d-a6ff-4b3d976a8feb
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711459; x=1830247459; bh=EgFR0aZphj0n/fJZlc97CUpqpw13XiM9fxGGwEMsQbc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=kFtZKGarNGzC9AUdTmvXPEoUAuJA0oJyDpsY/A41CtknnPqd2F3Ers/1xARJTbIVCfnaJwLCjyBVGl8HngHrNcPTDXi3BzHM1DYdZAAZGioEtsV+aFsG8cIPn12FtxPWn6xLbsZdD7WFxVfmt0MtK64w4W9DWvf8VvUbbcBSNGwoWt8MNSBt3BgjQIiKIDTK0XzYDuEMQ8Dlt5k7Vwq0WOeO/K5WHX9u/JoX+kPzhv+mV56RCPO4eajT5vZQuYGeQL7HulSnj+ayAfjzED+7NA5JgfBEATjr9JtFxe7pvbbrCVOgBhP7+0KwduF0jcZ/OMwdXBmXIchRPy1PNUZllw==
 Received: from localhost.localdomain (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id 159931800116;
-	Thu, 31 Dec 2026 10:04:05 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id 4ED0C180022A;
+	Thu, 31 Dec 2026 10:04:16 +0000 (UTC)
 From: Yating Zhou <tingsyscl@icloud.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
@@ -59,9 +59,9 @@ Cc: Michal Simek <michal.simek@amd.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yating Zhou <tingsyscl@icloud.com>
-Subject: [PATCH 1/7] usb: dwc3: drd: only populate connector child node
-Date: Thu, 31 Dec 2026 02:03:07 -0800
-Message-ID: <20261231100313.16933-2-tingsyscl@icloud.com>
+Subject: [PATCH 7/7] arm64: defconfig: enable USB_ROLES_GPIO_HS_SWITCH
+Date: Thu, 31 Dec 2026 02:03:13 -0800
+Message-ID: <20261231100313.16933-8-tingsyscl@icloud.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261231100313.16933-1-tingsyscl@icloud.com>
 References: <20261231100313.16933-1-tingsyscl@icloud.com>
@@ -75,132 +75,58 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: csy-e05JZgYHv0szW_ZbjBfmxkLSXCrb
-X-Authority-Info-Out: v=2.4 cv=b84ncdGx c=1 sm=1 tr=0 ts=6b362899
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX47C3xVuus+As
+ Rff6oWgHZqGWCLLTDr8Gl2kEHSKp8LJWL8+KatIGfsiNWVqkjNVGi0zPaRbzNfcL5EzpEbCt8GX
+ ZnExYwKohNGzkLw2Q9d7Ff302M20unw=
+X-Proofpoint-ORIG-GUID: dddHTxSbG133-vH3T8aRV4_hQW4baLqc
+X-Proofpoint-GUID: dddHTxSbG133-vH3T8aRV4_hQW4baLqc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX4bF2uuuJ2naY
+ ySWh4o0n1MKn0qTZ0GhkOo4KiFHeIeDKB4+fucyiP4c6S1HXKBNfI5nebI4kv2EW1c41eAD9ygX
+ fLl7SHOnsyqkF7hl6ATYXng0qtEbUckQEEhryqtoGywxpQiUCWXlgIhP+6dASmw7Azg8T5loj0J
+ fJnQ9O/OkbghvatUpv/J6nPLkd1Ouli5UgLQSDWdS+mcR+O//h2TP1tTsawZw5tLjt8jAOip6YA
+ sWOsf9IOkqsdGRW2tBJOJ9CwRb+/PWawlzns3a+dTJAqfkc9gXTmVgSJU57a1s1FwoI41VVQR+c
+ wIQDXeqc1m6v6b7WVO0Vsu36OZfPpszRV13XEFHAmbbxii78I674aVx1iXXiAM=
+X-Authority-Info-Out: v=2.4 cv=SN/Xx+vH c=1 sm=1 tr=0 ts=6b3628a2
  cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
  a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22
- a=bDOeu6LTRK7_zQhwhcr3:22 a=v3ZZPjhaAAAA:8 a=6G53T_ybSpK1TplnqnAA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX/pXBqBnq3bzc
- 6qdaID4Detf3NhQpc/0hDNUUHlays79i+kSe/aEkZbIrmqoYYaPP5H2xC7LYRopoA5/KAcrFfls
- AP08wwMwwDSGESX1kNE61jCBOEjPnvs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfXzt/Rh+vQjpli
- G4ZW1qXYw+7z86gaukHFSeYNYxBnihOlHt0ehZ7sErFqHJH9cbyYdmfqvgnYm1GWiQPpB04DcCC
- TTwLOgvlOCaopgYmcNGLQUdxVcCFgn3L09CdLtV79Z4oSw4NdgPFsoRzBPbM+d+ip5hRN6g0rVo
- joNgaMSSD28997fxhZh30mQUuXUJmUlWBTfwp13LjP41gxAtGbU9vjp4QPfA7S6wI4CsqXc5YEB
- 4W3jY43BU2ZjrtvaZ5T3xzgZPXO2IDX6KsuS/Hjx0hfP2IX/4hoZEMY3KNTLjAy/dlYIzBri4Y0
- DM0YjPlnHh6fuh6AGVAMidXDcxjqHSSlOfZT0acwuWfeUHU8aT1jGn+iqABgJ0=
-X-Proofpoint-ORIG-GUID: csy-e05JZgYHv0szW_ZbjBfmxkLSXCrb
-X-JNJ: AAAAAAAB10YmoP/kHkq9ZjJnW0ds9eY7asYDveO0LWeqzGz4R50W5ltFum/Eivp/zy2q5E
- 6+S5htEnVVy727H5l1csyNgXO4MJuPws5gKGZFnL39tIJcKSklQawjrXm43gEhee6ZHDSe
- LFKv9Teg9xY/8Jf29jHfXYI5d3vF3fSTeTJW6g3tI2RT+k7N152XN2yGLOHIJ+LCW3SLbm
- Xguv9BNWy8cNlUfigo/FoqMmPOcJ3b4I0AHyvlQMsXq+gbvDJvv6cNpXojCq0/4c3Bv6s+
- A4WaHl6ByaKDesnaFc56AuHIOP4xo5qEEOayYcQYZm/Oa7pHFDPYdV+wbqoixb7w2VqdN2
- 1qpEFECrOQ1DLGyd2ij+YaYQnZaBjQaqCX1cAxSfK/AW1IobBlSBGArtJ4ofKSsYeQgPGS
- eHIOVGudBlJY+pGtgBUCi68glfsm9aIT8twJFkuaixb6gZEPBSe3ZS5AYn1JlTSv5WwgkJ
- VlmkzC8qD6JDq6sXSFHvCIyXoxasFPxBCgeIpVq6d/wdjj4f3NiPflzdhH0328FdjmkM3A
- xHgMCwFw5ZRe3XE8E/rUm8x8pTeBlh2natwMluHPtrHCSHcBqHS5+/zpWoBvY2aeKcLzvn
- XSiDu5BCJbjsma4sNAvbUQgw5YAtOYpoVncEb/+1Zz3I27nRTH5aaZi77qUWhBd19WbK2g
- +SmMvzRs4gG/yGt++vradXwjZSQZQP/Ni/2chwKCtPF1btMSj+ANgS/3v690f6TLO6ELbX
- t1/WwitXuHHttTgM5WfoLazEAj1ou8DqM/lnAamHmbhf7CVP89XGCML+t/RV6OjxtTKCsP
- AMm5IjRPTUrUvib+KZ7r6QHVs6wyLEXPoDS8LfRs818aYZkZWvzVws5VcfeQz1ka534jxf
- dynkhqnrJHLL5TiOMf94F02/uHMtTqNQnuK+wsK/u+q/7B8wOjya0ABKbxeKZJIAc=
+ a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=kibvr5HLtuNvmma_iept:22
+ a=NVRLzpS9o0UsCidzZbzm:22 a=v3ZZPjhaAAAA:8 a=r6wCLnMQmBoIQa1eh_gA:9
+X-JNJ: AAAAAAABGBXD8VCLTvGvhx+GQnZw73Fley0RkRlBX0+MmSNG9wXwuaMQsMYm9/MtzDDEEm
+ PlRlnmEapoAHkVehuubI8B0TtmqwY87WFFQwC+vPGImf9NTWYCRTWMVIB/XjEvmaF4pmew
+ QnmYnGM6ehUeAJSHdVJR3wup1O3MAD+QFUOdrT2cwiokX8ZO5TLAfMiffky0JihwIyyBBA
+ GGDHfXqhdyKYMJGq0twD0RgyYgmLqnJC2Gk3FczfsR9U04exF7I5cbczBuems++EMyYxF+
+ AdgHD+yNM6y2/q3sOVQKpWa/tbJFsYKtBbZ/4XqF02SPkgbRAL8Ttgl/KYtciwO001Ie+h
+ 5R29HBRMuu9OupqST4np+rrkrrKF7pSrdwkInoPWl0svTXtG0T5rA8GtrSrWMGks/FoOX3
+ 6ZXQM3ODha58lPjujKZJRZbwR4SjdGt6jkXWo2Nqk2g70kFfuztgUUuquagWi+W9YfUhHv
+ 33mgi+lQ7v0VTuvWYZCXj8GWiKzvKUGtC/POXUXHAMToluiVA5Uq+QUkMFuNhmg/WC0c/I
+ CFyV5YayZPRLgcFORlPMqvM3dtUKxwRl1sxPfk5XG9pAtXrRE7V41VKjZSmTQocZZfEMkB
+ DZdrBBrbxkuqT/AJciF3FtyZZKR6y/Al9hbBuZhts2krPAyOm4JknwpDYVA4qD1Z0faat8
+ SQB+7pprp0OSR9g/gODnL23yehuKeWDv8dwlbu1oo8P44h2Id7XaO+aqp92vpazPJZUNn8
+ sTokuhWNKIUeL/OilQvOX8jJ19fIB8gEGtjPLFLwhQniuvXxqZ8oblksBFOTkjn8KXlITm
+ wtekZWGPwuA3suJ6F+Xg28rYpGJcdsclz88Mb6RVwj+2KzhrFrS/HdiCVZ4mzXQVJErZYb
+ noSnCp/aK6/5k1Zv2uCCMxF6w1YYskKCggqnWcg5oHxzqp/kGxEJNwRU8LHg==
 
-dwc3_setup_role_switch() calls devm_of_platform_populate(dwc->dev) to
-instantiate a direct DT "connector" child node when present. However,
-snps,dwc3 nodes with host or OTG capability can also describe hardwired
-USB bus children (such as onboard hubs under usb-hcd.yaml).
-
-Calling devm_of_platform_populate() on the whole dwc3 node creates
-platform devices for every compatible child, including both peer hub nodes
-of an onboard USB 3.0/2.0 hub (e.g. hub@1 and hub@2 on HiKey960). That
-causes onboard-usb-dev to probe twice, breaks onboard_dev_create_pdevs()
-because OF_POPULATED is already set, and prevents hub_disconnect() from
-powering down the hub when dwc3 leaves host mode.
-
-Populate only a direct "connector" child via of_platform_device_create()
-with a devm cleanup action, leaving hardwired USB children to USB core.
+Enable CONFIG_USB_ROLES_GPIO_HS_SWITCH as a module for boards such as
+HiKey960 that use a GPIO-controlled 2:1 USB High-Speed switch between
+the USB controller, Type-C connector, and onboard USB hub.
 
 Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
 ---
- drivers/usb/dwc3/drd.c | 41 ++++++++++++++++++++++++++++++++++-------
- 1 file changed, 34 insertions(+), 7 deletions(-)
+ arch/arm64/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/usb/dwc3/drd.c b/drivers/usb/dwc3/drd.c
-index f3e37d383..5893b0319 100644
---- a/drivers/usb/dwc3/drd.c
-+++ b/drivers/usb/dwc3/drd.c
-@@ -8,6 +8,7 @@
-  */
- 
- #include <linux/extcon.h>
-+#include <linux/of.h>
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
-@@ -501,10 +502,18 @@ static enum usb_role dwc3_usb_role_switch_get(struct usb_role_switch *sw)
- 	return role;
- }
- 
-+static void dwc3_connector_destroy(void *data)
-+{
-+	struct platform_device *pdev = data;
-+
-+	of_platform_device_destroy(&pdev->dev, NULL);
-+}
-+
- static int dwc3_setup_role_switch(struct dwc3 *dwc)
- {
- 	struct usb_role_switch_desc dwc3_role_switch = {NULL};
- 	u32 mode;
-+	int ret;
- 
- 	dwc->role_switch_default_mode = usb_get_role_switch_default_mode(dwc->dev);
- 	if (dwc->role_switch_default_mode == USB_DR_MODE_HOST) {
-@@ -525,18 +534,36 @@ static int dwc3_setup_role_switch(struct dwc3 *dwc)
- 		return PTR_ERR(dwc->role_sw);
- 
- 	if (dwc->dev->of_node) {
--		/* populate connector entry */
--		int ret = devm_of_platform_populate(dwc->dev);
-+		struct device_node *connector __free(device_node) =
-+			of_get_child_by_name(dwc->dev->of_node, "connector");
-+
-+		/* Populate connector child only; USB core owns bus children */
-+		if (connector && of_device_is_available(connector) &&
-+		    of_property_present(connector, "compatible") &&
-+		    !of_node_check_flag(connector, OF_POPULATED)) {
-+			struct platform_device *pdev;
-+
-+			pdev = of_platform_device_create(connector, NULL, dwc->dev);
-+			if (!pdev) {
-+				dev_err(dwc->dev, "failed to create connector device\n");
-+				ret = -ENODEV;
-+				goto err_unregister_role_sw;
-+			}
- 
--		if (ret) {
--			usb_role_switch_unregister(dwc->role_sw);
--			dwc->role_sw = NULL;
--			dev_err(dwc->dev, "DWC3 platform devices creation failed: %i\n", ret);
--			return ret;
-+			ret = devm_add_action_or_reset(dwc->dev,
-+						       dwc3_connector_destroy,
-+						       pdev);
-+			if (ret)
-+				goto err_unregister_role_sw;
- 		}
- 	}
- 
- 	return 0;
-+
-+err_unregister_role_sw:
-+	usb_role_switch_unregister(dwc->role_sw);
-+	dwc->role_sw = NULL;
-+	return ret;
- }
- #else
- #define ROLE_SWITCH 0
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 7b4985b29..f470e39ad 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1288,6 +1288,7 @@ CONFIG_TYPEC_MUX_PS883X=m
+ CONFIG_TYPEC_MUX_PTN36502=m
+ CONFIG_TYPEC_MUX_WCD939X_USBSS=m
+ CONFIG_TYPEC_DP_ALTMODE=m
++CONFIG_USB_ROLES_GPIO_HS_SWITCH=m
+ CONFIG_MMC=y
+ CONFIG_MMC_BLOCK_MINORS=32
+ CONFIG_MMC_ARMMMCI=y
 -- 
 2.47.3
 
