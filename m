@@ -1,107 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798691705;
-	b=0iUloY68whESn1wi4bKtMM7TiX6oOtH/tmsNJSx4Ch4b4Z0nupitCYwKTAQChIZ1dqli
-	 0szZW+QZch5QQWdKTIf+7e1lbUuQVX7FJ2lGqntAWOdTva3JfkBYeirS7WBCI/ipHQIlW
-	 yq9UpT7PWFcIWiL/df4XKODHmWJgOPWGK+seFejuGZ4Q68mm8MkAMIlkzyHegsZpoUJ9S
-	 1DwzMTRZTGzrNmzkfCKbFo1fjPOFbVHfOT8VIE16s8wKFRJuBPXTgTevKPy/BYYuGpi0K
-	 xNEmFN+aZbUhPLsAzMgpFZZyQeZg2HLxW0i7xf9yXL77u/nrUjDTjlXl5eeP8sx58pQ==
+	t=1798691706;
+	b=zY5RSmoUCiL8yKrPnp5UuCTOcEisjRWagvmIpYDgGqx9+I0zULqvm6gV/DutzB/o1Ruv
+	 JJd8Nr8tRLkBf42UC6AxJcyh6fwvhkZAh791QelxVUUC4Y6M/+bmPXnb7gzZQW9lkKjxT
+	 S4Ha5cIyhbZ8ADWEKCqkFqok7mTsK0DG9pEwuo4xnU/3HqCsyJVgCtaE5L+ZER0L3VCWm
+	 Q3aFbxj82Ajol17nZf71FeZXpbQv7QX1SLmzyltIM8VMMo4yU6PSuMzyDXRAJ5tOEBmok
+	 I5pFnoaerF85vIx2r0JISJvjpUfrYeppW0r+d/KaLRN0JVwdBKS0dQQ0h3NdlIri0tA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798691705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798691706;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=1sFZLB4kqx3owpMm5QtmR3Er2uVt0acsfavdvH5Jj6s=;
-	b=pxhG3vY0x0TUPUt6ISyAg1SbJOIAdNdACbLSN8LXnP2DiPTsslvaAqV1RQgwLlJh5yy2
-	 S7PsSjr1E06XRx8DxD/e3iGW8B95fNcX1YxVo7yEpemmKmySYZbPzV6w6qeta7HdqXYTE
-	 16yDRVz/yW4YZBDFb6OX8IsyBhG/LO2JB++6dLs4Xwm0MlTGNccj6ehzJk3p27jl+1WpG
-	 K30a/HHM23ZZw9Oh6Eg9JV/o0kDENTxubeEs3KbGnP5QsgidSl0+R39qEp9yM/ZEpLG4G
-	 q7h4V2Mfjybr7neIHXoiZ1bYVEIU1Oh/dhass81ZsE7HE2Np80mid/wWsSOKrJkcnsQ==
+	bh=QdpUVVsAjZBzOObck5Rk7O9aKXXB94S2E5Ks2VJxrt8=;
+	b=jquXdPLVYOiQso0jzUChOnD7zfizjT0xRf2uzxUFQNX1W6rtiGWbXNZP2wyLI26vSCkf
+	 xRybczeCJ0xqC+MKt07xUPOQT/RppHzu8Qq8AHdua3TO09F3BSfja+uKRHKa9npmCXCCS
+	 0G2OhGQXu+ZTcn3zesxVB9VE7FZv1i8qbH+PJwW57mCqJemEbuHCaOvmNMQtoDc6s7QaT
+	 qviR8waRVpYtyAbFn0h779hIHSPhzIf7O3Boc54e3nIb7Pey1KSC3u5dR99SDiKPSHNv/
+	 9kJDCa7mexPE7m9yGyCch4/4Xm6Ge8TZMNwDNW/lTcivZGS+8zFtnw0b4L2lCH19PbA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OEV+pW+j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TM5xGW6K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9A8606A68F
-	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 04:35:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC9A8606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AED3606A68F
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 04:35:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AED3606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OEV+pW+j
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c5c110dab9so6801763e87.0
-        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 20:35:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798691703; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TM5xGW6K
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c5c110dab9so6801770e87.0
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 20:35:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798691704; cv=none;
         d=google.com; s=arc-20260327;
-        b=b0NVy/aKLLRBKs2NvH4G6p0aP7kSzj07aL/J5O9DbERhp6LkZl4t3gAdZwZK4uZmUp
-         pnKY6oWQTb09QBpgI+YtS8yc0sx9Bb1DuIsdOK0KonrqUcZjq648YdxVKmMitN85PWf5
-         r7ZcFcPyd5FGMEeKGoIbInDl8z2xRQEJcKNrKh3iYEIJUQclL3QnSDOzfAaUBlJvZkGu
-         hOCfvjWrZDYFb7+U+kWgX91XrUIeYVt8PggDZ5Mo87y61FptSRog0U12CL1azjyF5F9V
-         vKgvML3BAENTjsAu+liBw4njQpesPNEx1jiTsGjcEV5Pd5NHoTRIQbn5Bxl4RUVdBPfC
-         ER0w==
+        b=WWrsZ1mBXGlOvKeHSdmLvnXezvUUq5HAO0Gokk+KmZmoENDWsaQPQLG4Gtj2AbKLml
+         0qtcX+yFKgWOJiUfP10l31nsz1kgeaRZmi/REjdptvL6vFbpXDL1EqjyNb09Vw2oLin9
+         dMviqGMecBr/Z2xjBbRJLDG2XmEadoO2nCZPNZYmzyxCjSQNBGf+PWiudwgulTjATs8A
+         eZdt6W8quFvbdoIc19POTSVr5lDL/EK5UXHlpYNrKDiw573NawphGWx3PrM3W/SkiubR
+         NMMXSlHg2QXzV/gsB+zW2N+mIN8CGQzvdCfXCFrjn6VRVxTt8qjtXmo+Xg1i+Y724UeA
+         xH+Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
          :from:dkim-signature;
-        bh=1sFZLB4kqx3owpMm5QtmR3Er2uVt0acsfavdvH5Jj6s=;
-        fh=8wJGGNNXd+QnCVb4Q4jCzSeSio9jP3Hk3Xe6nDlpEyU=;
-        b=EWYyyBvr+8CIfSLBgL4+4VtCSL8huqVznR5hTywXGC+k7AjVxsJBWXnNlXMKz4VD3y
-         /1m/SjK3aX15tGmAglBNVYVI+W/CKEjy+T8dwctHy8BFXOrs30EKNRfRDVFqj3Ka6hQE
-         pvf8rDRDJeiNcoAkkX8mszOrUbM8aVyG4Ww86spJTOTIw+fp6v+qaBB0TTuRO6Wt+t9z
-         yapV4zzNno4Nlp7BY3/WDVYE7iT6LEgULZhBc4Bqu4/vkM16niBPwA79bsci7gW+cJaS
-         ab1+AjC9ce69GvvBPrd4YZS3E/WTFaVkNsttc0RMjoYLugUvIjmM7FldLDbHS73lwhnB
-         cj8g==;
+        bh=QdpUVVsAjZBzOObck5Rk7O9aKXXB94S2E5Ks2VJxrt8=;
+        fh=2S8q8Zn/sBEFBuF+ONmEKr/TQqsbLnkT8lUXEdrOCns=;
+        b=nxQi2yZoU8d7gqqcH/cUSXqxmzwjiKyqIAGy4ea0S9D+Kg6gXIH8ZavT5Vh/Ipeb6j
+         L6IdIUuFMa3+20Nnbi8zmGubDZI9q+HsQULDf5wbuFnKfmzdLBLxA4PrntWyqbputjcn
+         y5Uiosh3fwmCtsykuRgYtvgNKM78VF75ARA0vovhm2gTgu/b+d0xIUtvRTjco8/rXdTF
+         3IiWZ0fJL0C0jUE8jlK14rOsMllMb+zNd8lyzJn8K0z/eyE20rKWQYdnwEVajlC9YYs+
+         0rZj7PlUV6lvNjXy6IyvVUSOzV9pyNMsrC7JVICqyHnakKJPD9osxlfitvnVbzl88P6x
+         TwqA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798691703; x=1799296503; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798691704; x=1799296504; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:mime-version:references
          :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1sFZLB4kqx3owpMm5QtmR3Er2uVt0acsfavdvH5Jj6s=;
-        b=OEV+pW+jSzP7JhQVLUerHAXYg4TuHc4OQSWg2NobeRKRtYQrPeWJFIrIbN4pWVw5Gu
-         1JiwKFSpkSjdEbJcXxSTD6U/9RE2cJEdHNG5Jfg2app83wiJOs0aZDzLGdrB/BALAjtL
-         r6qXKQpuJSlWVT2lWhkB0LuwCkF0M5OKZK69GMMBN0z8YqTmBqB0XGUH0H4245Jree3i
-         0Pc7Sl/QDjROqpYjbdusnlV/hB0y5aEujsPsPmxCG2pI+0Mo4Qc/4QwR8ia/M9GwuvIY
-         nzIUNa6rwCkw02rvW5DvMa9AGXvtV09GdecUJnlv3rO20HwZkhT/UAFrtFea7PkpU698
-         vFqQ==
+        bh=QdpUVVsAjZBzOObck5Rk7O9aKXXB94S2E5Ks2VJxrt8=;
+        b=TM5xGW6KfWDMCthU/ulpppXBcRdDLV4LVuJf7LBt59Nu+e0jMnsDgn1DcxUnXIUCAK
+         +47kYgpehPckizVexHPZohPFqAUYKyrOrcONtu3zAYq9JY48omTHFUL7+JuWPdbDzCc+
+         Ab//5X+ut4skaI7LUgIhKrBk077WBEDSnxRDpPn/Zbb7MjqorVWt5NoMpHFk3u/JlnRr
+         rXaIUV6prSSg3DtUvNK2sZ8QibNRMwNwOlOytPRAzrwWeKIBPyfzE3cYSaW4l/CRzYQj
+         OLPf8A8Y71PUsrmMEQuXq9sohymeace96qDNtm0mzrQwS5x4uTVtERcZLj79ELYO0dEd
+         t/1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798691703; x=1799296503;
+        d=1e100.net; s=20260707; t=1798691704; x=1799296504;
         h=content-type:cc:to:subject:message-id:date:mime-version:references
          :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1sFZLB4kqx3owpMm5QtmR3Er2uVt0acsfavdvH5Jj6s=;
-        b=lescGaJPJlvVib4ac2J3Xb1jUvaO4ooEXYA0/bvw6+vonXwSq3eZ9XHQA4J/Om1RlQ
-         oqFOywkbuq6ZHey30YeDHdsiOMlhmyZoQKi/AJXbEwg5ZPycz0gVStjXxB31WRlZvJ/S
-         Zg1COeJ6a9KmKCfqzBY6dckFPHELKSAfa5SuQPKWC5F0RyZk1R2Zf5hOuY+j/lmXa2uw
-         7dHRXr+BPGWmxi+Di5dTnyBcSA1OasJhP0zVcQ5hjwmIrTJWSOvxBcPV5CU1zAPCXdmA
-         ewh0Zq/7nlwQl9AKdb03UuHskq8kejsHvyviqhhegP8qKWe4Yhv9g37AMP/e9LbKAfKn
-         P/aQ==
-X-Forwarded-Encrypted: i=1; AL+hErEgRWaNRd9EciNhAUCwNxtNRvcQZ+2y0T3PJ+qtRVF48j202mwctvDwxavSq4IYEyHtlJP3k2IYnJo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEj0nWjb314JHF/9MrBMe/LqDsl8+RjXqquWffFMaFGMpdJyTqC
-	IkOjG1UdUzkdKSGmwzTHnn2DGTQCMSfDQ1qR/8pjRKSkuhjUBgp2sqtdO+lQ/yZ1y5M5tD8UxJP
-	TIs5v4RVdhCXjmgU3YTiiAIN1ChiipZU=
-X-Gm-Gg: AZFdTZfsWlgSscKRN/ywAuOJyVzcxk9DadzGddjQ1A+CRzEEjhYAWnVi7HVGyT379f5
-	Tz2ubVmyOtQfNn7LOKVbZThVcUD8fanvh6Z8v3wzRITTNlg9psT94T5BG1KG78R783ef70+9RhG
-	kYsheHffww2OWtmldT44R/2ee2ENj+R8FIFeSKtH/Ym9+IuHjc46/WqM9sHSuSik/aG1Wgb6Mpm
-	p2Na4Zo4attQYdS723si0PN749Ztt4wXFrBZD1g0CRcVh8L7kHyhei9mi9n7I9KNUc9PDcFkhQc
-	tvTsH0lH1InlKHuvgAcRGMH4yRWzZniw9fUy2sS2MXIHFfq62KSP/YAh6TuSZceKUeBePlTkUft
-	5AgSyPFUKi2GZdymFdZl6SvyKj0jb9OUZtQtvrL44DAQAO7SpEWhxrTkZC+rI3gTDGC8IRHmcFy
-	c9zuOebDoU8PMLrQaZZTMerIptoCdLrfU9TXG8ylrBEY+UJBKJS9M+zk+Dmjmtxj18PQEADDo=
-X-Received: by 2002:a05:6512:3d8c:b0:5c5:cee8:4825 with SMTP id
- 2adb3069b0e04-5c5cee84983mr5158625e87.34.1798691702680; Wed, 30 Dec 2026
- 20:35:02 -0800 (PST)
+        bh=QdpUVVsAjZBzOObck5Rk7O9aKXXB94S2E5Ks2VJxrt8=;
+        b=YB92b0NaIaL40x+l54a/bjbMrSjb67X/6XaYcrNF2nc+CJhIrRn/V4mRHF8y719b9J
+         2m4TAkOqpWPZQlj6UB3CNFWACf0hD+klRwY5UEtqag6FY7bCX1zO9Kl+4J+BwGZV4utm
+         iAAO5/sBoquriuZxXM3efYHuDwyzWeYGd4aAuy2snTY2GhFA/AWvV9myPTsCONYAAuZQ
+         r9JReRsc1K46fPiAW6X6uYxvhqR1lwTlKiNlnFwwQSzot0Dh0jRkXRubRDSGRg+tBUPA
+         MmrZzLIBGLhuuEYGy8bR4lse+LkK7X6T7kC25UjSQXz/sjEmhrd7lKEY0tWMNjmcoh7/
+         TJzQ==
+X-Forwarded-Encrypted: i=1; AL+hErEEeNX8qwUGD/axdq9ImKhEqlWTEZBqKjMUQCE5JLXFabTzISLoXeFSBW74paBL1pOZIFLQVs6pCX8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUNYQCFzT1JQJybFClBFaI6amZmR7pDAyM5ioblCcqI+/eg0lw
+	f3fIVAqeAndAmZUeUzyid2pjPSM5EyLB3UF6dXDwvA4keryDscCnQLqqwgMM82+nwB099+h5lO+
+	j8efIGShGgHXrT3rZBbGlM8tgidGsXyQ=
+X-Gm-Gg: AZFdTZd4LivE0K3aIpkYGrY75Xh3nLiT9j1/28RXOAQ9ycR9ZTAwb7/dvVaG4FmDMcc
+	+G9Sb55zQ621xWtEhLJdWbADfbpJz2elT18v5zchY4wQ47eHnw0ApNhDks7Nzzl6Xlc7rcv2W6i
+	/b9gl7Zb1t99U5gx30ev/JMvXb3I/KnU9EEdwq5/xuRMwJQuCUKd31N1hldWVzrq56mpQ3p96qR
+	Du3Ws4cezD6BJkb+0cIg8l5Uk0VBIzVaQai7l0jxzZLl1j3zMdszjP8a7oAViBxDPbLFloT14+F
+	RTMMYirCiF9MKAkA5BrxMSp9xUbPqt/xrruT8zYjl89a/hkUkF5aGAeGD71vMV6puUyheO+D+iX
+	Un9Jdm8C/hWPcuDXeAGqo0wcOpLiB/7SVtuFU5jj7i35ODslMWs7bZdiHKrHT1+3ud7ny0eussK
+	XhkWIXDaqP5hkG6ljo7Q6vsws3Co4U91zr1acnjaYH1lDhwRtsIA==
+X-Received: by 2002:a05:6512:a352:b0:5c5:dc1c:d4a6 with SMTP id
+ 2adb3069b0e04-5c5dc1cd71fmr2536370e87.11.1798691704060; Wed, 30 Dec 2026
+ 20:35:04 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 30 Dec 2026 23:35:01 -0500
+ HTTPREST; Wed, 30 Dec 2026 23:35:03 -0500
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 30 Dec 2026 20:33:28 -0800
+ HTTPREST; Wed, 30 Dec 2026 23:33:30 -0500
 From: Yaohan Li <shunsheng1218@gmail.com>
-In-Reply-To: <179818867332.179043.5602596081771950133@kernel.org>
-References: <20261222084816.1993819-3-shunsheng1218@gmail.com> <179818867332.179043.5602596081771950133@kernel.org>
+In-Reply-To: <179818867462.179043.1742656349045314313@kernel.org>
+References: <20261222084816.1993819-4-shunsheng1218@gmail.com> <179818867462.179043.1742656349045314313@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -111,10 +111,11 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 23:35:01 -0500
-X-Gm-Features: Aa3M54o8IB1vV_8am7_nCGsji9BS2O89aM2FDR6THS0-Ikiuki0UlAS8M2kz2xI
-Message-ID: <CAGTEBTZF3ETgenYJ1Pu67EEq6GdesUTi4EUSs+=UZLp==vgVLg@mail.gmail.com>
-Subject: Re: [PATCH net v3 2/3] net: usb: usbnet: preserve EVENT_UNPLUG across usbnet_stop()
+Date: Wed, 30 Dec 2026 23:35:03 -0500
+X-Gm-Features: Aa3M54o69vyjn5g2-JkYokFdDFyL1Y7eSucViD1UjzKd-AqDdvaMsdhQy6lXr5A
+Message-ID: <CAGTEBTZzMtACMASg_QQ1yAne1vvJUMsHPWZfcJ2RhrXOKvwpdA@mail.gmail.com>
+Subject: Re: [PATCH net v3 3/3] net: usb: usbnet: terminate URBs and drain
+ work before unbind on disconnect
 To: netdev-bot+sashiko@kernel.org
 Cc: Oliver Neukum <oneukum@suse.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
 	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -126,205 +127,191 @@ Content-Type: text/plain; charset="UTF-8"
 
 Hi,
 
-Thanks for the review on patch 2/3.  Inline responses below for the
+Thanks for the FYI notes on patch 3/3.  Inline responses below for the
 planned v4 respin.
 
-On Fri, Dec 25, 2026 at 08:51:13AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> > Note that defer_bh() still queues dev->bh_work for completing URBs and
-> > other paths such as usbnet_resume_rx()/usbnet_tx_timeout() can queue
-> > bh_work; full teardown synchronization relies on terminating URBs and the
-> > work/timer cancellation order in usbnet_stop() and usbnet_disconnect().
+On Fri, Dec 25, 2026 at 08:51:14AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> > @@ -838,6 +839,8 @@ static void usbnet_terminate_urbs(struct usbnet *dev)
+> >  	/* maybe wait for deletions to finish. */
+> >  	wait_skb_queue_empty(&dev->rxq);
+> >  	wait_skb_queue_empty(&dev->txq);
+> > +	if (!skb_queue_empty_lockless(&dev->done))
+> > +		queue_work(system_bh_wq, &dev->bh_work);
+> >  	wait_skb_queue_empty(&dev->done);
 >
-> [Severity: High]
-> This is a pre-existing issue and was not introduced by this patch, but is
-> the usbnet_disconnect() part of this paragraph accurate at this commit?
+> [Severity: Low]
+> This isn't a bug, but one stable-tagged commit bundles three separate
+> teardown changes, each with its own root cause:
 >
-> usbnet_disconnect() only cancels kevent before freeing the netdev:
+> - the dev->done kick here, plus terminating FLAG_AVOID_UNLINK_URBS URBs
+>   on disconnect in usbnet_stop() and usbnet_disconnect()
+> - moving usb_kill_urb(dev->interrupt) ahead of ->unbind()
+> - the extra timer_delete_sync()/cancel_work_sync() passes, including the
+>   ones after ->unbind()
 >
->     unregister_netdev(net);
+> The commit has a single tag:
 >
->     cancel_work_sync(&dev->kevent);
->     ...
->     free_netdev(net);
+>   Fixes: 04e906839a05 ("usbnet: fix cyclical race on disconnect with work queue")
 >
-> It has no cancel_work_sync(&dev->bh_work) and no
-> timer_delete_sync(&dev->delay). Those calls only happen in usbnet_stop(),
-> and unregister_netdev() only calls usbnet_stop() if the interface is up.
+> That commit added the EVENT_UNPLUG / usbnet_going_away() machinery and the
+> usbnet_mark_going_away() call in usbnet_disconnect(). It is a fair origin
+> for the incomplete work cancellation described in gap 3.
 >
-> defer_bh() still queues bh_work unconditionally:
+> The other parts look older. usb_kill_urb(dev->interrupt) after ->unbind()
+> comes from 68972efa6570 (2011). The FLAG_AVOID_UNLINK_URBS skip in
+> usbnet_stop() also predates 04e906839a05.
 >
->     if (dev->done.qlen == 1)
->         queue_work(system_bh_wq, &dev->bh_work);
+> The dev->done kick also changes behaviour for the other caller of this
+> helper, usbnet_suspend():
 >
-> Take a FLAG_AVOID_UNLINK_URBS driver such as aqc111 that was brought down
-> with a normal ifdown. Its RX/TX URBs stay in flight after usbnet_stop().
-> On a later unplug, could a late completion queue bh_work that runs after
-> free_netdev()?
+> usbnet_suspend() {
+> 	...
+> 		netif_device_detach(dev->net);
+> 		usbnet_terminate_urbs(dev);
+> 		__usbnet_status_stop_force(dev);
+> 	...
+> }
 >
-> The later patch in this series, "net: usb: usbnet: terminate URBs and
-> drain work before unbind on disconnect", seems to close this gap. It
-> terminates URBs in the down case and adds timer_delete_sync(&dev->delay)
-> and cancel_work_sync(&dev->bh_work) before free_netdev().
+> The commit message doesn't mention that.
 >
-> Could this commit message leave out the usbnet_disconnect() claim, or
-> could the two patches be reordered?
+> Would it make sense to split these into separate patches? Each could then
+> be bisected and backported on its own, with a Fixes: tag that points at
+> its actual origin. Alternatively, the message could say that 04e906839a05
+> is only the backport floor because the new code uses usbnet_going_away().
 
-Agreed.  At this commit usbnet_disconnect() does not yet shut down
-dev->delay or dev->bh_work; v4 will drop that forward claim from this
-commit message.
+Agreed.  Pending Oliver's feedback on the series layout, I plan to
+unbundle this patch in v4, document the effect on shared helpers such as
+usbnet_terminate_urbs() (including usbnet_suspend()), and trace the
+actual historical bug-origin commit for each Fixes: tag separately from
+any newer backport dependency (such as the dev->bh_work conversion).
 
-> > @@ -193,6 +194,9 @@ static void intr_complete(struct urb *urb)
-> >  	struct usbnet	*dev = urb->context;
-> >  	int		status = urb->status;
+> > @@ -1720,9 +1724,20 @@ void usbnet_disconnect(struct usb_interface *intf)
+> >  		   dev->driver_info->description);
 > >
-> > +	if (usbnet_going_away(dev))
-> > +		return;
+> >  	net = dev->net;
+> > -	unregister_netdev(net);
+> >
+> > +	rtnl_lock();
+> > +	netif_device_detach(net);
+> > +	if (!netif_running(net))
+> > +		usbnet_terminate_urbs(dev);
+> > +	unregister_netdevice(net);
+> > +	rtnl_unlock();
+>
+> [Severity: Low]
+> The commit message says netif_device_detach() is called here:
+>
+>   "(clearing __LINK_STATE_PRESENT so concurrent opens fail with -ENODEV
+>   and RX refill stops)"
+>
+> Is that what the detach actually achieves? RTNL is held from
+> netif_device_detach() through unregister_netdevice(), so no open can run
+> in that window. After unregister, the device can't be opened at all.
+>
+> usbnet_open() also already fails once usbnet_disconnect() has set
+> EVENT_UNPLUG:
+>
+> usbnet_open() {
+> 	...
+> 	if (usbnet_going_away(dev))
+> 		return -ENODEV;
+> 	...
+> }
+>
+> rx_submit() and the refill branch in usbnet_bh() already check
+> !usbnet_going_away(dev) too.
+>
+> Gap 1 in the message also says the aqc111 RX/TX URBs left active while
+> down "must be terminated" on disconnect. aqc111 binds a single interface
+> (aqc111_bind() -> usbnet_get_endpoints(dev, intf)) and doesn't set
+> soft_unbind. So its bulk endpoints are already flushed before
+> usbnet_disconnect() runs:
+>
+> usb_unbind_interface() {
+> 	...
+> 	if (!driver->soft_unbind || udev->state == USB_STATE_NOTATTACHED)
+> 		usb_disable_interface(udev, intf, false);
+>
+> 	driver->disconnect(intf);
+> 	...
+> }
+>
+> The state that seems to need handling here is different:
+>
+> - completions that are still pending
+> - skbs stranded on dev->done after usbnet_stop() cancelled bh_work
+>   (defer_bh() only queues it on the 0 to 1 qlen transition)
+> - the dev->delay timer
+> - bh_work, which the old disconnect path never cancelled before
+>   free_netdev()
+>
+> The drain and cancel steps in this patch do handle those.
+>
+> Could the commit message describe that mechanism instead of blocking
+> concurrent opens and killing in-flight URBs?
+
+Agreed.  In v4 I plan to keep unregister_netdev(net) as-is (dropping the
+custom rtnl_lock() + netif_device_detach() + unregister_netdevice()
+block and avoiding an additional explicit RTNL critical section around
+the drain), and to rewrite the commit log around usb_unbind_interface()
+endpoint flushing versus draining stranded dev->done skbs and shutting
+down dev->delay, dev->kevent, and dev->bh_work on final disconnect.
+
 > > +
+> > +	usb_kill_urb(dev->interrupt);
 >
 > [Severity: Low]
-> This isn't a bug, but this patch carries Cc: stable and a Fixes: tag for
-> 04e906839a05. It also bundles several changes beyond keeping EVENT_UNPLUG
-> in usbnet_stop():
+> Gap 2 in the commit message says:
 >
->   - the -ENODEV return in usbnet_open()
->   - the TX drop under txq.lock in usbnet_start_xmit()
->   - the early returns in intr_complete()
->   - the EVENT_DEV_OPEN gating of the throttle timer
->   - the rx_submit() re-check
+>   "In two-interface CDC drivers where the status endpoint lives on the
+>   control interface, unbinding the data interface first only disables
+>   the data interface's endpoints in usb_unbind_interface(), so
+>   dev->interrupt can still deliver ->status() callbacks concurrently
+>   with ->unbind()."
 >
-> The commit message describes each of these. The intr_complete() change
-> only applies once usbnet_mark_going_away() has run, either in
-> usbnet_disconnect() or in the usbnet_probe() error path.
+> Can this overlap happen with the pre-patch code? Only usbnet_status_start()
+> and __usbnet_status_start_force() submit dev->interrupt, and only when
+> interrupt_count > 0. The only callers of usbnet_status_start() are
+> usbnet_open() and sierra_net_probe().
 >
-> Would the backport be easier to review if the extra hardening went into
-> a separate patch from the EVENT_UNPLUG fix?
+> If the netdev is down, CDC drivers have interrupt_count == 0, so no status
+> URB is in flight.
+>
+> If the netdev is up, the old unregister_netdev() -> dev_close() ->
+> usbnet_stop() -> usbnet_status_stop() path already killed the URB
+> synchronously before ->unbind():
+>
+> usbnet_status_stop() {
+> 	...
+> 		if (dev->interrupt_count && --dev->interrupt_count == 0)
+> 			usb_kill_urb(dev->interrupt);
+> 	...
+> }
+>
+> sierra_net is the only driver that keeps interrupt_count > 0 after stop.
+> It binds a single interface and doesn't set soft_unbind, so
+> usb_unbind_interface() disables its interrupt endpoint before
+> driver->disconnect().
+>
+> In addition, intr_complete() returns at entry once usbnet_disconnect() has
+> called usbnet_mark_going_away():
+>
+> intr_complete() {
+> 	...
+> 	if (usbnet_going_away(dev))
+> 		return;
+> 	...
+> }
+>
+> So the reordering looks like harmless hardening rather than a fix for a
+> live race. Since the patch is tagged for stable, could the message say
+> that?
 
-Agreed.  As Oliver also noted on this thread regarding the netdev
-unregister_netdev()/open assumption, bundling these extra checks into
-the EVENT_UNPLUG patch broadened its scope unnecessarily.  In v4, I
-plan to remove all five extra hunks from this patch so it only
-preserves EVENT_UNPLUG across usbnet_stop() via
-set_mask_bits(&dev->flags, ~BIT(EVENT_UNPLUG), 0).
-
-> > @@ -553,7 +560,9 @@ static int rx_submit(struct usbnet *dev, struct urb *urb, gfp_t flags)
-> >  		default:
-> >  			netif_dbg(dev, rx_err, dev->net,
-> >  				  "rx submit, %d\n", retval);
-> > -			queue_work(system_bh_wq, &dev->bh_work);
-> > +			if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-> > +			    !usbnet_going_away(dev))
-> > +				queue_work(system_bh_wq, &dev->bh_work);
->
-> [Severity: Low]
-> Is this second test of the same bits needed? The enclosing condition in
-> rx_submit() already checks them, under rxq.lock, just before
-> usb_submit_urb():
->
->     if (netif_running(dev->net) &&
->         netif_device_present(dev->net) &&
->         test_bit(EVENT_DEV_OPEN, &dev->flags) &&
->         ...
->         !usbnet_going_away(dev)) {
->
-> rxq.lock does not serialize dev->flags, though. usbnet_stop() calls
-> clear_bit(EVENT_DEV_OPEN, ...) without it, and usbnet_mark_going_away()
-> sets EVENT_UNPLUG without it. That means the re-read after
-> usb_submit_urb() narrows a race window but does not close it.
->
-> Would a short comment help explain why the bits are tested twice here?
-
-Because rxq.lock does not serialize dev->flags, this re-check does not
-close the race.  I will drop this hunk in v4 (which also avoids
-touching dev->bh_work in a patch targeting Fixes: 04e906839a05).
-
-> > @@ -643,7 +652,9 @@ static void rx_complete(struct urb *urb)
-> >  	case -ETIME:
-> >  	case -EILSEQ:
-> >  		dev->net->stats.rx_errors++;
-> > -		if (!timer_pending(&dev->delay)) {
-> > +		if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-> > +		    !usbnet_going_away(dev) &&
-> > +		    !timer_pending(&dev->delay)) {
-> >  			mod_timer(&dev->delay, jiffies + THROTTLE_JIFFIES);
->
-> [Severity: Medium]
-> These checks are lockless, here and in the matching tx_complete() hunk.
-> Can a completion pass them just before usbnet_stop() clears
-> EVENT_DEV_OPEN, and then arm dev->delay after the final
-> timer_delete_sync() in usbnet_stop()?
->
-> For drivers without FLAG_AVOID_UNLINK_URBS this looks ordered:
->
->     rx_complete()/tx_complete()
->         mod_timer(&dev->delay, ...)
->         defer_bh()                 /* unlinks skb from rxq/txq */
->
->     usbnet_stop()
->         usbnet_terminate_urbs()    /* waits for rxq/txq to empty */
->         timer_delete_sync(&dev->delay)
->
-> FLAG_AVOID_UNLINK_URBS drivers are different. After a normal ifdown
-> their URBs stay in flight, so a racing completion can still arm the
-> timer. At this commit usbnet_disconnect() never calls
-> timer_delete_sync(&dev->delay). Could that timer fire after
-> free_netdev()?
->
-> The later patch "net: usb: usbnet: terminate URBs and drain work before
-> unbind on disconnect" adds timer_delete_sync(&dev->delay) and
-> cancel_work_sync(&dev->bh_work) to usbnet_disconnect(). With that patch
-> applied, the remaining effect would be a usbnet_bh() run on a closed but
-> still allocated device.
-
-Agreed: these lockless bit tests in rx_complete() and tx_complete() do
-not provide a synchronization guarantee against usbnet_stop() or
-usbnet_disconnect().  I will drop both hunks in v4 and rely on explicit
-teardown synchronization in usbnet_disconnect() (evaluating one-way
-shutdown APIs such as timer_shutdown_sync() and disable_work_sync() for
-final disconnect teardown, while keeping timer_delete_sync() and
-cancel_work_sync() for reopenable stop paths).
-
-> > @@ -874,7 +885,7 @@ int usbnet_stop(struct net_device *net)
-> >  	mpn = !test_and_clear_bit(EVENT_NO_RUNTIME_PM, &dev->flags);
-> >
-> >  	/* deferred work (timer, softirq, task) must also stop */
-> > -	dev->flags = 0;
-> > +	set_mask_bits(&dev->flags, ~BIT(EVENT_UNPLUG), 0);
->
-> [Severity: Medium]
-> This isn't a bug introduced by this patch, since the old dev->flags = 0
-> behaved the same way. However, set_mask_bits() still clears
-> EVENT_NO_IP_ALIGN here.
->
-> smsc95xx sets that bit only once, in smsc95xx_bind():
->
->     set_bit(EVENT_NO_IP_ALIGN, &dev->flags);
->
-> smsc95xx_reset() runs on every open and programs the hardware RX data
-> offset:
->
->     read_buf |= NET_IP_ALIGN << 9;
->
-> After the first ifdown/ifup, rx_submit() would take the aligned
-> allocation:
->
->     if (test_bit(EVENT_NO_IP_ALIGN, &dev->flags))
->         skb = __netdev_alloc_skb(dev->net, size, flags);
->     else
->         skb = __netdev_alloc_skb_ip_align(dev->net, size, flags);
->
-> Does that leave received IP headers misaligned by 2 bytes on
-> architectures where NET_IP_ALIGN is 2? qmi_wwan_netdev_setup() sets the
-> same bit for raw-IP mode, and it looks like it loses the bit the same way.
->
-> Since this line is changing anyway, could EVENT_NO_IP_ALIGN be kept in
-> the mask too?
-
-Source inspection of smsc95xx.c and qmi_wwan.c matches this finding.
-Because losing EVENT_NO_IP_ALIGN across usbnet_stop() is an independent
-pre-existing bug with its own origin and Fixes: target, I will keep it
-out of this BQL/disconnect series and handle it as a separate patch.
+Confirmed against the in-tree usbnet_status_start() callers.  Since I
+have not identified an in-tree case that requires moving
+usb_kill_urb(dev->interrupt) ahead of ->unbind() (and I am also dropping
+usbnet_purge_paused_rxq() from usbnet_disconnect()), I will drop that
+reordering from the stable fix in v4.
 
 Best regards,
 Yaohan Li
-
-pw-bot: cr
