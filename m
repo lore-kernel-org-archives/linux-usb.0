@@ -1,82 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683408;
-	b=PJCYuDpHVeVgsKWX8ESjS7Tk1S3Qs3dbysajgG4MyrwcVbetS1BtjYPXHzP48ai+TDeY
-	 Ep6O1ulinJtWZTEWQwydWv8iWZ4kCnuYxgSo19n0B+BemclfjuNODTiGqvfN0/YQTJarJ
-	 BzLPCTCcEdp8JXrVGx2N3aQYgvswVT9YMg7xTfcr5z5XrugYofmHsYh2JuhZVfErLamoS
-	 bDGLb0YnHHtLZXOLmR4EcmQK/DlEtpODfHxc2WDosjF22Us3Xn9z18VI0De0kOJYcwpe2
-	 FYID9MeOvnPNQdJVEVnv4UxA0ZtVq54v4ItG8jyvUNzJWPqDq698kz/sxB/HJZSYTzA==
+	t=1798687021;
+	b=0en98fUtTnOm3M/69zj1jjiKcnrLk9u8d4geh2NzLt2nOJjCEPwRN6terotw/UKbwxAz
+	 jHY4iCZrQR8MMRBA8MwhuWeFOh4UcLzgmvvL2sSEl8i9dD5POuMHzugA62dI8n06rbU7V
+	 YSev8Wq0+GyBWn7u7fpC0BLCBgVux5IIp6GTSs8oToZmt9gz0OonG6vqnJ4WYGxeFHWNN
+	 eoh+6doI7xieXOKN9SJ+p9SxjRuI+9M9hl8qgkgBMhhxjyFDwcwXwfXfIBzcZYGTZiNxA
+	 7V7hO4EAoiqiKJtwETxq/iiehNtJTv30MEdWOfP8HMD+mhmY5V13E+AISHSysa3Ky8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683408;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FPxAO6k5n/M+QoG3znw7RzI62Ddany+bC5fim2Ez7bw=;
-	b=IBXhjtPxCYUV/XNRZsSYm1VvL13b0h06XL0ga3vkQQ/k5H7e8qbyYfu9MSFAyNu/INmB
-	 Uyi4EpanSXhGAeYGj1dwcXQfyr5AoL5KDStnuRlfoHz07HzvAcRByJbQO+s23Gr728Pzs
-	 YcvMyGMJ25P715qOkqvnx5OYwW8Gq5LIo2MJUWra6RAxrTaO2SJmAiQ2PFh/S4SnOKmZ1
-	 J5bOvgmjx+X30zIE0EQx8+fYr81teuPzEzD6qZPojPtYjhGo1OqTTAlcK1d/Z4gASGDud
-	 1/rzExdRIL+aRFCA1S7CfmfMvbdg/zLnNOucEktOFhe9BlFQ50vE6+NEByf5s2MQQVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687021;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bCESBrhJDzB+9Opy4WY656e51Uh25J40WKMC48FwVwc=;
+	b=y8wEHicMCuoGaHkxQDr9MAvt5mEKuYgNMwsnSH0dsPj7gWzv+cpMl2zQmcT7Z0B78il7
+	 fLgIcC8w/HdMLm/ww4EI7qEUClT/o5RDiy+wdsTcK1+U9UzXXrRjSQIAw8U8Z3DqgNlrO
+	 dmpn2898to0VJwU7R4ty/DpPPKie/FfuR4EFsObZQuXuARfoTvhZ8nf6X5E5aVvkfgLYb
+	 kl0s6Yrj9q7f1fO0d++qK81kb7Uvdwym/6Htuk4WILaiGh0YOP5fW4zQC8wTMHmNcnnTp
+	 PfjmBv54jRkxtlZc2DiumnJKkYqU90+A3N7PBtXHT9OydgHP0WCe9159YYWFxDFVvKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GjZNV6cT;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AeTvGLjH;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61172606A68B;
-	Thu, 31 Dec 2026 02:16:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61172606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF3D606A31F
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 03:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BF3D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GjZNV6cT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AeTvGLjH
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38aa699ce1cso13115356eec.1
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 19:17:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798683409; x=1830219409;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=FPxAO6k5n/M+QoG3znw7RzI62Ddany+bC5fim2Ez7bw=;
-  b=GjZNV6cTHeARy/IYn7w4zgXf+ChGUN5+vKiA1/RO4BhxH13xx7ILPbdm
-   vikfgqOwg9SgTD0stfsf2/gIvIco3at3ye5fM8UH2mL00hjGk06lbTxOH
-   CzOsFtYiAXRWdl+x0hZUX4j3MYPhnK1EbzBMODz+KU9sBP3ShW4iK9k8Y
-   rY7ttQE9W43kWS+rmO400iEDCm2kKpkIHi6osfeeUSH37004ITrx/kq5H
-   gO/kQ/9KzudnVCzDWk4c1sduP4MTtqyKx51iGsYQlJ10dVkcs64yllmdB
-   +LRmVPPJiBjbVeqlDZKcnm5n9Rx8k05+GVe3D8x5GOeGEjZujzqg9jhFr
-   A==;
-X-CSE-ConnectionGUID: xHr+w5DSQOuyEKiL5nef/A==
-X-CSE-MsgGUID: HfRajCksQyuanRYTUUVmtg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7475866"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7475866"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:16:48 -0800
-X-CSE-ConnectionGUID: ITKSMUzbQB6DknsJH8iC1Q==
-X-CSE-MsgGUID: VoH3vsG1SGSAyqRXIz8lrw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20865748"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 30 Dec 2026 18:16:45 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xj5id-000000000DJ-0xwL;
-	Thu, 31 Dec 2026 02:16:43 +0000
-Date: Thu, 31 Dec 2026 03:16:13 +0100
-From: kernel test robot <lkp@intel.com>
-To: Olliver Schinagl <oliver+list@schinagl.nl>,
-	Olliver Schinagl <oliver@schinagl.nl>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] usb: xhci-pci: Power off Apple SD card reader across
- system sleep
-Message-ID: <20261231031514.x5mW8Ykr-lkp@intel.com>
-References: <20261230115558.28863-1-oliver+list@schinagl.nl>
+        d=gmail.com; s=20260707; t=1798687020; x=1799291820; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bCESBrhJDzB+9Opy4WY656e51Uh25J40WKMC48FwVwc=;
+        b=AeTvGLjH9jsq9V+yIAx3B9DwdvffxoWAG4xiOGWjzrY1iSSe6QE1h+YTvJW0WwsrHb
+         fYDDx7MGdX1VZp/X/3Pb2wvPeNP96yT2A+suJsRzpy98+HUG0+3v0RS/qcHwZY21zW/z
+         3JitD6Kq6otFXisBOyq8NnieQYuSTDFMMFh0jzAaxJcKpFUV3WNxjOdu31b75xRAWx0b
+         y3ndelhCf18HUkBhoa0x3776n6s49VCveJqjFDExSle4wuo02Y45MpmoiTCrgHbUvd1c
+         4b5+w12ElylRX9Kj7gjW9KFYNG8x5Jj+Nx/wwBfeSiQv2YfIDsbA8yNqPgWROJa00b6d
+         366w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798687020; x=1799291820;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bCESBrhJDzB+9Opy4WY656e51Uh25J40WKMC48FwVwc=;
+        b=XNl7uiyOj9GQePPkSDjbVr/aLoFCOVvfxWUX1GrdzWH9DZDgk05Cd0UX5ki7kQO1VJ
+         fpW4L4l5gl59DQ4gUIZcW5kkArkPpilEG6M5X+S9rcKnEchuOH5WUKQQFcPJ7w33xvNg
+         LzSeN8TqCeRU1mZP6m8i3cSOMsqP5UBErPbu2Hm9tyMD6wsu2EDtjJU2VezhWEdO7gFm
+         xRU8dqrjixEERrb+k6KUUj76vD2N1r/40+j9s4MMBcwe/BmiUkTlAA4JIfgIyOobHakj
+         /PtlnB71L2DCcaYEkYCXOX9iwc6h861wcLKH2zq+QT0eHrMVkrl8cUBAYriQffg/btSM
+         R6lQ==
+X-Forwarded-Encrypted: i=1; AL+hErHiOn+zy366KJIDIhI2zvE7D5+Ay7dklkM+CIC8ywaT5ueXF0wRszK5Fn3hMVIrvycuw481O8CTJy0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFty9ZveImeySc6H44HLOzUjNQKa+R5MvrRud8CAecF9dr4DUZc
+	+0qu7Gi8h9PxRaBeqt7/s3+vj/DVcg//Xcjj0Wdo7lzFPrktlcHnrISG
+X-Gm-Gg: AZFdTZdabdYUrgmbz4cfeeWXCj9vW7jhCamgAMcCLFGd3GEWiovwV77jxL+rtXldAUl
+	jq4z1FkDPRuUq9e1IXKi9gkhhKNCMlSwI90em/d12qK+mv8WOBFnn2bmMCTs6/SAOETQBPXAOEz
+	UUtucEYnzLUHRm7cyJyD0IBW3ifo2hd/93f1Sv1UnYAWVVHaU6DcAWGPI3LkpVs/2Rq/iJhdvhH
+	XDCf0t9VmZkBzz28DOozQTCHQtdE2xax2mzbHsprU5KONaXPx0BlxodIh2J556G3ffr8yOrsSzF
+	0z9LszO8ErWU8kmfXdyMsD4BQcf5BX0S690HUa/D395i1CHotcXPUJ3cCFBv1cjHXodisaJkIRl
+	WjQ52wdGAoQ2n020PS196M04E3jyHqyxZJfjOmH++yY5qA2/0xzm73dy0lWIhgh1q4nwB/CbUxt
+	EkijPaIvkWjPvlIRIrvlWpVlkFzTupECVmQX4SH9C+7HSyv642DDyMMF0d6an1Qn0tmcdA9ivjK
+	jwTc4xlNkgR0mZlg4AzrgLmd7to6NUAW3x9ensuPg5eCs9lYVMha3SmG/rZN1fp/wQ53ujlSY9a
+	PTDH4Y89TiuKQGsI4Xyimq1uKs0qoWzyuOBOQYLE6tDxViLr31cXxbt5NHhhvtunWW7les/G1/s
+	QnPYEpgQd2/gGOzZB
+X-Received: by 2002:a05:7023:e50:10b0:1c6:fb26:839e with SMTP id a92af1059eb24-1c9b62b83demr24973095c88.9.1798687020345;
+        Wed, 30 Dec 2026 19:17:00 -0800 (PST)
+Received: from localhost.localdomain (144.34.141.108.16clouds.com. [144.34.141.108])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm100456877c88.12.2026.12.30.19.16.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 19:17:00 -0800 (PST)
+From: Yuanye Ma <yuanye.ma20@gmail.com>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	syzbot+0888f44b321fa5de2e05@syzkaller.appspotmail.com
+Subject: [PATCH] USB: serial: fix tty->port use-after-free on disconnect/replug race
+Date: Thu, 31 Dec 2026 11:16:55 +0800
+Message-ID: <20261231031655.448757-1-yuanye.ma20@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -86,69 +96,48 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230115558.28863-1-oliver+list@schinagl.nl>
+Content-Transfer-Encoding: 8bit
 
-Hi Olliver,
+serial_install() looks up the port by minor number while holding the
+parent serial structure's disc_mutex, verifies the port is not
+disconnected and takes a reference on it.  It does not, however, set
+tty->port, so tty_init_dev() falls back to reading
+tty->driver->ports[idx], a raw pointer usb-serial installs on
+registration (via tty_port_link_device()) and never clears on
+disconnect.
 
-kernel test robot noticed the following build errors:
+During an unplug/replug cycle the minor number is reused: after the old
+port has been released, driver->ports[idx] keeps pointing at the freed
+port until a newly probed port overwrites the slot.  An open racing
+that window loads the stale pointer into tty->port, and the subsequent
 
-[auto build test ERROR on f69035c81d74357401522b7e4275fa6d7f482a85]
+	tty->port->itty = tty;
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Olliver-Schinagl/usb-xhci-pci-Power-off-Apple-SD-card-reader-across-system-sleep/20261230-125558
-base:   f69035c81d74357401522b7e4275fa6d7f482a85
-patch link:    https://lore.kernel.org/r/20261230115558.28863-1-oliver%2Blist%40schinagl.nl
-patch subject: [PATCH v2] usb: xhci-pci: Power off Apple SD card reader across system sleep
-config: s390-randconfig-2004-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231031514.x5mW8Ykr-lkp@intel.com/config)
-compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231031514.x5mW8Ykr-lkp@intel.com/reproduce)
+in tty_init_dev() writes into released memory, as reported by KASAN.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231031514.x5mW8Ykr-lkp@intel.com/
+Set tty->port from the port whose serial reference serial_install()
+already holds, so the write always targets a live port instead of the
+stale driver->ports[] slot.
 
-All errors (new ones prefixed by >>):
+Reported-by: syzbot+0888f44b321fa5de2e05@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0888f44b321fa5de2e05
+Signed-off-by: Yuanye Ma <yuanye.ma20@gmail.com>
+---
+ drivers/usb/serial/usb-serial.c | 1 +
+ 1 file changed, 1 insertion(+)
 
->> drivers/usb/host/xhci-pci.c:970:22: error: no member named 'runtime_status' in 'struct dev_pm_info'
-     970 |             pdev->dev.power.runtime_status != RPM_SUSPENDING) {
-         |             ~~~~~~~~~~~~~~~ ^
-   1 error generated.
-
-
-vim +970 drivers/usb/host/xhci-pci.c
-
-   950	
-   951		if (xhci->quirks & XHCI_PME_STUCK_QUIRK)
-   952			xhci_pme_quirk(hcd);
-   953	
-   954		if (xhci->quirks & XHCI_SSIC_PORT_UNUSED)
-   955			xhci_ssic_port_unused_quirk(hcd, true);
-   956	
-   957		if (xhci->quirks & XHCI_DISABLE_SPARSE)
-   958			xhci_sparse_control_quirk(hcd);
-   959	
-   960		ret = xhci_suspend(xhci, do_wakeup);
-   961	
-   962		/* synchronize irq when using MSI-X */
-   963		xhci_msix_sync_irqs(xhci);
-   964	
-   965		if (ret && (xhci->quirks & XHCI_SSIC_PORT_UNUSED))
-   966			xhci_ssic_port_unused_quirk(hcd, false);
-   967	
-   968		/* Runtime suspend leaves the reader powered for card detection */
-   969		if (!ret && (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
- > 970		    pdev->dev.power.runtime_status != RPM_SUSPENDING) {
-   971			xhci_apple_sdcard_disable_wake(xhci, pdev);
-   972			xhci_apple_sdcard_power(pdev, false);
-   973			xhci->apple_sdcard_off = 1;
-   974		}
-   975	
-   976		return ret;
-   977	}
-   978	
-
+diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+index 8d5c98f37b70..d4ee4d5c15f7 100644
+--- a/drivers/usb/serial/usb-serial.c
++++ b/drivers/usb/serial/usb-serial.c
+@@ -237,6 +237,7 @@ static int serial_install(struct tty_driver *driver, struct tty_struct *tty)
+ 		serial->type->init_termios(tty);
+ 
+ 	tty->driver_data = port;
++	tty->port = &port->port;
+ 
+ 	return retval;
+ 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.98.0
+
