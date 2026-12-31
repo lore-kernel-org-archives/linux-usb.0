@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711453;
-	b=I5RTA0hP70C5qsZhHLBUw2SY6FOadpMut49GvfnaAFmfyddoC3frGAMZyy4HQC5jhIUs
-	 VR3lYoWQNbt4CXcW/+SQfmbS2AWh0LLG5TNnxkWSvfZaWPlffm7NPYtgoYbyeoRrbgyZM
-	 AuOEShPsKhNIGeCAKsXkwPx9Hu8CnwjB5pVDAPfhFMwCaXW82+qHbDXgFsoATOowU6cLI
-	 9Rib1lF65Ut339EotY4iFnpEk6+JQHfyZsAUCVX/aGVJDGwY9Bhke3hukKUa8UEhVTP7d
-	 1DYlG7Nvt5ldOMbYhl1mVs4RFg/9gmD1LeSkCmizPCOfyargQ32SNC6+7iVyQoEKj1g==
+	t=1798711456;
+	b=RQ/HkZvDLIQx3PupywX8i9yV3AZWMg3Zyx1qHkAJVNnV1d0sfPbv0PyadgxwNa5Rif18
+	 Uvd8MjkJB5l8UQ809mKyAB2LR/zksApDDHuDKPy00umtqsIzn2XOjEQ90DGilpreVoMAD
+	 uZ5Bdc8sxPjmyJjuWgT3yL72PVp2Ntu0V8A1NY1iJkcCvfHuLSSezSfyldRxxFpDmGat0
+	 6R0XxkUUy6lnonh3WBmaFWfeiDA18yuJkIaAkHklOkNh2IzniexmCl9GaQrzBsYFDz2hi
+	 s7Ste7L3ENbEKzhEDz2jDCj/xwipqVWGkCjDbVKbZKBZ3TZTiQWXMb/7Coay80KTIKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711456;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=qUbSrp2zS0YaIoqX9WaNuo33CfdXVmw20lMwwZLZzfc=;
-	b=xW1YGg6knwGqHF5oFquuxIqTg+q75Gg7dC+xCSW+iesJiUeEqT04zZxZoNOJ+HyLoGVn
-	 Q7qnR4iVZQduf4W9lsqTFQcSRaG6qm6/0QXQ9q0/qNey7RN0LrVsN7BOHSwH20oi/FBZ9
-	 HJPGsJLcU2Ye9EBoAQFeWuLuKdj5BHm/CqRVlzZ8XvBXyBbCKGW1HInyuH6kCMp6D5RLJ
-	 PaXKU0KymWCNwLSf9eCrMw8v3hSXteOE5r+SnSHL5yX49xSfCVwUloqFZ3Y4INIwzSrhp
-	 peUeVC0KxpWHvu09pXrDl7yX37RBJTCC6hkuilc69/yyKn/hcO5pGr9p2lxqI8zY4Ig==
+	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=A64c1VscK0/DcxGs0OoNFAQgOtvqacHTiMyS9EmxWeg=;
+	b=J193CCc4HvlLGCNYRhfbZN3IdvQgU9UYfQWzXYUpUAgERn+AkUYZnmv+2ahoDYmboC0n
+	 8FfXMlPHft1zGVF8ixuZSub65GiXvyyI4kHeN7cnv61cB0gx0PzexULG+6VqdDLmeJ92c
+	 zKHr1w4be6iZQBvI18kUUV9/3DPeNMVkXAPgMIB2ED06/hH2o3aNbQQx/bvDiRXaCVFik
+	 zMQ414P/ymbAyQdgdMf4b/bJlecVF8z/3rH/r3Sgq+ikoG0FFcPRqNmiN0b06WreiZivt
+	 djjNqJEtcZJSiIXFflO+k4pH1OfcPn1luSgsX2UU27H4NVWaOx67Gxn/mM9brVwpFEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=icloud.com;
 	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=IiQAe4Yz;
-	arc=none smtp.remote-ip=57.103.77.153
-Received: from outbound.st.icloud.com (st-2003c-snip4-2.eps.apple.com [57.103.77.153])
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=jzeP094p;
+	arc=none smtp.remote-ip=57.103.77.212
+Received: from outbound.st.icloud.com (st-2003a-snip4-1.eps.apple.com [57.103.77.212])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63162606A693
-	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 10:04:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63162606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCBA606A68F
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 10:04:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BCBA606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=IiQAe4Yz
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=jzeP094p
 Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 4A92A1800206;
-	Thu, 31 Dec 2026 10:04:11 +0000 (UTC)
-X-ICL-RepId: 01a2cb8e-9e7e-7b89-a1ab-941e864a8a02
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711452; x=1830247452; bh=qUbSrp2zS0YaIoqX9WaNuo33CfdXVmw20lMwwZLZzfc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=IiQAe4YzxXtJZROiZQldPf+RfMCgFLU88TRXKNdlEjjJds1+b2rIY48eF+OJwdQq2d4L3bCYr08cX3PJxjmn7fHZ5xbZJhs/s2gfuPIZ6nDOO+2vRJPlPcRM1LjFw/GzYLTvh1X+iGcBQ4L+cod0AUeqZbapzEjgcC2CYn2lhEC6GEUxZDB/LqzX8JYkcb/fkMprwjYElUrpb16ug2TdXvO8tYz1wIyIY9407uZ4eh+4qTb9wHuR07P0MCQWggBWBqgmrdqX24qfhRl1hQPXlJ/NhWw2BNCKWKw0pIk5dIIaf4Nwx3gU5H1RvYRh3KmJAr0isRcrOr3PHyMl0nwFNw==
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 9353018002EF;
+	Thu, 31 Dec 2026 10:04:14 +0000 (UTC)
+X-ICL-RepId: 01a2cb8e-ab6f-784c-b89c-97ade0f6582d
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711455; x=1830247455; bh=A64c1VscK0/DcxGs0OoNFAQgOtvqacHTiMyS9EmxWeg=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=jzeP094pJumhrVl3J6hbY1RLiZtv/Mdbv1Q2hrebWSi/kiSodls9HICguqfqXoanYT6gIDZCSFVgxiWWqXT9t4Tv8P93U5jOkHahQrPE6MdMI0tV+SFqkMoXJy1MnGZXDa9r2QtmX+cnI1WvcOXK+GAOAfXwzhqtWBUuqO7XxbPxJsrf94MT/dyzDnExwGex0VTlFgagHsfFqLm328DyyNFejzsKlsGDEW5m9QQRm3+ecQ93ygQYqS0SUsMxCvfa3pxj7Q4CqekZzyA5NCncYdukUd0ZMzBMzj1w4joRxiGip6rjpmUIyJTHjHZ3z1YOKjaVj1zdPmWx09C/S2neuA==
 Received: from localhost.localdomain (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id 8333418002EF;
-	Thu, 31 Dec 2026 10:04:09 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id E429A1800221;
+	Thu, 31 Dec 2026 10:04:12 +0000 (UTC)
 From: Yating Zhou <tingsyscl@icloud.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
@@ -59,9 +59,9 @@ Cc: Michal Simek <michal.simek@amd.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yating Zhou <tingsyscl@icloud.com>
-Subject: [PATCH 3/7] usb: misc: onboard_usb_dev: add Microchip USB5734 support
-Date: Thu, 31 Dec 2026 02:03:09 -0800
-Message-ID: <20261231100313.16933-4-tingsyscl@icloud.com>
+Subject: [PATCH 5/7] usb: roles: add GPIO-controlled 2:1 USB HS switch driver
+Date: Thu, 31 Dec 2026 02:03:11 -0800
+Message-ID: <20261231100313.16933-6-tingsyscl@icloud.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261231100313.16933-1-tingsyscl@icloud.com>
 References: <20261231100313.16933-1-tingsyscl@icloud.com>
@@ -75,89 +75,299 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX2YlQvPGd1vYm
- VXVBPFMhMJSoPa3/dNQ2WxS8TQqdRvjQUPts+dEWXcMzHJE0iUETqMZp4sFmwcVMnuz8RhG3vnl
- hnFwWPRdZF5R3eFFdCZoUj9Be3SfmA4Cw6kL0izMZ3XdNQocmmPocmopmw1k7+NVM7urAQSNsHr
- BQwImYuqQoLL2efFwFZ0h1olQLnxDrEYF7X2Xq4FishNM2QibsLGbe7qSjb9vcrttkDmM/6NLJm
- LyN4K3hQXBU92YitVqhYDf8lb1l3XF6IowK+nDVq4E3tM4CxcO70Pqdr4MPMn248ntmNhK8chzJ
- aIxh8Gyu69YltHGaqWChLfrBjoOa7hSJeARhZavHk2X5LCGpYkIgvH3j2U64yk=
-X-Proofpoint-GUID: prUOPE1A6LLOeB7DJZhoHdbzPYrq3C1d
-X-Authority-Info-Out: v=2.4 cv=UfrE26SN c=1 sm=1 tr=0 ts=6b36289b
+X-Authority-Info-Out: v=2.4 cv=ZoB4uN7G c=1 sm=1 tr=0 ts=6b36289e
  cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
  a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22
- a=xMDwETJtoVPTnyRVXtnQ:22 a=v3ZZPjhaAAAA:8 a=2m4CjBSkJvaieI3prE0A:9
-X-Proofpoint-ORIG-GUID: prUOPE1A6LLOeB7DJZhoHdbzPYrq3C1d
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX+TRPNjyGiDUH
- 7B/WE/9uD+lzDjqqrQV6gOjixFTuD8SDUwycAcPhPWTpnrAkYcO9oRyBqFrLupAYeyQJFJ09IpE
- n2B79Yef6FUM96CqVh52yIsWbcvL00k=
-X-JNJ: AAAAAAABWZUHH2rpcaOfRKqvw3StJYWJ8R/nnwzfikrzyyIw0ZJpAa6XOrKFoeYfUST1yG
- KKZ4bqR1PzsBMFbsRMHwewlu+AFnnuLystQmROUZPK0cE1YLaBNXE0yWbb9RJrQDnLMru/
- OYHb0tZkRs91nYvuYdsT++Mgh1W8ioKppvTIW/1UJULpASa+U44Y3+i+4td8SVFqEgZI5V
- UJatIV4noDDdRcwTn9JNK+NLHfwYahwIE5IENDq1o5X7+7WEvCdrad/1A/3MJgDnMegDCX
- AQYrHiZFH56lVKe92jLVxMXvuZh3M97c/dUg2Br5D9AgKNLReVk8cVjjTvrgLEB4qxStpt
- K+uBRksSIq7tR8TLfXjhyycjwQPfI9SFV0dNQv4lbLPWTUaeYOkL6s7QruTs5U4rNO4bxf
- iJW+bRvRrXe1z3EFRJEsk3HWpd1twI0m92Uy5prG78nbs9R2E7c/Tbth/SnGhk7eX5gyi+
- C9pre38I0u3U3oXZlkG99Q3mO/oL9ZLNqKCXUdCmP+xxcoTHe3ZSRzP4RaHIq8iMZrk07W
- niGv04dDXDsIjCW9HXIKwY4PicSCQGWpjBb6MiICBxOT+f6/YwyoNHNC0Ld+A3uYDUQfIn
- Jy87E+uG5tkgb/V3HFatbxsjJ+OhnOm+CFymipb+vDfufSOswriFc5+GZo+8p7eG1Ctcb+
- cmzJXS5zbuLK6cYgjgOULk4ZLEXTYeZap2iAt3vaXeTQs7hV40H5Ix3XRqGgIVufzFseBI
- CZ6huipDIOhpPMKZd+pvtdf05szpy+gXWd7Vm3dGxOMqeOyDS3akIEBuIi+RV7f1jG1wTK
- yU6B1O7W/2LFDfKxf5tS+Jc48ahuPoP+Zdi34MahpDD7kXp0yUrZagsjTDxHXpKsN+kk/8
- oj03Vt+U/x/La4ghZC8wg8gQQS6v2cmLtbGTUub/OojkVs1urb7ijVyybj/cCKWZromFJL
- EA==
+ a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=kibvr5HLtuNvmma_iept:22
+ a=n4j2meYs4cM6Nswp5Wgl:22 a=v3ZZPjhaAAAA:8 a=OO13uy1CjyWykyq65cQA:9
+X-Proofpoint-GUID: xv05tzX6DDNRxkCxw_B4xdDS54Oi7QzR
+X-Proofpoint-ORIG-GUID: xv05tzX6DDNRxkCxw_B4xdDS54Oi7QzR
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfXyAXpQMTdHY30
+ okHXTF2HlzthK6677oAvYkaUX+lseuY8BKQCqMPdDipGYXNP/wyllsAe7ASby22yldd9ZkKRW69
+ qgDeHuT/BC0kx4pYl7AWwEySBZ5oDu8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX/Ubh5mffterv
+ yek5M8Pdx/a/Szellx6/dHSts7vBNxIwlJPBRxgGPwu+TXP7WBaKxwygxwVImHo2oSU4hBM+GTc
+ XmSXCGobRd0/27zMMR2xVUDzXhr91aGoDZmR5672e72CQ6icIzUxcigYOzgJDCbColp6u44wzRJ
+ sZMXVNE7K6qjWwvU+hnFuIEGY2zJPEdDoFHdlzfrX5hHWn7Zh9YJIoIu6Uu+7zW7XxZv90DKSrT
+ SCvmiYA5Lbh0zNv7Qqs3t9gtBtNjjn1Tgph+y4l1SBLa962Jb48oO68LVi7X3kRwpkyjCJnRi+B
+ hNjTRpnVOZLVutlxJu4kGJO0Idx/Xr8CuCr6ZGz17Cw2hM+VV0jZoRBbMaEahE=
+X-JNJ: AAAAAAAB10ztIjDYMj9m8ADswTa6GFXHskN6UvY5Y1sj6Kysgr49dh3FrAcMRBqcYfiG/P
+ bni3k/KSvNeg1bhbo/SsqV8IofzOfnLXWqc0g4d+bPtAHvMVal7uVb5zfoRjLaBfvyIYNy
+ L8/yW76I9WeMeGJNiZH+9S+w74DfRHLyDw0EqbIYT1NWPEn/LvYOrDYwJHdQK5I0H+OH61
+ AH1vzaVSJLSHmKuTl3BAKuLbhcb7WCIjgvuP0KXSImdgUmkJ6faqxIl/w/0pZByiGqttAu
+ 2SW+OmtJbXp8KrBfJl6LirnX9Z7tCPpSuBG46DVQEAvLF7k/tzCgN68UNJGXFyzeZ2JmUz
+ 2KZshefZ58E4KmOtBxkcJKeUAmzWXMglceMj3T/SUtFsU/i29IpQSytpImF72PlsuC6b7b
+ Ym3301p0pASsObbNM3KPDN1S99dBehZC0dCNHD/qDSPuLvBop2G9005tqfgRwhNzTZXY/b
+ L2jhWjOgFerxEUqn2sh0kKIRCwIfF0CQw4wYBk829VHaQRPfet+9oTohFdnPRt7aKRDU6y
+ 5ZbdfwlM8FCKqYjxtFCsAqwlz/J+gkCyLlNG5zT8QkYAoL6gHrHvqt+yZ3A5eTLr6q6CRr
+ 8gVjFYq4mkUUBlczSBG60SaReVxrcMXPLKPXHva1vfIDMD5SxUt8JshuZm3SQCcsZiqRWY
+ SQbZrnAw6fmKuucTwl5TXrdej/Rf+UdeaJZNno+TQtLfpBTDRlYYTOYYaF282KT+tvejVr
+ s/uhOhVhlF42rDIQK0NHV+DeOecEPF3cqiQ7cZuNo++dEN0XRkbi63Ci5iOtjl1JZaXPaX
+ D+dk8IhZItwEAm6ZvveVpE2WoCXG+yToW2ekNWZBok0OvsEsNMayf0k8PbSlt1kKews1Cs
+ VPUqZzEfoqJmrABZE2L8oRh1UQyZzeW+QMb3lVxOAescu5xIBlf1bbFDa+VgeK7WqW/C5R
+ DPk=
 
-Add OF and USB device IDs for the Microchip USB5734 4-port USB 3.0/2.0
-hub (0424:2734 and 0424:5734), used as an onboard hub on boards such as
-HiKey960.
+Add a generic driver for GPIO-controlled 2:1 USB 2.0 High-Speed analog
+switches (such as the onsemi FSUSB30) sitting between a dual-role USB
+controller and an external USB connector / alternate USB port.
+
+The driver inspects port@1 (HSD1) and port@2 (HSD2) to determine which
+channel connects to the external USB connector, defaults select-gpios to
+the alternate channel when no role is active (USB_ROLE_NONE), switches to
+the connector channel for USB_ROLE_HOST and USB_ROLE_DEVICE, and
+synchronously relays role changes to the controller on port@0.
 
 Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
 ---
- drivers/usb/misc/onboard_usb_dev.c |  2 ++
- drivers/usb/misc/onboard_usb_dev.h | 10 ++++++++++
- 2 files changed, 12 insertions(+)
+ drivers/usb/roles/Kconfig              |  12 ++
+ drivers/usb/roles/Makefile             |   1 +
+ drivers/usb/roles/gpio-usb-hs-switch.c | 204 +++++++++++++++++++++++++
+ 3 files changed, 217 insertions(+)
+ create mode 100644 drivers/usb/roles/gpio-usb-hs-switch.c
 
-diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
-index b43d9d41d..c061d418e 100644
---- a/drivers/usb/misc/onboard_usb_dev.c
-+++ b/drivers/usb/misc/onboard_usb_dev.c
-@@ -670,6 +670,8 @@ static const struct usb_device_id onboard_dev_id_table[] = {
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2422) }, /* USB2422 USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2514) }, /* USB2514B USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2517) }, /* USB2517 USB 2.0 HUB */
-+	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2734) }, /* USB5734 USB 2.0 HUB */
-+	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5734) }, /* USB5734 USB 3.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2744) }, /* USB5744 USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5744) }, /* USB5744 USB 3.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_PARADE, 0x5511) }, /* PS5511 USB 3.2 */
-diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboard_usb_dev.h
-index e425a94e1..86afc047c 100644
---- a/drivers/usb/misc/onboard_usb_dev.h
-+++ b/drivers/usb/misc/onboard_usb_dev.h
-@@ -30,6 +30,14 @@ static const struct onboard_dev_pdata microchip_usb2514_data = {
- 	.is_hub = true,
- };
+diff --git a/drivers/usb/roles/Kconfig b/drivers/usb/roles/Kconfig
+index f8b31aa67..a21376ec9 100644
+--- a/drivers/usb/roles/Kconfig
++++ b/drivers/usb/roles/Kconfig
+@@ -15,6 +15,18 @@ config USB_ROLE_SWITCH
  
-+static const struct onboard_dev_pdata microchip_usb5734_data = {
-+	.reset_us = 5,
-+	.power_on_delay_us = 10000,
-+	.num_supplies = 2,
-+	.supply_names = { "vdd", "vdd2" },
-+	.is_hub = true,
+ if USB_ROLE_SWITCH
+ 
++config USB_ROLES_GPIO_HS_SWITCH
++	tristate "GPIO-controlled 2:1 USB High-Speed switch"
++	depends on GPIOLIB || COMPILE_TEST
++	help
++	  Driver for GPIO-controlled 2:1 USB 2.0 High-Speed analog switches
++	  such as the onsemi FSUSB30, which multiplex a dual-role USB
++	  controller's HS D+/D- lines between a USB connector and an alternate
++	  USB port (such as an onboard USB hub) while relaying USB role changes.
++
++	  To compile the driver as a module, choose M here: the module will
++	  be called gpio-usb-hs-switch.
++
+ config USB_ROLES_INTEL_XHCI
+ 	tristate "Intel XHCI USB Role Switch"
+ 	depends on ACPI && X86
+diff --git a/drivers/usb/roles/Makefile b/drivers/usb/roles/Makefile
+index 757a7d279..0a21e05c3 100644
+--- a/drivers/usb/roles/Makefile
++++ b/drivers/usb/roles/Makefile
+@@ -2,4 +2,5 @@
+ 
+ obj-$(CONFIG_USB_ROLE_SWITCH)		+= roles.o
+ roles-y					:= class.o
++obj-$(CONFIG_USB_ROLES_GPIO_HS_SWITCH)	+= gpio-usb-hs-switch.o
+ obj-$(CONFIG_USB_ROLES_INTEL_XHCI)	+= intel-xhci-usb-role-switch.o
+diff --git a/drivers/usb/roles/gpio-usb-hs-switch.c b/drivers/usb/roles/gpio-usb-hs-switch.c
+new file mode 100644
+index 000000000..b2e21273f
+--- /dev/null
++++ b/drivers/usb/roles/gpio-usb-hs-switch.c
+@@ -0,0 +1,204 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * GPIO-controlled 2:1 USB High-Speed (USB 2.0) role-switch relay driver
++ *
++ * Supports 2:1 USB 2.0 analog switches such as the onsemi FSUSB30 that
++ * multiplex a dual-role USB controller's HS D+/D- lines between a USB
++ * connector and an alternate path (e.g. an onboard USB hub).
++ */
++
++#include <linux/cleanup.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/gpio/consumer.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++#include <linux/regulator/consumer.h>
++#include <linux/usb/role.h>
++
++struct gpio_usb_hs_switch {
++	struct device *dev;
++	struct gpio_desc *enable_gpio;
++	struct gpio_desc *select_gpio;
++	struct usb_role_switch *role_sw;
++	struct usb_role_switch *parent_role_sw;
++	enum usb_role role;
++	bool connector_on_ch2;
 +};
 +
- static const struct onboard_dev_pdata microchip_usb5744_data = {
- 	.reset_us = 0,
- 	.power_on_delay_us = 10000,
-@@ -140,6 +148,8 @@ static const struct of_device_id onboard_dev_match[] = {
- 	{ .compatible = "usb424,2422", .data = &microchip_usb424_data, },
- 	{ .compatible = "usb424,2514", .data = &microchip_usb2514_data, },
- 	{ .compatible = "usb424,2517", .data = &microchip_usb424_data, },
-+	{ .compatible = "usb424,2734", .data = &microchip_usb5734_data, },
-+	{ .compatible = "usb424,5734", .data = &microchip_usb5734_data, },
- 	{ .compatible = "usb424,2744", .data = &microchip_usb5744_data, },
- 	{ .compatible = "usb424,5744", .data = &microchip_usb5744_data, },
- 	{ .compatible = "usb451,8025", .data = &ti_tusb8020b_data, },
++static struct fwnode_handle *
++gpio_usb_hs_switch_get_remote(const struct fwnode_handle *fwnode, u32 port)
++{
++	struct fwnode_handle *ep __free(fwnode_handle) =
++		fwnode_graph_get_endpoint_by_id(fwnode, port, 0,
++						FWNODE_GRAPH_ENDPOINT_NEXT);
++	if (!ep)
++		return NULL;
++
++	return fwnode_graph_get_remote_port_parent(ep);
++}
++
++static bool gpio_usb_hs_switch_is_connector(const struct fwnode_handle *fwnode)
++{
++	return fwnode &&
++	       (fwnode_device_is_compatible(fwnode, "usb-c-connector") ||
++		fwnode_device_is_compatible(fwnode, "usb-b-connector"));
++}
++
++static int gpio_usb_hs_switch_parse_ports(struct gpio_usb_hs_switch *sw)
++{
++	struct fwnode_handle *fwnode = dev_fwnode(sw->dev);
++	struct fwnode_handle *ch1 __free(fwnode_handle) =
++		gpio_usb_hs_switch_get_remote(fwnode, 1);
++	struct fwnode_handle *ch2 __free(fwnode_handle) =
++		gpio_usb_hs_switch_get_remote(fwnode, 2);
++	bool ch1_con, ch2_con;
++
++	if (!ch1 && !ch2)
++		return dev_err_probe(sw->dev, -EINVAL,
++				     "neither port@1 nor port@2 is connected\n");
++
++	ch1_con = gpio_usb_hs_switch_is_connector(ch1);
++	ch2_con = gpio_usb_hs_switch_is_connector(ch2);
++	if (ch1_con && ch2_con)
++		return dev_err_probe(sw->dev, -EINVAL,
++				     "both switched ports cannot be connectors\n");
++
++	sw->connector_on_ch2 = ch2_con || (!ch1 && ch2);
++
++	return 0;
++}
++
++static void gpio_usb_hs_switch_select(struct gpio_usb_hs_switch *sw,
++				      enum usb_role role)
++{
++	bool select_ch2 = (role == USB_ROLE_NONE) ? !sw->connector_on_ch2
++						  : sw->connector_on_ch2;
++
++	gpiod_set_value_cansleep(sw->select_gpio, select_ch2);
++}
++
++static int gpio_usb_hs_switch_set(struct usb_role_switch *role_sw,
++				  enum usb_role role)
++{
++	struct gpio_usb_hs_switch *sw = usb_role_switch_get_drvdata(role_sw);
++	int ret;
++
++	gpio_usb_hs_switch_select(sw, role);
++
++	ret = usb_role_switch_set_role(sw->parent_role_sw, role);
++	if (ret) {
++		gpio_usb_hs_switch_select(sw, sw->role);
++		return ret;
++	}
++
++	sw->role = role;
++
++	return 0;
++}
++
++static void gpio_usb_hs_switch_disable(void *data)
++{
++	struct gpio_desc *enable_gpio = data;
++
++	gpiod_set_value_cansleep(enable_gpio, 0);
++}
++
++static void gpio_usb_hs_switch_put_parent(void *data)
++{
++	usb_role_switch_put(data);
++}
++
++static void gpio_usb_hs_switch_unregister(void *data)
++{
++	usb_role_switch_unregister(data);
++}
++
++static int gpio_usb_hs_switch_probe(struct platform_device *pdev)
++{
++	struct usb_role_switch_desc desc = { };
++	struct device *dev = &pdev->dev;
++	struct gpio_usb_hs_switch *sw;
++	enum gpiod_flags init_flags;
++	int ret;
++
++	sw = devm_kzalloc_obj(dev, *sw);
++	if (!sw)
++		return -ENOMEM;
++
++	sw->dev = dev;
++	sw->role = USB_ROLE_NONE;
++
++	ret = gpio_usb_hs_switch_parse_ports(sw);
++	if (ret)
++		return ret;
++
++	sw->parent_role_sw = usb_role_switch_get(dev);
++	if (IS_ERR(sw->parent_role_sw))
++		return dev_err_probe(dev, PTR_ERR(sw->parent_role_sw),
++				     "failed to get parent USB role switch\n");
++	if (!sw->parent_role_sw)
++		return dev_err_probe(dev, -ENODEV,
++				     "no parent USB role switch found\n");
++
++	ret = devm_add_action_or_reset(dev, gpio_usb_hs_switch_put_parent,
++				       sw->parent_role_sw);
++	if (ret)
++		return ret;
++
++	ret = devm_regulator_get_enable_optional(dev, "vcc");
++	if (ret < 0 && ret != -ENODEV)
++		return dev_err_probe(dev, ret, "failed to enable vcc supply\n");
++
++	init_flags = sw->connector_on_ch2 ? GPIOD_OUT_LOW : GPIOD_OUT_HIGH;
++	sw->select_gpio = devm_gpiod_get(dev, "select", init_flags);
++	if (IS_ERR(sw->select_gpio))
++		return dev_err_probe(dev, PTR_ERR(sw->select_gpio),
++				     "failed to get select GPIO\n");
++
++	sw->enable_gpio = devm_gpiod_get_optional(dev, "enable", GPIOD_OUT_HIGH);
++	if (IS_ERR(sw->enable_gpio))
++		return dev_err_probe(dev, PTR_ERR(sw->enable_gpio),
++				     "failed to get enable GPIO\n");
++
++	if (sw->enable_gpio) {
++		ret = devm_add_action_or_reset(dev, gpio_usb_hs_switch_disable,
++					       sw->enable_gpio);
++		if (ret)
++			return ret;
++	}
++
++	desc.fwnode = dev_fwnode(dev);
++	desc.set = gpio_usb_hs_switch_set;
++	desc.driver_data = sw;
++	desc.allow_userspace_control = true;
++
++	sw->role_sw = usb_role_switch_register(dev, &desc);
++	if (IS_ERR(sw->role_sw))
++		return dev_err_probe(dev, PTR_ERR(sw->role_sw),
++				     "failed to register USB role switch\n");
++
++	return devm_add_action_or_reset(dev, gpio_usb_hs_switch_unregister,
++					sw->role_sw);
++}
++
++static const struct of_device_id gpio_usb_hs_switch_of_match[] = {
++	{ .compatible = "gpio-usb-hs-switch" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, gpio_usb_hs_switch_of_match);
++
++static struct platform_driver gpio_usb_hs_switch_driver = {
++	.probe = gpio_usb_hs_switch_probe,
++	.driver = {
++		.name = "gpio-usb-hs-switch",
++		.of_match_table = gpio_usb_hs_switch_of_match,
++	},
++};
++module_platform_driver(gpio_usb_hs_switch_driver);
++
++MODULE_AUTHOR("Yating Zhou <tingsyscl@icloud.com>");
++MODULE_DESCRIPTION("GPIO-controlled 2:1 USB High-Speed switch driver");
++MODULE_LICENSE("GPL");
 -- 
 2.47.3
 
