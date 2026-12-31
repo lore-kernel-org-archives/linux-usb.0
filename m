@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711451;
-	b=Geq0Ul+6i2jgKqNWBrXpxw3IpGP3DgtFR1Lz8Ti95fa5Oo8ZIloqjrK8hDa7O9rKRlYX
-	 G68g51ATaofNpz5NygpLteYRax9iFDNZLsKR2/WqghS484eWcCn26tSPlfApYqj/sqpkI
-	 X7wtWZGVl3madaiAQnXiYNjQr+SqPbGzSNn0UdP+RTdCLEjtEYWsZXTIJjkekM0JDTMSk
-	 1X6slUqNs0GvItVntlM9PDLykLLPX0RLQr8jXvMzpAZMakewtJnhZdfXgBNY39ULsUqhI
-	 1I0ceYZBuATEiCQHTc4HBV2xL3NPQ0khn41/T7jwycg9PQqSDIspqgRXsbc3G6ah2dQ==
+	t=1798711453;
+	b=I5RTA0hP70C5qsZhHLBUw2SY6FOadpMut49GvfnaAFmfyddoC3frGAMZyy4HQC5jhIUs
+	 VR3lYoWQNbt4CXcW/+SQfmbS2AWh0LLG5TNnxkWSvfZaWPlffm7NPYtgoYbyeoRrbgyZM
+	 AuOEShPsKhNIGeCAKsXkwPx9Hu8CnwjB5pVDAPfhFMwCaXW82+qHbDXgFsoATOowU6cLI
+	 9Rib1lF65Ut339EotY4iFnpEk6+JQHfyZsAUCVX/aGVJDGwY9Bhke3hukKUa8UEhVTP7d
+	 1DYlG7Nvt5ldOMbYhl1mVs4RFg/9gmD1LeSkCmizPCOfyargQ32SNC6+7iVyQoEKj1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711453;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=sVgEHJ0ubq1UOAOzgE2kOjy5ZhZJf31nq1R8nrnyDRQ=;
-	b=IU9qqXiPlwSaTwrAszOqdELisNikPhk81ryLDahRkuZCI7l/UbEVaHTK1fw5z4twJZvU
-	 TlrtBWoq/wGYP4RHHXp+peOdwlvWzddERhB6FbqAGR4HZPGWVYFJlJQM7k89ca+GzMuhC
-	 d9BUbclrMXyvDhJAZaS7tmzjnPyN7kfutxrDTQBUHhSXCioaKjNSNuJomPHgQ3GvhaWTp
-	 0vEu3Hr6RhVM6C7F8GZnxLOtbm90PluiX3cagMZAjzgbYMZMmJgiaRSDcMPQunUeOaLDa
-	 g/iLxxq8vIPx1eLn8KE5+2zQLlsnTmSL+NFY0zE1x9SXAO1DqGBhfm+EdrIaYylQPFw==
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=qUbSrp2zS0YaIoqX9WaNuo33CfdXVmw20lMwwZLZzfc=;
+	b=xW1YGg6knwGqHF5oFquuxIqTg+q75Gg7dC+xCSW+iesJiUeEqT04zZxZoNOJ+HyLoGVn
+	 Q7qnR4iVZQduf4W9lsqTFQcSRaG6qm6/0QXQ9q0/qNey7RN0LrVsN7BOHSwH20oi/FBZ9
+	 HJPGsJLcU2Ye9EBoAQFeWuLuKdj5BHm/CqRVlzZ8XvBXyBbCKGW1HInyuH6kCMp6D5RLJ
+	 PaXKU0KymWCNwLSf9eCrMw8v3hSXteOE5r+SnSHL5yX49xSfCVwUloqFZ3Y4INIwzSrhp
+	 peUeVC0KxpWHvu09pXrDl7yX37RBJTCC6hkuilc69/yyKn/hcO5pGr9p2lxqI8zY4Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=icloud.com;
 	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=noj0yzBj;
-	arc=none smtp.remote-ip=57.103.77.145
-Received: from outbound.st.icloud.com (st-2003j-snip4-4.eps.apple.com [57.103.77.145])
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=IiQAe4Yz;
+	arc=none smtp.remote-ip=57.103.77.153
+Received: from outbound.st.icloud.com (st-2003c-snip4-2.eps.apple.com [57.103.77.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFCA606A31F
-	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 10:04:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CFCA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63162606A693
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 10:04:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63162606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=noj0yzBj
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=IiQAe4Yz
 Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 7D41718002D1;
-	Thu, 31 Dec 2026 10:04:09 +0000 (UTC)
-X-ICL-RepId: 01a2cb8e-9794-786e-8688-a37f2f0d563c
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711450; x=1830247450; bh=sVgEHJ0ubq1UOAOzgE2kOjy5ZhZJf31nq1R8nrnyDRQ=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=noj0yzBjRA0ky6yPxlHPKCkUz4GPjg86TQ0A3zKFJymWEn4YgoTLbqHJfZGOH4o7ewrGl3eN8XZD3sA/wdTOWlUW7zCoXgZ83Z7lZaC++A0oaC86Vri5Prg/nS1i+HHnEhs1iLuJYdBVdtpWEb1x8fcolS7VACOA0lNpnAVd2y5JlhtFihB3fgiJE7B21+OEHwidZyHA1fmiSVYcpI4K5ZiipcAT6bv/WWuVQZ0cKqOwvtdSfVyFjx1cmBFHDtwwQGhFgK7hkqjj0HYTvS8pYszpijaU1DOWpObFiQjiJi8YmihfXhstz/1sc2SZ3/cjlwLSdSLBHwjbzgCQLgh8SA==
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 4A92A1800206;
+	Thu, 31 Dec 2026 10:04:11 +0000 (UTC)
+X-ICL-RepId: 01a2cb8e-9e7e-7b89-a1ab-941e864a8a02
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711452; x=1830247452; bh=qUbSrp2zS0YaIoqX9WaNuo33CfdXVmw20lMwwZLZzfc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=IiQAe4YzxXtJZROiZQldPf+RfMCgFLU88TRXKNdlEjjJds1+b2rIY48eF+OJwdQq2d4L3bCYr08cX3PJxjmn7fHZ5xbZJhs/s2gfuPIZ6nDOO+2vRJPlPcRM1LjFw/GzYLTvh1X+iGcBQ4L+cod0AUeqZbapzEjgcC2CYn2lhEC6GEUxZDB/LqzX8JYkcb/fkMprwjYElUrpb16ug2TdXvO8tYz1wIyIY9407uZ4eh+4qTb9wHuR07P0MCQWggBWBqgmrdqX24qfhRl1hQPXlJ/NhWw2BNCKWKw0pIk5dIIaf4Nwx3gU5H1RvYRh3KmJAr0isRcrOr3PHyMl0nwFNw==
 Received: from localhost.localdomain (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id CC81018002F5;
-	Thu, 31 Dec 2026 10:04:07 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id 8333418002EF;
+	Thu, 31 Dec 2026 10:04:09 +0000 (UTC)
 From: Yating Zhou <tingsyscl@icloud.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
@@ -59,9 +59,9 @@ Cc: Michal Simek <michal.simek@amd.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yating Zhou <tingsyscl@icloud.com>
-Subject: [PATCH 2/7] dt-bindings: usb: microchip,usb5744: add USB5734
-Date: Thu, 31 Dec 2026 02:03:08 -0800
-Message-ID: <20261231100313.16933-3-tingsyscl@icloud.com>
+Subject: [PATCH 3/7] usb: misc: onboard_usb_dev: add Microchip USB5734 support
+Date: Thu, 31 Dec 2026 02:03:09 -0800
+Message-ID: <20261231100313.16933-4-tingsyscl@icloud.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261231100313.16933-1-tingsyscl@icloud.com>
 References: <20261231100313.16933-1-tingsyscl@icloud.com>
@@ -75,86 +75,89 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Info-Out: v=2.4 cv=ZoB4uN7G c=1 sm=1 tr=0 ts=6b362899
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX2YlQvPGd1vYm
+ VXVBPFMhMJSoPa3/dNQ2WxS8TQqdRvjQUPts+dEWXcMzHJE0iUETqMZp4sFmwcVMnuz8RhG3vnl
+ hnFwWPRdZF5R3eFFdCZoUj9Be3SfmA4Cw6kL0izMZ3XdNQocmmPocmopmw1k7+NVM7urAQSNsHr
+ BQwImYuqQoLL2efFwFZ0h1olQLnxDrEYF7X2Xq4FishNM2QibsLGbe7qSjb9vcrttkDmM/6NLJm
+ LyN4K3hQXBU92YitVqhYDf8lb1l3XF6IowK+nDVq4E3tM4CxcO70Pqdr4MPMn248ntmNhK8chzJ
+ aIxh8Gyu69YltHGaqWChLfrBjoOa7hSJeARhZavHk2X5LCGpYkIgvH3j2U64yk=
+X-Proofpoint-GUID: prUOPE1A6LLOeB7DJZhoHdbzPYrq3C1d
+X-Authority-Info-Out: v=2.4 cv=UfrE26SN c=1 sm=1 tr=0 ts=6b36289b
  cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
  a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=kibvr5HLtuNvmma_iept:22
- a=n4j2meYs4cM6Nswp5Wgl:22 a=gEfo2CItAAAA:8 a=v3ZZPjhaAAAA:8 a=zd2uoN0lAAAA:8
- a=6SONV-aOJolTZ7BmS6YA:9 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-GUID: wyOli7gn8XGUGek61QMbuaukCCfkHmuE
-X-Proofpoint-ORIG-GUID: wyOli7gn8XGUGek61QMbuaukCCfkHmuE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX0oFb/teWD4zG
- W09MwNqxicC8gNCFXo3RJ4p14IHov355rZYwJLoN0tLHP6Rh6Au7vazyH6/8tMd+0fEFLXMfdvj
- Ths8gLmRYhzYG0+tOwMHXbKWDbInysE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX+B6ocYBPtbed
- +VAjXSo1YWSPZb1VkSKIeQhNacW274tQheLw+tXp9gyp8M/A9VFFG7NPbruxmr0oNRW3ms4XVQi
- MRbwtYJW35z7EyWnr9a22LI151m0XppSh4w/IOvulHUby2CjhXWv5Yvuz8T2KUX06EYEEY7R5pG
- VH64xIIE+wSEyTpmRPW5GuI97Bb3SSjWG3ea87C40kyQGbCjdmcDT/ISLX9quzOahwQLCBx/6Zg
- ICl62mXjpYJf5WVfCVTpCGuovO0V4SFsX0zIAKSa4KCu5WwgSh8TzqPz9EgC+OGKL80Pngg0kh/
- Y2IndplCE2Vw3GdnEteu4ACthXaQF7zUcXeIGsS4XlPOm2X7rAkA3R05nXmWqY=
-X-JNJ: AAAAAAABU+akLINhp1hAspzlVTwWt4H+zK0oI6vx0rmShHtSMbc4K/d7Ia7VOA4w6gex40
- hrRC+vnTsTU9e16ypPVdNsxuVOSfQq0ImeuXgJXbGqniRNeRzJpc84hFi5RfY0pb8klPt4
- 7SriCIOzeQmxpYA5n7hSGMeWW8y/hCKSskYcCryscHDw0fm6LiOVrhFcVgCALiadvC/NGm
- LUSSDUwXWPXZnYe1y8OIXfkzJCfGylFmj0zhgc0xGNzRKTvBlLKi0ubYCY/mEcij1WdNaR
- BH1Yv3GFNcFfyMndcgk02E/TmDWwCFoA9fmhmGfJmDP701X6gHW2SU38fGVrZSx1YUyejG
- 3siUbNOSVYVngWWlkP4Bt1Yt8TUgQBb2IroNlRffGH68gSt+CbPnYHfoYpsX0WOQfnbgwT
- OVAx+2lFIxW0dCMPvc5Scz6If1DELs2S5DaWLiUKN/TcIEoub0kj8D6N5ZMcxKOisxt2E3
- zsvceJveCKTJfRErxhpDpu/nFCdysBss1W+KdroYvXJ2nYyyyKixCpoP6qsGHWox8buGuL
- TANtEN2BLLCgRTppJWcuVmt9F7ilg/XMKLtkhcioXDqHkdvG1fF6xks3F57DPGL2aVSs4I
- MeBB4ALtKcYlvUkShtgG5Pzq6mOX9YkgcBjYvW+GMRij+i3xUCEuRJYIaFbTop/B6Z6An4
- 4IX0yeH2laVIOv51xr28sWFEyyB9P2UIai2mvqiijjDBPVZbussZDx/t7krDgcYZUKVzk6
- +ZUEe7ysQjA5+yJBZ2DODgXmt/vcMpUlK2yByO/QXxfa9/jqsELxmQi638N9snfpkkqzfj
- t4C2/fnLcLwq7ALlta5ia4j1FB2UYwp664tawbzP+XC1xtpLYUOj3hJb+WJhy5uKLx68Dp
- waZhoqQL9eU8n2SeQ9bYpzmRZIRJWQZqOiZCfqXJSacDLfnqlBl2eRIBBIqZv3
+ a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22
+ a=xMDwETJtoVPTnyRVXtnQ:22 a=v3ZZPjhaAAAA:8 a=2m4CjBSkJvaieI3prE0A:9
+X-Proofpoint-ORIG-GUID: prUOPE1A6LLOeB7DJZhoHdbzPYrq3C1d
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX+TRPNjyGiDUH
+ 7B/WE/9uD+lzDjqqrQV6gOjixFTuD8SDUwycAcPhPWTpnrAkYcO9oRyBqFrLupAYeyQJFJ09IpE
+ n2B79Yef6FUM96CqVh52yIsWbcvL00k=
+X-JNJ: AAAAAAABWZUHH2rpcaOfRKqvw3StJYWJ8R/nnwzfikrzyyIw0ZJpAa6XOrKFoeYfUST1yG
+ KKZ4bqR1PzsBMFbsRMHwewlu+AFnnuLystQmROUZPK0cE1YLaBNXE0yWbb9RJrQDnLMru/
+ OYHb0tZkRs91nYvuYdsT++Mgh1W8ioKppvTIW/1UJULpASa+U44Y3+i+4td8SVFqEgZI5V
+ UJatIV4noDDdRcwTn9JNK+NLHfwYahwIE5IENDq1o5X7+7WEvCdrad/1A/3MJgDnMegDCX
+ AQYrHiZFH56lVKe92jLVxMXvuZh3M97c/dUg2Br5D9AgKNLReVk8cVjjTvrgLEB4qxStpt
+ K+uBRksSIq7tR8TLfXjhyycjwQPfI9SFV0dNQv4lbLPWTUaeYOkL6s7QruTs5U4rNO4bxf
+ iJW+bRvRrXe1z3EFRJEsk3HWpd1twI0m92Uy5prG78nbs9R2E7c/Tbth/SnGhk7eX5gyi+
+ C9pre38I0u3U3oXZlkG99Q3mO/oL9ZLNqKCXUdCmP+xxcoTHe3ZSRzP4RaHIq8iMZrk07W
+ niGv04dDXDsIjCW9HXIKwY4PicSCQGWpjBb6MiICBxOT+f6/YwyoNHNC0Ld+A3uYDUQfIn
+ Jy87E+uG5tkgb/V3HFatbxsjJ+OhnOm+CFymipb+vDfufSOswriFc5+GZo+8p7eG1Ctcb+
+ cmzJXS5zbuLK6cYgjgOULk4ZLEXTYeZap2iAt3vaXeTQs7hV40H5Ix3XRqGgIVufzFseBI
+ CZ6huipDIOhpPMKZd+pvtdf05szpy+gXWd7Vm3dGxOMqeOyDS3akIEBuIi+RV7f1jG1wTK
+ yU6B1O7W/2LFDfKxf5tS+Jc48ahuPoP+Zdi34MahpDD7kXp0yUrZagsjTDxHXpKsN+kk/8
+ oj03Vt+U/x/La4ghZC8wg8gQQS6v2cmLtbGTUub/OojkVs1urb7ijVyybj/cCKWZromFJL
+ EA==
 
-Microchip USB5734 is a 4-port SuperSpeed/Hi-Speed USB 3.1 Gen 1 hub in
-the same SmartHub family as USB5744, using USB IDs 0424:2734 (USB 2.0)
-and 0424:5734 (USB 3.0) with dual 3.3V/1.2V supplies and reset control.
-
-Document the usb424,2734 and usb424,5734 compatibles.
+Add OF and USB device IDs for the Microchip USB5734 4-port USB 3.0/2.0
+hub (0424:2734 and 0424:5734), used as an onboard hub on boards such as
+HiKey960.
 
 Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
 ---
- .../bindings/usb/microchip,usb5744.yaml         | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ drivers/usb/misc/onboard_usb_dev.c |  2 ++
+ drivers/usb/misc/onboard_usb_dev.h | 10 ++++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-index c68c04da3..4d8359372 100644
---- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-+++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-@@ -4,16 +4,15 @@
- $id: http://devicetree.org/schemas/usb/microchip,usb5744.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
+index b43d9d41d..c061d418e 100644
+--- a/drivers/usb/misc/onboard_usb_dev.c
++++ b/drivers/usb/misc/onboard_usb_dev.c
+@@ -670,6 +670,8 @@ static const struct usb_device_id onboard_dev_id_table[] = {
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2422) }, /* USB2422 USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2514) }, /* USB2514B USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2517) }, /* USB2517 USB 2.0 HUB */
++	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2734) }, /* USB5734 USB 2.0 HUB */
++	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5734) }, /* USB5734 USB 3.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2744) }, /* USB5744 USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5744) }, /* USB5744 USB 3.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_PARADE, 0x5511) }, /* PS5511 USB 3.2 */
+diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboard_usb_dev.h
+index e425a94e1..86afc047c 100644
+--- a/drivers/usb/misc/onboard_usb_dev.h
++++ b/drivers/usb/misc/onboard_usb_dev.h
+@@ -30,6 +30,14 @@ static const struct onboard_dev_pdata microchip_usb2514_data = {
+ 	.is_hub = true,
+ };
  
--title: Microchip USB5744 4-port Hub Controller
-+title: Microchip USB5734/USB5744 4-port Hub Controller
- 
- description:
--  Microchip's USB5744 SmartHubTM IC is a 4 port, SuperSpeed (SS)/Hi-Speed (HS),
--  low power, low pin count configurable and fully compliant with the USB 3.1
--  Gen 1 specification. The USB5744 also supports Full Speed (FS) and Low Speed
--  (LS) USB signaling, offering complete coverage of all defined USB operating
--  speeds. The new SuperSpeed hubs operate in parallel with the USB 2.0
--  controller, so 5 Gbps SuperSpeed data transfers are not affected by slower
--  USB 2.0 traffic.
-+  Microchip's USB5734 and USB5744 SmartHubTM ICs are 4-port SuperSpeed (SS)/
-+  Hi-Speed (HS), low power, configurable hubs compliant with the USB 3.1 Gen 1
-+  specification. They also support Full Speed (FS) and Low Speed (LS) USB
-+  signaling, offering complete coverage of all defined USB operating speeds.
-+  The SuperSpeed hub operates in parallel with the USB 2.0 controller, so
-+  5 Gbps SuperSpeed data transfers are not affected by slower USB 2.0 traffic.
- 
- maintainers:
-   - Michal Simek <michal.simek@amd.com>
-@@ -22,6 +21,8 @@ maintainers:
- properties:
-   compatible:
-     enum:
-+      - usb424,2734
-+      - usb424,5734
-       - usb424,2744
-       - usb424,5744
-       - microchip,usb5744
++static const struct onboard_dev_pdata microchip_usb5734_data = {
++	.reset_us = 5,
++	.power_on_delay_us = 10000,
++	.num_supplies = 2,
++	.supply_names = { "vdd", "vdd2" },
++	.is_hub = true,
++};
++
+ static const struct onboard_dev_pdata microchip_usb5744_data = {
+ 	.reset_us = 0,
+ 	.power_on_delay_us = 10000,
+@@ -140,6 +148,8 @@ static const struct of_device_id onboard_dev_match[] = {
+ 	{ .compatible = "usb424,2422", .data = &microchip_usb424_data, },
+ 	{ .compatible = "usb424,2514", .data = &microchip_usb2514_data, },
+ 	{ .compatible = "usb424,2517", .data = &microchip_usb424_data, },
++	{ .compatible = "usb424,2734", .data = &microchip_usb5734_data, },
++	{ .compatible = "usb424,5734", .data = &microchip_usb5734_data, },
+ 	{ .compatible = "usb424,2744", .data = &microchip_usb5744_data, },
+ 	{ .compatible = "usb424,5744", .data = &microchip_usb5744_data, },
+ 	{ .compatible = "usb451,8025", .data = &ti_tusb8020b_data, },
 -- 
 2.47.3
 
