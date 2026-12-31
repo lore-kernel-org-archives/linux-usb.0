@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696332;
-	b=Jm+FAZv+iGHmu+JXBbBK6xV2QRMf/6VgX89wIoQSGZa7VNVIU53pnocZBTLNqNQYt573
-	 NdGi15hVJCdFR3w8HNw4PKXTqzqh6yVlAdmy4kL9VLZGv7zPeuaeSjsi7LvmEeelGJbkg
-	 onZBgdPnEOH6HH9EpiuDN8GThoGOfjO89VpMgnlC0aIbJtX+v7+e2dWH54ZTRzP056ECk
-	 l4GV+GZjOsamh3DBCxFhicKTfz6zFscdJKNBs6LvnPwEui+3EiAiEqWiNsAqfE/ggBsXf
-	 6gazEaddebqTPllmrROqqg1zP8LBRhvFPPHGZ9jr2jdYVLtFfajHMBGbjZ9AArrLBIQ==
+	t=1798696419;
+	b=vb5UmKRTXloYSvzOT5YC346JGoHY4SNUzgfEpOiOp2xJJFSMP1mCPrAPMHU/AI5g30yB
+	 rN319s+SLO6Ghbdxm+Zpiir1AN0r0Jv0CZWHjd2YKQPJWL2DdwwAEvxGgELFc9BoRhESy
+	 JpYBB0B1d8VKkMWunBF1kDx2oKWv7sd70X564RXiPLeNxYjS1BMfHmxoXFnjgzw6c4x0J
+	 Q3or7WihNtqdUyitmfyhUuoTfnJ53DrcBo3WRFO6YExvXkyc6aVqqLD9h+V5s9UCqhcE5
+	 /QCPQqLwKnMtTMqDlFETr4jy3bTb+eFAIK+qUhAcQseP6Ia/BtmzV/MMni6jK7mYZ+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696419;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=E9zdtEtEVWw2v3oRtX3qK+RhGuLJTKbwmEXag3vfeTM=;
-	b=M3saG1C6KbEzXYMB2gt2V79yosJcF0QWI2ZzDmdCe//o/tiTMDjBu04wVUj/9v/uSNE3
-	 nnrQKhj1Wpa+dENBoqZ5ZNFfDTdYAO4Stp5u7L4AbQXIcM8T8eqEQGEdJEOLJmdQL28we
-	 67atqbf1RqoanIJTEORZH8HkbMnR0XCxSLbUllnzLQx188+PPI8GhVT5Gg/ONYDFfdQsN
-	 nkBGqr9a54C92w3Bg5ZHGorNDyBJNXmo7wggqhsrJB94UpqOCAlfpVqg3/vSHDRKLTZ7e
-	 5GQBs6nzV4cN4yxtgJ1Tj9ktItYEybQtwnnYBYj5FWDIF4JMgq7VDDE5UEwDO2OS4oA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CUlaoVXAUYquNvZop7c24v7qxJK/djyEVK190oyhXIM=;
+	b=vOc4/BqUjdxCOWwVZSqfQY6bzgjZSWenmHZQBWy4xFo0Pi93ZcehhKX/euZnMMNW++Dw
+	 tqm2ZbL2u/BSCHLavB2PWYdbPVwYKlwoB603y10Z4Z8Zblr5VsUUSOeWB4lroTxltOiqT
+	 5fYZ6mBmTqcU02P9u8UPzBETn1TGOhyMCVYFwHaRqAU7ke+cpWl20dr+YhP/YwJOWddxV
+	 xyNVcGbgN2NoLEyQncTo5zhJMVSARoGDUfSc9dbf9Srcy/UI0nOwuNLSfIIWVAveiWuWi
+	 WzoAEp//A1cobLlsNTf/i2l1e+BWNCuro6rh0qghR81RGQn3QHkOCo7l64mNtbHxZfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LS3fD2tq;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qWHwjGjH;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76160606A684
-	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 05:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76160606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06916606A686
+	for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 05:53:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06916606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LS3fD2tq
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f59f770a06so44500905ad.1
-        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 21:52:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qWHwjGjH
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso14229858eec.0
+        for <linux-usb@vger.kernel.org>; Wed, 30 Dec 2026 21:53:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798696332; x=1799301132; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E9zdtEtEVWw2v3oRtX3qK+RhGuLJTKbwmEXag3vfeTM=;
-        b=LS3fD2tqfKoR4cG718c4I30kCdgDAPlRXuWC1yGoYSE4UDHll/Mn/zGXohQOyyIGwY
-         9raHzD5IWiXWwVL8RWFklGGBPrYyu2jz0fbUGp9gH/c7Zm9waNPQ/VlsOArN/aqUzies
-         pE9T0SZknSjzefEITD2hPrW3KqQ/w8rbf0hiA6m76XyF+/wMVyXcPuVwqlz8SMsim37r
-         SWgVt1XmsNuZ8BNZLHj6P82uBDYlZmVTJ6Dh8sDi72subaLxbeHt6k83j66aDLHt4tL3
-         efjNIq3Y20y4qltnba7DloCBxD9JQGERf/DTxnWFN6fYihYJQzUWv4QRouMP1XGrf9IV
-         OUzA==
+        d=gmail.com; s=20260707; t=1798696418; x=1799301218; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CUlaoVXAUYquNvZop7c24v7qxJK/djyEVK190oyhXIM=;
+        b=qWHwjGjH9LC8T+/216TaP/dz0CE05b/zaxMT4gwQWCBxAyvh4KWiV1qCMGPcWOWt0y
+         OYvt3HG1tMlQb0PWRBSEIgN25yYeKgbXgLP3Hz/Q9xoC/QnRL67Wahn6z9Xse5PTDI8O
+         44ImlZe82x2HvPCg4f3siYhcWBC0zWuTQ6p6uGs1vzvNZE5roYh+DwGo34KL8oHTCIZr
+         rrEXsaZNnCbE5PhhHcnNEqtFCqi0O4usyA5/gdQCMSoMQ05w+Ea33iE3YvpFXuhviJcw
+         iZu/qQMvaE0jWA8qp/VCKjKeR1W5DvOAGt0Vaj5fx0n4qiYPoBPzN0pGjoUwzkHXuN18
+         IL+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798696332; x=1799301132;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E9zdtEtEVWw2v3oRtX3qK+RhGuLJTKbwmEXag3vfeTM=;
-        b=VkDITIV9jJuVia2qFlEzodaD8BRJ0ZTaiz8W1IzpEOoaPohCVuWpTfoHAlCFLW1+E0
-         nNSAVxpbpUNtePp1Irrg+WMj+KuedFtA0NSPD/jCTx6E4Kg/md1MJ0u6hxjx8c+6Mgk0
-         xnEmfbq8epV5Er+FcqSUerMmOF99OwHwnkzEpRtYEe8GoHj4cD3H1jQUxVC5F18HQ4kO
-         R+dzmfNQlpxjtDqm3bZnL2Rc3QxjoAf9B2DFla/c3m3SYPwxu7s8WazuaWGpUGIND+SV
-         SHWBPfqAkQa/Bjf+PREBWEfaUWOaIjde7pLkqt7RLHPUS9YgyptEjR6WYE3CvTA8JRWw
-         4Ivw==
-X-Forwarded-Encrypted: i=1; AL+hErFzfrWf+WP7WtGalwwWCmbsm3c2cFsH/v7EbcDt8L/5p5b92pkj4cODSkmosilAqwlsvxA6n918d90=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuR1M1GlSn70nSFOJjFmwpDgC+t0vkaGW8/k0nvDaeewvPxbMR
-	0xkJgiJ0uQJzdJLDK3WnIF5F/U8S7FTOyjkRB2WdPpxiCdM0RG3edKrG
-X-Gm-Gg: AZFdTZdttvENr1/GlCt0M8CfnAhtOSLyZLh3FKagBH+FpUVEOacseo+WZR1ARxnsD2Y
-	RzzoEz1Lp3V5yFn3uzYwz5UlDNwm+ojkw4/1WFwHOf4+I5B9A7TavQiYSxpK8lfUGzQsUj86rT4
-	MOCl1j/btS7PtBAIB+9oTBtH2S+zoY3yDkfWd6j25xLUsDhohz8V1iYpdC22yfsRXbq9ikd7npG
-	Y/Rp0EJmHPP0T9GE6MGE0d3/tLgi0e22esbFraSBxBI704FCjLAeB/CdxCzkgqYkAIm+Vh81ncR
-	AJJo6e9H8vgmbxb/czny3kX5032kjVIBraU3CbF1j8MG22djP5YfWJDpUz2dEFlJ4jU9C+9bBpN
-	ZklnblceEN+i7pS3BiQfha3B+czTUqx7OUCahFhFWS3PkhE6Uba68lEGbBeWwl4U9FhFJOYvypc
-	jG7OKHRoS5e8Fwjqfh3ivI9KkZ24THPeTIPxQkLPuXYMbuvmYiMfXdRmMrZfe4SzG1zyNb98eAd
-	kh9J2l2fqJbzsEivUu8p3j6t3mdffJTtwM2ui3VLwjaq56SfjcR0TSFv8hROOwBFAvaKR5zuBdd
-	/GVhtzlgtqphetcEBQw53f+WYhWksQXOxAU=
-X-Received: by 2002:a17:90b:3b52:b0:3b9:ba67:f476 with SMTP id 98e67ed59e1d1-3bbbb7d39ecmr20553832a91.37.1798696331642;
-        Wed, 30 Dec 2026 21:52:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798696418; x=1799301218;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CUlaoVXAUYquNvZop7c24v7qxJK/djyEVK190oyhXIM=;
+        b=j4KgJfGn7t/d/L4w1Vsgs8OqKTL+stbYPitt6uJ8E72Iq57uS1Jymz+dPLLR5O456R
+         JrIns9r+D025EnHKCm4KwvnavK1Qb10dkQKgOyZZc2GwymxtjOPGz3HoERoRuNdiOGn+
+         ZbNq3GpEZXmiYyOiP9ydE7NuCMjroAnecs9RsfUClky9rYXChxWu6lMcR+vE6lhIu0nm
+         bhVBG70n0N+IeJD2VLYE+Sh9QeppFZpv9cwlIbEzGMsPffXM4kAjWYfgfJHKHNj+FbzC
+         Y9GW1hQKU07QckhowHwLCrfg4PlsWX07wKtMN7awbxDw5LmTou0Kv6xp6s5Awua7TRMt
+         UYZQ==
+X-Forwarded-Encrypted: i=1; AL+hErErohNB0Kk5nAt/8csjm21fDLnB6oOzV5/nW66EimvqM+xxkJRKquPLRUR9FPwaQPZDPrZDNOBse1c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8xSO/4UCh5MGJRjQOvKlm614OPdnw+fiR1pkPw2F8SHwCLW4c
+	dsp0jBjqeoShz3XYlg4g/QdeSy8FK7NHJqJH7u9enw0H7ZvWU1RTsh0N
+X-Gm-Gg: AZFdTZdKm1UPq5xxi4/+c+r/Q5fMqj+PyIM5wruaf6IHPujA6rtg3t5BnR9e6YlUwQU
+	zPQxykoH9zYpda3VSwmiJoS6SQqewk0cRUEpL65M8NxkP4ge/JhtAOW0k6V5Q8aA07SBFOfTsdw
+	3mbwMGb/8zVlQFP772jN3YdBn7nXmotfv2/XWBE0r2C9DOghItMx/WtS4qiohgLl3oPBljJWLe6
+	nzCRZNuR4/If8ZARHP6LqX96WK0UsVFyZIpDinMsSiZ6Rn7VG+hGZ4KsLnSfxR5b9zBUqTzoFh6
+	OTMtDkCmoLQJ1FM3Zwu+4NILcZ7saaDqLO2QcLx5gDhKGiIxFEqXx6cjVJcmCpNLu0xpGDK5hqb
+	NL+/9BRf6a3VDmOkKxGawFI+pQVn1VsdOwNCazLlXHKwHDnzonyJt2wKSUfp7DmQ03qeEhQ95j6
+	GBMhGJV8cW89rEG4Yd4eE3tofQ0UJ8BJjvpzJWPHYQqqfaiysczqVeBZfKrty9gjlAkdE4JC8cF
+	P5xoASsSo+jx/Palerv6jsrRUY+2JORXV+21l+p5ra7DjfrPDVFWN24XyZEKkflBcnvGh8ugZ6r
+	8FPMEI4+f4RxTZdOJXLNRJubKNh1Sapuz8Q=
+X-Received: by 2002:a05:7301:1484:b0:389:e910:b742 with SMTP id 5a478bee46e88-38b27960634mr44388594eec.32.1798696417945;
+        Wed, 30 Dec 2026 21:53:37 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm60088254a91.10.2026.12.30.21.52.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm60034802eec.26.2026.12.30.21.53.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:52:10 -0800 (PST)
+        Wed, 30 Dec 2026 21:53:37 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Neill Kapron <nkapron@google.com>,
+To: Neill Kapron <nkapron@google.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Fan Wu <fanwu01@zju.edu.cn>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Fan Wu <fanwu01@zju.edu.cn>,
 	Ryan Chen <ryan_chen@aspeedtech.com>,
 	Billy Tsai <billy_tsai@aspeedtech.com>,
 	linux-usb@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org
-Subject: Re: [PATCH] usb: gadget: aspeed-vhub: free IRQ and disable clock outside spinlock on remove
-Date: Thu, 31 Dec 2026 13:52:04 +0800
-Message-ID: <20261231055204.2176875-1-0xbeac@gmail.com>
+	linux-aspeed@lists.ozlabs.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] usb: gadget: aspeed-vhub: free IRQ and disable clock outside spinlock on remove
+Date: Thu, 31 Dec 2026 13:53:30 +0800
+Message-ID: <20261231055330.2177840-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-293162@kernel.org>
-References: <20261230175210.1827302-1-0xbeac@gmail.com> <sashiko-outbox-293162@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -107,25 +104,192 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+ast_vhub_remove() calls clk_disable_unprepare() and
+reset_control_assert() while holding spin_lock_irqsave(&vhub->lock,
+flags). Because clk_unprepare() acquires prepare_lock and may sleep,
+this triggers a sleeping-in-atomic-context bug on unbind or probe error
+rollback.
 
-Thanks for the review. The finding is valid:
+ast_vhub_remove() also removes port devices (freeing d->epns), disables
+the clock, asserts reset, and frees vhub->ep0_bufs without freeing or
+synchronizing the devm-managed ast_vhub_irq() handler. ast_vhub_irq()
+checks vhub->ep0_bufs outside vhub->lock and vhub->ep0_bufs is cleared
+only after dma_free_coherent(), so an in-flight interrupt can run on
+clock-gated or reset hardware and race with buffer teardown.
 
-> - [Medium] usb: aspeed-vhub: unclocked MMIO writes in ast_vhub_remove()
->   on probe rollback
+In addition, ast_vhub_probe() jumps to ast_vhub_remove() when
+devm_clk_get(), clk_prepare_enable(),
+devm_reset_control_get_optional_shared(), or reset_control_deassert()
+fails, accessing vHub MMIO registers while the controller is still
+clock-gated or held in reset and passing unacquired or unbalanced clock
+and reset handles into ast_vhub_remove().
 
-Agreed. Calling ast_vhub_remove() when devm_clk_get(),
-clk_prepare_enable(), devm_reset_control_get_optional_shared(), or
-reset_control_deassert() fails would access vHub MMIO registers while
-the clock is gated or the block is held in reset (and could also pass an
-ERR_PTR or an unbalanced clock/reset handle into clk_disable_unprepare()
-or reset_control_assert()).
+Handle early clock, reset, IRQ, and EP0 DMA setup failures directly in
+ast_vhub_probe() without calling ast_vhub_remove(), switch to plain
+request_irq() and free_irq(), mask and acknowledge interrupts and free
+the IRQ before removing port devices and draining wake_work, and move
+clk_disable_unprepare() and reset_control_assert() outside vhub->lock.
 
-In v2, I will handle those early clock, reset, IRQ, and EP0 DMA setup
-failures directly in ast_vhub_probe() without calling ast_vhub_remove(),
-and also switch devm_request_irq()/devm_free_irq() to plain
-request_irq()/free_irq() since every subsequent exit path frees the IRQ
-explicitly.
+This issue was found with an experimental static analysis tool we are
+developing and confirmed by manual code review.
 
-Thanks,
-Yuansheng
+Fixes: 7ecca2a4080c ("usb/gadget: Add driver for Aspeed SoC virtual hub")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Changes in v2:
+- Handle early clock, reset, IRQ, and EP0 DMA setup failures directly
+  in ast_vhub_probe() without calling ast_vhub_remove(), avoiding
+  unclocked/in-reset MMIO writes, unbalanced or ERR_PTR clock/reset
+  cleanup, and ast_vhub_del_dev() calls on uninitialized ports.
+- Switch from devm_request_irq()/devm_free_irq() to plain
+  request_irq()/free_irq() since every subsequent exit path frees the
+  IRQ explicitly.
+- Note how the issue was discovered in the commit message.
+
+v1: https://lore.kernel.org/r/20261230175210.1827302-1-0xbeac@gmail.com
+
+Notes:
+  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_COMPILE_TEST=y,
+  CONFIG_USB_ASPEED_VHUB=y/m, make W=1, 0 warnings). Reproduced both
+  the sleeping-in-atomic-context bug in ast_vhub_remove() and KASAN
+  use-after-free in __ast_vhub_simple_reply(), and verified 10/10 clean
+  iterations with v2 in QEMU with a DT-overlay harness; not tested on
+  physical hardware.
+
+ drivers/usb/gadget/udc/aspeed-vhub/core.c | 52 +++++++++++++----------
+ 1 file changed, 30 insertions(+), 22 deletions(-)
+
+diff --git a/drivers/usb/gadget/udc/aspeed-vhub/core.c b/drivers/usb/gadget/udc/aspeed-vhub/core.c
+index c8a6989..32f13ee 100644
+--- a/drivers/usb/gadget/udc/aspeed-vhub/core.c
++++ b/drivers/usb/gadget/udc/aspeed-vhub/core.c
+@@ -263,6 +263,15 @@ static void ast_vhub_remove(struct platform_device *pdev)
+ 	if (!vhub || !vhub->regs)
+ 		return;
+ 
++	/* Mask & ack all interrupts before tearing down devices and clocks */
++	spin_lock_irqsave(&vhub->lock, flags);
++	writel(0, vhub->regs + AST_VHUB_IER);
++	writel(VHUB_IRQ_ACK_ALL, vhub->regs + AST_VHUB_ISR);
++	spin_unlock_irqrestore(&vhub->lock, flags);
++
++	if (vhub->irq > 0)
++		free_irq(vhub->irq, vhub);
++
+ 	/* Remove devices */
+ 	for (i = 0; i < vhub->max_ports; i++)
+ 		ast_vhub_del_dev(&vhub->ports[i].dev);
+@@ -270,24 +279,18 @@ static void ast_vhub_remove(struct platform_device *pdev)
+ 	/* Final drain; the worker takes vhub->lock, so stay outside of it */
+ 	cancel_work_sync(&vhub->wake_work);
+ 
+-	spin_lock_irqsave(&vhub->lock, flags);
+-
+-	/* Mask & ack all interrupts  */
+-	writel(0, vhub->regs + AST_VHUB_IER);
+-	writel(VHUB_IRQ_ACK_ALL, vhub->regs + AST_VHUB_ISR);
+-
+ 	/* Pull device, leave PHY enabled */
++	spin_lock_irqsave(&vhub->lock, flags);
+ 	writel(VHUB_CTRL_PHY_CLK |
+ 	       VHUB_CTRL_PHY_RESET_DIS,
+ 	       vhub->regs + AST_VHUB_CTRL);
++	spin_unlock_irqrestore(&vhub->lock, flags);
+ 
+ 	if (vhub->clk)
+ 		clk_disable_unprepare(vhub->clk);
+ 
+ 	reset_control_assert(vhub->rst);
+ 
+-	spin_unlock_irqrestore(&vhub->lock, flags);
+-
+ 	if (vhub->ep0_bufs)
+ 		dma_free_coherent(&pdev->dev,
+ 				  AST_VHUB_EP0_MAX_PACKET *
+@@ -345,25 +348,24 @@ static int ast_vhub_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, vhub);
+ 
+ 	vhub->clk = devm_clk_get(&pdev->dev, NULL);
+-	if (IS_ERR(vhub->clk)) {
+-		rc = PTR_ERR(vhub->clk);
+-		goto err;
+-	}
++	if (IS_ERR(vhub->clk))
++		return PTR_ERR(vhub->clk);
++
+ 	rc = clk_prepare_enable(vhub->clk);
+ 	if (rc) {
+ 		dev_err(&pdev->dev, "Error couldn't enable clock (%d)\n", rc);
+-		goto err;
++		return rc;
+ 	}
+ 
+ 	vhub->rst = devm_reset_control_get_optional_shared(&pdev->dev, NULL);
+ 	if (IS_ERR(vhub->rst)) {
+ 		rc = PTR_ERR(vhub->rst);
+-		goto err;
++		goto err_clk;
+ 	}
+ 
+ 	rc = reset_control_deassert(vhub->rst);
+ 	if (rc)
+-		goto err;
++		goto err_clk;
+ 
+ 	/* Check if we need to limit the HW to USB1 */
+ 	max_speed = usb_get_maximum_speed(&pdev->dev);
+@@ -378,18 +380,17 @@ static int ast_vhub_probe(struct platform_device *pdev)
+ 	vhub->irq = platform_get_irq(pdev, 0);
+ 	if (vhub->irq < 0) {
+ 		rc = vhub->irq;
+-		goto err;
++		goto err_rst;
+ 	}
+-	rc = devm_request_irq(&pdev->dev, vhub->irq, ast_vhub_irq, 0,
+-			      KBUILD_MODNAME, vhub);
++	rc = request_irq(vhub->irq, ast_vhub_irq, 0, KBUILD_MODNAME, vhub);
+ 	if (rc)
+-		goto err;
++		goto err_rst;
+ 
+ 	dma_mask_ptr = (u64 *)of_device_get_match_data(&pdev->dev);
+ 	if (dma_mask_ptr) {
+ 		rc = dma_coerce_mask_and_coherent(&pdev->dev, *dma_mask_ptr);
+ 		if (rc)
+-			goto err;
++			goto err_irq;
+ 	}
+ 	/*
+ 	 * Allocate DMA buffers for all EP0s in one chunk,
+@@ -402,7 +403,7 @@ static int ast_vhub_probe(struct platform_device *pdev)
+ 	if (!vhub->ep0_bufs) {
+ 		dev_err(&pdev->dev, "Failed to allocate EP0 DMA buffers\n");
+ 		rc = -ENOMEM;
+-		goto err;
++		goto err_irq;
+ 	}
+ 	UDCVDBG(vhub, "EP0 DMA buffers @%p (DMA 0x%08x)\n",
+ 		vhub->ep0_bufs, (u32)vhub->ep0_bufs_dma);
+@@ -428,9 +429,16 @@ static int ast_vhub_probe(struct platform_device *pdev)
+ 		 vhub->force_usb1 ? 1 : 2);
+ 
+ 	return 0;
+- err:
++err:
+ 	ast_vhub_remove(pdev);
+ 	return rc;
++err_irq:
++	free_irq(vhub->irq, vhub);
++err_rst:
++	reset_control_assert(vhub->rst);
++err_clk:
++	clk_disable_unprepare(vhub->clk);
++	return rc;
+ }
+ 
+ static const u64 dma_mask_32 =	DMA_BIT_MASK(32);
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.53.0
+
