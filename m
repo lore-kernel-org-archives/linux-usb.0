@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710671;
-	b=qmwzQRu2+hbUhYqvDV1vDUFqV64Hhae6AT4+/BB5lzCX3KAxSQTEkuRwGILrXnATo7tI
-	 r85KlUOe6ea9GXOC4NXWl1YX5YfyhJ6jlhLFg1vv2b0ffKTcMpqRhJT1q9ge+xh2sAVrd
-	 OrPBuEXvpHqaIhVMGpP12gPdtPnPt84qC/ept1w98GOCmWx2YihigL3GTEshheD/YGcA8
-	 s8mbk1C5f3rclMo5b0XHiYFLYwsEgLQPn7AGge9n8DpIOam9VRsYC5zzKh2f3ibNOrfV3
-	 2Z0z/+uSUR/aMiY7dINxzGPJO90Zaoa3S+FcvB9s0SU+45k23BZMdiaKNN+7gPEmi6A==
+	t=1798710728;
+	b=oUZTI8AUuj8nNOd/fUpe6BSINkcZ7/ZQpl5cqYEc08TUbD237Rm4+6s0jLWW5tG6AdNZ
+	 SlO2KOjni1CmY8X/Dsxh7y0wayl4aUJdhjNCQVA29LBMxevTH0pTM2Q9iBLik4UZ0U5qg
+	 CBHr1fNzf9NrpvDylQGDrJK7XiW+LLUBswPvhsmwuxB3c7av+4it92WdoseETf/ZkzJZC
+	 YVecEI2h+zAf0meSWDMPJES3BjhZ3oidpUhWrE20vbWG6xzGrQuKDSAhf3V80IaycT6vc
+	 Vgs0cf4gqVNTm4C6ur/WYLUPsuXT2Qy724Qukn0hwi0/ZAegOSTvo2bKHsQ1HAlKwYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710728;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=iePCgFXSogxpkC1wViwGYHzXx7+NVbSpLOdWb6vK6rA=;
-	b=EYNMvjLZeJ7HszoRwJeD0Uya4kv/U/M1l2+bwkvNxk17EB0Ek9uQWeAPYnuAYIItHtaI
-	 TjJMJbjKNBzxbEzpt9tBhMF5npvd9tgJWw4WlOiVNzJmXrn3mttZph0yZ9AhTsdZk+eTW
-	 7kNnCN+e8pqd2J5fpFR5kOl/ueeXXIHLtJVJPYFTZmc14CELEtA9MX8zmuwJFR5xQp9Rl
-	 9RUe+peS0IcuojVVcgU6KxhiiB3tfRuzqLFkGvutvQbmQtEAElSJwz46JXy7d6j8nY4qk
-	 k1m4FrwWJyD+DgI9ZzmtBQnIbJgCCmnCvwwsA7QB2rvAuv3Jvph4yRQz2iI6GAwagRw==
+	bh=NurqgyUkcajlLQCwulZ9I9BWNVvwPEt/TdB2rDGi5GA=;
+	b=ePmfjKECxt7w46hiGPIn8FUceTPniDzzVkzBa9sX0URP3zL7+3BI0QonVrHoI+/JuOaI
+	 9NGQxXrSIM0kiu11McvOmc6urn4r69TszuSpSLqcbEFVGbsDextvXQuPuft/e1QAfTSsi
+	 O6uqYKCKFZckDwoGhPhD8vJEebvkilfMnezdhtuavy7qXugMnLLwc0abmPDrqDbxKWboq
+	 jEe6QVlpEoa/xtV+TIoIhgUODaHUQ8ottT3C603NWiAkdSCV87JHbD0r82qzPuxkLFuJ3
+	 ZgbeWqbnU4EX7WFZuAYps3zHJi24tNX4ZTsfEc1U0ju0DfNNYN871qrrmzHskdjQiEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W0Cs/b5k";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGGSLakw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DEB606A31F;
-	Thu, 31 Dec 2026 09:51:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16D4606A31F;
+	Thu, 31 Dec 2026 09:52:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0Cs/b5k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3D5B1F000DB;
-	Thu, 31 Dec 2026 09:51:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGGSLakw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17CA1F000DB;
+	Thu, 31 Dec 2026 09:52:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710671;
-	bh=iePCgFXSogxpkC1wViwGYHzXx7+NVbSpLOdWb6vK6rA=;
+	s=k20260515; t=1798710728;
+	bh=NurqgyUkcajlLQCwulZ9I9BWNVvwPEt/TdB2rDGi5GA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W0Cs/b5kqD5bekTmfCDM6wxe/FzIwF/R1tkNcKi5D6jEPo7UWuQneMnBjVFoqMdPR
-	 iI0ngKZf/OElvp+koDZBtTe6XHDqQxlPvRsxsvj4e8XiqTwxQiG/WK5FwXnQIGzlUx
-	 fUMx3b8cAJhQ6P1lFzIpD9S42CJoF8+H2TcPRn6+lAk7aDnuWci53a4gKgv3BZi6Wo
-	 V1gPYWH25h9lEx5IZtNKh9Wjc4UES6tUQStUFjbCZjl2ydRsjuijMeUU+oP24bQPzo
-	 T+yHte/LC7MaSdrFwSv3XS3KL+Lq8Ao0WyfGuLkKBasW9PZ57XI+qi7XFs1rKMYqJw
-	 BYz1mMsOGFjRA==
-Message-ID: <sashiko-outbox-293814@kernel.org>
+	b=QGGSLakwPiahN1vfRDURmmOmR5qbS2pTPxVqf+ESrw19P0mr9P4BpVXM7AVQC+wvU
+	 qx3V5ct0Or57Nfot5y//ABmzNE6mCCSah3nFpr/F9yok3bPhq9YQGhODPLnLDMhEF1
+	 ztfVGqC4A8vSAZWGdbJ0C8aFaGXw6NwzlSAqUhiTmgjtWXWH/ZBIG7p6Q1Nl99Ok4M
+	 ESkZRR1ROPd8xNcP6jPg0aRE3AzR05/dFGEUx6KrXwo6eehxlc+m4Vsad8QCsrQC1M
+	 fQbR5RONU5FO9DWmlTaERNyF8PvTh0QtsDwZu5at4qckzaKEr2sTCxjQTC6qQdLksd
+	 o/pHwz7ETnVHA==
+Message-ID: <sashiko-outbox-293816@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 01/13] dt-bindings: phy: qcom,ipq5332-uniphy-pcie:
- Document the IPQ5018 USB3 PHY
+Subject: Re: [PATCH v5 02/13] phy: qualcomm: qcom-uniphy-pcie-28lp: Convert
+ to PCIe/USB3 combo PHY driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "George Moussalem" <george.moussalem@outlook.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261231-ipq5018-usb3-v5-1-487dc1ef1241@outlook.com>
+In-Reply-To: <20261231-ipq5018-usb3-v5-2-487dc1ef1241@outlook.com>
 References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
- <20261231-ipq5018-usb3-v5-1-487dc1ef1241@outlook.com>
+ <20261231-ipq5018-usb3-v5-2-487dc1ef1241@outlook.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,141 +61,79 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 09:51:10 +0000
+Date: Thu, 31 Dec 2026 09:52:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: phy: qcom,phy-usb-mux-sel encodes policy and
-  omits PCIe mux
-- [Medium] dt-bindings: phy: vdd-supply mismodels 5V USB rail as 28nm
-  PHY digital VDD
-- [Low] dt-bindings: phy: allOf fails to forbid mutually exclusive
-  PCIe/USB3 props
+- [Medium] phy: qcom: Kconfig drops COMMON_CLK and HAS_IOMEM
+  dependencies
+- [Low] phy: qcom: renaming Kconfig symbol breaks existing .config files
 --
 
-commit 700ed868bc3bbc5da1687671c09159a8b8b282ba
+commit a777103fc794d12ac8c330ae1ec7cdcd30d9c22b
 Author: George Moussalem <george.moussalem@outlook.com>
 
-dt-bindings: phy: qcom,ipq5332-uniphy-pcie: Document the IPQ5018 USB3 PHY
+phy: qualcomm: qcom-uniphy-pcie-28lp: Convert to PCIe/USB3 combo PHY driver
 
-This commit adds the qcom,ipq5018-uniphy-usb3-phy compatible string along
-with its clocks, resets, vdd-supply, and qcom,phy-usb-mux-sel properties
-to the Qualcomm UNIPHY binding.
+This commit renames the Qualcomm IPQ5332/IPQ5018 28lp PCIe UNIPHY driver
+and its internal symbols to prepare for adding USB3 support, and drops the
+unnecessary inline qualifier from qcom_uniphy_pcie_usb3_get_resources().
 
-> diff --git a/Documentation/devicetree/bindings/phy/qcom,ipq5332-uniphy-pc=
-ie-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,ipq5332-uniphy-pci=
-e-phy.yaml
-> index 6e9df81441e94..f59fa4e888664 100644
-> --- a/Documentation/devicetree/bindings/phy/qcom,ipq5332-uniphy-pcie-phy.=
-yaml
-> +++ b/Documentation/devicetree/bindings/phy/qcom,ipq5332-uniphy-pcie-phy.=
-yaml
-
-[ ... ]
-
-> @@ -27,9 +28,24 @@ properties:
->      maxItems: 2
+> diff --git a/drivers/phy/qualcomm/Kconfig b/drivers/phy/qualcomm/Kconfig
+> index 7885e98c904e9..adafdf8b0870f 100644
+> --- a/drivers/phy/qualcomm/Kconfig
+> +++ b/drivers/phy/qualcomm/Kconfig
+> @@ -173,19 +173,6 @@ config PHY_QCOM_M31_USB
+>  	  management. This driver is required even for peripheral only or
+>  	  host only mode configurations.
 > =20
->    resets:
-> -    minItems: 2
-> +    minItems: 1
->      maxItems: 3
+> -config PHY_QCOM_UNIPHY_PCIE_28LP
+> -	bool "PCIE UNIPHY 28LP PHY driver"
+> -	depends on ARCH_QCOM || COMPILE_TEST
+> -	depends on COMMON_CLK
+> -	depends on HAS_IOMEM
+> -	depends on OF
+> -	select GENERIC_PHY
+> -	help
+> -	  Enable this to support the PCIe UNIPHY 28LP phy transceiver that
+> -	  is used with PCIe controllers on Qualcomm IPQ5332 chips. It
+> -	  handles PHY initialization, clock management required after
+> -	  resetting the hardware and power management.
+> -
+>  config PHY_QCOM_M31_EUSB
+>  	tristate "Qualcomm M31 eUSB2 PHY driver support"
+>  	depends on USB && (ARCH_QCOM || COMPILE_TEST)
+> @@ -196,6 +183,17 @@ config PHY_QCOM_M31_EUSB
+>  	  up of the associated USB repeater that is paired with the eUSB2
+>  	  PHY.
 > =20
-> +  vdd-supply:
-> +    description:
-> +      Phandle to 5V regulator supply to PHY digital circuit.
-
-[Severity: Medium]
-Does vdd-supply mismodel a board-level 5V USB VBUS rail as the 28nm PHY
-digital core supply?
-
-A 28LP PHY digital circuit operates on a low-voltage rail (around 1V, as
-in Documentation/devicetree/bindings/phy/qcom,usb-ss.yaml), not 5V, and
-the same UNIPHY block in PCIe mode does not need a 5V supply.
-
-Requiring a 5V vdd-supply on the USB3 PHY node bakes the wrong power
-topology into the DT ABI and forces boards with always-on VBUS to attach a
-dummy regulator.  Should a 5V VBUS switch be modeled as vbus-supply on the
-USB connector or controller instead?
-
-> +
-> +  qcom,phy-usb-mux-sel:
-> +    description:
-> +      TCSR register address for mux selection control for PCIe / USB3 mo=
-de.
-> +      If the property is set, the driver will configure USB3 mux selecti=
-on.
-> +      If not set, the setting defaults to PCIe mux selection (BIT(0) =3D=
- 0).
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    items:
-> +      - items:
-> +          - description: phandle to TCSR syscon
-> +          - description: offset of PHY mux selection register
-
-[Severity: Medium]
-Should qcom,phy-usb-mux-sel describe the TCSR mux neutrally instead of
-encoding driver policy and using property presence to select USB3 mode?
-
-The operating mode is already given by the compatible string.  Relying on
-omitting this property for PCIe mode leaves PCIe PHY nodes without a TCSR
-reference to clear BIT(0) if the bootloader leaves the mux in USB3 mode,
-which would break PCIe initialization.
-
-Modeling the mux neutrally (for example with qcom,tcsr-reg or standard
-mux-states/mux-controls) lets both modes reference the register and lets
-the driver choose the mux setting from the compatible.
-
-[ ... ]
-
-> @@ -67,6 +82,27 @@ allOf:
->            items:
->              - description: phy reset
->              - description: cfg reset
-> +      required:
-> +        - num-lanes
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,ipq5018-uniphy-usb3-phy
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: usb3 pipe clock
-> +            - description: usb3 cfg ahb clock
-> +        resets:
-> +          items:
-> +            - description: usb3 phy reset
-> +      required:
-> +        - vdd-supply
-> +        - qcom,phy-usb-mux-sel
-> =20
->    - if:
->        properties:
-> @@ -85,6 +121,8 @@ allOf:
->              - description: phy reset
->              - description: ahb reset
->              - description: cfg reset
-> +      required:
-> +        - num-lanes
+> +config PHY_QCOM_UNIPHY_PCIE_USB3_28LP
 
 [Severity: Low]
-Should the allOf branches explicitly disallow the mutually exclusive
-properties?
+Won't renaming PHY_QCOM_UNIPHY_PCIE_28LP to PHY_QCOM_UNIPHY_PCIE_USB3_28LP
+silently drop the driver from existing .config files?  Upgrading an
+IPQ5018 or IPQ5332 config via make olddefconfig will disable PCIe PHY
+support unless the original symbol name is kept.
 
-Because additionalProperties: false only rejects keys absent from
-top-level properties, dtbs_check still accepts num-lanes on
-qcom,ipq5018-uniphy-usb3-phy and accepts vdd-supply or
-qcom,phy-usb-mux-sel on the PCIe compatibles (including IPQ5332).
+> +	bool "Qualcomm IPQ5332 UNIPHY PCIe USB3 28LP PHY driver"
+> +	depends on OF && (ARCH_QCOM || COMPILE_TEST)
+> +	select GENERIC_PHY
+> +	select MFD_SYSCON
 
-Setting num-lanes: false in the USB3 branch and vdd-supply: false and
-qcom,phy-usb-mux-sel: false in the PCIe branches would reject those
-contradictory nodes.
+[Severity: Medium]
+Does dropping the COMMON_CLK and HAS_IOMEM dependencies cause build and
+link regressions under COMPILE_TEST?
+
+With CONFIG_OF=3Dy, CONFIG_COMPILE_TEST=3Dy and CONFIG_COMMON_CLK=3Dn,
+phy_pipe_clk_register() fails to link against __clk_hw_register_fixed_rate
+and devm_of_clk_add_hw_provider, regressing commit be8f23cebdb9 ("phy:
+qcom: uniphy-28lp: add COMMON_CLK dependency").
+
+Without HAS_IOMEM, selecting MFD_SYSCON triggers an unmet Kconfig direct
+dependency warning (since MFD_SYSCON is inside if HAS_IOMEM), and
+qcom_uniphy_pcie_usb3_get_resources() calls
+devm_platform_get_and_ioremap_resource(), which requires CONFIG_HAS_IOMEM.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-ipq5018-us=
-b3-v5-0-487dc1ef1241@outlook.com?part=3D1
+b3-v5-0-487dc1ef1241@outlook.com?part=3D2
