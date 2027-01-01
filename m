@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798828516;
-	b=0BE9t2a77w9huBH/bOrjjmpHq29QaZ8NKOCf3qZ8CVPBZ0ZVaPyjX7/lGd5jfmFKT+7u
-	 UZzIolsu5VtahyndTN0cMudHHo2QYSLPq+HhtgIuSaSTjo0pBoy6W0Og64X61gQrvxjrU
-	 fjU+W0JBO17EszMwDxVVc8pl8Myh1d0vSU5flc2S+7wwAydefykM/trOHbYCGqNaICF8N
-	 ORhLs159qNLqtyGeVxA+ggx3K3a511k25CuGdmP5MzgEwsgBbKnwY4vGS6CHSzPxLnvtc
-	 XW4b5qFD2J1ahG82mWZsxbL874UvN5IhjBRz0xmxBO9wGkNZt1r9yDX4sOzr4j3VRPw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798828516;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798829501;
+	b=3A83CKok0md/ZeMfbXOhb5/LSluHmLc0lp6svN31I+DbfbPPStR6d8vWxVpkbpyM0CjM
+	 WFc3IPL4JRCXE8KHliTZEGPwYDcOhiZywyqYoC2xwpceGg6hv44RLqbrVwZKTHnz2Kz8A
+	 RN44OZfIJMq1RKkgjUKvpAwdjLZGQXyV75MLC512Ct909DyYyXNy1IlEyz+VOljuRsq2x
+	 2P5q0NxiB+yEmj25fCK5mgN5ZeOBCdzs5IJJR+tPA7uoMqTtyq5colbG1+AN6WR3zovLX
+	 lCnSNyOo3nJwVwhP0sINuwu3pKtoir6UYb3j1jb1PWI/pG+6Tzm8OWQAj/rlPCwsI6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798829501;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=oubxm+jITs26fQDYOe/8ZxPGwrSO332LzzQXq9sr9fM=;
-	b=LAVX02g87vWCbO2n9bZWfh0sSYLBvkqtfcmpQmMB9NQBJuQ/7FKagbhVMan3KsQn6pm0
-	 LXeGNtIwCSz+uB3QNntRx2gUDyL9OtfZD0Ysa8SVJYMY/Uj/R2JecbP3OpuT10j9g7Lsm
-	 UrfQgwsOZFhZ6OZDHJeklEU6RlFzU2BR1q1YTkobfKmANgqlvdO2LapSYB/pcy6Ww3sfS
-	 Qo4dYw8GAkXS7rxi/KNq35H4Cmc+P/t+u9d06IYvRuqu+rtOcklZPoM+fph+oEikDyYcI
-	 zo1l4lrDekK3gLKdoM/C00QpstdDBFMQNQcfX9XfB488ecuqhMhTH1mQ1KsGvacs+Wg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=gd9MoJqA;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=U7PPL07IbjiV6oT51iQNTmHKUBTKKN/bvmyuZ3Qq0B8=;
+	b=SStzcaPUTfbTB/T1FpV7GABbgvAkpyWh3bwMcgLcbT1wwpgmQ5RnuzYhch5/vmihisss
+	 QypFJ4sEQUEDsBqKd2X3NKT6sojS9BriphNes33kZ+UpJvIWaslSYd5tzJlizCDGP+n6E
+	 d0BwGLWLPwohGwm57f2B7Dx/U0Le/CGlFreeAjY9LdWCWjB2omY/7Xsm1OvzX6FrqX+1b
+	 phRZ0GbOXk5EzGGMTtEQMXOk5FR9hrBATq05tE6fO4Nprnzgp4/3Vm1Rn4Jex3shhcwft
+	 QV3lK1EKXZAWSm+9CB4D+lsGLCZK0DZyaUmSJyCxivyabS2YFaYdUrIfEcCGY74Qnyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0WSguTC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB486606A31F
-	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 18:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB486606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A77606A31F
+	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 18:51:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86A77606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=gd9MoJqA
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-9525216ba0bso1084859385a.1
-        for <linux-usb@vger.kernel.org>; Fri, 01 Jan 2027 10:35:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0WSguTC
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-952a565e2b2so593328785a.1
+        for <linux-usb@vger.kernel.org>; Fri, 01 Jan 2027 10:51:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798829500; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IkyBzPSTBdt3ERX4o4gJBHLR0AYWPFgWtMKXDO99DrHXJmIjant1bCsiO8HiVzqg/X
+         hcs+ODclQdd6eGqB4M/ubuisYV0f431K32gP7pWUIuq49HyJ0goIpsrnlghQhCsD2gGQ
+         lGY/aLrT4W65UslyUhuHZt/iDqVtAKcHa/TJBYgGe+Mc1tVxwIorGTORKcs3+jjF8nUh
+         1QjJafFDbtBBaPFMVLtww+8Eo+2pkeyjozmIHuzQ2rLGoFiBW0yWdjHpCwXx/PARSyjA
+         hj9IcWstFHAiDpGhIVb3N8ugBTvXVLm2afwtYDAzEYsmOysGEWFj0iLeXnB8eYaJwExW
+         +TDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=U7PPL07IbjiV6oT51iQNTmHKUBTKKN/bvmyuZ3Qq0B8=;
+        fh=ZDFVAD2+wSJfu9Y2Hz6meKWMLLqAr+X+i28wZr7wDzo=;
+        b=kjEmd6zayFv17YqUevDz6g9CtVBxmv3nXJoB/YWXK3NejzvWEPGXJLxpsJQDFl7ASd
+         svhoa9MgRSO3cjkYwEUdIAKjTOZ2vU7fbEFst0Y88mM51nlfW116c+EvXdHRaufPqziu
+         5tkgg9PF0RxM6zoZ9htkE1M7MusAp7iwtjXPxpc6Bv1vtkcbI9gVujuxQzFV4/CetpiV
+         bSZbHxLEdTybf+vg/IN4xDdJzoLxZ5iFRgeg/kjuqu4IHNzH3COB6eaafvpLSkzqVY6a
+         AiTaBsr0vv6ulKn78ul3NAfEDieK/VOzt7xqtssoH/EVxGBlwaPukJFBFwFwUejKPPfy
+         u7cQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798828515; x=1799433315; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oubxm+jITs26fQDYOe/8ZxPGwrSO332LzzQXq9sr9fM=;
-        b=gd9MoJqALZH/eQJ8qZerbxkakY6z+9TsGa752dpbl9kQmYnmeZ7anuLEY65izt+3rv
-         cEajvJikaZmssTiGp0rU6g5MTH0yF2l+As7CTgpZuO7IbgTi1FrXOsHhCaKOe+lh/gi8
-         TVEIZfwwD7ZHjy2VR3/LhU7n7VOWk7PLsMRnJbua/8e6EZEkFO8eUBMge9Jekj/snYOA
-         uREW0t5X/GBzrHpeBtQao7DMBjpasMzfAryeCsaiiNVNJGUl5zXWJA0noeDk/Fu5u1pC
-         NxDzzMfI+HyJDY7aPjBHYo5Mqv9rdMcyw+AbxXtF9t4PEBedozmAfnkWhXXc3W+EGf+d
-         Wpbw==
+        d=gmail.com; s=20260707; t=1798829500; x=1799434300; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U7PPL07IbjiV6oT51iQNTmHKUBTKKN/bvmyuZ3Qq0B8=;
+        b=X0WSguTC+GMOyhddSA3803LB4kK5wwQNAfExTGhtWGnHO1KXVezxyMcViaLur+M2m8
+         cA+ak4/i/teA0lhuWWM2Ptld2FhntIcKaAyOTuWqeO9Hg365W2V5SDDENcyGWhWzjUjW
+         Wf30EZ3DcaIWnWGx7yQchxH5bPppqza5arwuwDzUQgY+Lizsw54WBEw0vBfZTEWODutS
+         aEHY0w4RkfW0gWdwk6pVxAxLwJHEIuKOih8pavhFNQc6XWj0XBhSwh3gSjwQuECogSw0
+         EfaqoAj6clCDubpKIMKuseQ9vvWxrOV7sXEQAnBn8BA3YzfUvxb7IBJX4pUZEUH+X9n+
+         ibLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798828515; x=1799433315;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oubxm+jITs26fQDYOe/8ZxPGwrSO332LzzQXq9sr9fM=;
-        b=jmRpSnnDsn2VSgO2I8itjcu26uagMd8Gc4rXBJfArCkrG1gBAZ20pzQ+CHSJuHhgkq
-         5x8XxgpqqVpBGL9eX9xNGGH8RQxfwyy7SyoEBG1MQH5brHZD/9dUmdGrH2Oc69H4wIj9
-         1ylzAJMLNZuatmC73XXrbwQQwIyIjd2a5mSjeE8iK815S+l6adGWzFARlLmUlABhwwp+
-         SPvChUJmGd7lkAUVlDDE+w3hTSQ2ame0t3CmUZVTsJTGhPkP9qUhK1bobCA3KicswwFu
-         xbw5+Y9qqK7ohRGqTo+t10ewMI9QoK1mGtHsWkoovSLhmu78VW2TDJH+kUQMS91NWend
-         Ibxg==
-X-Forwarded-Encrypted: i=1; AL+hErHBxYWHOL9cAYDnFKRSjxhKzz7I7Em108n1+YtlNI6HIln40KEtCHsNKajnWoe+deJ68iQH/8pHvtY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEF4znglqCB7zCw0e9QNd+Ni+xBVg7CNULrlrRvIbiyZeLl/Lkw
-	X1vqTdjUjK7na4rdh8+JRD71SoxWbD1SbZCv65cRkwi8U8zYbj6X8w09Ldm7ivYrWA==
-X-Gm-Gg: AZFdTZe20z8vFlINP7w7GhWthdRvwiqYxTTAg8eb+Vav0Aks+bKuvEi8QF8/9Ie+RIX
-	1qndlP+nf7GTa8FhRi0rWzgupvUpqnAmTljRhsEjHbWjHkoGIZxh1G15lpnfPJ0iB6QRlm12b6y
-	6qSMWQ8b6MhzMb4j8MjG6o1n653kdzifD2uRzBSRHsQyzq1z3QAm6XvoTVb+kfOo6iTFDJD+jjI
-	bjGlELdxqGMC3v2Tr+q8Yedki+wi8zYWvsk5EpByoJVYRn2gSwvwVGs7QecsXXtdYNoG9SuJVHa
-	B2LmUFsjsiwi+g9vbbVX5ohIQm0e8flYe/5IBc5PEPhbCzJw/b8rou/1vcMiSy2w8fR6eYY3FTl
-	1Ye3yWlAiw1KG2Md/gmHTeMgumt8GQWqNNc7BYmW+Pi6b6SU24N3SyasBGLlfiustIW9N2SqJ1e
-	3yK2H3wKKAIRTGA6Hv6HDFhK7zCNaCvP7462MnoziuIij0gdJ1Grvx9/Pufp+2KTegXtj+6Sfkn
-	sULVDDiarnNnuYQ3mTwRlwNBY27y/2UP+geF/+bF25ucK3d6rpBvRE5PHXw2daRtnY14xQpwIQZ
-	jujqM53pRKQXanCTS3wqpitoeOejYJOKCF4SEikdkb+IW6nL4w==
-X-Received: by 2002:a05:620a:3193:b0:953:a388:7d17 with SMTP id af79cd13be357-9559e611e01mr5763477885a.5.1798828514727;
-        Fri, 01 Jan 2027 10:35:14 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-95426a5efc9sm2719185985a.11.2027.01.01.10.35.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:35:14 -0800 (PST)
-Date: Fri, 1 Jan 2027 13:35:12 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: David Fisk <lord.xidious@gmail.com>
-Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
-	usb-storage@lists.one-eyed-alien.net
-Subject: Re: [usb-storage] [PATCH v2] usb: storage: ene_ub6250: bound the
- boot-block scan write
-Message-ID: <30c4e93e-a4a0-40cb-9dec-951970c5465d@rowland.harvard.edu>
-References: <CAJiLh+1=WOQ5kfqyPi+v0UW8kJG2runLAevM9yDwZ5A=44JJ8A@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1798829500; x=1799434300;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=U7PPL07IbjiV6oT51iQNTmHKUBTKKN/bvmyuZ3Qq0B8=;
+        b=AkYj/JapQwdITl12YaAt7pD81vOY/EJU3W6bxzrqUbbEEnWcVgXxEOqJd69+3F176J
+         OTW9T5Lteu+nlyJ2K5a52PnG3O4YzuMs0IeoRuHHL0i0YEtMTl/mASVzQLDPl/JncrxC
+         AY/lQHtFtcAuQmBTRdFnJntf+leqIN59k92UE9yArFCU/Uxsq5DBObryUfBaOjrUoLHk
+         BtgJ+VjUiEFgru6tpbecJdTSiTJLn/OQ4Q2XoCTeexXVW3PYpSFCGbfS+ZqvER1aVdAB
+         hRyXOZ5zX33U5fNiWrdQEtM3YvboHVwSudcLO7PI29IYUnSFGEtPoy95gy8Tf5sNJMy+
+         iliA==
+X-Gm-Message-State: AB4q+uErO9CaDj/RZMgU+r71vSX6+sMsGJzZDjbrJuY9YArNjQjFA5Z9
+	dimfLdIl37oWvRnYT2BSBAaqnNnkVDA8fCYdDbfmGJENvdCVAP4oeRheEMfGczxc9GeLe5fhyCt
+	24tDvHiSSH/9WLbAfRwtFzawmGlZscnFA96d7
+X-Gm-Gg: AZFdTZfj94i9Y3YKfG0Su/XTF3nV2SpjorgLHBDaRoGJf/Buz5VNgH7XaJcs2fs3dN0
+	mDx9eY36t6ryZlogAGrGYMp+7+vmLKc+BKSOpvrKL0pVWy9f8Wvh64mjbIfZLSqaRtmac331tHl
+	eM8EHud38284Yh0woIOb8kbBKDgkRJwLUwiVsUEr0tfklWA2GhjTY7VHPUr1cvmrFJbWf8TXFVJ
+	1X1Rh3wruxkSIg83aJeWNjw693P8eqZ9cp2vKec/+9sawHvMQT4zC0LZkHlUtO0tVJ/A9BppSMa
+	Dhpla9DrtUKhKxue+MyvGG2/QNQTf4ZA0YdN4looP5hVhOugBtrS2gM79eMdCF0jgDDa3lZMI4y
+	MVfwMuPi6dBtqB9zugO+lo7gAy7POvYIN1bnQqATy4tPpFLMpfPpWyhb0bhhIm+aiTTMKqqWifR
+	qgNc7mNUW6Xm5A3j6n6rX1lp5/46tNHNO7rGZkeGcND9yEm8yXOtvvQzYD/UgoLEbCLhmwj7as/
+	nHOA623238IkrHRRpBHoRqzFw2BUjcOXZizIhd6uxH0ooFwsvafcQE0
+X-Received: by 2002:a05:620a:440c:b0:94c:96be:5ae7 with SMTP id
+ af79cd13be357-9562d278eaemr5830117685a.15.1798829500400; Fri, 01 Jan 2027
+ 10:51:40 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -97,123 +101,108 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJiLh+1=WOQ5kfqyPi+v0UW8kJG2runLAevM9yDwZ5A=44JJ8A@mail.gmail.com>
+From: Damian <lempickid@gmail.com>
+Date: Fri, 1 Jan 2027 19:51:29 +0100
+X-Gm-Features: Aa3M54plqgoXc2ube6wZ-pmT_e96C7cEJbNLbEoVyjQCfQ_tq80wCxboFfYrL7E
+Message-ID: <CAE=1M64cx4h7KTJZgfFfeRdvCntPd6B49Q5LRUXVzuPzpv5rAQ@mail.gmail.com>
+Subject: [BUG] thunderbolt: XDomain UAF and active timer in freed slab on UUID mismatch
+To: andreas.noever@gmail.com, westeri@kernel.org, YehezkelShB@gmail.com
+Cc: linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Jan 01, 2027 at 01:13:03PM -0500, David Fisk wrote:
-> ms_card_init() scans physical blocks 0-11 for one whose page matches a
-> Memory Stick boot-block signature. When it finds a match at index
-> btBlk1st (and optionally a second one at btBlk2nd), it hands that page
-> to ms_lib_process_bootblock(), which reads SysInfo->wBlockNumber from
-> that same page and uses it to size and allocate info->MS_Lib.Phy2LogMap
-> (a u16 array, one entry per physical block) via
-> ms_lib_alloc_logicalmap().
-> 
-> Control then returns to ms_card_init(), which writes directly into
-> Phy2LogMap[0 .. btBlk1st] (and Phy2LogMap[btBlk1st+1 .. btBlk2nd] if a
-> second boot block was found) with no check against the allocation
-> size.
-> 
-> btBlk1st/btBlk2nd (0-11, from the scan) and NumberOfPhyBlock (the size
-> of the Phy2LogMap allocation, from wBlockNumber) are both taken from
-> data the card supplies, and nothing ties them together. A malformed
-> Memory Stick can report a small wBlockNumber while still presenting a
-> page that matches the boot-block signature at a high scan index,
-> making this write go past the end of the heap allocation.
-> 
-> Fix by checking btBlk1st and btBlk2nd against NumberOfPhyBlock before
-> writing into Phy2LogMap, the same check ms_lib_set_logicalblockmark()
-> already applies to every other write path to this array.
-> 
-> Fixes: 33842cedfc33 ("Staging: Merge ENE UB6250 MS card codes from
-> keucr to drivers/usb/storage/ene_ub6250.c")
-> Signed-off-by: David Fisk <lord.xidious@gmail.com>
-> ---
-> v1 -> v2: Shortened the block comment per Alan Stern's review.
+Hi Thunderbolt maintainers,
 
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
+I am reporting a use-after-free and active-timer-in-freed-slab bug in
+drivers/thunderbolt found during AI-assisted code review and verified
+against live mainline source. Per Documentation/process/security-bugs.rst,
+this is reported publicly with no embargo.
 
->  drivers/usb/storage/ene_ub6250.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/usb/storage/ene_ub6250.c b/drivers/usb/storage/ene_ub6250.c
-> index 0da8b4b651fc..c7d23a08f5bc 100644
-> --- a/drivers/usb/storage/ene_ub6250.c
-> +++ b/drivers/usb/storage/ene_ub6250.c
-> @@ -2052,6 +2052,13 @@ static int ms_card_init(struct us_data *us)
->  		goto exit;
->  	}
-> 
-> +	/* Verify that the btBlk values are in range */
-> +	if (btBlk1st >= info->MS_Lib.NumberOfPhyBlock ||
-> +	    (btBlk2nd != MS_LB_NOT_USED && btBlk2nd >=
-> info->MS_Lib.NumberOfPhyBlock)) {
-> +		result = MS_STATUS_ERROR;
-> +		goto exit;
-> +	}
-> +
->  	for (TmpBlock = 0; TmpBlock < btBlk1st; TmpBlock++)
->  		info->MS_Lib.Phy2LogMap[TmpBlock] = MS_LB_INITIAL_ERROR;
-> 
-> --
-> 2.43.0
-> 
-> -- 
-> You received this message because you are subscribed to the Google Groups "USB Mass Storage on Linux" group.
-> To unsubscribe from this group and stop receiving emails from it, send an email to usb-storage+unsubscribe@lists.one-eyed-alien.net.
-> To view this discussion visit https://groups.google.com/a/lists.one-eyed-alien.net/d/msgid/usb-storage/CAJiLh%2B1%3DWOQ5kfqyPi%2Bv0UW8kJG2runLAevM9yDwZ5A%3D44JJ8A%40mail.gmail.com.
+Affected commit:
+  torvalds/linux master 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 
-> ms_card_init() scans physical blocks 0-11 for one whose page matches a
-> Memory Stick boot-block signature. When it finds a match at index
-> btBlk1st (and optionally a second one at btBlk2nd), it hands that page
-> to ms_lib_process_bootblock(), which reads SysInfo->wBlockNumber from
-> that same page and uses it to size and allocate info->MS_Lib.Phy2LogMap
-> (a u16 array, one entry per physical block) via
-> ms_lib_alloc_logicalmap().
-> 
-> Control then returns to ms_card_init(), which writes directly into
-> Phy2LogMap[0 .. btBlk1st] (and Phy2LogMap[btBlk1st+1 .. btBlk2nd] if a
-> second boot block was found) with no check against the allocation
-> size.
-> 
-> btBlk1st/btBlk2nd (0-11, from the scan) and NumberOfPhyBlock (the size
-> of the Phy2LogMap allocation, from wBlockNumber) are both taken from
-> data the card supplies, and nothing ties them together. A malformed
-> Memory Stick can report a small wBlockNumber while still presenting a
-> page that matches the boot-block signature at a high scan index,
-> making this write go past the end of the heap allocation.
-> 
-> Fix by checking btBlk1st and btBlk2nd against NumberOfPhyBlock before
-> writing into Phy2LogMap, the same check ms_lib_set_logicalblockmark()
-> already applies to every other write path to this array.
-> 
-> Fixes: 33842cedfc33 ("Staging: Merge ENE UB6250 MS card codes from keucr to drivers/usb/storage/ene_ub6250.c")
-> Signed-off-by: David Fisk <lord.xidious@gmail.com>
-> ---
-> v1 -> v2: Shortened the block comment per Alan Stern's review.
-> 
->  drivers/usb/storage/ene_ub6250.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/usb/storage/ene_ub6250.c b/drivers/usb/storage/ene_ub6250.c
-> index 0da8b4b651fc..c7d23a08f5bc 100644
-> --- a/drivers/usb/storage/ene_ub6250.c
-> +++ b/drivers/usb/storage/ene_ub6250.c
-> @@ -2052,6 +2052,13 @@ static int ms_card_init(struct us_data *us)
->  		goto exit;
->  	}
->  
-> +	/* Verify that the btBlk values are in range */
-> +	if (btBlk1st >= info->MS_Lib.NumberOfPhyBlock ||
-> +	    (btBlk2nd != MS_LB_NOT_USED && btBlk2nd >= info->MS_Lib.NumberOfPhyBlock)) {
-> +		result = MS_STATUS_ERROR;
-> +		goto exit;
-> +	}
-> +
->  	for (TmpBlock = 0; TmpBlock < btBlk1st; TmpBlock++)
->  		info->MS_Lib.Phy2LogMap[TmpBlock] = MS_LB_INITIAL_ERROR;
->  
-> --
-> 2.43.0
+Affected locations:
+  drivers/thunderbolt/xdomain.c:805-839, 1356-1397, 1719-1752, 2039,
+                                2070-2075, 2190, 2255-2297, 2625-2651
+  drivers/thunderbolt/domain.c:904-915
+  drivers/thunderbolt/tb.c:2600, 3314-3329
 
+Summary:
+  When an already-enumerated XDomain receives a different remote UUID in
+  tb_xdomain_get_uuid(), it sets xd->is_unplugged = true and re-arms
+  xd->state_work for 1000 ms without calling tb_xdomain_remove() or
+  clearing port->xdomain. The next tb_domain_unregister_unplugged_xdomains()
+  call frees xd via tb_xdomain_unregister() while state_work.timer is
+  still queued and port->xdomain still points to the freed struct.
+
+Triggering conditions:
+  Physical access to a Thunderbolt/USB4 link (peer host swap across
+  suspend/resume, or a peer that sends PROPERTIES_CHANGED_REQUEST,
+  causes property-read failure into XDOMAIN_STATE_ERROR, then sends
+  UUID_REQUEST to restart handshake and replies with a different UUID),
+  followed by any hotplug event calling tb_handle_hotplug() (tb.c:2600)
+  or system resume calling tb_complete() (tb.c:3319). Note that under
+  Documentation/process/threat-model.rst this requires a physical peer
+  or cable swap.
+
+Details:
+  1. tb_scan_xdomain() allocates struct tb_xdomain with kref = 1
+     (.release = tb_xdomain_release() -> kfree(xd) at xdomain.c:2039),
+     sets xd->needs_uuid = true (xdomain.c:2190, never cleared), and
+     stores a borrowed port->xdomain = xd pointer without taking an
+     extra reference.
+  2. An enumerated xd can re-enter tb_xdomain_get_uuid() (xdomain.c:1356)
+     either via PROPERTIES_CHANGED_REQUEST -> XDOMAIN_STATE_ERROR ->
+     UUID_REQUEST -> start_handshake(xd) (xdomain.c:805-839) or via
+     tb_xdomain_resume() (xdomain.c:2070-2074).
+  3. On UUID mismatch, tb_xdomain_get_uuid() (xdomain.c:1393-1397) sets
+     xd->is_unplugged = true (outside tb->lock and xd->lock) and returns
+     -ENODEV. tb_xdomain_state_work() (xdomain.c:1748-1752) handles
+     -ENODEV via tb_xdomain_failed(xd) (xdomain.c:1719), which arms
+     &xd->state_work for 1000 ms without calling tb_xdomain_remove(xd),
+     clearing port->xdomain, removing debugfs, or setting xd->removing.
+  4. unregister_unplugged_xdomain() (domain.c:904-915) checks only
+     (xd && xd->tb == ctx->tb && xd->is_unplugged) with no xd->removing
+     check and calls tb_xdomain_unregister(xd) (xdomain.c:2288) ->
+     device_unregister(&xd->dev) -> kfree(xd).
+  5. Consequences:
+     - Active timer in freed slab: kfree(xd) runs while state_work.timer
+       is still on the timer wheel (1000 ms window).
+     - Immediate UAF in tb_complete() (tb.c:3319-3329): when
+       tb_domain_unregister_unplugged_xdomains() returns 1, tb_complete()
+       immediately runs tb_scan_switch() -> tb_scan_port() ->
+       tb_scan_xdomain() -> switch_find_xdomain() (xdomain.c:2625) on
+       the freed port->xdomain.
+     - Subsequent XDomain requests, unplug teardown, or debugfs accesses
+       likewise dereference freed xd (UAF / double-free).
+
+Reproducer and patch status:
+  Identified by static code analysis; not yet reproduced on hardware and
+  no compiled/tested patch or Fixes: tag is attached yet. A step-by-step
+  trigger outline can be shared privately with the maintainers on request.
+
+Suggested fix direction:
+  1. In unregister_unplugged_xdomain() (domain.c:910), require
+     xd->removing (synchronized with xd->lock / tb->lock) before calling
+     tb_xdomain_unregister().
+  2. On UUID mismatch in tb_xdomain_get_uuid() / tb_xdomain_state_work(),
+     do not call tb_xdomain_failed(xd). Instead, queue a dedicated work
+     item on tb->wq (an ordered workqueue at domain.c:401, preventing
+     overlap with the same bus walk in tb_handle_hotplug()) holding its
+     own tb_xdomain_get(xd) reference (outside state_work, because
+     stop_handshake() cancels state_work synchronously) that:
+       a) acquires tb->lock, calls tb_xdomain_remove(xd), clears
+          port->xdomain = NULL, tears down DMA paths, and unconfigures
+          the port;
+       b) drops tb->lock and calls
+          tb_domain_unregister_unplugged_xdomains(tb)
+          rather than tb_xdomain_unregister(xd) directly (required by
+          lockdep_assert_not_held(&xd->tb->lock) at xdomain.c:2290 and to
+          avoid a device_add() name collision on rescan, while safely
+          skipping an unregistered XDomain that failed property read in
+          XDOMAIN_STATE_ERROR before device_add() -- the bus walk visits
+          only registered devices and, with fix 1, unregisters xd because
+          step (a) set removing and the mismatch set is_unplugged);
+       c) only then triggers topology rescan and calls tb_xdomain_put(xd).
+
+Best regards,
+Damian (kaczordodgers)
