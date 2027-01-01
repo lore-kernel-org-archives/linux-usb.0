@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762618;
-	b=26JHn/35I/SsjRpBz3e13C85jd0Hs5ANxPOboIjAvGsfWCI/i9gL7O3/DoiledzZlYei
-	 aueouD5MFfZ4s07oUPJJHViww+GI2DGYWbHjSnsL/IRPBJ22HOGAvWEYK797tMNaVXKS7
-	 IcUPZqDmWGThbaFgQUCWC+va2eYISxfEM4TuJ5QFDM2TiBTE/oHH2wchhMFPg3uIx7bfA
-	 bHkSeWmIzj4S7xWB7nC3YOhFcm9sQSfmxR+dEktOy8Rj/HVaByhTsMQ6jgtcOkgp392u6
-	 5aKMfIwPyM/KBViF8mZ5aGSM5RHXhY7mPtfj2TBrUsxLXQSbP+IHXvrtp5Ov3talhVg==
+	t=1798762679;
+	b=qqVjMnTt/oPjOx5RXSYPbzEYvY8VnyPqP+Lugt5l80SfP6bS0/VM7ldqefDBb6Ft/g3S
+	 ZfSNCi84PweH//LL2VKCQkm89Z7Cy9cwjKN/SSYVT5kaCxQx2HmSmxLTQGZbbseOgBmna
+	 BH2yyj1oDw2ggdQo4Uq7hdgsVKHTfIbK3U/3FHLD+PA2g8G4N2rFZlcssn1kfviPU9VEN
+	 r37FwX6A4b5Y4nRNSQgj9DMWOsfQOAkWu49CRarhfNTFZkheY9cZb72rZ8l16h1mDxqlH
+	 wur8iIN5M/bjCFOAClH0fr8aZwkupv5Y0BLMCWIZszmYP5sekZn+DCQvBUhCsEd3Nfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762679;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=BSQuhu71t+qHTZzv14jujSDYHCiA9TiSdWVlUs8elKQ=;
-	b=AGLt3rj1c8MyTS4Vfu4vZA/um0Va2JyDWl+b1OjIjxhNni9DQGQ5i0znPbS/2EJFnxgs
-	 KY2aeH+t7xUkZxp/LkG/csJWCISBoh6QtYx3KsODhGVOuLRVjN1U6P91SBTu2Fo5xa0F/
-	 JkfAAeO7/c4DSI1GbkkNcRj5GsJa2dd13FyhlqBxmwbKUxDTmKLd+tyd8d0sOko8GpuEY
-	 48bAOCvhEgZDmig1Pn/+ymdxlNsD4tpdYycRxuy445kZBWSaCeN+y8XLwoJL5odW/D25N
-	 VDAVZ+k2rWS1lhdrdj8W68/jziQf0dRiQIiLMnBDKumD1Ux3hQB9AGcWPJwHg5NfMxg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=yC1853tRRIXMJGYx3MXsYiizZ2B51xNJTAQrIqwqzDA=;
+	b=HTFA5NLj8YcE1ijetiL2yHhScowpoc4TYClnNSYkbY9KVTVuCNe5sj0ezmewpcsCXdH9
+	 u+KmPUtzKVyxCo2Lg+bLrw1qB3IkLUUF9caVOaWJnU5G/7oppFG9rP2ISCq3CUnxEBl8g
+	 su9daCP0kBMxnttJ3Dkyq66kOtCJq47fOXem039Czmoo+bDZRPQxmK0ba5JFzaFa6DNHO
+	 BmfONy1QafhvLEIuF0aySEb0EspmjHdfOOPPMWBugHRTPR1lq+7OsMsa3VKPayU7YcByc
+	 3+Yd3Vnz9I9n5ft7JcF6iJ1JXZM5tNKYMF+srd9t+UK2wSzMMSzTVGbwLxEUnIkJbNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zBOTerq5;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zI41BuEq;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34111606A683
-	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 00:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34111606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E1C606A31F
+	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 00:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19E1C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zBOTerq5
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bf4883872eso5785895e9.1
-        for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 16:16:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zI41BuEq
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so2337005e9.3
+        for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 16:17:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762617; x=1799367417; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798762677; x=1799367477; darn=vger.kernel.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=BSQuhu71t+qHTZzv14jujSDYHCiA9TiSdWVlUs8elKQ=;
-        b=zBOTerq5jhFxHFjFc7KUsCbenvjiaA/P9V0Pr3MjWrXAiNPCqp/7QUEY4L80CE1cam
-         vgNWU6LEyMD4F+wIJjWdAOP977cdJ30GnBeEru0Dupq6dsY/lfowYuPJt9J04k2YAju1
-         vG/EdGcL1Tff8HnasX109V9UuPrteac73HXwNUzPuilnuot6cRf146sDwGQPpdzGNtBW
-         NUHLJnnz9EIvXCE4dz/6+QmC74scpd0V767VmBVSRZWfhaB3DlKiQNi85/q92j9fOghN
-         Q/Gf3ZOQWopSp9LOIH9x5dXKGogOTP7yvDmR1iajajExh3mKFe/BoaHZhGAHhlEjQEM9
-         2A7Q==
+        bh=yC1853tRRIXMJGYx3MXsYiizZ2B51xNJTAQrIqwqzDA=;
+        b=zI41BuEqr57awQJzxQPwL65Iw4s1hm1sviTLOFizfNE4Ao3x7J2WFCrYaaJMu9fYPE
+         wdg/CRtQW6lEkvGIIULAPy2mUG5ShC2lVMQ7Vi+uVCh22nwBMeX/Zxwh5uJE1S4sCSl6
+         2b7HMKAB2qoxghFeAuFr1rnmmUCfQsP9D8bbHlpeeHorpT2/r+cmA7RSMxAFjyF5+Rq7
+         Q+Aotl0AXzvCzVe2jTBZh8uQ1ynW/ztXVknP2FEDAMFEwXv0ASIAtJ9bMqfZeFYSTDNB
+         4zb/9KKykFaz/OL6zD3FUx6ebrcjXOGZkHUDBHKmWwFJcTUyJGw67N1CJy7nTzkmP+yd
+         AXjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762617; x=1799367417;
+        d=1e100.net; s=20260707; t=1798762677; x=1799367477;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=BSQuhu71t+qHTZzv14jujSDYHCiA9TiSdWVlUs8elKQ=;
-        b=tTZtaEc0ZkbKXVYJkfTook6k9rCSscDyyoWp8C92tIaBLBh3QijybVEoW4ebKKdBJv
-         g3xtNk1uR9z8mdWPn2QGYWINhfkrYK+zNWfatEfgaIqGk7ZUjr7YXYu9RCXZAqV1ptIj
-         yQ304lxK7FwXucTfVz4Z6ZW46JAVPu7W9fEUY7Z2Gck/j6+Xfgr4ZjStD/SGxaSXrARE
-         MM1d7aeA5PaOYOZ3sB5zKe6VsLpl55tBFbygPjBkXfXHzIyourgvGa8KmavFNJL6msnY
-         fKbxoFYy3YfhsWMnK9k+QLArFoppql8v3VnkJmxYmQRokJcYWUIR6JGgQxwcpESH8b8t
-         wiyw==
-X-Forwarded-Encrypted: i=1; AL+hErG0MF93K5sebGNH5eHvjI+Kh8c0JKWmA6FeDkUHi0FLKJwg2eR4yxkKIJ+4PavE28M5zLXsL+V1omY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+dB5ZQgygb6wBX71UpszB+AMIbisHiWavvb2hJxW+8VNgFM7B
-	I3feLdcAPbPz5DIXZ3tCj4ExLEPYSbui4XWGb1DCyRXk1HnwDY4o6HfE
-X-Gm-Gg: AZFdTZe7S10n16ayAA0UKOTMPnwHYelJyNhPnhThKmbbTMjuGHsrGJY4s/vZMnY57ze
-	8BlosIgxMWNS1svFu7H8g/xDVAg5Df/lvhf9OxLoWxBSrEYqRlmf/swjCda3/gVA6seYUY7DmIt
-	gvg3RiA7L2Uf02MhNpNd3GUHHIsDTze2aVV2L7ZV/brOh1yge0D28unTumOhLHPg8sqVGveY2uR
-	qJFgbGuQi17sl8f2tpynmm/cBwHN8/RmiFhqqQl7GwCFn2V4HLhH+Spre5D1BDCIMRyal7rL/qn
-	5L5e1h08KXQMF5HDBy+i/UTaiP+2BknF9qVy+9AfUOT930COVJ8BQYguKRM1QT/aYLVldcLNAjB
-	1fbL1hMKfy41StoGwgkOXR9nD3TmyzGhiOi3xrBg9v8aWb4I/gviP0DKb5CQKo3pa3Ae/4nRwzS
-	lO6hleZOLRGVxtcpJFUAJX2KUNNat1w327EZgLVAoUxSIKlboMdjYQge2gVzMi3SGTY9IPSga5J
-	2oHfT5s4ZLtFh1CT3ocYLtxO/y2Wp6jXeh3fU7Qwd1UpvUzNxn7wsXzPaN2rDZIwM9Mci+86//0
-	4s8kzkM1sJyKGWrkvq9xwreFl+SoolptRx8b224ILSLVCaLvbr8uOzDuYA==
-X-Received: by 2002:a05:600c:8594:b0:4bd:c2a8:797b with SMTP id 5b1f17b1804b1-4bdcf8d098cmr431042875e9.21.1798762616549;
-        Thu, 31 Dec 2026 16:16:56 -0800 (PST)
+        bh=yC1853tRRIXMJGYx3MXsYiizZ2B51xNJTAQrIqwqzDA=;
+        b=Yb0Q1mGhVbtuZWt7NEdRYgLCE8RTUpze/e+XhmWsoOkKvaKapMfKz7ecLpkNZXdyfy
+         Wgg2EvkpuysXwUMOqcvqNxsb8Oc1yJRguUdwePGSROtnCPGoSK1WWvb/ZUWKRtvyRM49
+         wWGEXKpjxcwKHctah75+PxKldo+Zpb6RhhIZrRiy8lsNG0x5lHyPlD1ucIWkyLm+yFH2
+         dzvg0X7++YouIOCe9djT5iXr++wojLU50P4fU43RJSCku1dMVCchYWnpem6bP7EdvKsF
+         30214AxFCC4rIHZvXAqmqMGbQLrOXDAZeEbOtw2qh7gklevlCMpfI4W81cW3BW32IOlZ
+         d8PA==
+X-Gm-Message-State: AB4q+uGOrt7kUhx5g96GbINr6AQGzjoqOAKg+nMqCmHLxCD6LmzlQqdp
+	fi0KzZ2RGgK29/tHRlsMt0exdu7z7jtI592V0dgGFs8ILFieTXFUF8dDMezJth5l
+X-Gm-Gg: AZFdTZdEKdPR3MJh4DJOw2/vvFp60UjzhfguquTDPJ72NYmbmuODA57VmRt/K042H56
+	SvbJkNEaic/T+ndjfvnxkzDnNxlaNlPYH1Gh6Urida78sw7DMn+GaTpoN2yNa5f9xdMTv6o7MKD
+	j9TIS6cuiQP9A0YUVJahHV0nJlAN8bV6Pnd4DNNjxwpxfVUwAnxxon1b12YiE+PTN08MNS8Qv83
+	yiJ4+oQ5+sr2EwMYnEgYPgLMSZD3WEJcxRucbc7HK/8rYnXnOUZakjFZVs/FeF2z+xhpyXVsMjb
+	rqSHbO85EFoUDKuMAqRPstvCHbDFDaQREFLJ47XFHtbq31g3MuabPRBNb+xOdWe7EEn8fYdE1zA
+	81wX8LoAZBObKDHvoSQCT8upGleC+Nd5xSp7609vG43HQymL/x+YIaw5kI7MenrJaMkZI7yK2hp
+	8kiWRJTqzyqlxPsZxWaJJnZi/k4rjRYKDIqn6R1rh/2zqq9v7DRsEYCEfPh0m/cCRIc/mKu/zEQ
+	srHtd7mQsksjTeILb3g1BPZDGuN0jYTe+elbxWXpg7O9GxpOHr9hZv6vYhZqE7ZcK9uYSenbTFe
+	qsDQecEG8S7dsZLf3AYD4Un1jEBsXMeU4FWndksjWvUw7nGkM+T8qUOmsg==
+X-Received: by 2002:a05:600c:8b6e:b0:4bf:47a0:a121 with SMTP id 5b1f17b1804b1-4bf47a0a3e0mr64151115e9.26.1798762677550;
+        Thu, 31 Dec 2026 16:17:57 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc8598d1fsm503210175e9.4.2026.12.31.16.16.55
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm151397605e9.13.2026.12.31.16.17.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:16:56 -0800 (PST)
+        Thu, 31 Dec 2026 16:17:57 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:16:50 +0300
-Subject: [PATCH] usb: renesas_usbhs: check the endpoint number from wIndex
+Date: Fri, 01 Jan 2027 03:17:51 +0300
+Subject: [PATCH] usb: chipidea: udc: check the endpoint number of
+ ENDPOINT_HALT requests
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,70 +93,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-usbhs-recip-windex-v1-1-e217977a1fbe@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAxA0asgz7VEghQQV6kYEmOKGVIUlxYJ5
- e4EOr7h/wOUk7BCXx2Q+Csq71hgHhXQ7OOLUcZisLV1xjY1bhpmxcQkK/4kjrzj1LW+CUTkjIc
- Srokn2e/pc/hbt7Awfa4T5HwCHWwMd3YAAAA=
-X-Change-ID: 20261230-usbhs-recip-windex-f87a3bccc61a
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
- linux-usb@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+Message-Id: <20270101-chipidea-windex-ep-v1-1-a5f7c1229bcd@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs3YSGEdMfBXjAtsfGBa1aeWSE
+ N7dqstvcc5OGcmQ6VbtlLBYtlcoaE4VubELA9h8MUktbSPnmt1o0Tw6Xi14bIzIclUV7VUv2lI
+ JY0Jv2296f/yd5+cE9/6e6Dg+Jrpuh3YAAAA=
+X-Change-ID: 20261230-chipidea-windex-ep-274424f44546
+To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762615; l=1865;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762676; l=2318;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=IPkckfIT8q2QpP+Mlt448BJIEuI5dM/9gctTOAZp1NQ=;
- b=axnwbOgMPqaSPgMc+tzJR4x/XQ7g2tZRcENpTBJX60IKP1V2m4TWC3W8r34o+iAHXJmCzeHzW
- vLp4MYQ5zvYBj4H7gNQc5jc248PxCjjDuDcKKd0nUvSUMhH5iLHGy0U
+ bh=RiB33/GA3fKZRAs1ms1rXQpy9ImKnAy/cXJ4id482mg=;
+ b=4nNnO4H5tsI+jutWmj4Lskp0NmNItP2Ezi+SmmBszHtUxinaD0TBNHEnY5YlzRNt4rS58qbwN
+ HtKawckOvnrBwioEZzwyfKkWgvkJ2qEQsMKxlyOapX3HpK/7qBwppe9
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-usbhsg_recip_run_handle() takes the endpoint number of a standard
-GET_STATUS, SET_FEATURE or CLEAR_FEATURE request from wIndex, which can
-be 0 to 15, and uses it to index gpriv->uep[]. That array has one entry
-per pipe, and the default pipe configuration used by RZ/G2L and older
-SH-Mobile parts has only 10 pipes. A USB host can therefore make the
-gadget read past the array and use the pipe pointer it finds there.
+The SET_FEATURE and CLEAR_FEATURE(ENDPOINT_HALT) handlers in
+isr_setup_packet_handler() take the endpoint number from wIndex and,
+for IN endpoints, add hw_ep_max / 2 to index ci_hw_ep[]. Only the first
+hw_ep_max entries are set up by init_eps(); the rest of the ENDPT_MAX
+array stays zeroed. On a controller with fewer than 16 endpoints per
+direction, a CLEAR_FEATURE for an IN endpoint number of hw_ep_max / 2 or
+above makes usb_ep_clear_halt() dereference a NULL ep->ops, so a USB
+host can crash the gadget with a single control request. An OUT
+endpoint number in that range selects an IN endpoint instead.
 
-Reject endpoint numbers beyond uep_size, as is already done for
-requests without a pipe.
+Ignore requests for endpoint numbers the controller does not have, so
+that they are stalled like other invalid requests.
 
-Fixes: 2f98382dcdfe ("usb: renesas_usbhs: Add Renesas USBHS Gadget")
+Fixes: 4c5212b76889 ("USB: gadget: Fix bug in endpoint feature request processing in ci13xxx_udc")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-Same class as the dwc2 ep_from_windex fix. Only configurations with
-fewer than 16 pipes are affected (the default pipe table, used by
-RZ/G2L). Based on current mainline (f69035c81d). No reproducer was run
-and I have no such hardware. Build-tested with LLVM=1 W=1 and
-USB_RENESAS_USBHS_UDC=m (COMPILE_TEST).
+Same class as the dwc2 ep_from_windex fix. Affects controllers whose
+DCCPARAMS.DEN is below 16 (for example 8 endpoints per direction on
+i.MX6-class OTG cores). Based on current mainline (f69035c81d). No
+reproducer was run and I have no such hardware. Build-tested with
+LLVM=1 W=1 and USB_CHIPIDEA=m, USB_CHIPIDEA_UDC=y.
 ---
- drivers/usb/renesas_usbhs/mod_gadget.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/usb/chipidea/udc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/usb/renesas_usbhs/mod_gadget.c b/drivers/usb/renesas_usbhs/mod_gadget.c
-index 92f4f35f8b..efea0d1389 100644
---- a/drivers/usb/renesas_usbhs/mod_gadget.c
-+++ b/drivers/usb/renesas_usbhs/mod_gadget.c
-@@ -413,6 +413,11 @@ static int usbhsg_recip_run_handle(struct usbhs_priv *priv,
- 		    struct usb_ctrlrequest *ctrl);
- 	char *msg;
+diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
+index c5f553a28d..10299097b5 100644
+--- a/drivers/usb/chipidea/udc.c
++++ b/drivers/usb/chipidea/udc.c
+@@ -1380,6 +1380,8 @@ __acquires(ci->lock)
+ 			num  = le16_to_cpu(req.wIndex);
+ 			dir = (num & USB_ENDPOINT_DIR_MASK) ? TX : RX;
+ 			num &= USB_ENDPOINT_NUMBER_MASK;
++			if (num >= ci->hw_ep_max / 2)
++				break;
+ 			if (dir == TX)
+ 				num += ci->hw_ep_max / 2;
+ 			if (!ci->ci_hw_ep[num].wedge) {
+@@ -1432,6 +1434,8 @@ __acquires(ci->lock)
+ 			num  = le16_to_cpu(req.wIndex);
+ 			dir = (num & USB_ENDPOINT_DIR_MASK) ? TX : RX;
+ 			num &= USB_ENDPOINT_NUMBER_MASK;
++			if (num >= ci->hw_ep_max / 2)
++				break;
+ 			if (dir == TX)
+ 				num += ci->hw_ep_max / 2;
  
-+	if (nth >= gpriv->uep_size) {
-+		dev_err(dev, "wrong recip request\n");
-+		return -EINVAL;
-+	}
-+
- 	uep = usbhsg_gpriv_to_nth_uep(gpriv, nth);
- 	pipe = usbhsg_uep_to_pipe(uep);
- 	if (!pipe) {
 
 ---
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261230-usbhs-recip-windex-f87a3bccc61a
+change-id: 20261230-chipidea-windex-ep-274424f44546
 
 Best regards,
 --  
