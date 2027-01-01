@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798819000;
-	b=tqiGpQiJ4QsUck2sY6ygDGsqkQamXFcIvZu5u/lY4sqAn4vLf9FF+dGQdHDOLHDf9u8B
-	 lVB+NZLQjfxweZeYRxYgroNQU3/iG4GX8jvbPWvKwYT9J07JzL7s8YDAtf/pNG6VaHUYa
-	 s2g7QP+dWe9kuWETFKasxKDXO5LfHZWZcXz1U09IAM0UoKg4psu7aIq1/jMhtRFkmhAgR
-	 2/FNfTdEqISu9iuA7hos+cwx066rR3o6Lykk+EnNoPjkIeXKJgBEvxPI76z042Pslf5ZP
-	 I05yUw73AbzdV+hGsdDdASCdVSb7GAyHwhbNYmbzIEqu1+lWwskToq/ZbDpUNNaztYg==
+	t=1798819140;
+	b=IszVRw8qbv8AkOXJlLIOKIysQxUcDcWvl9KIUOo5OeDzTPNvBqCjn4PXLSX0D3yFSHdc
+	 fxeSvJLcJTxDf3NG1sJq2YV0L9zBFaoMp3az2huE+lBTQZocEtNs8DuJgLzUqlHB+kpHT
+	 uqkIKU215azhfUpaV4LlvfvjGcNKpKfwMm1UNaGZ95W8hQewwhQRDnW6b3dFHUPFyXCqt
+	 06HM9OY5FzlWfMxut7uD22FDLinZpfB6g3JqDVPi34jlEonMzz4qQGh6eKbZIdy2JTG5j
+	 KCgUb6OrZQXFOzbo0fmYEJmVCC23BwuDxlWlkF+pPpTq1YnUxAemeY0ER0zLCQhr5rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798819000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798819140;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2WXkMP4hPAeiheZX3CeqSmCs2ZkObN77rnl2fsQvTvE=;
-	b=cKlvhwS5ovRcnKOcQ7UfaT8KiVq128jKZ1dLHBXoLIgaICOhH0JZbsws3jyFn3le2mls
-	 U+hpvC93+jOdFQpvMXe5veJo2syGHt1n2bC7x66Bb+pmLk9fqD2pFKFcoJVAUs5wsYPrS
-	 gJxO836vpyXmAcBIoipb6vdunBj1fCYveHbE5M11Mt21LmmiwM2mse22YsCPvh5WJQFLP
-	 u2UgNWxnx0xebd/kzp8g+tKhiLeYeoZInmELGfdtGaJmhNC751Br1+9cDTwBgWVPnaCxK
-	 6YHvBIf1062hhMRCSkbLjHS+GLL7q40oa7cu2DG/sohihyMyHXLlYfLDI0/CX+pbseA==
+	bh=9di+Uz+YOPWzI8iCRa/QD3wYrPKy+GhEiP6tNQStSqg=;
+	b=JI031T4CGYdxJHrwc5qAKl5I9pr1wDhEBSL3J9cOzCNvsyb9rgdX/qXjPH0p0YLjPAjF
+	 r6sY7l/5us0TNi469zvnxPTHiVLNW4HX+9l2MfghVtHZjyi2hpteqrjfRDudv/Cm6Sahu
+	 4DfY6EKZnfx2h4QywCVkgVxnNz4jW2YmiGctz6lObBTyvaZ4iMge99tQFne86SrhXynS8
+	 YJLFeMHY/Rg9oYDlVyigX8UjTzrJjz3jOrcC9KhpLt+3ljq4xQ20JA6VRjHB0+8OYRzZG
+	 9AKS/yqZONJ6pGRTZcqnwIgcDjxHMkcudEhZqNzWbyTGmwrAXy11/P6oPPuVpW6g/Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYjsRxCb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZC2KUpB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A5A606A31F
-	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 15:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB71606A31F
+	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 15:59:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYjsRxCb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB5A1F000CA;
-	Fri,  1 Jan 2027 15:56:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZC2KUpB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E95DF1F000C4;
+	Fri,  1 Jan 2027 15:58:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798818999;
-	bh=2WXkMP4hPAeiheZX3CeqSmCs2ZkObN77rnl2fsQvTvE=;
+	s=k20260515; t=1798819140;
+	bh=9di+Uz+YOPWzI8iCRa/QD3wYrPKy+GhEiP6tNQStSqg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iYjsRxCbK9azr8xlNEJfWkdk+WNU4i6T89GrsJ9+L1ZrXbDHLdCG6vBqhkj9M7PLj
-	 hf/+uQcu/pUtHKzY/gvNQ7T1BagIsic22nMUnJ1SSC1Pwxp9cQ3T26fm0bbudNxrmb
-	 nTbqf4RywCiKAdEZQMohPRq3SRV40uI5pXPM7CDZGh5jdmbocD4dDLx8amwlfBuq43
-	 oB1pbdwNaxPbIeb4YQIc6iCQrwECLM92fevWKrUrG3NwNlYaFLpsbfu5rqcA7gUE+N
-	 ukl6SmXFuIyJ3BKKagqrXD/23UPi7I1Yh8JPXbQe/el4+vcS/m0Q444NhIjkMkDqWI
-	 EILriu8C3pMEA==
-Message-ID: <sashiko-outbox-294835@kernel.org>
+	b=cZC2KUpBX5vKqUSwDNh16+oKLciEU9eJOxKX01DNpuE+6rJt41W300OpGkDGbDHm9
+	 TiGuV5dJCs0KfFEGq0cnhWXnzC75dnXGTXgxgAdNkjgxRkgRBX0n7srrdSQPjw0eEJ
+	 E8ir05PQ5uHVkextz+ro5cq6gjKMVoMhDiprLPyU8ecEg1v4GwNU7WTIB12tSbLIET
+	 8ki3+dL/YiowgSdlo1BV3It2PAsH+uHxBwsfS9Wy1rJPr+6hyUD0NZcOz4QW17gWZB
+	 373SbSDJwp5dUjo+a940cShP5G5FM6n/Bii+BKp2VwDf78xsEp+dmP3jTw0DJz0Buy
+	 kBiLkxsSZf+Mg==
+Message-ID: <sashiko-outbox-294837@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: core: add smp_mb__after_atomic() in
- usb_hcd_submit_urb()
+Subject: Re: [PATCH] usbip: stub: fix device lock deadlock in
+ tweak_set_configuration_cmd()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yang Wang" <wangyang25@otcaix.iscas.ac.cn>
+To: "Pei Wang" <wang-p23@mails.tsinghua.edu.cn>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179881814723.715276.8723031187317976496@otcaix.iscas.ac.cn>
-References: <179881814723.715276.8723031187317976496@otcaix.iscas.ac.cn>
+In-Reply-To: <20270101154720.5889-1-wang-p23@mails.tsinghua.edu.cn>
+References: <20270101154720.5889-1-wang-p23@mails.tsinghua.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,37 +60,88 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 15:56:39 +0000
+Date: Fri, 01 Jan 2027 15:58:59 +0000
 
-> usb_hcd_submit_urb() increments urb->use_count with a relaxed
-> atomic_inc() and omits smp_mb__after_atomic() before
-> usb_hcd_link_urb_to_ep() checks atomic_read(&urb->reject) under
-> spin_lock(&hcd_urb_list_lock). On ARM64 and RISC-V with queued
-> spinlocks, spin_lock() is acquire-only, so the increment of
-> urb->use_count can reorder past the load of urb->reject. Root-hub
-> submissions and zero-length/PIO transfers also skip map_urb_for_dma().
->=20
-> usb_poison_urb() and usb_kill_urb() both execute
-> atomic_inc(&urb->reject); smp_mb__after_atomic();, unlink under the
-> separate hcd_urb_unlink_lock, and check atomic_read(&urb->use_count) =3D=
-=3D
-> 0 on wait_event()'s fast path. Without the matching barrier after
-> atomic_inc(&urb->use_count), either call can observe use_count =3D=3D 0 a=
-nd
-> return while the URB is still linked and active, breaking its
-> idle-on-return contract and risking UAF.
->=20
-> Add smp_mb__after_atomic() immediately after atomic_inc(&urb->use_count)
-> in usb_hcd_submit_urb(), matching the existing barriers on the submit
-> error path, __usb_hcd_giveback_urb(), usb_kill_urb(), and
-> usb_poison_urb().
->=20
-> Fixes: 9a9bf406df3c ("USB: separate out endpoint queue management and DMA=
- mapping routines")
-> Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usbip: stub_complete() drops -ENOENT from
+  tweak_set_configuration_cmd()
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit aa59fa72afa9f4c34a1ba33d927b7563def927e5
+Author: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+
+usbip: stub: fix device lock deadlock in tweak_set_configuration_cmd()
+
+This commit replaces usb_lock_device() with usb_lock_device_for_reset()
+in tweak_set_configuration_cmd() to avoid a deadlock with
+stub_disconnect(), and propagates negative set-configuration errors from
+tweak_special_requests() to stub_complete().
+
+> diff --git a/drivers/usb/usbip/stub_rx.c b/drivers/usb/usbip/stub_rx.c
+> index 0ccc05b76c5ab..e1dd4d0f8cadd 100644
+> --- a/drivers/usb/usbip/stub_rx.c
+> +++ b/drivers/usb/usbip/stub_rx.c
+
+[ ... ]
+
+> @@ -199,6 +202,9 @@ static int tweak_special_requests(struct urb *urb)
+>  		return 0;
+>  	}
+> =20
+> +	if (err < 0 && is_set_configuration_cmd(urb))
+> +		return err;
+> +
+>  	return !err;
+>  }
+> =20
+> @@ -626,11 +632,11 @@ static void stub_recv_cmd_submit(struct stub_device=
+ *sdev,
+>  			}
+>  		} else {
+>  			/*
+> -			 * An identical URB was already submitted in
+> -			 * tweak_special_requests(). Skip submitting this URB to not
+> -			 * duplicate the request.
+> +			 * The request was already handled or failed in
+> +			 * tweak_special_requests(). Skip submitting this URB
+> +			 * and complete it with the resulting status.
+>  			 */
+> -			priv->urbs[i]->status =3D 0;
+> +			priv->urbs[i]->status =3D is_tweaked < 0 ? is_tweaked : 0;
+>  			stub_complete(priv->urbs[i]);
+>  		}
+>  	}
+
+[Severity: Medium]
+Can this drop the completion and strand priv when usb_set_configuration()
+returns -ENOENT?
+
+usb_set_configuration() can return -ENOENT via usb_control_msg_send()
+when ep0 is disabled in usb_hcd_link_urb_to_ep().  Propagating that
+status directly into stub_complete() hits the teardown early return:
+
+drivers/usb/usbip/stub_tx.c:stub_complete() {
+    ...
+	case -ENOENT:
+		dev_info(&urb->dev->dev,
+			 "stopped by a call to usb_kill_urb() because of cleaning up a virtual c=
+onnection\n");
+		return;
+    ...
+}
+
+Because stub_complete() returns before moving priv from sdev->priv_init
+to sdev->priv_tx, no reply is sent and the client's request hangs until
+timeout, stranding priv and its buffers until connection shutdown.
+
+A later unlink request also goes unanswered because
+stub_recv_cmd_unlink() calls usb_unlink_urb() on the unsubmitted urb,
+which returns -EIDRM without invoking stub_complete().
+
+Translating -ENOENT to another error status before calling
+stub_complete() would avoid triggering the usb_kill_urb() path.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179881814723.715276=
-.8723031187317976496@otcaix.iscas.ac.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101154720.5889=
+-1-wang-p23@mails.tsinghua.edu.cn?part=3D1
