@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798796124;
-	b=iCdJDQ+tbfS9eQfc3wdyvyiR3nYUnPEvtcJp9ueqlR4zlj9Nti+UnZz52QJc+Nw0jnvB
-	 MIz2XB5QSlaQlFH4Eu7xlClNibxl7AVDZ4ModmBu1iqScWgOgftjKrjuV27z8/ysfAXxl
-	 pFaNC7sa+5c5y/HGD+aruoeBUNjICaTOA4gOJAf6FIuKiFNyUORFY+jkBt7Z4AumS/kvC
-	 tGKAAk3p0tTk6ERiUtqceO3vRDFhYh2vkPAzQSxIbF0losaO4p/Bn6/Chjc0LHP0q4Ii/
-	 NdLd4kdYLpnMnZfdFGY0tmuf85yMJNcnPmf7DoXTDHlR1uF4v5pEwRj13vt4y4modWQ==
+	t=1798796138;
+	b=OaM5LQR3ClPqwfg0AVktpPzTf9sDgyQSbnbIkF896a1ocPZPA78mtNc1uaHd2XEkbYKF
+	 XjdACHIWAOZvySH7/pcTbZDMlbELvrgFxGmmdOPvQVPc4JP+TWGXuBdJCdfqQoQMQo9WC
+	 3NwJgDVwzFqs+u+Q828VWCOZb3YXs41ZMae0XLoKR49lGxhbutwz9b6oFuwx53fjYWxnD
+	 1PzapYvF+JdreW0RloA5wasBLAkJv8ftWZfsTqHrAG0fpsQlOnDFAMqlpl+nWwEksUYXe
+	 se2NO8zNcJWTi4cQkeJHnv/Z7n/DGMfpurj7Ij1GwFj/sw2SZu66dHkaVkYqwBXwoyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798796124;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ktRbd1WtN33Zstv4gnyct1sUhTUNXMp/ozo9eULwM+M=;
-	b=tpJHQ80ip0SXSK39Di9BO5RYhRDnRJpo1Deg8rZwAPuUKYd6OBxNPX/wLaHkdXpG5vuA
-	 fPD2qcXdL0LukTxz7tbKHxjAPEVl3FgWa/gLT8i7spFnZouaGJm2K5HG8vY0uhBu0/cFn
-	 9Ssa4YjszxvQW18fDhL7hIVb4TFWlhDHvJrRBzRKGeFWfREUbQaFRvkPOIR8gqRmUfP5L
-	 Mt5sCwFHKM2kJycJf0GtjPKFLF2ibrZbi7lHFGX/RoCQEbwYytCzo7ZUr9Zku+lgV6vKs
-	 Q/TeDSFBHcXDZ3Lo/DsX04IGVpU1CfVCX6N3RR3hs1aCTvRwJbH6zwSIrr9SfXnMcFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798796138;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=+AV1jXXlruhm5EVnWWTMQX6lGjaJCFW4PiECD3CRg7I=;
+	b=Dw2uH+N6RjANLL7Z1pDBllRe/XTf8qhsNZSHXn2xn5o0wXRxhS++iMrvZ+OmJByqCnGz
+	 3WovKJJnCUu9p9lr2c+ImWDMgUAPoPFsVB2qTE1OZZYVHWEpIMtLR+Mu1QjpRqWHIma9i
+	 VJ4jr3P8ubFHEOOWUu+zhtbA+6z/Dyu4jjn9RlrIgqFgM+cRU4DIGHzsfiuLyO2cCoLD6
+	 w05ZtHNfpFFAoiOA79zcaPoEXUdit1bZUPNei8wtp1imzPYniG7i1ECodbNjWlEN3TCbA
+	 hDFnEWyH93E1xqT6WGfglZryeg2PYdGMgPn8Jb7Ud0T8RvSIQ27meeTr8YqLj7YWhRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ge5kdHYF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E70606A687
-	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 09:35:24 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="qZ2/JwDf";
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FCB6606A31F;
+	Fri,  1 Jan 2027 09:35:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCB6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ge5kdHYF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6072D1F000CA;
-	Fri,  1 Jan 2027 09:35:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798796124;
-	bh=ktRbd1WtN33Zstv4gnyct1sUhTUNXMp/ozo9eULwM+M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ge5kdHYF6umm1Vq9+bYH/BiQZmkTiO3ACrRveS7LcTXwfSGDqyQ0Xi+DCykRFGxNe
-	 W2wlruw74o+RbKVmHoC9CoqX72tbXCsOktDFji5WGWtINaqJ0qVqlz0k06vYRdjSU4
-	 O6aEeXF8EB+oxs2DglvEib1WxwlKj4HRDHJF3BEFoYQaYJcDw6ma0p/zLPFBgykUsW
-	 dMf0LEJo4ZXe/NwPclMMdXrzyjPwUestCSoJORfAlX7magXqT3gkWDrF0bAnK67qRv
-	 qRroBGO3ZEcnG5W3k6KMj3n/EfHOyf4PGgrzCeqHaKmMyQvCUyeq7d7ACgiLCOIG0I
-	 DYuqg3elwumQA==
-Message-ID: <sashiko-outbox-294637@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/8] HID: hid-lenovo-go-s: Setup, RGB and suspend
- fixes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20270101084032.2345285-1-derekjohn.clark@gmail.com>
-References: <20270101084032.2345285-1-derekjohn.clark@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=qZ2/JwDf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=+AV1jXXlruhm5EVnWWTMQ
+	X6lGjaJCFW4PiECD3CRg7I=; b=qZ2/JwDflOmKclTSgwAsWsXp4pkhmNVcIk+dn
+	HlPn3kviMeIry/dqJ540I9XJUlbVuzhRFjLJ3tt3KB3GZHskb942y7Uf3pPhnHQu
+	z728qfA/vOYCymSOQyRgJhXM1tNWAVPZjMv/IzYX67PgrMECOVFWiSv8FBNZh7Wl
+	gFN6/Q=
+Received: from [127.0.1.1] (unknown [114.214.188.54])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXljpZczdrpXC5AQ--.653S2;
+	Fri, 01 Jan 2027 17:35:21 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh.Nguyen@synopsys.com
+Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, balbi@kernel.org,
+ heikki.krogerus@linux.intel.com
+Subject: Re: [PATCH v19 0/3] usb: roles: support two connectors sharing one HS
+ data bus
+Date: Fri, 01 Jan 2027 17:35:21 +0800
+Message-ID: <179879612125.2089501.12681367444182852555@mail.ustc.edu.cn>
+In-Reply-To: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,25 +65,32 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 09:35:24 +0000
+X-CM-TRANSID:3pYKCgAXljpZczdrpXC5AQ--.653S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYH7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j
+	6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gc
+	CE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxI
+	r21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87
+	Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7Cj
+	xVA2Y2ka0xkIwI1lc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I0En4
+	kS14v26r1q6r43MxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4l
+	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrw
+	CI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI
+	42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z2
+	80aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8xsqJUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARESB2s1lCiQ9gAnsm
 
-Sashiko has finished reviewing this 8-patch series:
+> The NCM gadget enumerated at high speed on both ports. During three
+> port changes in device mode, kprobes showed no gadget reinitialization
+> or DWC3 soft reset. In host mode, the same flash drive enumerated at
+> SuperSpeed on port 0 and high speed on port 1.
 
-- Patches 1, 2, and 4: no issues found.
-- Patch 3 ("HID: hid-lenovo-go-s: Keep cfg_setup re-queueable ac..."): 1
-  potential issue (1 Low)
-- Patch 5 ("HID: hid-lenovo-go-s: Use brightness_set_blocking fo..."): 5
-  potential issues (4 Medium, 1 Low)
-- Patch 6 ("HID: hid-lenovo-go-s: Let config traffic wake the in..."): 6
-  potential issues (1 High, 4 Medium, 1 Low)
-- Patch 7 ("HID: hid-lenovo-go-s: Retry the device query when se..."): 6
-  potential issues (1 High, 5 Medium)
-- Patch 8 ("HID: hid-lenovo-go-s: Fix the OS mode restore after..."): 7
-  potential issues (5 Medium, 2 Low)
+Please hold off on v19. The tests didn't establish that the first
+session ended before a waiting port took over. In patch 3,
+usb-hs-mux.c:126 switches D+/D- before the role check at line 140.
+If both ports request the same role, the controller isn't notified.
 
-Detailed reviews have been sent as separate replies to patches 3 and
-5-8.
+Assisted-by: pi coding agent (LLM) for test review and drafting
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101084032.2345=
-285-1-derekjohn.clark@gmail.com
