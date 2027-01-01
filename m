@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798801012;
-	b=e/lf//KtAqY7S+5I+kaZllNMg/XLj/djlxHjZbz7NYLpkrCuv+/XJilV/DiBybxX+ntP
-	 P3pOF84xsx9FAt35o/irI67R2nCTw+JJ1CRD32VxJXrdhZ6b0XAVmaD1qpzOmDVHhGa0t
-	 2PEYWeaTCF+cfdGBOsKKCLPuS2ySawW+/KWd8LKlePPAQZhNHuEEMDZnr8VBUSvp+bjEy
-	 ycCi/Bs9VV1Wm+dbGY1duG743ybUWyZDMGy6vFv801XrDxSHhd+UnLUxriMRV7EqwpT7W
-	 G+hXZXuTRZtP0jdjShcngyrn+TDsQuKJZ8qAnXOeGBo0CIb7G9MsNGJ7lVnBhLzbCVg==
+	t=1798801994;
+	b=xpsHFJANcoOl/rqKQH5HX3lHKBbLa/HjigButX5hmXEflFcE+fcpURA3zlFADHHn2Msr
+	 ICTJVjkCuMDq5JywJW64DbyfZNRPTgKcRJqZmpybQH7W1rIIOAVm3VVtP19zxvnKqQ2ov
+	 qyw9UEe/EnqnPloyFEmjIqSWd9uXyzQh7qEohZOCY35R0mS+b8UzEftPcBQWrlMTvBdjT
+	 cN4XExUVtE4LVm29/vHJZKkAq97KwQPLv5zdxqrRD3OPvf4Iqv6n/6FCl2lTlmSPSGpVb
+	 hvrqxaJcP3bsLYyJ91fZoFP/WU15NAz8M8VVcvL8ulo0HjPgEWvTqdXI+tDgmcoMC/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798801012;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ALMqs3X+4Iq8WffREEsajVo6QA3248fTiq0IcJiXzf4=;
-	b=uaKsVb806r04RmyjKPQ2dkRQlGfIzZSasVTQfTvUTZ1JbfHhMMccA7BAyO/sDVEtTF3g
-	 CUwrS8de5Rr+L81XgTAj+q7sJ7pJHWCEVN+HyDQHJzELmCaSJpsAlioN6pur7AHnTF+pl
-	 KGlHFHvkitPWL0Fks7TCSYrSMR49JHjBpQH/5C+GnxE+mnYKyxlvMdi8/BGgkNUxfloWd
-	 mfSM610F4aDdpaaqHj/9vR+Qca1pjsROUG8fH8qbx188vVurkwL8sdRqVWdMLGztLmOw7
-	 FTYBzjuFYpvNsmytihsKPBKDruLDo6zcQDXTzuiLL4B9tcxmF2qaFz59ldtLrtblLYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798801994;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BCGvGelcdQjoQEyd7+oESh/OpJtFvNVEuKLbW2WEXHg=;
+	b=DhtDGjxrKgCg1ZrXBdxHYs5KT80yFNYp/v7eAZkqnmUhLDBZe7rUYaLpHG8bQ4z3eYKi
+	 sfCFePDz8/ERWLkn29onBav0CFiPxN6ETT7xMn27yzL/G4tiIs6Bfv+9tX6smEJCe9UWb
+	 EOndHckkqqYxqcjjHmM8FgfbEH1R1wINWRVFBIyT6PWvl8hYngOa7vAcBpJDn414HOJkT
+	 sjpE1c8qvmjWZQhdyzdK0lK/wdaEYmiufqKOx73WkVxhpaoORIBsBKvNRWBcmiTxk3Zdj
+	 SrynScML4yrtt5O+8SZqg0/hAbg/LBUSb4wuJw7SWKZ6VsdPSsD11MshD6bp9CKMu0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYJ5HSK7;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF21dbbv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B447606A685
-	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 10:56:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B447606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978C9606A31F
+	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 11:13:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYJ5HSK7
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so74540115e9.1
-        for <linux-usb@vger.kernel.org>; Fri, 01 Jan 2027 02:56:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798801010; x=1799405810; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ALMqs3X+4Iq8WffREEsajVo6QA3248fTiq0IcJiXzf4=;
-        b=RYJ5HSK7brH6+dQhqUk8o1Rhdlp4uAUXAxVI/uJ6XKRY3PrZkLzBgVudZjqgjU6t9J
-         vfKBe/Sd3HUndTIjzalbeEw0I0EWwBJgW+VEH9XA5XTA8Dq1OjeG9wKtQuqzgs4VYOFI
-         hACgHywJEqfJ8p5t9VleV2xoRqaiNTF4dywwBVuuVQm0Z7DExG6fjusBgn5tutyefIgK
-         isOU2NColm6eYbH67i9T/Dq8EfOWe0INsdF8myMUfliZZZLbZHdQeE5EyoNy900Lo76b
-         jYvZi8rDjq+LAEdXn8+NtH1kAlZv8ol5vfBtkSchEpgfenhhAJrPBI+lrxd4LZtvM0hK
-         ckWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798801010; x=1799405810;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ALMqs3X+4Iq8WffREEsajVo6QA3248fTiq0IcJiXzf4=;
-        b=nWgpPEsg2/K0IsAfSWIti0KWtzJVB8RsnjoZkvPTXfesNHMlcLcO22Bb4th1zULI/r
-         YBlyxXz71dBXDlNZ3byi3oL9YqrNsMud+72mH/roBdA7weyi1WPShEY0bW0RoAZmxGSU
-         3VMP0I1P3DAqtmAG2e6ant7ZzQvDupq4rprxEsESSIA36zeMi8jb4Yvisr1cUx2NtVHB
-         f/vwYDzpHeliFpJe5qmWkrKVCWPe4yk1SujObPrwy07oYp95/1jVlQC4xsZAzaY846Qp
-         9dHm9uWoC1MXByhmPIYOE9ERzCjgXEFgu+uJ74OAJDTu1Rwg7rz2hOM1/MOKmu3g3KbA
-         gCyA==
-X-Gm-Message-State: AB4q+uHwbxdNXKaMF98/onVA697KAogr+nv9SCGGmpw9mTtZfMun3zIm
-	QXWs5wq22j92GXPoo4gg5+f1MFNAzKOiI3pKeJT4Qq7vvsSskM+OZc7V
-X-Gm-Gg: AZFdTZffYACFaI8VAI7c+tz45M1dJyfBLX7TiPlO210s33gPziuGf226hfAr/NFrhnO
-	cS9Lu6wsmuEHp4OuJXBBuYQXGWy03TGw1Ww51QSA47sbIMQybxTbGY399BiUYA62rXKJjIdfmf3
-	ZoXqmxov25sYO8Dy9eXiNkI4TysfLKGmzLruri7e2InhSyW+5hnJJfGk+SyGKFKOdKm9KCuRlc1
-	xHR5zw3ITUGR+bRhmHFKgZfGk6Wab0Ol7Sag/jEcgza/ndqjZbAGpLEVnyVletUfM8x0FzXBSWL
-	Rmp3w7fk5a35v2ILWkLSmu5XsTiYl9GawzxD8FXMO4VxGsoklcc2fHd+V+r6Ygwbp+LzkVPGCiu
-	ya1exhyYu+99D6VOvM6Er3eaNBZguJQ9dYJKkCTd/NOxlBRjalkFVpBewypmx4PV1eTgISrusaS
-	hflvaA99+KJ7VhiATNgK0sXmdTDwN+RHCY0GgdEdU1cZ+jCOicfQgy6ev3F1dLuVMXnFDvMdhLh
-	5vUI9rMi/tRGyZF1dvfMmP0PYg0uC7DbLUFACr9qub/454XSN578cLAwMJelO+4oheKQ+0SB43M
-	oP02jTeLWCRH5UmsJ7cEQogt+RfR6wBtLke0H1XkjpnvA36/EGiCArwQu6M+YgJY6LtHSotsGxZ
-	X97gZiBK2qEecIUzoprMtBhHV/ZmTYJX7xq4BpUKKzRblm0/kdhwhfLGZaTkWtVqTAVDYBYV+ni
-	v3cS/rptVmvJU8dGI5KFX31E8=
-X-Received: by 2002:a05:600c:34c9:b0:4bf:4d6e:52ac with SMTP id 5b1f17b1804b1-4bf4d6e5336mr17775445e9.22.1798801010244;
-        Fri, 01 Jan 2027 02:56:50 -0800 (PST)
-Received: from lentagoniste ([2a01:e0a:d30:80d0:d4d7:dcd6:d4aa:c385])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm985594475e9.11.2027.01.01.02.56.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 02:56:49 -0800 (PST)
-From: Julien Barbot <julien.barbot@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dmitry.torokhov@gmail.com,
-	linux-input@vger.kernel.org,
-	Julien Barbot <julien.barbot@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] USB: core: quirks: Add RESET_RESUME quirk for SCUF Valor
-Date: Fri,  1 Jan 2027 11:56:03 +0100
-Message-ID: <20270101105603.9975-1-julien.barbot@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF21dbbv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 159CE1F000CA;
+	Fri,  1 Jan 2027 11:13:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798801994;
+	bh=BCGvGelcdQjoQEyd7+oESh/OpJtFvNVEuKLbW2WEXHg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iF21dbbvkexY+jLpP39QM12lSFSeMSOBEHP/5lLrqW+EbY0fVWV4SBZvjjS1MOtMv
+	 0UD7RQE2j4hz2o+lKdxBKLKcDiTninTlNiaRpZelUqKxJBn/BpRfsbYzz+VPkYzy3S
+	 moz6cnQxl7OuQ08nIluBWKLNG5WfbcKjvzvZlweIrm46ov3lRgezmFmeeJt7wcnvBU
+	 hNdhL31ROlklNu5Z5i9lvAy/9VicaCzkBgngABk8AUQwEetEVLjq3cwaAPUpYZ0UvS
+	 hm4xVmWP1gmTxfsy3rPQe2roHvteky34hCcbdbnF9i5ueLO5oNrCcnT5RXU7vikRgP
+	 wyrpA702YTiMw==
+Message-ID: <sashiko-outbox-294675@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] USB: core: quirks: Add RESET_RESUME quirk for SCUF
+ Valor
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Julien Barbot" <julien.barbot@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20270101105603.9975-1-julien.barbot@gmail.com>
+References: <20270101105603.9975-1-julien.barbot@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,41 +60,24 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 11:13:13 +0000
 
-The Corsair SCUF Valor Wired Controller (1b1c:3a35) does not respond
-after a system resume. A USB reset makes it work again, so add
-USB_QUIRK_RESET_RESUME.
+> The Corsair SCUF Valor Wired Controller (1b1c:3a35) does not respond
+> after a system resume. A USB reset makes it work again, so add
+> USB_QUIRK_RESET_RESUME.
+>=20
+> Tested on Fedora 44 (7.3.11) with usbcore.quirks=3D1b1c:3a35:b. Buttons
+> and rumble work after resume.
+>=20
+> An AI assistant (Claude) helped to write this patch. I reviewed it and
+> tested the quirk on the hardware.
+>=20
+> Link: https://lore.kernel.org/r/fc41db3e6f8c500bfb72379fef5e91e0@gmail.com
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Julien Barbot <julien.barbot@gmail.com>
 
-Tested on Fedora 44 (7.3.11) with usbcore.quirks=1b1c:3a35:b. Buttons
-and rumble work after resume.
+Sashiko has reviewed this patch and found no issues.
 
-An AI assistant (Claude) helped to write this patch. I reviewed it and
-tested the quirk on the hardware.
-
-Link: https://lore.kernel.org/r/fc41db3e6f8c500bfb72379fef5e91e0@gmail.com
-Cc: stable@vger.kernel.org
-Signed-off-by: Julien Barbot <julien.barbot@gmail.com>
----
- drivers/usb/core/quirks.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
-index 20669ade1..dd2200a00 100644
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -594,6 +594,9 @@ static const struct usb_device_id usb_quirk_list[] = {
- 	{ USB_DEVICE(0x1b1c, 0x1b38), .driver_info = USB_QUIRK_DELAY_INIT |
- 	  USB_QUIRK_DELAY_CTRL_MSG },
- 
-+	/* Corsair SCUF Valor does not respond after resume without a reset */
-+	{ USB_DEVICE(0x1b1c, 0x3a35), .driver_info = USB_QUIRK_RESET_RESUME },
-+
- 	/* START BP-850k Printer */
- 	{ USB_DEVICE(0x1bc3, 0x0003), .driver_info = USB_QUIRK_NO_SET_INTF },
- 
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
--- 
-2.98.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101105603.9975=
+-1-julien.barbot@gmail.com?part=3D1
