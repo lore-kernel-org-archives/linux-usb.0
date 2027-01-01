@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798774108;
-	b=RIXHrfdKmcCRRB5rxnmMRs+ajuw4NshhyzGMz1B7eIbGm8YjqJ3bbwVelY7rZ6P1s/Ok
-	 +pr2GlpXiNMOKmyqYmdFutOCVA16o/6Jd22Wx96C6nCcr/sZTnDRdci0eDI1pXuMtRPn2
-	 vTz/JpIw68aAss5i5RakMWtAQZ47dtl01+Bb1G7CSIbkSunj4EcDNufkWwu8TEUZLi84G
-	 YSwZSUr04YPO2Q+BWufOM+391cjRRxj5Xadu7zIc5KCers9sN822IurjMpUUvBzDwMWk5
-	 cll0jOYCFFBFG4YumffLtPoUBmoZm67wy/G1JeGZeL6Nx0i01McFpU0mtPO9SToG6rQ==
+	t=1798785305;
+	b=fugZ556B9tUGnJwZRSGbmrMZ1FYdlMfIh+QAgA2KHcWB4I4dnR5/l+4TjzavGQJas7Cv
+	 eCdkLAEClxW/fuc64q69191U/7+N+QJxH2N8lkv9FQceXr+TQj5Dpw9VTPgENohazywaz
+	 uFRA/tRJuzoQ1ySwHaiiO36h/b6EWBDoFkSuQm7mwI9JMWKYO852y0MllI22nfeLLk2O1
+	 IZMZ1OymELT8bF2WwsCwRdCGyJbOO8AAb2UTlGivcobaOt0tbiNunnyDerbwEFDNiwUzC
+	 NukBHhFsPcy76pEGAHZcCbWQjtCd9HmwqpQojoGubXFB6tI1vVPa//9Yn41Tn3gHODA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798774108;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=QnnGQ4+4wIvbrltkGxYUpnUUF6cNgvJFfUqW/zgmdls=;
-	b=aKH9rtrI8nbp1PyiSDVuUsBkI/z5reZVJnWll4iUaid9h200BctLy5EfxyaFxZydplBx
-	 xVWB0Jzv507RNnIbdfqoC8hmF2GXbk7Gt0jjH6FCsWA+UylmwLZJ6W9HqV+kcarw0WWPm
-	 WP8OeNZ8VAFB91P0OOwnpZSA/sCqXgS/1njWYqti5twtpgRBwJYgk2X3U0j2uttkIgsA5
-	 +uFEeyyPxLe0vLkKl6ApWKQwyzx6budxOaK5QasrSZPhjeDMqoDeUgXvoSCKWb8Ivtj4t
-	 OEQjxqoy2DKaCI4Yy+AKnzz/SupTzD2Y4e57xvWpQYI3auPmaKpmF7PZmn96hUSdH3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798785305;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=nQIsCG82IVTgF7H67wC4daamcrW8w5sn0DLQh9m4tIE=;
+	b=iCIjsgAXg2/5wUOuv01vVm/5N92j4xESpogqSRmHcTPkpeAgie4kUJgxwqlWP4a9k9IF
+	 HGiw9HkR5v7BdmjkCLydqZQXXRCjEzHpq/PwxJroGq8rzwJdkONVOuK5QG2/7uNvvzGuu
+	 l8S3SEMNTjhzm/HILj9ZT8r0qwoU/6s0XYKc+80QwajV9+2ZmO6zGHzHEbBRsVxV32xol
+	 D6ppCOrY3Lb8hm4nK4Y4f3duQ3fx39xe013kw2bcZDrc2zPdRZlfVq4qOehl+2ip/gF0y
+	 f5YuuMdMpZUJdu5F1i5wLqcbFFrMQwP7RZoj4i13IOwrIeuEu3C7CG1INzoR3hHuhpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kuv1KrQU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656D8606A684
-	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 03:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 656D8606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-591a460c1c0so1734303b6e.0
-        for <linux-usb@vger.kernel.org>; Thu, 31 Dec 2026 19:28:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798774107; x=1799378907;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QnnGQ4+4wIvbrltkGxYUpnUUF6cNgvJFfUqW/zgmdls=;
-        b=ufifawLHPUlnNc6YyMdW0/c5d5tFu+8tFjiUDpq47NbRvNQGFkJcinP7qT1NChWWLe
-         aw0jrKNO+KglgZiHIR5Er5DXS0LgrDiRQRyJaXqMYV79UA6ar6JfX2e0bjyUqR8bAtoT
-         nak6DGs6XQyGl04ulLTtY9zPU3gRe89f/y26uTiVuPrplCEHXXJFkYNnEJkX6POocyMD
-         h15tQVO4f87aUxzcRX0AoNEXiMr5pYn6ah5STWl4JmqzGq1AvatH6NVpXEXVY/FCsVfm
-         jqNLR2sURXzTwix8IN00th6oXEfDo3roLEUyGhEEReSfILehaoInSva/vqTq7fA198sV
-         CH8A==
-X-Forwarded-Encrypted: i=1; AL+hErGfRW5ct1Z754CeLXYfiHY71wDRdQhESjZRexgr4I1wwwnmY6UeSTrqhWePYkJGXA0S9ua2+5v2pfs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEr4eKoHz4HDtJl7wMvcMQXkuY40si8EoGy2J5Iv8AuJYUocSD2
-	squ8/08ytdIJHnv8ViDuzTJKJIXBqVeI9RBJJ9SONqDu1UMFWUlN/aNgIwcVXUdrTuh/MRqcSeF
-	9A8ziMVLixtaa6OOyduF3mh968Ah+Z+xxDkDUm6FYJ2wss3KpXOM3j1eNFNs=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26080606A31F
+	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 06:35:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kuv1KrQU
+Received: by smtp.kernel.org (Postfix) with ESMTPS id ACBFF1F000D1
+	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 06:35:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798785304;
+	bh=nQIsCG82IVTgF7H67wC4daamcrW8w5sn0DLQh9m4tIE=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=Kuv1KrQUIqEMNfjSgce28LktaQfxxwi348N/rPRpKOQANxLAs1Sez6GIpQQJh/e7s
+	 fIbEsq4zZpvDrEx9t1WoIWvHcBGY+MySfSB/5tRzLh5Vu1k/sjkNwqt/HErPSZ1apG
+	 nYHMFwS38tNEFCNo9ffD63nWLhEoKHJkqd6ED5Bmq/QXeGjQ0sEBFW820JVR8c63bJ
+	 +JQ9Jl9VX+BckwEhcqCwQC6thrXxMT5zJN4zZqWRwmVz/QfWNyRK9UmtTzUPxDr4Wy
+	 3JXjActcyj/uGDhmt/4SrYOrz42k+NFDCRl/xu3cpmdYr929XevF/XoMVjvTSJWwTg
+	 lRvuAHRziw5IQ==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 9F46B240069F; Fri,  1 Jan 2027 06:35:04 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-usb@vger.kernel.org
+Subject: [Bug 220936] ASMedia ASM4242 USB 3.2 xHCI Controller gives command
+ timeout
+Date: Fri, 01 Jan 2027 06:35:04 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: USB
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: evorster@gmail.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: cc
+Message-ID: <bug-220936-208809-BbZdSR9ZhO@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-220936-208809@https.bugzilla.kernel.org/>
+References: <bug-220936-208809@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,158 +83,79 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1907:b0:4b5:5bfb:f25d with SMTP id
- 5614622812f47-589a2727c2cmr27237431b6e.20.1798774107466; Thu, 31 Dec 2026
- 19:28:27 -0800 (PST)
-Date: Thu, 31 Dec 2026 19:28:27 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b371d5b.be6d0952.1f44bd.0036.GAE@google.com>
-Subject: [syzbot] [media?] BUG: corrupted list in em28xx_close_extension
-From: syzbot <syzbot+b4d0b746d1f9ddc77fc4@syzkaller.appspotmail.com>
-To: hverkuil+cisco@kernel.org, jiangong.han@windriver.com, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	linux-usb@vger.kernel.org, mchehab@kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+https://bugzilla.kernel.org/show_bug.cgi?id=3D220936
 
-syzbot found the following issue on:
+Evert Vorster (evorster@gmail.com) changed:
 
-HEAD commit:    190437dbf86e usb: misc: onboard_usb_dev: Add Xiaomi Elish ..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
-console output: https://syzkaller.appspot.com/x/log.txt?x=13f61fb5580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=8b8bf5eb8036c84b
-dashboard link: https://syzkaller.appspot.com/bug?extid=b4d0b746d1f9ddc77fc4
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=17e4d8a3580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=103280f3580000
+           What    |Removed                     |Added
+----------------------------------------------------------------------------
+                 CC|                            |evorster@gmail.com
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/7bd8f5c44d0a/disk-190437db.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/371e38814ebb/vmlinux-190437db.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/f59e8f5985a3/bzImage-190437db.xz
+--- Comment #13 from Evert Vorster (evorster@gmail.com) ---
+Another report: ASUS ROG Strix G733PYV laptop, kernel 7.3.11-arch1-2
 
-The issue was bisected by AI to:
+(Comment prepared with LLM assistance from the actual journal/kernel logs; =
+the
+log excerpts were verified against them.)
 
-commit 826915b6b65e2d3251e7248ea54289a22d748c84
-Author: Jiangong.Han <jiangong.han@windriver.com>
-Date:   Tue Jun 30 14:54:34 2026 +0000
+Hardware:
+- ASUS ROG Strix G733PYV_G733PYV, BIOS G733PYV.336 (10/01/2025)
+- Linux 7.3.11-arch1-2 (Arch)
+- 07:00.0 USB controller [0c03]: ASMedia Technology Inc. Device [1b21:242c]
+(rev 01)
+  Subsystem: ASUSTeK Computer Inc. Device [1043:20af]
+  Kernel driver in use: xhci_hcd
+- Parent bridges: 05:00.0 (1b21:242a), 06:02.0 (1b21:242b)
+- Buses 1 and 2 belong to this controller; after the failure below, both we=
+re
+deregistered and the laptop's USB-C ports stopped working.
 
-    media: em28xx: fix use-after-free of dev_next->devlist on disconnect
+Failure (boot -1; the controller was empty =E2=80=94 only root hubs, no USB=
+ device
+attached during that boot):
+17:01:04 systemd[989]: Started Steam.
+17:01:04 steam[2935]: steam.sh[2916]: Starting SteamRT3 Steam
+17:01:06 xhci_hcd 0000:07:00.0: Clearing Run/Stop bit failed -110
+17:01:06 xhci_hcd 0000:07:00.0: PM: suspend_common(): xhci_pci_suspend retu=
+rns
+-110
+17:01:06 xhci_hcd 0000:07:00.0: can't suspend (hcd_pci_runtime_suspend retu=
+rned
+-110)
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=8cf9a762-690f-4e70-a3e9-d744aa05fde5
+This happened 59 seconds after kernel boot (17:00:07), 2 seconds after Steam
+started, with no USB device attached. That matches the Steam-start/autosusp=
+end
+trigger mentioned in comment 9, here with native SteamRT3 rather than Flatp=
+ak.
+This was the first xHCI error in that boot; dynamic debug was not enabled, =
+so I
+can't say whether any earlier suspend/resume cycles succeeded. Afterwards
+runtime_status was "error".
 
-AI-generated root cause summary:
-In drivers/media/usb/em28xx/em28xx-core.c, em28xx_close_extension() erroneously
-calls list_del(&dev->dev_next->devlist) for dual-TS devices (dev->dev_next !=
-NULL), even though em28xx_init_extension() only adds the primary dev->devlist to
-em28xx_devlist and never inserts dev->dev_next->devlist. Because dev is
-zero-allocated in em28xx_usb_probe() and duplicated via kmemdup() in
-em28xx_duplicate_dev() before extensions are initialized, dev->dev_next->devlist
-remains {NULL, NULL} for the entire device lifetime. On USB disconnect,
-list_del() on this unlinked zero-initialized list_head triggers a list_del
-corruption BUG() (with CONFIG_DEBUG_LIST/CONFIG_LIST_HARDENED and
-CONFIG_BUG_ON_DATA_CORRUPTION) or a NULL-pointer dereference in __list_del(NULL,
-NULL) inside the usb_hub_wq worker thread.
+Recovery attempts (unbind/rebind and PCI reset):
+08:14:36 xhci_hcd 0000:07:00.0: Host halt failed, -110
+08:14:36 xhci_hcd 0000:07:00.0: Host controller not halted, aborting reset.
+08:14:36 xhci_hcd 0000:07:00.0: can't setup: -110
+08:14:36 xhci_hcd 0000:07:00.0: init 0000:07:00.0 fail, -110
+08:14:36 xhci_hcd 0000:07:00.0: probe with driver xhci_hcd failed with error
+-110
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b4d0b746d1f9ddc77fc4
+Writing 1 to /sys/bus/pci/devices/0000:07:00.0/reset returned success, but
+binding the driver again still failed with the same -110 messages (08:15:32=
+).
+Only a cold power cycle (full power-off, charger disconnected, then boot)
+recovered the controller.
 
-AI patch candidate, your feedback is welcome:
-media: em28xx: remove unmatched list_del of dev_next->devlist
-https://lore.kernel.org/all/56ac4c24-d100-41eb-9c69-5ee98e59dc36@mail.kernel.org/T/
+Workaround: setting power/control=3Don for 0000:07:00.0 keeps it active. Af=
+ter
+applying that (via dynamic-power-daemon), runtime_suspended_time has stayed=
+ 0
+and the failure has not recurred so far.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+b4d0b746d1f9ddc77fc4@syzkaller.appspotmail.com
+Full boot and recovery journal excerpts are available if useful.
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of dev_next->devlist on disconnect")
-
-usb 4-1: USB disconnect, device number 2
-em28xx 4-1:9.39: Disconnecting em28xx #1
-em28xx 4-1:9.39: Disconnecting em28xx
-em28xx 4-1:9.39: Closing input extension
-em28xx 4-1:9.39: Closing input extension
-list_del corruption, ffff888122120250->next is NULL
-------------[ cut here ]------------
-kernel BUG at lib/list_debug.c:52!
-Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
-CPU: 0 UID: 0 PID: 997 Comm: kworker/0:2 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Workqueue: usb_hub_wq hub_event
-RIP: 0010:__list_del_entry_valid_or_report.cold+0x22/0x2a lib/list_debug.c:52
-Code: e8 cd a5 fa ff 90 0f 0b 48 89 de 48 c7 c7 e0 81 f3 87 e8 bb a5 fa ff 90 0f 0b 48 89 de 48 c7 c7 80 81 f3 87 e8 a9 a5 fa ff 90 <0f> 0b 66 0f 1f 44 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90
-RSP: 0018:ffffc90002e0f5e8 EFLAGS: 00010286
-RAX: 0000000000000033 RBX: ffff888122120250 RCX: 0000000000000000
-RDX: 0000000000000033 RSI: ffffffff8195d479 RDI: fffff520005c1eae
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: ffffffff899f33cb R11: 0000000000000001 R12: 0000000000000000
-R13: ffff888122120250 R14: ffff888122120258 R15: ffffed10243fe46f
-FS:  0000000000000000(0000) GS:ffff888268116000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000055e30b884b60 CR3: 0000000117004000 CR4: 00000000003506f0
-Call Trace:
- <TASK>
- __list_del_entry_valid include/linux/list.h:140 [inline]
- __list_del_entry include/linux/list.h:261 [inline]
- list_del include/linux/list.h:275 [inline]
- em28xx_close_extension+0x147/0x460 drivers/media/usb/em28xx/em28xx-core.c:1266
- em28xx_usb_disconnect.cold+0x13d/0x253 drivers/media/usb/em28xx/em28xx-cards.c:4488
- usb_unbind_interface+0x1dd/0x9b0 drivers/usb/core/driver.c:461
- device_remove drivers/base/dd.c:619 [inline]
- device_remove+0x12a/0x180 drivers/base/dd.c:611
- __device_release_driver drivers/base/dd.c:1357 [inline]
- device_release_driver_internal+0x441/0x610 drivers/base/dd.c:1380
- bus_remove_device+0x2bc/0x560 drivers/base/bus.c:678
- device_del+0x376/0x9b0 drivers/base/core.c:3967
- usb_disable_device+0x382/0x900 drivers/usb/core/message.c:1489
- usb_disconnect+0x2e2/0x9b0 drivers/usb/core/hub.c:2353
- hub_port_connect drivers/usb/core/hub.c:5426 [inline]
- hub_port_connect_change drivers/usb/core/hub.c:5739 [inline]
- port_event drivers/usb/core/hub.c:5903 [inline]
- hub_event+0x1d46/0x4520 drivers/usb/core/hub.c:5985
- process_one_work+0xaeb/0x1b40 kernel/workqueue.c:3512
- process_scheduled_works kernel/workqueue.c:3595 [inline]
- worker_thread+0x5ef/0xe50 kernel/workqueue.c:3676
- kthread+0x373/0x450 kernel/kthread.c:436
- ret_from_fork+0x69f/0xc90 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:__list_del_entry_valid_or_report.cold+0x22/0x2a lib/list_debug.c:52
-Code: e8 cd a5 fa ff 90 0f 0b 48 89 de 48 c7 c7 e0 81 f3 87 e8 bb a5 fa ff 90 0f 0b 48 89 de 48 c7 c7 80 81 f3 87 e8 a9 a5 fa ff 90 <0f> 0b 66 0f 1f 44 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90
-RSP: 0018:ffffc90002e0f5e8 EFLAGS: 00010286
-RAX: 0000000000000033 RBX: ffff888122120250 RCX: 0000000000000000
-RDX: 0000000000000033 RSI: ffffffff8195d479 RDI: fffff520005c1eae
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: ffffffff899f33cb R11: 0000000000000001 R12: 0000000000000000
-R13: ffff888122120250 R14: ffff888122120258 R15: ffffed10243fe46f
-FS:  0000000000000000(0000) GS:ffff888268116000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007ffefc4a98f8 CR3: 000000011c27c000 CR4: 00000000003506f0
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
