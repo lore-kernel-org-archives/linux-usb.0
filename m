@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764145;
-	b=5mwcwcN8W1YEJOJKSVokeTuWb/zIg2SpFvZ5DTM1N+oQgOeKPaFZwph2yJj+VRA8e8/d
-	 8dA3oSO8kscijsTWT3E5KU/bO0wO5aV2SJ9/6MkGP7rUSTVpX8x2ruxn1KtFS1OV1xG78
-	 laidDe86p/otvwT7qPL0eKxvNoWNWX3hr8FN1ALluyo3BmytfOiEA7Pw4Civj+kjtqfLD
-	 vhCF2ZwHKlKKHwkYStqoOPu5u5aYK2pCfAH+qCyH2mhRKmkOTbKl06izHL1W0ZJh5+Liw
-	 ffpi1h69VWpqnMGrwDcDxDyywKpf2sxBjywfC9rlnyrG3EYJ5T4T6Ge7TWp7LJagw/Q==
+	t=1798764405;
+	b=SrHpUiBfEjkBoSSBXWdsCbFci5UkfFD0YMV3ygBEMAk3uMbREX0c5xrD1KzWe9KM1aAi
+	 uCHIAhwl5fFMc4ZIOoilVRrZDtRbjr6TCber1xDKIM60zlF233leMyvphyrhm2wKILPSs
+	 i2jG6HgQgivr21zvuc5PrReEHFzvZzJwpPKyxwFi4gIffs57+WUsTBs88nPLA3Aqu2RL6
+	 opCmSwV5nQ9T3UokJcqnD7tpMG3cH446T/RMEztCWft92MiobVOOiheTS5r05VRN1h/Yw
+	 3gZ4iJ1NtS9762Gvd/VV1fQ+8caKP45kLZqpNqKnl2cxB0kpTVXQOFkdAPLVbWxDzSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764405;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=t0QgFe8eR6SYgL8TRU8g+9/6iv7FwdFqDlmCSp9pFnk=;
-	b=1h8wtLBlE8QWfsajb/zalEUCA8fYC9laGfqx4Hf23j+dEvhA3FArJwRMpRASwkQiLsy5
-	 UT276o4naF5ViLosYVBZaoxAs3k6lFPH1/J/gnZ+s0U3m2z9Y5mMghTWSnOLiN59P/nq9
-	 b9kLyZdKwSBu4KuxFRmzPF/thhEna7KLyJ8gh0dLcBuM/EsT1inSSH9lQlgFcbl6fhUbk
-	 6juY9gKCOdMT6bremjIAcyBE4XvNxYhfSIhKVK0bk4pvckoFXrM9D1K7edKVymCvTIoJu
-	 AN+ogL9RuOLGZUOSJy2jnyN8++vLOCZqdCosGZR+dAkkUix1fPQ2D1G4THRWf1FdoIA==
+	bh=fiQPt/vIbPbqnObZ4MH6z0nZHiVzCtjsuF3Wf4t3f1M=;
+	b=5n2SZfnc77/086shfAARt4q3GESm4qIFQ6rdr38ch2p5X1J18d5igsA1RoDMyhn1GfTz
+	 rhHnO6tqaDTfGQ8SjtpWOvaGZbzc6Eg0k3GZEi/KjDmqN9a+uawY8Mx2I8kWXClmYJuTK
+	 1d5o0nTNvmfliEAw1XRW96yQqfzz5zK5vOdsJSucv/yqSxC5vY3LtFpj7gUzq2VBgCQsS
+	 p46vu6ylx12QhvVFEJi+vESJpsrgkovpkBokaAS6gDkFKhCEUTOjEyfGsFIsDqjSSg1PP
+	 keik6JG+pjkB7Rh24zaCzhlLc/d5pjOuQZ7N7g4dl83mgn99d+fmVaoZu8vUYE59YfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwwQjnjJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b7/Cut3W";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3296606A31F;
-	Fri,  1 Jan 2027 00:42:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA03606A68A
+	for <linux-usb@vger.kernel.org>; Fri,  1 Jan 2027 00:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwwQjnjJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B9311F000C4;
-	Fri,  1 Jan 2027 00:42:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7/Cut3W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4EA61F000D4;
+	Fri,  1 Jan 2027 00:46:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798764144;
-	bh=t0QgFe8eR6SYgL8TRU8g+9/6iv7FwdFqDlmCSp9pFnk=;
+	s=k20260515; t=1798764404;
+	bh=fiQPt/vIbPbqnObZ4MH6z0nZHiVzCtjsuF3Wf4t3f1M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dwwQjnjJBOfZbAKgOyL/i/dfNTzY2+ZnOq81Dk5nWIchxZMe+jGeoR6dg0L7N8qj4
-	 XvkUYdUULxrwNTbDhLjK6StDidViK7fIkvz8gE1G7Mbm2ssyp2OL3bBS4yjNGDuFjS
-	 z1FHih+vKhjib5VzFM7R6YMUTlGkdV0qmrUxDRaMeI6eGKuWwUJS9sIB3YDng9b1UA
-	 dqeHiputb28jA+AiL9YYK/T4marsj3uveDnxfxILYmEQM/OUDqdH3HEBnyE4VkNAYD
-	 dqDcsWzOlrdAAa2NK7fiTiNhsX8MIlA8RbkkUTh0PTDYvJCOvyjyCEJ9Pn2JyNFzVB
-	 Ebfv2qHx8uJ2Q==
-Message-ID: <sashiko-outbox-294399@kernel.org>
+	b=b7/Cut3WCl5tYIcR1iVLTVA7fypSbGGfA5ByAnDlKWz2FjSRU/i5WC3EwPukPudvx
+	 IVNat/btTFTFTOCbv67INgTl+bfkSBcGEkM+dhkHKkpOXIoV20ZeydcE6uDVGLeHVa
+	 8KG6tAsI3faQThRBSO5QYAJqAYR3SO6d34h7oLs+VMfKh60UkfQnecX5wd9QFQhZ9O
+	 OgThX6T5hC3w54iFtcvaEHVoTi2O61WRuBfzUO33d0p+k59kESk7ahVbN4jx9U5if4
+	 mCHpWpqpPaGyLMtaiXk2N4os2bbMchv9nyuNQf5bqtlgDdMBzMlXJ6bHKDQ5c/XjGW
+	 50rvoaU6URs7A==
+Message-ID: <sashiko-outbox-294404@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_tcm: check the command IU length against
- the transfer
+Subject: Re: [PATCH] thunderbolt: stream: keep the stream alive for lockless
+ validity checks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?T3JrdW4gRW1pbiBTYXLEsQ==?= <sariorkunemin@gmail.com>
-Cc: linux-usb@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <20270101-f-tcm-cmd-iu-len-v1-1-ae0d004af197@gmail.com>
-References: <20270101-f-tcm-cmd-iu-len-v1-1-ae0d004af197@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20270101-thunderbolt-stream-lockless-valid-v1-1-1c8cab5a6db7@gmail.com>
+References: <20270101-thunderbolt-stream-lockless-valid-v1-1-1c8cab5a6db7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,82 +60,98 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:42:23 +0000
+Date: Fri, 01 Jan 2027 00:46:44 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] usb: gadget: f_tcm: short IU path leaves unsubmitted cmd in
-  stream_hash
-- [Medium] usb: gadget: f_tcm: req->actual check runs after reading
-  cmd_iu->len
+- [Medium] thunderbolt: O(N) synchronize_rcu() stalls in
+  tbstream_dev_detach_stream()
+- [Low] thunderbolt: stream: missing __rcu and RCU accessors for
+  sdev->stream
 --
 
-commit 2e59628f7fbd93590f024c5c3dfff9087fc7837a
+commit 45f098681e54edce3bfb4701ff021387a49ccd0c
 Author: Orkun Emin Sar=C4=B1 <sariorkunemin@gmail.com>
 
-usb: gadget: f_tcm: check the command IU length against the transfer
+thunderbolt: stream: keep the stream alive for lockless validity checks
 
-This commit checks req->actual against the CDB length claimed by a UAS
-command IU in usbg_submit_command(), responding with RC_INVALID_INFO_UNIT
-instead of copying past the received bytes.
+This commit protects lockless sdev->stream reads in tbstream_dev_valid()
+with rcu_read_lock() and waits for an RCU grace period in
+tbstream_dev_detach_stream() before dropping the stream reference.
 
-> diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/fun=
-ction/f_tcm.c
-> index 5b358acb4a64c..947edaca06d29 100644
-> --- a/drivers/usb/gadget/function/f_tcm.c
-> +++ b/drivers/usb/gadget/function/f_tcm.c
-> @@ -1458,6 +1458,10 @@ static int usbg_submit_command(struct f_uas *fu, s=
-truct usb_request *req)
->  		hash_del(&stream->node);
+> diff --git a/drivers/thunderbolt/stream.c b/drivers/thunderbolt/stream.c
+> index fb6d25694c20a..89b3afab45bf2 100644
+> --- a/drivers/thunderbolt/stream.c
+> +++ b/drivers/thunderbolt/stream.c
+
+[ ... ]
+
+> @@ -431,11 +432,22 @@ static inline struct tbstream_dev *to_tbstream_dev(=
+struct miscdevice *misc)
+>  	return container_of(misc, struct tbstream_dev, misc);
+>  }
+> =20
+> +/*
+> + * Can be called without sdev->lock (from wait conditions and the busy
+> + * poll loop). tbstream_dev_detach_stream() waits for an RCU grace period
+> + * before dropping its reference, so the stream stays valid here.
+> + */
+>  static inline int tbstream_dev_valid(const struct tbstream_dev *sdev)
+>  {
+> -	const struct tbstream *stream =3D sdev->stream;
+> +	const struct tbstream *stream;
+> +	bool valid;
+> +
+> +	rcu_read_lock();
+> +	stream =3D READ_ONCE(sdev->stream);
+> +	valid =3D tbstream_valid(stream);
+> +	rcu_read_unlock();
+> =20
+> -	if (!tbstream_valid(stream))
+> +	if (!valid)
+>  		return -ENXIO;
+>  	if (!sdev->in_hopid_alloc || !sdev->out_hopid_alloc)
 >  		return -EINVAL;
->  	}
-> +	if (req->actual < offsetof(struct command_iu, cdb) + cmd_len) {
-> +		cmd->tmr_rsp =3D RC_INVALID_INFO_UNIT;
-> +		goto skip;
-> +	}
 
-[Severity: High]
-Does jumping to skip here leave stream->node hashed in fu->stream_hash
-for an unsubmitted se_cmd?
+[Severity: Low]
+Should sdev->stream be annotated with __rcu and accessed with the standard
+RCU helpers instead of READ_ONCE()/WRITE_ONCE()?
 
-Unlike the unknown IU check earlier in usbg_submit_command(), this check
-runs after hash_add(fu->stream_hash, &stream->node, scsi_tag).
-usbg_cmd_work() then sends the RC_INVALID_INFO_UNIT response without
-submitting cmd->se_cmd, leaving cmd->se_cmd zero-initialized.
+Using WRITE_ONCE() in tbstream_dev_attach_stream() omits the explicit
+release barrier of rcu_assign_pointer() when publishing stream, and
+omitting __rcu with rcu_dereference()/RCU_INIT_POINTER() bypasses sparse
+checks and RCU lockdep verification across sdev->stream accesses.
 
-If a second command arrives with the same scsi_tag before status
-completion, the overlapped-tag path in usbg_cmd_work() finds this entry
-and overwrites active_cmd->tmr_rsp with RC_OVERLAPPED_TAG.
+[ ... ]
 
-uasp_status_data_cmpl() then takes the else branch and calls
-transport_generic_free_cmd() -> target_put_sess_cmd() on cmd_kref =3D=3D 0,
-triggering a refcount_t underflow warning and leaking the sess_tag_pool
-slot.
-
-If the two work items race, the freed slot can also remain hashed in
-fu->stream_hash and corrupt the hash list on reuse.
-
-Moving this check before hash_add() (or calling hash_del(&stream->node)
-before goto skip) would match the unknown IU path.
+> @@ -1739,6 +1751,8 @@ static void tbstream_dev_detach_stream(struct tbstr=
+eam_dev *sdev)
+>  	service_update_properties(stream->svc, name, 0, 0);
+>  	tb_service_properties_changed(stream->svc);
+> =20
+> +	/* Wait for lockless tbstream_dev_valid() callers */
+> +	synchronize_rcu();
+>  	tbstream_put(stream);
+> =20
+>  	/* Notify any task that the stream is not valid anymore */
 
 [Severity: Medium]
-Can a short command IU still read uninitialized or stale cmd_iu->len
-before reaching this check?
+Can calling synchronize_rcu() in tbstream_dev_detach_stream() cause O(N)
+grace-period stalls during group teardown and delay hangup wakeups?
 
-uasp_alloc_cmd() allocates command buffers unzeroed with kmalloc(), and
-usbg_submit_command() checks cmd_len > USBG_MAX_CMD before req->actual.
-On a transfer shorter than 7 bytes, a stale or uninitialized cmd_iu->len
-above 51 returns -EINVAL, which uasp_cmd_complete() ignores, leaking req.
+On service removal or XDomain unplug, tbstream_group_detach_stream() holds
+sg->lock across sg->dev_list and calls tbstream_dev_detach_stream() for
+every device.  Because sg->stream still pins the shared struct tbstream,
+each iteration stalls under sg->lock for a redundant RCU grace period.
 
-On a 1 to 3 byte command IU that does reach this path, cmd->tag is also
-read from uninitialized bytes of req->buf and echoed in rsp_iu->tag as
-well as programmed into stream->req_status->stream_id by
-uasp_prepare_response().
+Placing synchronize_rcu() before wake_up_interruptible_poll() also delays
+EPOLLHUP|EPOLLERR wakeups to blocked readers, writers, and pollers even
+though sdev->stream is already NULL.
 
-Checking req->actual against sizeof(struct iu) before reading iu->tag and
-against offsetof(struct command_iu, cdb) before reading cmd_iu->len would
-avoid both.
+Waking sdev->wait right after clearing sdev->stream and waiting once per
+struct tbstream (in tbstream_group_detach_stream() after detaching all
+devices, or via call_rcu() on release) would avoid both.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-f-tcm-cmd-=
-iu-len-v1-1-ae0d004af197@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-thunderbol=
+t-stream-lockless-valid-v1-1-1c8cab5a6db7@gmail.com?part=3D1
