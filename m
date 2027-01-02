@@ -1,98 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798848042;
-	b=2z6/8EFKOmBxvMa4diO/GIGrJC2fLmHpt2IlRaD8NS4Hm0MTtRtpKCRd1I6C3SIflE0c
-	 6zFirQSwp9kS1yDh7biMyEwAzgyritCaxA9DZu3fU8FhkLUl3BF8SupsX3sUgqV1tARg8
-	 Kg4pr8CnAS+BEOpibZc4SGAKB2O/ivnBPwG6lV7f9vY+7zJYlWQ9C8zx4Q0qyZlLhZJnc
-	 oX2hGWtrVPt1F71/0tcqT8879LmKEJWu8VIZxpKZjDM89Wm2Rc1aY3+OUBOYqYn8zZwl9
-	 8edTDGodonZy4iK+T9rmKoYgaTKv7qb6YkcqMVKu9AIZ+AFfFj2ryIRtw9bOCfsyT3g==
+	t=1798866928;
+	b=vCwQpc8KDPzi91ty5p1xgSetrYhz/rZV464CrU5VBXjibuX3yqC+5kTTxWRsGXYaBzDI
+	 m5nqxIIS7nI8WXXmmMyjwVkjoGjoq4lvnqYxpPkMXtA8pMqk4zXa6POq1hs0Jmv8OQnEZ
+	 N3alxvAW96WziJEOZu5UZSh3lJvsQN9Xuku6ZHmHTPHITPW3naoff4mC3IeDEFtjAldIQ
+	 EQ3Wre0XwPkSFfc7FAm/mOcT3tQYQ0FQAOXc1B5uPuGAeh+jcl6lsAN1ifQKViyJR9uzV
+	 Q8GyPvKUBL2Gf9DxQclnvApZQYmNlNWF9IwTP+WgQsvnAxm9HWsa6crjvTpet6XlVwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798848042;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BxwwekMjX3W79vB+I2i5n+0RlubULbOW2rzCkEyH5JE=;
-	b=fAVDQlKIPsUJQMfAXUCIx9cFy0fL1Cnz3qqLk7VO3a3pUcXpDBksZ28O/+rjgMsBEOui
-	 Pjxefx/O+908IUnfCrvuYRZ4Vpto4lDfglJiXksXCSkClssSLitvkpZl6AVr8b9W5f3y5
-	 y/qwgzm/1K9gUIuQjHiw4eyuIYjd+muE3g6mHoUQPgi6XYcH6DXNU9mZzMQD4+iB46NB1
-	 hafBEwEB5vuMmFPG4pNcu+Co01ogy7dQpPcKvFa/sU9mA/YHQSpAv3Q+2NO/922u3Dk7Q
-	 MFmD8540OHqzgbR09gy/SaeKOYBMRlta4zLHDpwSTXyWn2vZ6t/PirsGeE+BIJSslXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798866928;
+	h=DMARC-Filter:Received:From:To:Cc:Date:Message-ID:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	 X-CM-SenderInfo;
+	bh=JW+BWtjWp7NrMZz1wakHZNnS+ctgMe0gyAUe8X591EY=;
+	b=iHC4ork9RYQk5h6fV6rJf6fDwR6dLK/UsPvQkK0fNhdqrUmEWRZEgu6ZPquJQbtUhXzM
+	 Aw2jMs8B+WfJswBmi8Cf9LZY+cN/yA7Me7IdY/LvT+Su9onUHCGR8KvFPuxfzSLFwKGbZ
+	 ZzODWCHW+WuWmyHnd7ke9YKeztCkWpgqh/HTMZWRH1g4XgVJlQTJVO1Vf+ylDf9b95O0N
+	 jEIBBlwASJUohQm+nw1r44Fz/G79AcWlmW7F/hPtxbVx5L3720BU0yvG9WFZAgt6S92sM
+	 8BiFUC9Z3Rh2y6NLF2FaGG9lsTuJkAkDbtPMFXoAoV/HYdXcIDrVj4Ih11ZFEGWj69A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akTCPgCG;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9040B606A684
-	for <linux-usb@vger.kernel.org>; Sat,  2 Jan 2027 00:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9040B606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akTCPgCG
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f13c94e364so4049164f8f.0
-        for <linux-usb@vger.kernel.org>; Fri, 01 Jan 2027 16:00:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798848040; x=1799452840; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BxwwekMjX3W79vB+I2i5n+0RlubULbOW2rzCkEyH5JE=;
-        b=akTCPgCGeX/q78ib1cYSXUBwYVgZwmgETep8WSJqqLUu3i7cvbQWDPxYuUctx0ERbp
-         fviCoxRxX562p7rbGQPW1XRAw5+94+2J3tomGBipZbbUzJDpJVIzkoevuGwFuLW8kNcT
-         9WmNIU9mTuPm+5+PaoxAv0uEQyhkSEoTSnH7DkRvso4mKfpsFxuqcHhC2/58zLDdSc0r
-         NUiLrXb/0LSFOEsFxQ0DH3IXPTlJzPVcI2uufK26qsbY4aJV4lmKouLh6lI7eabrTZeW
-         q2eE9aVsJWeOcQdwcjZzRg9565YrbGv4mGsz4DOa30No8oedhPG7aBnt44lsPgHNqqy5
-         THcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798848040; x=1799452840;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BxwwekMjX3W79vB+I2i5n+0RlubULbOW2rzCkEyH5JE=;
-        b=knA44D+aiUdkwmyGajjF7Ht53UlecomMEnuST21C5B+28B/Y0w2alwskuihug9v+FF
-         V+ZKm3Hbuz4nwU+wsi+wa8B/8c8NiMJJf4Pc9mRxewlQrIGWmI8flMd7EWhShsdIK7d0
-         7pMUJoEIfd09APRxeeA8r/eiPb5nWM7zw4+KC8grSx9QR+dXeUAW1iWPb9OUPHpcN8Jy
-         X8rZzPSU1rpivPyL4zLwpbtn1Lgzmnin+5fV1X0N4Z9SRiMltRuJf5iCN7pr6Rt+GK+G
-         36rWlueSgVbHjNVO1VE0uJYpj54OuUu2PgV42ci6kGjTVrByN9KW2vgWY9Kl829DCZyl
-         Akkw==
-X-Forwarded-Encrypted: i=1; AL+hErGSWmThBVPm9E7hvKkzfXVYIEXMLutT8FxRNF0qR2DtKBV4Zd0WMY9wgrxm70pUJaViY5DiXpt+dks=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHj71Ji/TKCFGQf3uQBObyKByQbI1lxCkarHLLZb60dArDsYCOt
-	buBQczJKehWQwimYVqnwZOg+MX6YrWL1ODfeX5W5xrOnJu+WmOsggfbY
-X-Gm-Gg: AZFdTZeZQtjRvbiGC9ORVbPx219GlAMvmnlettOirC2O11mQnIxzdUICIlENs2UzTcl
-	07lfLXsNicniqqSM7KcO+yrIsyrr3ADFZkdS+TvGC9ZUvxdPRMtXcidd3rzyngwLrUKgZcMj+vM
-	3WxnvFtDUs3jChZXGvsE629NZJvAm0E7dz5G/QTy8ZWjcpir/pI3DMFJek4+F9MEjvqnoB11xS7
-	iRB+87d8E+7oCEbPCVHTska4XAgyx/p4cjKh/xwbgg1u71KWXzwYdK982YRH80tyv+25DhsGFxa
-	tVVoxZCDqDiadlBEwI7kpoDyp0tCKnGVPls5SgqDaXB8oPyw/IhAjv9BHv1/Zweufal5nYFko5H
-	8vY6gmTRHkPavD2Ra/oG1DGalv2UassoGK7I7S1z1FsfCosKeY7XptKd0Sop/TAEM6UdRRVCaNy
-	+REmb5HWBxFlxAurV9E7U4EewENHBrLhKVWKfV0WpPAOpNfemRBCECerhhfY0TrlhazphV8FZFX
-	t0+4/o7DVdw1kmI/G+nrVz2QRNF1f2cMhYKY4N4DXPSDkfTg1Jq9nqoPq8OnTzvTtXPOmelCigO
-	Q1BSoom2skaGnXy1JXNGXSGJ/3NovIi8I4CT98CW8Enf6BmLeafdrrgP2uTOVq1EBkUBEmTfSaY
-	ENIy2MdcexWhIGcsg2U71ZVIgBXVeOU0ssHDuC1EAAvi4U4drJxva/NkdSTh+qAU=
-X-Received: by 2002:a05:6000:2204:b0:4f1:4b2b:660a with SMTP id ffacd0b85a97d-4f14b2b6b39mr52670925f8f.17.1798848039790;
-        Fri, 01 Jan 2027 16:00:39 -0800 (PST)
-Received: from Lenart-PC.local.wgn.si ([2a00:ee2:300:4d00::b27])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm79286285f8f.1.2027.01.01.16.00.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 16:00:38 -0800 (PST)
-From: Lenart Kos <koslenart@gmail.com>
-To: Tomas Leypold <tomas@leypold.cz>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	linux-input@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [BUG] usbhid: logitech bolt (046d:c548) spuriously wakes system from suspend
-Date: Sat,  2 Jan 2027 01:00:29 +0100
-Message-ID: <20270102000029.311512-1-koslenart@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <5a6e9d44-52ca-4707-5b72-66d92dd799c4@leypold.cz>
-References: <5a6e9d44-52ca-4707-5b72-66d92dd799c4@leypold.cz>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D3D606A684;
+	Sat,  2 Jan 2027 05:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01D3D606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-03 (Coremail) with SMTP id rQCowABn8VzlhzhreE5nAQ--.11976S2;
+	Sat, 02 Jan 2027 13:15:17 +0800 (CST)
+From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sat, 02 Jan 2027 13:15:17 +0800
+Message-ID: <179886691768.2755348.12645812953926456486@otcaix.iscas.ac.cn>
+In-Reply-To: <2027010157-fineness-trapdoor-177f@gregkh>
+References: <179881814723.715276.8723031187317976496@otcaix.iscas.ac.cn>
+ <2027010157-fineness-trapdoor-177f@gregkh>
+Subject:
+ Re: [PATCH] USB: core: add smp_mb__after_atomic() in usb_hcd_submit_urb()
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,53 +56,65 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowABn8VzlhzhreE5nAQ--.11976S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Zw47GrWxuw15Kry7tF48Xrb_yoW8Ar15pr
+	Z5Gry8trnYqFyxXw1kJw4xAw4Yv34Fka45Kr4rWFy8uasxW3y5A34xKw45AF17AF1kAryF
+	vw47u3yfKFn8XFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xS
+	Y4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWU
+	twCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
+	0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5
+	pnQ5UUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-On Mon, Aug 10, 2026, Tomas Leypold wrote:
-> Tried unbinding each of the four interfaces on its own, only interface
-> 0 makes a difference.
+On Fri, Jan 01, 2027 at 04:52:49PM +0100, Greg KH wrote:
+> >  	usb_get_urb(urb);
+> >  	atomic_inc(&urb->use_count);
+> > +/* Order use_count increment before reject check; pairs with usb_{kill,poison}_urb(). */
+> > +smp_mb__after_atomic();
+>
+> This feels wrong, are you saying that after every single atomic_inc()
+> call you have to make a call to smp_mb__after_atomic()?  If so, then
+> why not:
+>
+> >  	atomic_inc(&urb->dev->urbnum);
+>
+> Add it right here :)
+>
+> How did your tool find and test this?
 
-Hi,
+No, ordinary counters like urb->dev->urbnum do not need a barrier.
+urb->use_count is special here because it participates in a two-variable
+store-load handshake with urb->reject:
 
-I have the same problem with an MX Keys S on a Bolt receiver, on a Lenovo
-Legion Pro 5 16ARX8 with S3 and kernel 7.3.10 (Fedora), which has the
-ALWAYS_POLL quirk. I think I found the cause: the Num Lock LED.
+- usb_hcd_submit_urb() increments urb->use_count and then checks
+  atomic_read(&urb->reject) in usb_hcd_link_urb_to_ep().
+- usb_kill_urb() and usb_poison_urb() increment urb->reject, execute
+  smp_mb__after_atomic(), and then check atomic_read(&urb->use_count).
 
-input_dev_suspend() turns off all active LEDs. The keyboard answers that
-with a HID++ event, and if the receiver is already suspended by then, it
-signals a remote wakeup. Interface 0 is the one with the LEDs, so that
-would fit what you saw.
+Without the matching barrier after atomic_inc(&urb->use_count), both
+sides can miss each other's increment on ARM64 and RISC-V. The error
+path in usb_hcd_submit_urb() and __usb_hcd_giveback_urb() already have
+smp_mb__after_atomic() after atomic_dec(&urb->use_count) for the same
+reason.
 
-This is from usbmon, during a suspend that was aborted just before S3. I
-did not touch the keyboard or the mouse:
+To answer your second question honestly: this came out of a static
+audit looking for relaxed atomic updates that pair with a barrier-guarded
+flag on the opposite side, followed by checking the two-thread litmus
+interleaving against an AArch64 memory model. I have not reproduced it
+on ARM64 or RISC-V USB hardware.
 
-  465.56  the interrupt URBs on all four interfaces are killed
-  466.96  interface 2: 11 01 0e 00 00 00 ...
+I will send a v2 addressing Alan's comments on the changelog and inline
+comment.
 
-That is an event from device 1 (the MX Keys S), feature index 0x0e, which
-is LOCK KEY STATE (0x4220) on this keyboard. The zero payload is what it
-sends when Num Lock goes off.
+Thanks,
+Yang Wang
 
-Other things I checked:
-
-  - With the system awake, sending the LED off report to interface 0
-    through hidraw gives the same event after 0.5 to 1 s, 4 out of 4
-    times. If the LED is already off, there is no event.
-  - With Num Lock off and remote wakeup still enabled, the laptop stayed
-    asleep until I woke it with the keyboard or mouse. I have only tried
-    this once.
-
-With Num Lock on it does not fail every time. Some suspends are aborted,
-and others reach S3 and wake up within a few seconds.
-
-Tomas, is Num Lock or Caps Lock on when it happens for you, and does
-turning it off help?
-
-I don't know what the right fix is. Could the LEDs be left alone for
-devices that can wake the system, or be turned off early enough for the
-answer to arrive before the device is suspended?
-
-I can test patches. I used an AI assistant (Claude) for the debugging and
-to help write this mail.
-
-Lenart
