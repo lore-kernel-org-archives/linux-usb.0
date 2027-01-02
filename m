@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798895396;
-	b=tFaJKVJL1fAgojxINu+c1WVMlTWA6ZgtE+pBkDpfZ4Sb6537Or1EG9fkQto+3jBHEcL9
-	 XtrDLzdEZOUyyU2ydZR2kE4LCNL1lULh8d2RH6mPDlx18i5pwWWIDOAwy4SM8qKaUJ+Ah
-	 /0MzfKBrPP9+it4NDHA84eNW8NrT3fo4xNsfGU7m7SjGsVHNVnVDmyy06dDMi7t0w3HN1
-	 Q4F/N6P7KjW1kfIB3u7rRVJLI7NczJ3A8eZFQQvKV3XZ/sR3HXoLU+EKG/ILS3Agd4UKM
-	 1/xOm9DMDiq0tUxZiRSRIRGsIa4JSwoD/wZZXIlZjgeIpuXxmhTRIB9pEfZDMSpCFvQ==
+	t=1798896923;
+	b=U3j3JpS836zkvxe/Z96l5Nst5prD68/tsf3TLqhfQQpMQ3XJ+7kfPZ4VLYY0tXyrNIY6
+	 C3PjVskBmY0gW9d22nBOmVbbKy/6Q4s3hwazVq4p6aNPJnWR+20uh2dlYxJ2ILjXSv4f1
+	 Jlig3lu8kjWYwj2Hk5rJp2mX78QdCHdalSh0LJ8S0dBGmoc3kCx+e/SnXi4zqn6+l3QWK
+	 LPxLikFt9C72Vck+CaDtCLKPhkiZrtc0Opid4FMpcO5SJn/u7nEqh1j5mG1jmqeB4NqBq
+	 8dh/H17AmzPP4OllROn5WM6qG91fLpM00/SzhZ9ttkww8+lzHQa15krGxbaSAZSFtFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895396;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=l/EzPd/u20DSF0kmyba25Nc4Iert37CElacBq7bzbv4=;
-	b=cskoYbg3HN0cVjwKNTjt64pOXuLX6pHK2+EY+GYQTh34+ENdenJK6NEzyzZiUQU2sSMn
-	 JO6nd90CizYNcacaGcCtq/EZ9eiyQOxajdZiMHTjiPdIo6oF1LJU5vg2o8MJspDSfKQWh
-	 6kZ3wkFaUvyBUoAp+zxJvj6I7cWpHO4qTl89o/DrWiMMjeaP8/YHMD3/7IXSvIgCrEB6t
-	 6HLkS+180/+MQKY3eDCTFl9EiRnxO+SlnQtaultmfgUCYpWtlrpSwVglAG2b8gxz9uncs
-	 C+uor5sasmJXLLeQ6KUO6WYCtL71txMwib5Nb1TWOA7rY/urR8hC+pKDnhMv5oW/n+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798896923;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=S6tvPSxPKx9dvGA7ZQbkMlE7AezZJdowkmBf9FnEkOw=;
+	b=RxE67mltQjEYL++imPrlsY/9dITMCfhfGv6HjiImq7Q/mGq54gbSPVcWhaLjgCozfDdm
+	 Md1hQZyhIF7HOYDy2tfunFQJKNJKp6PA3ocjm0NVdpSKETeI2KteWJpjZvvurLQPQLmWQ
+	 5q0/wzvo3fM/hqa2qdewOoXdha+p1zBzwaMhwd104YsGXtG3OlY3qjd605XRahLM4Mv00
+	 y0PatJbIN7P27HvPuAQauMyJTRa2XgJJnDDf3sy+d9rBiLA5a7+B0X6JUtlHqefvCFcdE
+	 3FBABtVtuUlOc9Ag+lBqPymr/TL/D4Fi//CJvTy/Ru9aI+50unABJpunaeEpCGoHl6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NyiOwhUG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpNp6ZI5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87C7606A31F
-	for <linux-usb@vger.kernel.org>; Sat,  2 Jan 2027 13:09:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33480606A31F
+	for <linux-usb@vger.kernel.org>; Sat,  2 Jan 2027 13:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NyiOwhUG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63B5E1F000C4;
-	Sat,  2 Jan 2027 13:09:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpNp6ZI5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB8CF1F000C4;
+	Sat,  2 Jan 2027 13:35:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798895396;
-	bh=l/EzPd/u20DSF0kmyba25Nc4Iert37CElacBq7bzbv4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NyiOwhUGO2TtcEKwZMWdgcxJ+ZzzHsldAFrSC03GMVVSahdKMheZoFaRX4KkNMdi/
-	 fEEHt8ABRAkzyM71EG5uEx+CChXPGabNNpwDaQoKKB75wz/Ig/2XNUtsxgV3X4POxt
-	 JcWGAQZiO6LNPqlZBQqFtoDaybPBCSzIWfdv/6iVqbgXMFE3JEPcXXRhnlTnWGizA/
-	 kvE3Fa09zjdw+Cifh4xeT3y7RF47e4stgeM6JZYA6itFdJWCKdiJDdoHsM0Tx9sALS
-	 6Z9TmApNBWknnDNymvrUPe2z6f+rdVpoujTSYUDydKx/QzxA2f0ySyAGbKq//Jrk91
-	 1diPLXZvfTGSA==
-Message-ID: <sashiko-outbox-295440@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: misc: onboard_usb_dev: Do not use the driver data
- of the USB device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Utsav Balar" <utsavbalar1231@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20270102130049.1fdac24fed350561@lapis-mainline>
-References: <20270102130049.1fdac24fed350561@lapis-mainline>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798896922;
+	bh=S6tvPSxPKx9dvGA7ZQbkMlE7AezZJdowkmBf9FnEkOw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KpNp6ZI5IKhNzPbNoZl0VNd72EqxMgY/2QRD9yw70r6wRakNpXDSwvcR2DWPBTYnt
+	 25dCOogcrNnFJQ3WNhOIs3qrxrhPFsDBusoYO2bEqZrgdJcIrC4QhDfbZRim7Q7Mpu
+	 Kcb3ldE+zMzTHW1zES3WOilyGnr5vBj40455A5/pR/VvkviyjLNUCqDPt3TN5D0cKJ
+	 couiznRHh1NEX5UjJyE5Oz+bHXk6nMS9xc2wn1fd4R66AKq1x2LyrAjzzDq9Lqc8B/
+	 +jCv+szc9iQOeKd9hjIr8qzN/o1t7pFjVaMC8Yt3E/IJXoZvYE5xCq6C0pAyetV3QI
+	 TICfG9r+4NRfQ==
+Date: Sat, 2 Jan 2027 15:35:19 +0200
+From: Mika Westerberg <westeri@kernel.org>
+To: Ariel Elkin <ariel@arivibes.com>
+Cc: andreas.noever@gmail.com, YehezkelShB@gmail.com,
+	linux-usb@vger.kernel.org
+Subject: Re: Direct TB1 support on AMD Pink Sardine via Apple A1790?
+Message-ID: <20270102133519.GA253857@baal.lan>
+References: <fd53f19a-a328-47c1-93e9-e4f6f3bfe6da@arivibes.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,35 +56,21 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 13:09:56 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <fd53f19a-a328-47c1-93e9-e4f6f3bfe6da@arivibes.com>
 
-> onboard_usb_dev binds to the XMOS XVF3500 voice processor as a USB device
-> and stores its struct onboard_dev as the driver data of the usb_device.
-> snd-usb-audio binds to the audio interfaces of the same chip, and
-> usb_audio_probe() stores its struct snd_usb_audio in the driver data of
-> the usb_device as well. Whoever probes last overwrites the pointer of the
-> other driver, which then uses it as its own type.
->=20
-> At boot, snd-usb-audio is usually loaded after the chip was found, so it
-> probes last. When the chip disconnects, snd-usb-audio frees its structure,
-> then onboard_dev_usbdev_disconnect() reads the freed memory and crashes:
->=20
->   BUG: KASAN: slab-use-after-free in onboard_dev_usbdev_disconnect+0x2ec/=
-0x3a0 [onboard_usb_dev]
->   Unable to handle kernel paging request at virtual address dfff800000000=
-006
->   pc : sysfs_remove_link+0x30/0xb8
->   lr : onboard_dev_usbdev_disconnect+0x104/0x3a0 [onboard_usb_dev]
-> [ ... ]
-> device_release_driver() returns, which onboard_dev_remove() depends on.
->=20
-> Fixes: ef83531c8e4a ("usb: misc: onboard_dev: add support for XMOS XVF350=
-0")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+Hi,
 
-Sashiko has reviewed this patch and found no issues.
+On Sat, Jan 02, 2027 at 12:47:39PM +0100, Ariel Elkin wrote:
+> Hi all,
+> 
+> Can Linux bring up a direct Thunderbolt 1 link on AMD Pink Sardine
+> through Apple's A1790 (TB3 to TB2) adapter, or is there a known
+> hardware or firmware limitation?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102130049.1fda=
-c24fed350561@lapis-mainline?part=3D1
+It should but it depends on if the firmware can bring TB1 link up first.
+Some systems don't do so there is nothing we can do. Once the linki is
+up then it should work.
+
+You should see it the same way as any TB/USB4 device.
