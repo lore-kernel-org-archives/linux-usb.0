@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798873123;
-	b=tJtYJoixnKSGqnZyHd/NOiAzcH24YcUHpYaZ4exXygfYsWNmtMMFqa1euCooJVMIiVIY
-	 2jQebFnsO31xEdl7YA12ay1TxUu+D+GtrQFXoM6TH2oqeStKmlIKpCILh4FP03efHym6k
-	 UfUfqW7vPYcEWUFDU2zpCSKaIACrYzZ2OHP9yVY0YFoK3PoXd8H+NfECHrWXropRiH8ZF
-	 yyTzHmaj4jOLh6Adc398vL3/VEHon1r8NH9xFpuyBQjiQGT1grFpRyZl9m6c8ZZX/daMU
-	 bKUxlMqmmAyWYwCot1PWdJpDj6nPW1xLLlxbIP2aX0/A6fFUVC6gfWdKlw64iXTelEw==
+	t=1798876243;
+	b=g8RvjyKu2gyszR5yY/54wk8Vu1xry7TOf9yu+zrTztpd19Attq+8qvHAYXlJjMsBPrqw
+	 25mieGORKtubHHvLx5WwCf4expt0jbxYQdTD/LjvFxkOuBAo9Epk6LTzdWI+BoZUmq2mG
+	 z/ENDAkmpYN8wdo0soYccJcBF7swfz++QSw+dN9KNpFnsyMpd4uUm0mgj6Ii6vp4QV0sj
+	 LepSH9nwx+IK91hoKTCzQSyCju5JTLWqn6ZQGqCMJYDa4vFcC+41sGp2ieR0Nu+oQ4NRU
+	 upwSinZtJrbEkrkjVbGKuiAB6oonUKsd62mI+L2FwhSpuBnzBg/0Bo38xZvZTgjgAQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798873123;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=20r8zsY9BUl0RwdXAaktH4/p0l06GMOpJQ3zmf43X4M=;
-	b=Jdt6E2H9BxzqbiJnP2GfwVFr/mmt+QZ+BB8ccZ9I5Moj5lYdBuyEK93dMaz3JqiLg/zT
-	 17Q5UnjhwbN1MPELpyO9LXfongsYEbSN/M20X6y8SRoz5QQR80T4VZWPs05fJESy0L6zV
-	 bLTD0pCegAxdAd8QymSqoIDkwxXOp6vyvL729YwOrHaAAXsI+ViVGPN6LR7dPDI0jSOIu
-	 YeoD4EC/hcQP0EuzT6PebEw4sm1I2cikTMx3udYAJCeJtSwy42mAajCXewU3umy8azrA5
-	 26MGcmLpMdN3wKjPYXQO63sH4yokMP0RiWOrSxnb5opscHsekS7ggxAMk6sldBe4wHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798876243;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XDXDw3fV4x76WUa8lO0aDH6oyCgexGOOCn1th8ozIos=;
+	b=fMBt04YwBPYbEchk8GMtf1D1v8+GmdEP25PDHn7/qE3rcsKaGug4bH8hMotX/z431Icq
+	 LcRRM6XiskPxKbIQrZhER3qXzHZwQbBLjvbSJ5++BMt3tPfjKCuoJcA1FwJ7sIsva9KVy
+	 eJRDC/vbY5tsaGj+66r/1R3MSf+6V5A/s67gi46cTGQRC5UCKKVAw3aibuUX0fj9Ih7xE
+	 d9LaiAvJooEagUl/l6cvwVSB1sv5z64w5+l0zU+ZLM72CCp7Xr4mcbuyUfoJopInE0vri
+	 95EqrNF4fMPX1HE/TRzoxgMHd6WAKBZiledZ0G32wm6A8zpbkPoc9Ynf2EM+vX+ia5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJCgeYAr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zIJKkUwt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFDE606A31F
-	for <linux-usb@vger.kernel.org>; Sat,  2 Jan 2027 06:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5ACB606A31F;
+	Sat,  2 Jan 2027 07:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJCgeYAr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E15571F000C4;
-	Sat,  2 Jan 2027 06:58:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798873123;
-	bh=20r8zsY9BUl0RwdXAaktH4/p0l06GMOpJQ3zmf43X4M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lJCgeYArbvfWMiOgBbqseB6IZzjCavx229btpw8IcLpuImi/Y3iV7R8CKT8Ws+Qh/
-	 fqUSeZ4aaEVV9H0Q3E3sOZJcv9phPOuQx4+pALCgmXmtfy5+hCJbKxJuT5rA6ljpTj
-	 w0cUP3DbySFhySQ2+iMKlDr2AZAU9oWME7gsth9OWaSrma/QUmHQCiwz/GG9ITEsHA
-	 pBOe1ViYD+OxY7iilQouz/mTiJJtG2Ust8i7pDtenuu1HI0kbZTQJeWhuffKM3WLKb
-	 xxmrZuCn4/ChKS89dSlxU7ChlF5RrTa/BD41mn9RXtUgm/yiL8nLnFvwQ6CZss1Pql
-	 df1D3HFJdmkig==
-Message-ID: <sashiko-outbox-295227@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: typec: ucsi: Set orientation before partner change
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hyunsoo Yoo" <hsyoo@google.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20270102065302.2312475-1-hsyoo@google.com>
-References: <20270102065302.2312475-1-hsyoo@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zIJKkUwt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E31551F000C4;
+	Sat,  2 Jan 2027 07:50:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798876243;
+	bh=XDXDw3fV4x76WUa8lO0aDH6oyCgexGOOCn1th8ozIos=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=zIJKkUwtIEIOpYZUqdEOp2d3oZ1Cif/59i9p3eF8j3+TlXVPW9iZyOs5Jyi3663u5
+	 T+qZEPBPz4bMOZYSXzmizcVuSPn80X3LF/nqC3NlGBWC3ugsKsC8pkt9AZvN33i/yn
+	 +6fIn2HXULd2rReDxMgzrGpHTS+mysPDjx1riZgk=
+Date: Sat, 2 Jan 2027 08:34:19 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: gadget: f_eem: limit pending echo responses
+Message-ID: <2027010235-slacked-reckless-5691@gregkh>
+References: <20270101204142.16902-1-bugs@stellman-greene.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,33 +53,68 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 06:58:42 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101204142.16902-1-bugs@stellman-greene.com>
 
-> In ucsi_handle_connector_change(), ucsi_partner_change() currently runs
-> before ucsi_orientation(). ucsi_partner_change() notifies the USB role
-> switch via usb_role_switch_set_role(), allowing the USB controller to
-> power on its PHY and start link training immediately.
->=20
-> When ucsi_orientation() runs afterward, orientation switches such as
-> qmp_combo_typec_switch_set() in phy-qcom-qmp-combo.c see an already
-> initialized PHY and have to power it down and re-initialize it while the
-> controller is actively training the SuperSpeed link, which can cause
-> enumeration timeouts (-71) and fallback to High-Speed.
->=20
-> Call ucsi_orientation() before ucsi_partner_change() on
-> UCSI_CONSTAT_CONNECT_CHANGE so the Type-C orientation switch is
-> configured before the USB controller is notified of the role change,
-> matching the initialization order already used in ucsi_register_port().
->=20
-> The race analysis and changelog were assisted by Google Gemini; the fix
-> was verified with USB-C SuperSpeed hot-plug and flip tests on hardware.
->=20
-> Fixes: 18514fd70ea4 ("usb: typec: ucsi: Add support for orientation")
+On Fri, Jan 01, 2027 at 03:41:42PM -0500, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> eem_unwrap() queues an IN request for every EEM echo command, so a host
+> that sends echoes without reading bulk IN makes the allocations pile up.
+> Limit pending echo responses to eight. Echo commands received while eight
+> are pending get no response.
+> 
+> The issue was found by Claude Opus 5.5 running Quality Playbook, an
+> LLM-driven code review tool:
+> https://github.com/andrewstellman/quality-playbook
+> The fix was drafted with Claude Opus 5.5 and OpenAI GPT-6 (Codex), and
+> this changelog with OpenAI GPT-6 (Codex) and Claude Sonnet 5.6; I
+> reviewed both of them.
+> 
+> Fixes: 4249d6fbc10f ("usb: gadget: eem: fix echo command packet response issue")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Hyunsoo Yoo <hsyoo@google.com>
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> Tested on mainline f69035c81d74 in arm64 QEMU with KASAN and dummy_hcd:
+> 16 unread echo transfers added 12,089 skb heads before, 93 with the fix.
+> A reproducer is available on request.
+> 
+>  drivers/usb/gadget/function/f_eem.c | 19 +++++++++++++++++++
+>  1 file changed, 19 insertions(+)
+> 
+> diff --git a/drivers/usb/gadget/function/f_eem.c b/drivers/usb/gadget/function/f_eem.c
+> index aec8c89fb122d..c3a0744a067c8 100644
+> --- a/drivers/usb/gadget/function/f_eem.c
+> +++ b/drivers/usb/gadget/function/f_eem.c
+> @@ -7,6 +7,7 @@
+>   * Copyright (C) 2009 EF Johnson Technologies
+>   */
+>  
+> +#include <linux/atomic.h>
+>  #include <linux/cleanup.h>
+>  #include <linux/kernel.h>
+>  #include <linux/module.h>
+> @@ -26,14 +27,19 @@
+>   * Ethernet link.
+>   */
+>  
+> +/* Maximum echo responses awaiting bulk IN completion. */
+> +#define EEM_MAX_ECHO_PENDING	8
+> +
+>  struct f_eem {
+>  	struct gether			port;
+>  	u8				ctrl_id;
+> +	atomic_t			echo_pending;
 
-Sashiko has reviewed this patch and found no issues.
+LLMs love to add random "flags" to attempt to hold state instead of
+properly working out the logic involved, which means this is almost
+always not the correct solution.  See you can resolve this on your own
+without adding random atomic variables which is almost never a good
+thing to have...
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102065302.2312=
-475-1-hsyoo@google.com?part=3D1
+If you insist on using this way, then please justify it properly.
+
+thanks,
+
+greg k-h
